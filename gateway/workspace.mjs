@@ -47,6 +47,23 @@ export function createWorkspace({store,ea,all,book,move,slots,activeId,state,own
    const services=new Set((provider.services||[]).map(Number));if(b.enabled===true)services.add(s);else services.delete(s);
    await ea('providers/'+n,'PUT',{services:[...services]});return {ok:true};
   }
+  if(p==='schedule-save'){
+   const n=id(b.providerId);const provider=await ea('providers/'+n);
+   const names=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+   const time=v=>{if(typeof v!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))fail(400,'Invalid working time');return v;};
+   const plan={};
+   for(const k of names){
+    const row=b.plan?.[k];if(row===null){plan[k]=null;continue;}
+    if(!row||!Array.isArray(row.breaks)||row.breaks.length>5)fail(400,'Invalid workday');
+    const start=time(row.start),end=time(row.end);if(start>=end)fail(400,'Invalid working hours');
+    const breaks=row.breaks.map(x=>({start:time(x.start),end:time(x.end)})).sort((a,b)=>a.start.localeCompare(b.start));
+    if(breaks.some((x,i)=>x.start<x.end?x.start<start||x.end>end||i>0&&breaks[i-1].end>x.start:true))fail(400,'Invalid working break');
+    plan[k]={start,end,breaks};
+   }
+   const future=(await all('appointments')).filter(a=>Number(a.providerId)===n&&a.start>=localDay());
+   for(const a of future){const date=a.start.slice(0,10),k=names[(new Date(date+'T12:00:00Z').getUTCDay()+6)%7],row=plan[k],st=a.start.slice(11,16),en=a.end.slice(11,16);if(!row||a.end.slice(0,10)!==date||st<row.start||en>row.end||row.breaks.some(x=>st<x.end&&en>x.start))fail(409,'Existing appointments conflict with the new schedule');}
+   await ea('providers/'+n,'PUT',{settings:{workingPlan:plan}});return {ok:true};
+  }
   if(p==='customer-note'){
    const n=id(b.id);await ea('customers/'+n);store.put('customer',n,{notes:cleanText(b.notes||'',2000)});return {ok:true};
   }

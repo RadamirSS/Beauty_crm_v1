@@ -18,3 +18,5 @@ Localized chat booking and cancellation also passed over HTTPS in all four langu
 
 ## Professional workspace — feature/professional-workspace
 New standalone responsive owner interface, structured four-language labels, CRM-backed calendar and booking actions, customer creation and notes, service creation/edit/assignment, team read view, draft/publish site settings, appointment metadata, recorded payment/expense totals, service analytics, persisted simulation switches. Existing Easy!Appointments remains authoritative. Legacy data with no agreed price is shown as unknown. SQLite business metadata is additive. Static syntax checks only; runtime, vendor API writes, browser and HTTPS behavior require validation on Mac Studio. Main and live demo intentionally unchanged. See docs/workspace-v2.md for outstanding functionality and deployment gates.
+
+Added calendar month view, working-hours shading, drag-to-reschedule confirmation and editable regular provider schedule with rejection when existing future bookings conflict. Runtime checks outstanding.
