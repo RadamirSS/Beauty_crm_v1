@@ -1,7 +1,7 @@
 FROM node:22-bookworm-slim AS workspace-build
 WORKDIR /build
-COPY workspace-ui/package.json ./workspace-ui/package.json
-RUN cd workspace-ui && npm install --no-audit --no-fund
+COPY workspace-ui/package.json workspace-ui/package-lock.json ./workspace-ui/
+RUN cd workspace-ui && npm ci --no-audit --no-fund
 COPY site/ ./site/
 RUN npm --prefix workspace-ui run build
 
