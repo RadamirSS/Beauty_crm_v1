@@ -1,8 +1,13 @@
+import {AsyncLocalStorage} from 'node:async_hooks';
+import {translator} from './i18n-core.js';
+const messages=JSON.parse(await fs.readFile(new URL('./messages.json',import.meta.url)));
+const localeContext=new AsyncLocalStorage();
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import {randomUUID,createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {PilotError,fail,phone,localDay,validDay,normalizeBooking,safeCatalog,serial,reminderDue} from './core.mjs';
 import {providers,configuration,probe,seal,unseal,canChangeSource,externalBase} from './connectors.mjs';
+import './edge.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
 let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
@@ -97,15 +102,16 @@ async function joinWaitlist(raw){
   if(state.waitlist.length>=200)fail(409,'Lista demo piena.');
   const w={id:randomUUID(),phone:p,date,serviceId,providerId,offered:false};state.waitlist.push(w);await save();return {id:w.id};
 }
-async function tick(){
-  for(const b of Object.values(state.bookings)){if(b.status==='cancelled')continue;const a=await refresh(b);if(!a||!b.reminders)continue;for(const h of [24,2])if(!b.sent.includes(h)&&reminderDue(b.start,now(),h)){notify('reminder-'+h,b.id,'Promemoria: '+b.service+' · '+b.start);b.sent.push(h);}}
+async function tick(at=now()){
+  if(!Number.isFinite(+at))fail(400,'Data non valida.');
+  for(const b of Object.values(state.bookings)){if(b.status==='cancelled')continue;const a=await refresh(b);if(!a||!b.reminders)continue;for(const h of [24,2])if(!b.sent.includes(h)&&reminderDue(b.start,at,h)){notify('reminder-'+h,b.id,'Promemoria: '+b.service+' · '+b.start);b.sent.push(h);}}
   // Local demo: one offer per request, no hold and no automatic booking.
   for(const w of state.waitlist){if(w.offered||w.date<localDay())continue;const times=await slots(w.serviceId,w.providerId,w.date);if(times.length){notify('waitlist',null,'Disponibilità per richiesta '+w.id.slice(0,8)+': '+w.date+' '+times[0]+' (da riconfermare)');w.offered=true;}}
   await save();
 }
 function menu(){return 'Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.';}
 async function chat(id,message,number,source){
-  const input=String(message||'').trim();if(input.length>300)fail(400,'Messaggio troppo lungo.');
+  let input=String(message||'').trim();for(const command of ['PRENOTA','SPOSTA','ANNULLA','LISTA','SI','NO','Reset'])if([command,...Object.values(messages[command]||{})].some(v=>v.toLowerCase()===input.toLowerCase())){input=command.toUpperCase();break;}if(input.length>300)fail(400,'Messaggio troppo lungo.');
   let c=state.chats[id]||{step:'home'};
   if(c.number&&c.number!==number)fail(403,'Numero diverso: avvia una nuova sessione.');
   const last=c.last;
@@ -139,9 +145,10 @@ async function chat(id,message,number,source){
     const b=await book({...c,phone:number,email:'',reminders:c.reminders===true},source);
     c={step:'home',last:b.manageToken};reply='Prenotazione confermata: '+b.service+' · '+b.start+'. Codice: '+b.id+'. Scrivi SPOSTA o ANNULLA per gestirla.';
   }else reply=menu();
-  c.number=number;if(c.last===undefined&&last)c.last=last;state.chats[id]=c;await save();return {reply};
+  c.number=number;if(c.last===undefined&&last)c.last=last;state.chats[id]=c;await save();return {reply,step:c.step,choices:c.step==='service'?c.choices.map((s,i)=>({value:String(i+1),label:s.name})):c.step==='provider'?c.providers.map((p,i)=>({value:String(i+1),label:p.name})):c.step==='time'||c.step==='move-time'?c.times.map(t=>({value:t,label:t})):[]};
 }
-function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
+function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const t=translator(messages,localeContext.getStore()||'it');
+const localize=(v,key)=>typeof v==='string'&&['reply','text','error','service','name','description','label','kind'].includes(key)?t(v):Array.isArray(v)?v.map(x=>localize(x,key)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,localize(x,k)])):v;res.end(JSON.stringify(localize(data,'')));}
 async function rawBody(req){let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>65536)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
 function parse(raw){try{return JSON.parse(raw.toString());}catch{fail(400,'JSON non valido.');}}
 function bodyObject(raw){const b=parse(raw);if(!b||Array.isArray(b)||typeof b!=='object')fail(400,'JSON non valido.');return b;}
@@ -179,12 +186,19 @@ async function api(req,res){
     if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
     if(m==='GET'&&p==='/api/catalog')return send(res,200,await lock(catalog));
     if(m==='GET'&&p==='/api/slots')return send(res,200,await lock(()=>slots(u.searchParams.get('serviceId'),u.searchParams.get('providerId'),u.searchParams.get('date'))));
+    if(p==='/api/outbox'||p==='/api/tick')ownerAuth(req);
     if(m==='GET'&&p==='/api/outbox')return send(res,200,state.outbox);
+    if(m==='GET'&&p==='/api/profile')return send(res,200,await lock(async()=>({name:(await ea('settings/company_name')).value,timezone:'Europe/Rome',providers:(await all('providers')).map(p=>({id:p.id,name:p.firstName+' '+p.lastName,workingPlan:p.settings?.workingPlan}))})));
+    if(m==='GET'&&p==='/api/owner/dashboard')return send(res,200,await lock(async()=>({appointments:await all('appointments'),customers:await all('customers'),catalog:await catalog(),waitlist:state.waitlist,outbox:state.outbox,providers:(await all('providers')).map(p=>({id:p.id,name:p.firstName+' '+p.lastName,workingPlan:p.settings?.workingPlan}))})));
     if(m!=='POST')fail(404,'Non trovato.');
-    if(req.headers.origin&&req.headers.origin!==new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin)fail(403,'Origine non consentita.');
+    if(req.headers.origin&&![new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin,'http://localhost:8080','http://localhost:8081'].includes(req.headers.origin))fail(403,'Origine non consentita.');
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
     const result=await lock(async()=>{
+      if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
+      if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
+      if(p==='/api/owner/book')return book(b,'master');
+      if(p==='/api/owner/manage'){let row=state.bookings[String(b.id)];if(!row){const a=await ea('appointments/'+Number(b.id));const s=await ea('services/'+a.serviceId);row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:a.serviceId,providerId:a.providerId,start:a.start,status:'confirmed',sent:[]};state.bookings[row.id]=row;}return manage({...b,token:row.token});}
       if(p.startsWith('/api/owner/'))return ownerAction(p,b);
       if(p==='/api/book')return book(b);
       if(p==='/api/manage')return manage(b);
@@ -225,6 +239,6 @@ async function webhook(req,res){
     send(res,200,{ok:true});
   }catch{send(res,500,{error:'webhook processing failed'});}
 }
-http.createServer(api).listen(3000,'0.0.0.0');
+http.createServer((req,res)=>localeContext.run(String(req.headers['x-beauty-language']||'it'),()=>api(req,res))).listen(3000,'0.0.0.0');
 http.createServer(webhook).listen(3001,'0.0.0.0');
 setInterval(()=>{if(active.key)lock(tick).catch(()=>console.warn('CRM reconciliation failed'));},60000).unref();

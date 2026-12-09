@@ -15,4 +15,6 @@ RUN curl --fail --location --retry 3 "https://github.com/alextselegidis/easyappo
 COPY infra/config.php /var/www/html/config.php
 COPY infra/apache.conf /etc/apache2/conf-available/beauty.conf
 COPY site/ /var/www/html/studio/
+COPY infra/localize-runtime.php /tmp/localize-runtime.php
+RUN php /tmp/localize-runtime.php && rm /tmp/localize-runtime.php
 RUN a2enmod rewrite headers proxy proxy_http && a2enconf beauty

@@ -1,0 +1,4451 @@
+{
+  "Trattamenti": {
+    "en": "Treatments",
+    "ru": "Процедуры",
+    "uk": "Процедури"
+  },
+  "Portfolio": {
+    "en": "Portfolio",
+    "ru": "Портфолио",
+    "uk": "Портфоліо"
+  },
+  "Lo studio": {
+    "en": "The studio",
+    "ru": "О студии",
+    "uk": "Про студію"
+  },
+  "La master": {
+    "en": "Your specialist",
+    "ru": "Мастер",
+    "uk": "Майстриня"
+  },
+  "Contatti": {
+    "en": "Contact",
+    "ru": "Контакты",
+    "uk": "Контакти"
+  },
+  "Prenota →": {
+    "en": "Book now →",
+    "ru": "Записаться →",
+    "uk": "Записатися →"
+  },
+  "Prenota in chat →": {
+    "en": "Book in chat →",
+    "ru": "Запись в чате →",
+    "uk": "Запис у чаті →"
+  },
+  "Esplora la demo": {
+    "en": "Explore the demo",
+    "ru": "Обзор демо",
+    "uk": "Огляд демо"
+  },
+  "Il tuo sguardo.": {
+    "en": "Your eyes.",
+    "ru": "Ваш взгляд.",
+    "uk": "Ваш погляд."
+  },
+  "La tua essenza.": {
+    "en": "Your essence.",
+    "ru": "Ваша индивидуальность.",
+    "uk": "Ваша індивідуальність."
+  },
+  "Un piccolo rituale di bellezza, un grande momento per te. Ciglia e sopracciglia curate con precisione, delicatezza e un tocco personale.": {
+    "en": "A little beauty ritual. A moment just for you. Thoughtful lash and brow treatments, tailored to your natural beauty.",
+    "ru": "Небольшой ритуал красоты — особенное время для себя. Деликатный уход за ресницами и бровями с вниманием к вашей индивидуальности.",
+    "uk": "Маленький ритуал краси — особливий час для себе. Делікатний догляд за віями та бровами з увагою до вашої індивідуальності."
+  },
+  "Trova il tuo momento ↗": {
+    "en": "Find your moment ↗",
+    "ru": "Выберите время для себя ↗",
+    "uk": "Оберіть час для себе ↗"
+  },
+  "Scopri i trattamenti": {
+    "en": "Explore treatments",
+    "ru": "Выбрать процедуру",
+    "uk": "Обрати процедуру"
+  },
+  "BEAUTY, WITH INTENTION · ROMA": {
+    "en": "THOUGHTFUL BEAUTY · ROME",
+    "ru": "ОСОЗНАННАЯ КРАСОТА · РИМ",
+    "uk": "УСВІДОМЛЕНА КРАСА · РИМ"
+  },
+  "01 / Bellezza consapevole": {
+    "en": "01 / Thoughtful beauty",
+    "ru": "01 / Осознанная красота",
+    "uk": "01 / Усвідомлена краса"
+  },
+  "Solo su appuntamento": {
+    "en": "By appointment only",
+    "ru": "Только по записи",
+    "uk": "Лише за записом"
+  },
+  "Piccoli dettagli. Grande bellezza.": {
+    "en": "Little details. Lasting beauty.",
+    "ru": "Красота в деталях.",
+    "uk": "Краса в деталях."
+  },
+  "PERSONALIZZATO PER TE": {
+    "en": "TAILORED TO YOU",
+    "ru": "ИНДИВИДУАЛЬНО ДЛЯ ВАС",
+    "uk": "ІНДИВІДУАЛЬНО ДЛЯ ВАС"
+  },
+  "UN CALENDARIO, SEMPRE AGGIORNATO": {
+    "en": "ONE CALENDAR, ALWAYS CURRENT",
+    "ru": "ЕДИНЫЙ АКТУАЛЬНЫЙ КАЛЕНДАРЬ",
+    "uk": "ЄДИНИЙ АКТУАЛЬНИЙ КАЛЕНДАР"
+  },
+  "IL TEMPO CHE MERITI": {
+    "en": "THE TIME YOU DESERVE",
+    "ru": "ВРЕМЯ ДЛЯ СЕБЯ",
+    "uk": "ЧАС ДЛЯ СЕБЕ"
+  },
+  "IL MENU DELLA BELLEZZA": {
+    "en": "THE BEAUTY MENU",
+    "ru": "МЕНЮ КРАСОТЫ",
+    "uk": "МЕНЮ КРАСИ"
+  },
+  "Trova il tuo rituale.": {
+    "en": "Find your ritual.",
+    "ru": "Ваш ритуал красоты.",
+    "uk": "Ваш ритуал краси."
+  },
+  "Trattamenti pensati per valorizzarti.": {
+    "en": "Treatments that bring out your beauty.",
+    "ru": "Процедуры, которые подчеркнут вашу красоту.",
+    "uk": "Процедури, що підкреслять вашу красу."
+  },
+  "Prezzi e disponibilità direttamente dallo studio.": {
+    "en": "Prices and availability live from the studio.",
+    "ru": "Актуальные цены и свободное время из календаря студии.",
+    "uk": "Актуальні ціни та вільний час із календаря студії."
+  },
+  "Caricamento dal calendario CRM…": {
+    "en": "Loading the studio calendar…",
+    "ru": "Загружаем календарь студии…",
+    "uk": "Завантажуємо календар студії…"
+  },
+  "BENVENUTA, SONO SOFIA": {
+    "en": "HELLO, I'M SOFIA",
+    "ru": "ЗДРАВСТВУЙТЕ, Я СОФИЯ",
+    "uk": "ВІТАЮ, Я СОФІЯ"
+  },
+  "La cura comincia": {
+    "en": "Care begins",
+    "ru": "Забота начинается",
+    "uk": "Турбота починається"
+  },
+  " dall'ascolto.": {
+    "en": " with listening.",
+    "ru": " с внимания к вам.",
+    "uk": " з уваги до вас."
+  },
+  "dall'ascolto.": {
+    "en": "with listening.",
+    "ru": "с внимания к вам.",
+    "uk": "з уваги до вас."
+  },
+  "Uno spazio tranquillo dove sentirti a tuo agio. Ogni trattamento parte da una consulenza: osserviamo, ascoltiamo e scegliamo insieme ciò che ti valorizza.": {
+    "en": "A calm space where you can feel at ease. Every treatment starts with a consultation: we listen, look closely and choose what suits you together.",
+    "ru": "Спокойное пространство, где вам комфортно. Каждая процедура начинается с консультации: мы выслушаем ваши пожелания и вместе подберём подходящий образ.",
+    "uk": "Спокійний простір, де вам комфортно. Кожна процедура починається з консультації: ми вислухаємо ваші побажання та разом підберемо відповідний образ."
+  },
+  "Precisione artigianale, strumenti curati e tempo dedicato solo a te.": {
+    "en": "Careful technique, clean tools and time dedicated entirely to you.",
+    "ru": "Точная работа, чистые инструменты и время, посвящённое только вам.",
+    "uk": "Точна робота, чисті інструменти й час, присвячений лише вам."
+  },
+  "Studio e professionista fittizi · ambiente dimostrativo.": {
+    "en": "Fictional studio and specialist · demonstration environment.",
+    "ru": "Вымышленные студия и мастер · демонстрационная среда.",
+    "uk": "Вигадані студія та майстриня · демонстраційне середовище."
+  },
+  "MOODBOARD · ISPIRAZIONI": {
+    "en": "PORTFOLIO · INSPIRATION",
+    "ru": "ПОРТФОЛИО · ВДОХНОВЕНИЕ",
+    "uk": "ПОРТФОЛІО · НАТХНЕННЯ"
+  },
+  "Naturalmente, tu.": {
+    "en": "Naturally, you.",
+    "ru": "Естественно. По-вашему.",
+    "uk": "Природно. По-вашому."
+  },
+  "01 / Natural beauty": {
+    "en": "01 / Natural beauty",
+    "ru": "01 / Естественная красота",
+    "uk": "01 / Природна краса"
+  },
+  "02 / Il rituale": {
+    "en": "02 / The ritual",
+    "ru": "02 / Ритуал красоты",
+    "uk": "02 / Ритуал краси"
+  },
+  "03 / Il tuo spazio": {
+    "en": "03 / Your space",
+    "ru": "03 / Ваше пространство",
+    "uk": "03 / Ваш простір"
+  },
+  "Fotografie illustrative da Unsplash. Non sono risultati di trattamenti o clienti reali.": {
+    "en": "Illustrative Unsplash photographs. These do not show treatment results or real studio clients.",
+    "ru": "Иллюстративные фотографии Unsplash. Это не результаты процедур и не реальные клиенты студии.",
+    "uk": "Ілюстративні фотографії Unsplash. Це не результати процедур і не реальні клієнти студії."
+  },
+  "PRIMA DEL TUO APPUNTAMENTO": {
+    "en": "BEFORE YOUR VISIT",
+    "ru": "ПЕРЕД ВИЗИТОМ",
+    "uk": "ПЕРЕД ВІЗИТОМ"
+  },
+  "Qualche risposta,": {
+    "en": "A few answers,",
+    "ru": "Ответы на вопросы,",
+    "uk": "Відповіді на запитання,"
+  },
+  "con cura.": {
+    "en": "with care.",
+    "ru": "с заботой о вас.",
+    "uk": "з турботою про вас."
+  },
+  "Come scelgo il trattamento?": {
+    "en": "How do I choose a treatment?",
+    "ru": "Как выбрать процедуру?",
+    "uk": "Як обрати процедуру?"
+  },
+  "Leggi il menu con prezzi e durate. Sofia ti aiuterà a personalizzare il risultato durante la consulenza.": {
+    "en": "Browse the menu for prices and durations. Sofia will help tailor the result during your consultation.",
+    "ru": "Посмотрите цены и длительность в каталоге. На консультации София поможет подобрать подходящий вариант.",
+    "uk": "Перегляньте ціни та тривалість у каталозі. На консультації Софія допоможе підібрати відповідний варіант."
+  },
+  "Posso cambiare o annullare?": {
+    "en": "Can I reschedule or cancel?",
+    "ru": "Можно перенести или отменить запись?",
+    "uk": "Чи можна перенести або скасувати запис?"
+  },
+  "Sì. Conserva il link personale mostrato alla conferma per spostare o annullare il tuo appuntamento.": {
+    "en": "Yes. Keep the personal link shown after confirmation to reschedule or cancel your appointment.",
+    "ru": "Да. Сохраните личную ссылку после подтверждения, чтобы перенести или отменить запись.",
+    "uk": "Так. Збережіть особисте посилання після підтвердження, щоб перенести або скасувати запис."
+  },
+  "Non trovo un orario?": {
+    "en": "Can't find a time?",
+    "ru": "Нет подходящего времени?",
+    "uk": "Немає зручного часу?"
+  },
+  "Iscriviti alla lista di attesa dalla prenotazione o dalla chat. In questa demo gli avvisi sono simulati.": {
+    "en": "Join the waitlist from booking or chat. Notifications are simulated in this demo.",
+    "ru": "Присоединитесь к листу ожидания при записи или в чате. Уведомления в демо имитируются.",
+    "uk": "Приєднайтеся до списку очікування під час запису або в чаті. Сповіщення в демо імітуються."
+  },
+  "Come mi preparo?": {
+    "en": "How should I prepare?",
+    "ru": "Как подготовиться?",
+    "uk": "Як підготуватися?"
+  },
+  "Vieni senza trucco sugli occhi. Segnala eventuali sensibilità alla professionista prima del trattamento.": {
+    "en": "Arrive without eye makeup and discuss any sensitivities with your specialist beforehand.",
+    "ru": "Приходите без макияжа глаз. До процедуры сообщите мастеру о возможной чувствительности.",
+    "uk": "Приходьте без макіяжу очей. До процедури повідомте майстриню про можливу чутливість."
+  },
+  "UN MOMENTO TUTTO TUO": {
+    "en": "A MOMENT JUST FOR YOU",
+    "ru": "ВРЕМЯ ТОЛЬКО ДЛЯ ВАС",
+    "uk": "ЧАС ЛИШЕ ДЛЯ ВАС"
+  },
+  "Ci vediamo in studio?": {
+    "en": "See you at the studio?",
+    "ru": "До встречи в студии?",
+    "uk": "До зустрічі у студії?"
+  },
+  "Scegli il tuo appuntamento ↗": {
+    "en": "Choose your appointment ↗",
+    "ru": "Выбрать время ↗",
+    "uk": "Обрати час ↗"
+  },
+  "Dati fittizi · EUR · Europe/Rome": {
+    "en": "Fictional data · EUR · Europe/Rome",
+    "ru": "Вымышленные данные · EUR · Europe/Rome",
+    "uk": "Вигадані дані · EUR · Europe/Rome"
+  },
+  "Esplora la piattaforma": {
+    "en": "Explore the platform",
+    "ru": "Обзор платформы",
+    "uk": "Огляд платформи"
+  },
+  "Extension classiche": {
+    "en": "Classic lash extensions",
+    "ru": "Классическое наращивание ресниц",
+    "uk": "Класичне нарощування вій"
+  },
+  "Volume 2D–3D": {
+    "en": "2D–3D volume lashes",
+    "ru": "Объёмное наращивание 2D–3D",
+    "uk": "Об’ємне нарощування 2D–3D"
+  },
+  "Laminazione ciglia": {
+    "en": "Lash lift",
+    "ru": "Ламинирование ресниц",
+    "uk": "Ламінування вій"
+  },
+  "Refill extension": {
+    "en": "Lash infill",
+    "ru": "Коррекция наращивания",
+    "uk": "Корекція нарощування"
+  },
+  "Brow styling": {
+    "en": "Brow styling",
+    "ru": "Оформление бровей",
+    "uk": "Оформлення брів"
+  },
+  "Rimozione extension": {
+    "en": "Lash extension removal",
+    "ru": "Снятие наращенных ресниц",
+    "uk": "Зняття нарощених вій"
+  },
+  "Un effetto naturale, definito e leggero.": {
+    "en": "Natural definition with a lightweight feel.",
+    "ru": "Естественная выразительность и лёгкость.",
+    "uk": "Природна виразність і легкість."
+  },
+  "Volume morbido, disegnato sul tuo sguardo.": {
+    "en": "Soft volume, shaped around your eyes.",
+    "ru": "Мягкий объём с учётом формы ваших глаз.",
+    "uk": "М’який об’єм з урахуванням форми ваших очей."
+  },
+  "Curvatura e nutrimento per le tue ciglia.": {
+    "en": "Lift and care for your natural lashes.",
+    "ru": "Изгиб и уход для ваших ресниц.",
+    "uk": "Вигин і догляд для ваших вій."
+  },
+  "Il tuo sguardo, sempre impeccabile.": {
+    "en": "Keep your lashes looking their best.",
+    "ru": "Чтобы ресницы всегда выглядели безупречно.",
+    "uk": "Щоб вії завжди мали бездоганний вигляд."
+  },
+  "Disegno, definizione e armonia.": {
+    "en": "Shape, definition and balance.",
+    "ru": "Форма, выразительность и гармония.",
+    "uk": "Форма, виразність і гармонія."
+  },
+  "Rimozione delicata e trattamento nutriente.": {
+    "en": "Gentle removal and nourishing care.",
+    "ru": "Бережное снятие и питательный уход.",
+    "uk": "Дбайливе зняття та живильний догляд."
+  },
+  "PRENOTAZIONE ONLINE": {
+    "en": "ONLINE BOOKING",
+    "ru": "ОНЛАЙН-ЗАПИСЬ",
+    "uk": "ОНЛАЙН-ЗАПИС"
+  },
+  "Il tuo appuntamento": {
+    "en": "Your appointment",
+    "ru": "Ваша запись",
+    "uk": "Ваш запис"
+  },
+  "Gli orari sono letti direttamente dal CRM. Solo dati di prova.": {
+    "en": "Availability comes directly from the studio calendar. Use fictional details only.",
+    "ru": "Свободное время загружается из календаря студии. Используйте только вымышленные данные.",
+    "uk": "Вільний час завантажується з календаря студії. Використовуйте лише вигадані дані."
+  },
+  "Trattamento": {
+    "en": "Treatment",
+    "ru": "Процедура",
+    "uk": "Процедура"
+  },
+  "Operatore": {
+    "en": "Specialist",
+    "ru": "Мастер",
+    "uk": "Майстриня"
+  },
+  "Data": {
+    "en": "Date",
+    "ru": "Дата",
+    "uk": "Дата"
+  },
+  "Orario": {
+    "en": "Time",
+    "ru": "Время",
+    "uk": "Час"
+  },
+  "Nome e cognome": {
+    "en": "Full name",
+    "ru": "Имя и фамилия",
+    "uk": "Ім’я та прізвище"
+  },
+  "Telefono internazionale": {
+    "en": "Phone with country code",
+    "ru": "Телефон с кодом страны",
+    "uk": "Телефон із кодом країни"
+  },
+  "Email (se richiesta dal CRM)": {
+    "en": "Email (if required by the CRM)",
+    "ru": "Email (если требуется CRM)",
+    "uk": "Email (якщо вимагає CRM)"
+  },
+  "Promemoria di prova": {
+    "en": "Simulated reminders",
+    "ru": "Тестовые напоминания",
+    "uk": "Тестові нагадування"
+  },
+  "Conferma prenotazione": {
+    "en": "Confirm appointment",
+    "ru": "Подтвердить запись",
+    "uk": "Підтвердити запис"
+  },
+  "Richiedi avviso lista di attesa": {
+    "en": "Join the waitlist",
+    "ru": "В лист ожидания",
+    "uk": "До списку очікування"
+  },
+  "La tua prenotazione": {
+    "en": "Your booking",
+    "ru": "Ваша запись",
+    "uk": "Ваш запис"
+  },
+  "Annulla": {
+    "en": "Cancel",
+    "ru": "Отменить",
+    "uk": "Скасувати"
+  },
+  "Sposta alla data e ora selezionate sopra": {
+    "en": "Move to the date and time selected above",
+    "ru": "Перенести на выбранные выше дату и время",
+    "uk": "Перенести на обрані вище дату й час"
+  },
+  "La gestione è disponibile in questa sessione del browser. Non condividere il codice.": {
+    "en": "Manage your booking in this browser session. Keep your management code private.",
+    "ru": "Управляйте записью в этой сессии браузера. Не передавайте код другим.",
+    "uk": "Керуйте записом у цій сесії браузера. Не передавайте код іншим."
+  },
+  "Torna al sito": {
+    "en": "Back to the website",
+    "ru": "На сайт",
+    "uk": "На сайт"
+  },
+  "Prenotazione registrata nel CRM.": {
+    "en": "Your appointment is saved in the CRM.",
+    "ru": "Запись сохранена в CRM.",
+    "uk": "Запис збережено в CRM."
+  },
+  "Modifica registrata.": {
+    "en": "Changes saved.",
+    "ru": "Изменения сохранены.",
+    "uk": "Зміни збережено."
+  },
+  "Richiesta registrata.": {
+    "en": "Request saved.",
+    "ru": "Заявка сохранена.",
+    "uk": "Заявку збережено."
+  },
+  "Nessun orario disponibile. Puoi chiedere un avviso.": {
+    "en": "No times available. You can join the waitlist.",
+    "ru": "Свободного времени нет. Можно вступить в лист ожидания.",
+    "uk": "Вільного часу немає. Можна долучитися до списку очікування."
+  },
+  "Richiedere un avviso di disponibilità simulato?": {
+    "en": "Request a simulated availability notification?",
+    "ru": "Запросить тестовое уведомление о свободном времени?",
+    "uk": "Запросити тестове сповіщення про вільний час?"
+  },
+  "Annullare l’appuntamento?": {
+    "en": "Cancel this appointment?",
+    "ru": "Отменить запись?",
+    "uk": "Скасувати запис?"
+  },
+  "Appuntamento annullato.": {
+    "en": "Appointment cancelled.",
+    "ru": "Запись отменена.",
+    "uk": "Запис скасовано."
+  },
+  "confermato": {
+    "en": "confirmed",
+    "ru": "подтверждено",
+    "uk": "підтверджено"
+  },
+  "Chat di prova": {
+    "en": "WhatsApp booking simulator",
+    "ru": "Симулятор записи WhatsApp",
+    "uk": "Симулятор запису WhatsApp"
+  },
+  "Simulatore locale, non WhatsApp reale. Utilizza lo stesso CRM del sito.": {
+    "en": "This is a simulator, not a connected WhatsApp account. It shares the website's live calendar.",
+    "ru": "Это симулятор, а не подключённый аккаунт WhatsApp. Он использует общий календарь с сайтом.",
+    "uk": "Це симулятор, а не підключений акаунт WhatsApp. Він використовує спільний календар із сайтом."
+  },
+  "Telefono fittizio di test (+ prefisso)": {
+    "en": "Fictional test phone (+ country code)",
+    "ru": "Вымышленный номер (+ код страны)",
+    "uk": "Вигаданий номер (+ код країни)"
+  },
+  "Messaggio": {
+    "en": "Message",
+    "ru": "Сообщение",
+    "uk": "Повідомлення"
+  },
+  "Invia": {
+    "en": "Send",
+    "ru": "Отправить",
+    "uk": "Надіслати"
+  },
+  "Reset": {
+    "en": "Restart",
+    "ru": "Начать заново",
+    "uk": "Почати знову"
+  },
+  "Ciao! Scrivi PRENOTA per iniziare.": {
+    "en": "Hello! Choose Book to get started.",
+    "ru": "Здравствуйте! Нажмите «Записаться», чтобы начать.",
+    "uk": "Вітаємо! Натисніть «Записатися», щоб почати."
+  },
+  "Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.": {
+    "en": "Hello! Choose Book to select a treatment, or Restart to start again.",
+    "ru": "Здравствуйте! Нажмите «Записаться», чтобы выбрать процедуру, или «Начать заново».",
+    "uk": "Вітаємо! Натисніть «Записатися», щоб обрати процедуру, або «Почати знову»."
+  },
+  "Scegli il servizio (numero):": {
+    "en": "Choose a treatment (number):",
+    "ru": "Выберите процедуру (номер):",
+    "uk": "Оберіть процедуру (номер):"
+  },
+  "Scegli operatore:": {
+    "en": "Choose a specialist:",
+    "ru": "Выберите мастера:",
+    "uk": "Оберіть майстриню:"
+  },
+  "Indica la data (AAAA-MM-GG).": {
+    "en": "Choose a date (YYYY-MM-DD).",
+    "ru": "Выберите дату (ГГГГ-ММ-ДД).",
+    "uk": "Оберіть дату (РРРР-ММ-ДД)."
+  },
+  "Nuova data (AAAA-MM-GG).": {
+    "en": "Choose a new date (YYYY-MM-DD).",
+    "ru": "Выберите новую дату (ГГГГ-ММ-ДД).",
+    "uk": "Оберіть нову дату (РРРР-ММ-ДД)."
+  },
+  "Orari disponibili:": {
+    "en": "Available times:",
+    "ru": "Свободное время:",
+    "uk": "Вільний час:"
+  },
+  "Nuovi orari:": {
+    "en": "New times:",
+    "ru": "Новое время:",
+    "uk": "Новий час:"
+  },
+  "Scrivi HH:MM.": {
+    "en": "Choose a time (HH:MM).",
+    "ru": "Выберите время (ЧЧ:ММ).",
+    "uk": "Оберіть час (ГГ:ХХ)."
+  },
+  "Come ti chiami?": {
+    "en": "What is your name?",
+    "ru": "Как вас зовут?",
+    "uk": "Як вас звати?"
+  },
+  "Vuoi i promemoria simulati? Scrivi SI o NO.": {
+    "en": "Would you like simulated reminders? Choose Yes or No.",
+    "ru": "Включить тестовые напоминания? Выберите «Да» или «Нет».",
+    "uk": "Увімкнути тестові нагадування? Оберіть «Так» або «Ні»."
+  },
+  "Confermi": {
+    "en": "Confirm",
+    "ru": "Подтверждаете",
+    "uk": "Підтверджуєте"
+  },
+  "alle": {
+    "en": "at",
+    "ru": "в",
+    "uk": "о"
+  },
+  "? Scrivi SI oppure RESET. Usa solo dati di prova.": {
+    "en": "? Choose Yes or Restart. Use fictional details only.",
+    "ru": "? Выберите «Да» или «Начать заново». Только вымышленные данные.",
+    "uk": "? Оберіть «Так» або «Почати знову». Лише вигадані дані."
+  },
+  "Prenotazione confermata:": {
+    "en": "Booking confirmed:",
+    "ru": "Запись подтверждена:",
+    "uk": "Запис підтверджено:"
+  },
+  "Codice:": {
+    "en": "Code:",
+    "ru": "Код:",
+    "uk": "Код:"
+  },
+  ". Scrivi SPOSTA o ANNULLA per gestirla.": {
+    "en": ". Choose Reschedule or Cancel to manage it.",
+    "ru": ". Для управления выберите «Перенести» или «Отменить».",
+    "uk": ". Для керування оберіть «Перенести» або «Скасувати»."
+  },
+  "Annullare l’ultimo appuntamento? Scrivi SI.": {
+    "en": "Cancel the last booking? Choose Yes.",
+    "ru": "Отменить последнюю запись? Выберите «Да».",
+    "uk": "Скасувати останній запис? Оберіть «Так»."
+  },
+  "Confermi lo spostamento? Scrivi SI.": {
+    "en": "Confirm the new time? Choose Yes.",
+    "ru": "Подтверждаете перенос? Выберите «Да».",
+    "uk": "Підтверджуєте перенесення? Оберіть «Так»."
+  },
+  "Appuntamento spostato:": {
+    "en": "Appointment rescheduled:",
+    "ru": "Запись перенесена:",
+    "uk": "Запис перенесено:"
+  },
+  "Nessun orario. Scrivi LISTA per avviso simulato, oppure PRENOTA per un’altra data.": {
+    "en": "No times available. Choose Waitlist for a simulated alert, or Book for another date.",
+    "ru": "Свободного времени нет. Выберите «Лист ожидания» или «Записаться» для другой даты.",
+    "uk": "Вільного часу немає. Оберіть «Список очікування» або «Записатися» для іншої дати."
+  },
+  "Nessun orario. Scrivi SPOSTA per riprovare.": {
+    "en": "No times available. Choose Reschedule to try another date.",
+    "ru": "Свободного времени нет. Выберите «Перенести» для другой даты.",
+    "uk": "Вільного часу немає. Оберіть «Перенести» для іншої дати."
+  },
+  "Richiesta inserita nella lista di attesa (avviso simulato).": {
+    "en": "Added to the waitlist (simulated notification).",
+    "ru": "Заявка добавлена в лист ожидания (тестовое уведомление).",
+    "uk": "Заявку додано до списку очікування (тестове сповіщення)."
+  },
+  "Scegli un numero dalla lista.": {
+    "en": "Choose a number from the list.",
+    "ru": "Выберите номер из списка.",
+    "uk": "Оберіть номер зі списку."
+  },
+  "Scegli un orario mostrato.": {
+    "en": "Choose one of the displayed times.",
+    "ru": "Выберите время из предложенных.",
+    "uk": "Оберіть час із запропонованих."
+  },
+  "Nessun servizio configurato.": {
+    "en": "No treatments configured.",
+    "ru": "Процедуры ещё не настроены.",
+    "uk": "Процедури ще не налаштовано."
+  },
+  "PRENOTA": {
+    "en": "Book",
+    "ru": "Записаться",
+    "uk": "Записатися"
+  },
+  "SPOSTA": {
+    "en": "Reschedule",
+    "ru": "Перенести",
+    "uk": "Перенести"
+  },
+  "ANNULLA": {
+    "en": "Cancel",
+    "ru": "Отменить",
+    "uk": "Скасувати"
+  },
+  "LISTA": {
+    "en": "Waitlist",
+    "ru": "Лист ожидания",
+    "uk": "Список очікування"
+  },
+  "SI": {
+    "en": "Yes",
+    "ru": "Да",
+    "uk": "Так"
+  },
+  "NO": {
+    "en": "No",
+    "ru": "Нет",
+    "uk": "Ні"
+  },
+  "UN SOLO STUDIO. TUTTI I TUOI CANALI.": {
+    "en": "ONE STUDIO. ALL YOUR CHANNELS.",
+    "ru": "ОДНА СТУДИЯ. ВСЕ ВАШИ КАНАЛЫ.",
+    "uk": "ОДНА СТУДІЯ. УСІ ВАШІ КАНАЛИ."
+  },
+  "Benvenuti nella": {
+    "en": "Welcome to the",
+    "ru": "Добро пожаловать в",
+    "uk": "Ласкаво просимо до"
+  },
+  "Beauty Experience.": {
+    "en": "Beauty Experience.",
+    "ru": "мир красоты.",
+    "uk": "світу краси."
+  },
+  "Esplora lo studio, prenota un trattamento e ritrovalo nel calendario. Sito, chat e dashboard condividono lo stesso CRM, in tempo reale.": {
+    "en": "Explore the studio, book a treatment and find it in the calendar. The website, chat and dashboard share one live CRM.",
+    "ru": "Изучите студию, запишитесь на процедуру и найдите запись в календаре. Сайт, чат и кабинет работают с единой CRM в реальном времени.",
+    "uk": "Огляньте студію, запишіться на процедуру й знайдіть запис у календарі. Сайт, чат і кабінет працюють з єдиною CRM у реальному часі."
+  },
+  "Il sito dello studio": {
+    "en": "Studio website",
+    "ru": "Сайт студии",
+    "uk": "Сайт студії"
+  },
+  "Presentazione, trattamenti, prezzi e ispirazioni.": {
+    "en": "The studio, treatments, prices and inspiration.",
+    "ru": "Студия, процедуры, цены и вдохновение.",
+    "uk": "Студія, процедури, ціни та натхнення."
+  },
+  "Entra nello studio ↗": {
+    "en": "Visit the studio ↗",
+    "ru": "Посетить студию ↗",
+    "uk": "Відвідати студію ↗"
+  },
+  "Prenotazione online": {
+    "en": "Online booking",
+    "ru": "Онлайн-запись",
+    "uk": "Онлайн-запис"
+  },
+  "Scegli un trattamento e un orario libero dal calendario.": {
+    "en": "Choose a treatment and a free time in the calendar.",
+    "ru": "Выберите процедуру и свободное время в календаре.",
+    "uk": "Оберіть процедуру та вільний час у календарі."
+  },
+  "WhatsApp simulator": {
+    "en": "WhatsApp simulator",
+    "ru": "Симулятор WhatsApp",
+    "uk": "Симулятор WhatsApp"
+  },
+  "Una conversazione completa, con disponibilità reali.": {
+    "en": "A complete conversation with live availability.",
+    "ru": "Полный диалог с актуальным свободным временем.",
+    "uk": "Повний діалог з актуальним вільним часом."
+  },
+  "Inizia la conversazione ↗": {
+    "en": "Start a conversation ↗",
+    "ru": "Начать разговор ↗",
+    "uk": "Почати розмову ↗"
+  },
+  "Area professionista": {
+    "en": "Specialist dashboard",
+    "ru": "Кабинет мастера",
+    "uk": "Кабінет майстрині"
+  },
+  "Agenda, clienti, servizi e gestione degli appuntamenti.": {
+    "en": "Schedule, clients, treatments and appointment management.",
+    "ru": "Расписание, клиенты, услуги и управление записями.",
+    "uk": "Розклад, клієнти, послуги та керування записами."
+  },
+  "Apri la dashboard ↗": {
+    "en": "Open dashboard ↗",
+    "ru": "Открыть кабинет ↗",
+    "uk": "Відкрити кабінет ↗"
+  },
+  "Calendario completo, orari di lavoro e configurazione.": {
+    "en": "Full calendar, working hours and settings.",
+    "ru": "Полный календарь, рабочие часы и настройки.",
+    "uk": "Повний календар, робочі години й налаштування."
+  },
+  "Apri il CRM ↗": {
+    "en": "Open CRM ↗",
+    "ru": "Открыть CRM ↗",
+    "uk": "Відкрити CRM ↗"
+  },
+  "Conferme, promemoria, cancellazioni e lista di attesa.": {
+    "en": "Confirmations, reminders, cancellations and waitlist.",
+    "ru": "Подтверждения, напоминания, отмены и лист ожидания.",
+    "uk": "Підтвердження, нагадування, скасування та список очікування."
+  },
+  "Prova le automazioni ↗": {
+    "en": "Try automations ↗",
+    "ru": "Проверить автоматизации ↗",
+    "uk": "Перевірити автоматизації ↗"
+  },
+  "Collegamenti verificabili e un unico calendario autorevole.": {
+    "en": "Verified connections and one authoritative calendar.",
+    "ru": "Проверяемые подключения и единый основной календарь.",
+    "uk": "Перевірювані підключення та єдиний основний календар."
+  },
+  "Gestisci le integrazioni ↗": {
+    "en": "Manage integrations ↗",
+    "ru": "Управлять интеграциями ↗",
+    "uk": "Керувати інтеграціями ↗"
+  },
+  "Il tuo percorso di prova": {
+    "en": "Your demo walkthrough",
+    "ru": "Ваш тестовый маршрут",
+    "uk": "Ваш тестовий маршрут"
+  },
+  "1. Prenota sul sito con un nome e numero fittizi.": {
+    "en": "1. Book on the website with a fictional name and number.",
+    "ru": "1. Запишитесь на сайте с вымышленными именем и номером.",
+    "uk": "1. Запишіться на сайті з вигаданими ім’ям і номером."
+  },
+  "2. Controlla in chat che l'orario non sia più disponibile.": {
+    "en": "2. Check in chat that the time is no longer available.",
+    "ru": "2. Проверьте в чате, что это время больше недоступно.",
+    "uk": "2. Перевірте в чаті, що цей час більше недоступний."
+  },
+  "3. Apri la dashboard per trovare l'appuntamento.": {
+    "en": "3. Open the dashboard to find your appointment.",
+    "ru": "3. Найдите запись в кабинете мастера.",
+    "uk": "3. Знайдіть запис у кабінеті майстрині."
+  },
+  "4. Spostalo o annullalo e controlla il registro notifiche.": {
+    "en": "4. Reschedule or cancel it and check the notification log.",
+    "ru": "4. Перенесите или отмените запись и проверьте журнал уведомлений.",
+    "uk": "4. Перенесіть або скасуйте запис і перевірте журнал сповіщень."
+  },
+  "Solo dati fittizi. Nessun messaggio reale viene inviato. L'accesso staff richiede le credenziali del proprietario.": {
+    "en": "Fictional data only. No real messages are sent. Staff areas require authorized credentials.",
+    "ru": "Только вымышленные данные. Реальные сообщения не отправляются. Доступ для сотрудников защищён паролем.",
+    "uk": "Лише вигадані дані. Реальні повідомлення не надсилаються. Доступ для персоналу захищено паролем."
+  },
+  "Verifica del sistema…": {
+    "en": "Checking system…",
+    "ru": "Проверяем систему…",
+    "uk": "Перевіряємо систему…"
+  },
+  "CRM momentaneamente non disponibile": {
+    "en": "CRM temporarily unavailable",
+    "ru": "CRM временно недоступна",
+    "uk": "CRM тимчасово недоступна"
+  },
+  "trattamenti · notifiche simulate": {
+    "en": "treatments · simulated notifications",
+    "ru": "процедур · тестовые уведомления",
+    "uk": "процедур · тестові сповіщення"
+  },
+  "Laboratorio locale": {
+    "en": "Automation laboratory",
+    "ru": "Лаборатория автоматизации",
+    "uk": "Лабораторія автоматизації"
+  },
+  "Laboratorio": {
+    "en": "Laboratory",
+    "ru": "Лаборатория",
+    "uk": "Лабораторія"
+  },
+  "Registro notifiche simulate. Nessun SMS, promemoria WhatsApp o marketing reale viene inviato.": {
+    "en": "Simulated notification log. No real SMS, WhatsApp reminders or marketing messages are sent.",
+    "ru": "Журнал тестовых уведомлений. Реальные SMS, напоминания WhatsApp и рекламные сообщения не отправляются.",
+    "uk": "Журнал тестових сповіщень. Реальні SMS, нагадування WhatsApp та рекламні повідомлення не надсилаються."
+  },
+  "Controlla CRM e lista di attesa": {
+    "en": "Check CRM and waitlist",
+    "ru": "Проверить CRM и лист ожидания",
+    "uk": "Перевірити CRM і список очікування"
+  },
+  "Aggiorna registro": {
+    "en": "Refresh log",
+    "ru": "Обновить журнал",
+    "uk": "Оновити журнал"
+  },
+  "Promemoria:": {
+    "en": "Reminder:",
+    "ru": "Напоминание:",
+    "uk": "Нагадування:"
+  },
+  "Nuovo orario:": {
+    "en": "New time:",
+    "ru": "Новое время:",
+    "uk": "Новий час:"
+  },
+  "Appuntamento spostato nel CRM:": {
+    "en": "Rescheduled in CRM:",
+    "ru": "Перенесено в CRM:",
+    "uk": "Перенесено в CRM:"
+  },
+  "Appuntamento annullato nel CRM.": {
+    "en": "Cancelled in the CRM.",
+    "ru": "Отменено в CRM.",
+    "uk": "Скасовано в CRM."
+  },
+  "Disponibilità per richiesta": {
+    "en": "Availability for request",
+    "ru": "Свободное время по заявке",
+    "uk": "Вільний час за заявкою"
+  },
+  "(da riconfermare)": {
+    "en": "(reconfirmation required)",
+    "ru": "(нужно подтвердить)",
+    "uk": "(потрібно підтвердити)"
+  },
+  "AREA TITOLARE · DEMO LOCALE": {
+    "en": "OWNER AREA · DEMO",
+    "ru": "КАБИНЕТ ВЛАДЕЛЬЦА · ДЕМО",
+    "uk": "КАБІНЕТ ВЛАСНИКА · ДЕМО"
+  },
+  "Integrazioni CRM": {
+    "en": "CRM integrations",
+    "ru": "Интеграции CRM",
+    "uk": "Інтеграції CRM"
+  },
+  "Un solo calendario principale. Collega un sistema compatibile senza cambiare il sito o il chatbot.": {
+    "en": "One main calendar. Connect a compatible system without changing the website or chatbot.",
+    "ru": "Единый основной календарь. Подключите совместимую систему без изменений сайта и чат-бота.",
+    "uk": "Єдиний основний календар. Підключіть сумісну систему без змін сайту та чат-бота."
+  },
+  "Accesso": {
+    "en": "Sign in",
+    "ru": "Вход",
+    "uk": "Вхід"
+  },
+  "Token titolare (da .env)": {
+    "en": "Owner token (from .env)",
+    "ru": "Токен владельца (из .env)",
+    "uk": "Токен власника (із .env)"
+  },
+  "Accedi": {
+    "en": "Sign in",
+    "ru": "Войти",
+    "uk": "Увійти"
+  },
+  "CRM principale": {
+    "en": "Primary CRM",
+    "ru": "Основная CRM",
+    "uk": "Основна CRM"
+  },
+  "Collega o verifica": {
+    "en": "Connect or verify",
+    "ru": "Подключить или проверить",
+    "uk": "Підключити або перевірити"
+  },
+  "Gestionale": {
+    "en": "CRM system",
+    "ru": "CRM-система",
+    "uk": "CRM-система"
+  },
+  "Nome azienda": {
+    "en": "Company name",
+    "ru": "Название компании",
+    "uk": "Назва компанії"
+  },
+  "Chiave API / refresh token": {
+    "en": "API key / refresh token",
+    "ru": "API-ключ / refresh token",
+    "uk": "API-ключ / refresh token"
+  },
+  "Confermo che si tratta di un ambiente di prova isolato.": {
+    "en": "I confirm this is an isolated test environment.",
+    "ru": "Подтверждаю, что это изолированная тестовая среда.",
+    "uk": "Підтверджую, що це ізольоване тестове середовище."
+  },
+  "Verifica collegamento": {
+    "en": "Test connection",
+    "ru": "Проверить подключение",
+    "uk": "Перевірити підключення"
+  },
+  "Attiva come CRM principale": {
+    "en": "Activate as primary CRM",
+    "ru": "Сделать основной CRM",
+    "uk": "Зробити основною CRM"
+  },
+  "Funzioni": {
+    "en": "Capabilities",
+    "ru": "Возможности",
+    "uk": "Можливості"
+  },
+  "Esci": {
+    "en": "Sign out",
+    "ru": "Выйти",
+    "uk": "Вийти"
+  },
+  "Area titolare": {
+    "en": "Owner area",
+    "ru": "Кабинет владельца",
+    "uk": "Кабінет власника"
+  },
+  "Calendario CRM": {
+    "en": "CRM calendar",
+    "ru": "Календарь CRM",
+    "uk": "Календар CRM"
+  },
+  "Easy!Appointments — locale": {
+    "en": "Easy!Appointments — local",
+    "ru": "Easy!Appointments — локальная",
+    "uk": "Easy!Appointments — локальна"
+  },
+  "Easy!Appointments — esterno": {
+    "en": "Easy!Appointments — external",
+    "ru": "Easy!Appointments — внешняя",
+    "uk": "Easy!Appointments — зовнішня"
+  },
+  "Altra CRM / Bumpix": {
+    "en": "Other CRM / Bumpix",
+    "ru": "Другая CRM / Bumpix",
+    "uk": "Інша CRM / Bumpix"
+  },
+  "Connettore non disponibile o endpoint esterno non abilitato.": {
+    "en": "Connector unavailable or external endpoint not enabled.",
+    "ru": "Коннектор недоступен или внешний адрес не включён.",
+    "uk": "Конектор недоступний або зовнішню адресу не ввімкнено."
+  },
+  "Verifica in sola lettura. Non può essere attivato per prenotazioni.": {
+    "en": "Read-only connection check. Booking activation is unavailable.",
+    "ru": "Проверка только для чтения. Запись недоступна.",
+    "uk": "Перевірка лише для читання. Запис недоступний."
+  },
+  "Endpoint HTTPS di prova approvato dal gestore.": {
+    "en": "Operator-approved HTTPS test endpoint.",
+    "ru": "Тестовый HTTPS-адрес, одобренный оператором.",
+    "uk": "Тестова HTTPS-адреса, схвалена оператором."
+  },
+  "Chiave API da Settings in Easy!Appointments.": {
+    "en": "API key from Easy!Appointments Settings.",
+    "ru": "API-ключ из настроек Easy!Appointments.",
+    "uk": "API-ключ із налаштувань Easy!Appointments."
+  },
+  "Autenticazione e catalogo: verifica disponibile": {
+    "en": "Authentication and catalog: connection check available",
+    "ru": "Авторизация и каталог: доступна проверка",
+    "uk": "Авторизація та каталог: доступна перевірка"
+  },
+  "Prenotazioni, modifica, annullamento: adattatore esistente; test runtime richiesto": {
+    "en": "Booking, changes and cancellation: adapter available; runtime testing required",
+    "ru": "Запись, изменение и отмена: адаптер доступен; нужна проверка",
+    "uk": "Запис, зміни та скасування: адаптер доступний; потрібна перевірка"
+  },
+  "Prenotazioni, modifica, annullamento: non implementati": {
+    "en": "Booking, changes and cancellation: unavailable",
+    "ru": "Запись, изменение и отмена: недоступны",
+    "uk": "Запис, зміни та скасування: недоступні"
+  },
+  "Webhook, sincronizzazione bidirezionale e migrazione: da implementare": {
+    "en": "Webhooks, two-way synchronization and migration: unavailable",
+    "ru": "Вебхуки, двусторонняя синхронизация и миграция: недоступны",
+    "uk": "Вебхуки, двостороння синхронізація та міграція: недоступні"
+  },
+  "Una verifica in lettura non autorizza prenotazioni. Nessun dato viene trasferito automaticamente. Setmore e SimplyBook.me: verifica preliminare, non collegamento operativo.": {
+    "en": "A read-only check does not enable bookings. No data is transferred automatically. Setmore and SimplyBook.me support connection checks only.",
+    "ru": "Проверка чтения не включает запись. Данные не переносятся автоматически. Для Setmore и SimplyBook.me доступна только проверка подключения.",
+    "uk": "Перевірка читання не вмикає запис. Дані не переносяться автоматично. Для Setmore та SimplyBook.me доступна лише перевірка підключення."
+  },
+  "Cambio consentito solo dopo controllo CRM vuoto.": {
+    "en": "Switching allowed only after checking the CRM is empty.",
+    "ru": "Переключение возможно только после проверки, что CRM пуста.",
+    "uk": "Перемикання можливе лише після перевірки, що CRM порожня."
+  },
+  "Cambio CRM bloccato: esistono dati di prenotazione.": {
+    "en": "CRM switching blocked: booking data exists.",
+    "ru": "Смена CRM заблокирована: есть данные записей.",
+    "uk": "Зміну CRM заблоковано: є дані записів."
+  },
+  "chiave configurata (non verificata ora)": {
+    "en": "key configured (not checked now)",
+    "ru": "ключ настроен (сейчас не проверялся)",
+    "uk": "ключ налаштовано (зараз не перевірявся)"
+  },
+  "da configurare": {
+    "en": "setup required",
+    "ru": "нужна настройка",
+    "uk": "потрібне налаштування"
+  },
+  "Accesso autorizzato.": {
+    "en": "Access granted.",
+    "ru": "Доступ разрешён.",
+    "uk": "Доступ дозволено."
+  },
+  "Disconnesso.": {
+    "en": "Signed out.",
+    "ru": "Вы вышли.",
+    "uk": "Ви вийшли."
+  },
+  "Conferma ambiente demo isolato.": {
+    "en": "Confirm the isolated demo environment.",
+    "ru": "Подтвердите изолированную демосреду.",
+    "uk": "Підтвердьте ізольоване демосередовище."
+  },
+  "CRM configurato.": {
+    "en": "CRM configured.",
+    "ru": "CRM настроена.",
+    "uk": "CRM налаштовано."
+  },
+  "Connessione verificata in lettura.": {
+    "en": "Read-only connection verified.",
+    "ru": "Подключение для чтения проверено.",
+    "uk": "Підключення для читання перевірено."
+  },
+  "Controlli:": {
+    "en": "Checks:",
+    "ru": "Проверки:",
+    "uk": "Перевірки:"
+  },
+  "servizi letti:": {
+    "en": "services read:",
+    "ru": "прочитано услуг:",
+    "uk": "прочитано послуг:"
+  },
+  ". Scrittura non verificata.": {
+    "en": ". Write operations not verified.",
+    "ru": ". Запись данных не проверялась.",
+    "uk": ". Запис даних не перевірявся."
+  },
+  "chiave configurata": {
+    "en": "key configured",
+    "ru": "ключ настроен",
+    "uk": "ключ налаштовано"
+  },
+  "configurazione mancante": {
+    "en": "configuration missing",
+    "ru": "нет настроек",
+    "uk": "немає налаштувань"
+  },
+  "Pausa": {
+    "en": "Break",
+    "ru": "Перерыв",
+    "uk": "Перерва"
+  },
+  "monday": {
+    "en": "Monday",
+    "ru": "Понедельник",
+    "uk": "Понеділок",
+    "it": "Lunedì"
+  },
+  "tuesday": {
+    "en": "Tuesday",
+    "ru": "Вторник",
+    "uk": "Вівторок",
+    "it": "Martedì"
+  },
+  "wednesday": {
+    "en": "Wednesday",
+    "ru": "Среда",
+    "uk": "Середа",
+    "it": "Mercoledì"
+  },
+  "thursday": {
+    "en": "Thursday",
+    "ru": "Четверг",
+    "uk": "Четвер",
+    "it": "Giovedì"
+  },
+  "friday": {
+    "en": "Friday",
+    "ru": "Пятница",
+    "uk": "П’ятниця",
+    "it": "Venerdì"
+  },
+  "saturday": {
+    "en": "Saturday",
+    "ru": "Суббота",
+    "uk": "Субота",
+    "it": "Sabato"
+  },
+  "sunday": {
+    "en": "Sunday",
+    "ru": "Воскресенье",
+    "uk": "Неділя",
+    "it": "Domenica"
+  },
+  "Riepilogo": {
+    "en": "Booking summary",
+    "ru": "Детали записи",
+    "uk": "Деталі запису"
+  },
+  "Seleziona un orario": {
+    "en": "Choose a time",
+    "ru": "Выберите время",
+    "uk": "Оберіть час"
+  },
+  "Nessuna notifica": {
+    "en": "No notifications yet",
+    "ru": "Уведомлений пока нет",
+    "uk": "Сповіщень поки немає"
+  },
+  "Inserisci il nome.": {
+    "en": "Enter your name.",
+    "ru": "Введите имя.",
+    "uk": "Введіть ім’я."
+  },
+  "Inserisci un telefono internazionale, ad esempio +39…": {
+    "en": "Enter a phone number with country code, e.g. +39…",
+    "ru": "Введите телефон с кодом страны, например +39…",
+    "uk": "Введіть телефон із кодом країни, наприклад +39…"
+  },
+  "Email non valida.": {
+    "en": "Invalid email address.",
+    "ru": "Некорректный email.",
+    "uk": "Некоректний email."
+  },
+  "Data non valida.": {
+    "en": "Invalid date.",
+    "ru": "Некорректная дата.",
+    "uk": "Некоректна дата."
+  },
+  "Scegli una data nei prossimi 60 giorni.": {
+    "en": "Choose a date within the next 60 days.",
+    "ru": "Выберите дату в ближайшие 60 дней.",
+    "uk": "Оберіть дату протягом найближчих 60 днів."
+  },
+  "Servizio non valido.": {
+    "en": "Invalid treatment.",
+    "ru": "Некорректная процедура.",
+    "uk": "Некоректна процедура."
+  },
+  "Servizio o operatore non disponibile.": {
+    "en": "Treatment or specialist unavailable.",
+    "ru": "Процедура или мастер недоступны.",
+    "uk": "Процедура або майстриня недоступні."
+  },
+  "Orario non valido.": {
+    "en": "Invalid time.",
+    "ru": "Некорректное время.",
+    "uk": "Некоректний час."
+  },
+  "Orario non disponibile.": {
+    "en": "Time unavailable.",
+    "ru": "Время недоступно.",
+    "uk": "Час недоступний."
+  },
+  "Orario non più disponibile.": {
+    "en": "This time is no longer available.",
+    "ru": "Это время уже занято.",
+    "uk": "Цей час уже зайнято."
+  },
+  "Richiesta non valida.": {
+    "en": "Invalid request.",
+    "ru": "Некорректный запрос.",
+    "uk": "Некоректний запит."
+  },
+  "Richiesta già utilizzata.": {
+    "en": "This request has already been used.",
+    "ru": "Этот запрос уже использован.",
+    "uk": "Цей запит уже використано."
+  },
+  "Esito precedente incerto: controlla il CRM prima di riprovare.": {
+    "en": "Previous result uncertain: check the CRM before retrying.",
+    "ru": "Результат неясен: проверьте CRM перед повтором.",
+    "uk": "Результат невідомий: перевірте CRM перед повтором."
+  },
+  "Esito incerto: controlla il CRM.": {
+    "en": "Result uncertain: check the CRM.",
+    "ru": "Результат неясен: проверьте CRM.",
+    "uk": "Результат невідомий: перевірте CRM."
+  },
+  "Contatta lo studio: più schede con questo telefono.": {
+    "en": "Contact the studio: more than one profile uses this phone.",
+    "ru": "Свяжитесь со студией: несколько карточек с этим номером.",
+    "uk": "Зверніться до студії: кілька карток із цим номером."
+  },
+  "Contatta lo studio per verificare i dati.": {
+    "en": "Contact the studio to verify your details.",
+    "ru": "Свяжитесь со студией для проверки данных.",
+    "uk": "Зверніться до студії для перевірки даних."
+  },
+  "Prenotazione non trovata.": {
+    "en": "Booking not found.",
+    "ru": "Запись не найдена.",
+    "uk": "Запис не знайдено."
+  },
+  "Appuntamento già annullato.": {
+    "en": "Appointment already cancelled.",
+    "ru": "Запись уже отменена.",
+    "uk": "Запис уже скасовано."
+  },
+  "Appuntamento passato.": {
+    "en": "This appointment is in the past.",
+    "ru": "Время записи уже прошло.",
+    "uk": "Час запису вже минув."
+  },
+  "Azione non valida.": {
+    "en": "Invalid action.",
+    "ru": "Некорректное действие.",
+    "uk": "Некоректна дія."
+  },
+  "Conferma la richiesta di avviso.": {
+    "en": "Confirm the notification request.",
+    "ru": "Подтвердите запрос уведомления.",
+    "uk": "Підтвердьте запит сповіщення."
+  },
+  "Lista demo piena.": {
+    "en": "Demo waitlist is full.",
+    "ru": "Демонстрационный лист ожидания заполнен.",
+    "uk": "Демонстраційний список очікування заповнений."
+  },
+  "Messaggio troppo lungo.": {
+    "en": "Message too long.",
+    "ru": "Сообщение слишком длинное.",
+    "uk": "Повідомлення надто довге."
+  },
+  "Numero diverso: avvia una nuova sessione.": {
+    "en": "Different phone number: start a new session.",
+    "ru": "Другой номер: начните новую сессию.",
+    "uk": "Інший номер: почніть нову сесію."
+  },
+  "Sessione non valida.": {
+    "en": "Invalid session.",
+    "ru": "Некорректная сессия.",
+    "uk": "Некоректна сесія."
+  },
+  "Configura il collegamento CRM nel pannello titolare.": {
+    "en": "Configure the CRM connection in the owner area.",
+    "ru": "Настройте подключение CRM в кабинете владельца.",
+    "uk": "Налаштуйте підключення CRM в кабінеті власника."
+  },
+  "CRM non raggiungibile.": {
+    "en": "CRM unreachable.",
+    "ru": "CRM недоступна.",
+    "uk": "CRM недоступна."
+  },
+  "Elemento non trovato nel CRM.": {
+    "en": "Item not found in the CRM.",
+    "ru": "Объект не найден в CRM.",
+    "uk": "Об’єкт не знайдено в CRM."
+  },
+  "Il CRM ha rifiutato la richiesta (": {
+    "en": "CRM rejected the request (",
+    "ru": "CRM отклонила запрос (",
+    "uk": "CRM відхилила запит ("
+  },
+  "Risposta CRM non valida.": {
+    "en": "Invalid CRM response.",
+    "ru": "Некорректный ответ CRM.",
+    "uk": "Некоректна відповідь CRM."
+  },
+  "Risposta CRM non valida. Completa l’installazione.": {
+    "en": "Invalid CRM response. Complete installation.",
+    "ru": "Некорректный ответ CRM. Завершите установку.",
+    "uk": "Некоректна відповідь CRM. Завершіть установлення."
+  },
+  "Orari CRM non validi.": {
+    "en": "Invalid CRM availability.",
+    "ru": "Некорректное расписание CRM.",
+    "uk": "Некоректний розклад CRM."
+  },
+  "Limite di paginazione del prototipo.": {
+    "en": "Demo pagination limit reached.",
+    "ru": "Достигнут лимит страниц демо.",
+    "uk": "Досягнуто ліміту сторінок демо."
+  },
+  "Richiesta troppo grande.": {
+    "en": "Request too large.",
+    "ru": "Запрос слишком большой.",
+    "uk": "Запит надто великий."
+  },
+  "JSON non valido.": {
+    "en": "Invalid JSON.",
+    "ru": "Некорректный JSON.",
+    "uk": "Некоректний JSON."
+  },
+  "JSON richiesto.": {
+    "en": "JSON required.",
+    "ru": "Требуется JSON.",
+    "uk": "Потрібен JSON."
+  },
+  "Origine non consentita.": {
+    "en": "Origin not allowed.",
+    "ru": "Источник не разрешён.",
+    "uk": "Джерело не дозволене."
+  },
+  "Accesso titolare richiesto.": {
+    "en": "Owner authentication required.",
+    "ru": "Требуется вход владельца.",
+    "uk": "Потрібен вхід власника."
+  },
+  "Non trovato.": {
+    "en": "Not found.",
+    "ru": "Не найдено.",
+    "uk": "Не знайдено."
+  },
+  "Errore interno. Controlla il CRM.": {
+    "en": "Internal error. Please check the CRM.",
+    "ru": "Внутренняя ошибка. Проверьте CRM.",
+    "uk": "Внутрішня помилка. Перевірте CRM."
+  },
+  "Dati servizio non validi.": {
+    "en": "Invalid treatment details.",
+    "ru": "Некорректные данные услуги.",
+    "uk": "Некоректні дані послуги."
+  },
+  "Connettore non disponibile.": {
+    "en": "Connector unavailable.",
+    "ru": "Коннектор недоступен.",
+    "uk": "Конектор недоступний."
+  },
+  "Chiave non valida.": {
+    "en": "Invalid API key.",
+    "ru": "Некорректный API-ключ.",
+    "uk": "Некоректний API-ключ."
+  },
+  "Nome azienda non valido.": {
+    "en": "Invalid company name.",
+    "ru": "Некорректное название компании.",
+    "uk": "Некоректна назва компанії."
+  },
+  "Credenziali o permessi non validi.": {
+    "en": "Invalid credentials or permissions.",
+    "ru": "Некорректные данные входа или права доступа.",
+    "uk": "Некоректні дані входу або права доступу."
+  },
+  "CRM non raggiungibile o reindirizzamento non consentito.": {
+    "en": "CRM unreachable or redirect not allowed.",
+    "ru": "CRM недоступна или перенаправление запрещено.",
+    "uk": "CRM недоступна або перенаправлення заборонене."
+  },
+  "Catalogo CRM non valido.": {
+    "en": "Invalid CRM catalog.",
+    "ru": "Некорректный каталог CRM.",
+    "uk": "Некоректний каталог CRM."
+  },
+  "API Easy!Appointments incompatibile.": {
+    "en": "Incompatible Easy!Appointments API.",
+    "ru": "Несовместимый API Easy!Appointments.",
+    "uk": "Несумісний API Easy!Appointments."
+  },
+  "Endpoint esterno non abilitato dall’amministratore.": {
+    "en": "External endpoint not enabled by administrator.",
+    "ru": "Внешний адрес не включён администратором.",
+    "uk": "Зовнішню адресу не ввімкнено адміністратором."
+  },
+  "Endpoint esterno non valido.": {
+    "en": "Invalid external endpoint.",
+    "ru": "Некорректный внешний адрес.",
+    "uk": "Некоректна зовнішня адреса."
+  },
+  "Endpoint HTTPS API non valido.": {
+    "en": "Invalid HTTPS API endpoint.",
+    "ru": "Некорректный HTTPS-адрес API.",
+    "uk": "Некоректна HTTPS-адреса API."
+  },
+  "Solo verifica in lettura: prenotazioni non abilitate.": {
+    "en": "Read-only checks: bookings are not enabled.",
+    "ru": "Только проверка чтения: запись не включена.",
+    "uk": "Лише перевірка читання: запис не ввімкнено."
+  },
+  "Cambio CRM bloccato: esistono prenotazioni o richieste da riconciliare.": {
+    "en": "CRM switching blocked: bookings or requests need reconciliation.",
+    "ru": "Смена CRM заблокирована: нужно сверить записи и заявки.",
+    "uk": "Зміну CRM заблоковано: потрібно звірити записи та заявки."
+  },
+  "Collega prima il CRM attuale per verificare che sia vuoto.": {
+    "en": "Connect the current CRM first to check it is empty.",
+    "ru": "Сначала подключите текущую CRM и проверьте, что она пуста.",
+    "uk": "Спочатку підключіть поточну CRM і перевірте, що вона порожня."
+  },
+  "Il CRM attuale contiene appuntamenti.": {
+    "en": "The current CRM contains appointments.",
+    "ru": "В текущей CRM есть записи.",
+    "uk": "У поточній CRM є записи."
+  },
+  "confirmation": {
+    "en": "Booking confirmation",
+    "ru": "Подтверждение записи",
+    "uk": "Підтвердження запису",
+    "it": "Conferma"
+  },
+  "cancelled": {
+    "en": "Cancellation",
+    "ru": "Отмена",
+    "uk": "Скасування",
+    "it": "Annullamento"
+  },
+  "changed": {
+    "en": "Rescheduling",
+    "ru": "Перенос",
+    "uk": "Перенесення",
+    "it": "Modifica"
+  },
+  "waitlist": {
+    "en": "Waitlist",
+    "ru": "Лист ожидания",
+    "uk": "Список очікування",
+    "it": "Lista di attesa"
+  },
+  "reminder-24": {
+    "en": "24-hour reminder",
+    "ru": "Напоминание за 24 часа",
+    "uk": "Нагадування за 24 години",
+    "it": "Promemoria 24 ore"
+  },
+  "reminder-2": {
+    "en": "2-hour reminder",
+    "ru": "Напоминание за 2 часа",
+    "uk": "Нагадування за 2 години",
+    "it": "Promemoria 2 ore"
+  },
+  "Prenota un appuntamento con": {
+    "en": "Book Appointment With",
+    "ru": "Заказ оформлен с",
+    "uk": "Запис на прийом з"
+  },
+  "Seleziona servizio & fornitore": {
+    "en": "Service & Provider",
+    "ru": "Выберите услугу и поставщика",
+    "uk": "Послуга та Провайдер"
+  },
+  "Seleziona un servizio": {
+    "en": "Select Service",
+    "ru": "Выберите услугу",
+    "uk": "Виберіть послугу"
+  },
+  "Seleziona un fornitore": {
+    "en": "Select Provider",
+    "ru": "Выберите поставщика",
+    "uk": "Виберіть провайдера"
+  },
+  "Durata": {
+    "en": "Duration",
+    "ru": "Длительность",
+    "uk": "Тривалість"
+  },
+  "Minuti": {
+    "en": "Minutes",
+    "ru": "Минут",
+    "uk": "Хвилини"
+  },
+  "Prezzo": {
+    "en": "Price",
+    "ru": "Цена",
+    "uk": "Ціна"
+  },
+  "Precedente": {
+    "en": "Back",
+    "ru": "Предыдущий",
+    "uk": "Назад"
+  },
+  "Seleziona data e ora dell'appuntamento": {
+    "en": "Appointment Date & Time",
+    "ru": "Выбор даты и времени заказа",
+    "uk": "Дата та час прийому"
+  },
+  "Non ci sono appuntamenti disponibili per la data selezionata. Si prega di scegliere un'altra data.": {
+    "en": "There are no available appointment hours for the selected date. Please choose another date.",
+    "ru": "Нет доступного времени назначения на выбранной дате. Пожвлуйста выберите другую дату.",
+    "uk": "Немає доступних годин для обраної дати. Будь ласка, виберіть іншу дату."
+  },
+  "Seleziona un orario d'appuntamento prima di continuare.": {
+    "en": "Please select an appointment hour before continuing.",
+    "ru": "Пожалуйста выберите час назначения и продолжите.",
+    "uk": "Будь ласка, виберіть час прийому перед продовженням."
+  },
+  "Inserisci le tue informazioni": {
+    "en": "Customer Information",
+    "ru": "Заполните информацию о себе",
+    "uk": "Інформація про клієнта"
+  },
+  "Nome": {
+    "en": "First Name",
+    "ru": "Имя",
+    "uk": "Ім'я"
+  },
+  "Cognome": {
+    "en": "Last Name",
+    "ru": "Фамилия",
+    "uk": "Прізвище"
+  },
+  "Email": {
+    "en": "Email",
+    "ru": "Эл. почта",
+    "uk": "Ел. пошта"
+  },
+  "Numero di telefono": {
+    "en": "Phone Number",
+    "ru": "Номер телефона",
+    "uk": "Номер телефону"
+  },
+  "Telefono": {
+    "en": "Phone",
+    "ru": "Телефон",
+    "uk": "Телефон"
+  },
+  "Indirizzo": {
+    "en": "Address",
+    "ru": "Адрес",
+    "uk": "Адреса"
+  },
+  "Città": {
+    "en": "City",
+    "ru": "Город",
+    "uk": "Місто"
+  },
+  "CAP": {
+    "en": "Zip Code",
+    "ru": "Индекс",
+    "uk": "Поштовий індекс"
+  },
+  "Note": {
+    "en": "Notes",
+    "ru": "Заметки",
+    "uk": "Примітки"
+  },
+  "Lingua": {
+    "en": "Language",
+    "ru": "Язык",
+    "uk": "Мова"
+  },
+  "Nessuna lingua": {
+    "en": "No language",
+    "ru": "Язык не выбран",
+    "uk": "Немає мови"
+  },
+  "I campi contrassegnati con * sono obbligatori.": {
+    "en": "Fields with * are required.",
+    "ru": "Поля помеченные (*) заполнить.",
+    "uk": "Поля з * є обов'язковими для заповнення."
+  },
+  "Conferma appuntamento": {
+    "en": "Appointment Confirmation",
+    "ru": "Подтверждение записи",
+    "uk": "Підтвердження запису"
+  },
+  "Conferma": {
+    "en": "Confirm",
+    "ru": "Подтверждено",
+    "uk": "Підтвердити"
+  },
+  "Aggiorna": {
+    "en": "Update",
+    "ru": "Обновить",
+    "uk": "Оновити"
+  },
+  "Clicca sul bottone \"Cancella appuntamento\" per rimuovere l'appuntamento dalla pianificazione aziendale.": {
+    "en": "Press the \"Cancel Appointment\" button to remove the appointment from the company schedule.",
+    "ru": "Нажмите кнопку \"Отмена назначения\" для удаления назначения из расписания компании.",
+    "uk": "Натисніть кнопку \"Скасувати запис\", щоб видалити запис з розкладу компанії."
+  },
+  "Il tuo appuntamento è stato registrato con successo.": {
+    "en": "Your appointment has been successfully registered!",
+    "ru": "Ваше назначение благополучно зарегистрировано.",
+    "uk": "Ваш запис успішно зареєстровано!"
+  },
+  "Cancella appuntamento": {
+    "en": "Cancel Appointment",
+    "ru": "Отмена назначения",
+    "uk": "Скасувати запис"
+  },
+  "Riprogramma / Cancella appuntamento": {
+    "en": "Reschedule / Cancel Appointment",
+    "ru": "Перенести / Отменить запись",
+    "uk": "Перенести / Скасувати запис"
+  },
+  "Il tuo appuntamento è stato cancellato con successo.": {
+    "en": "Your appointment has been successfully cancelled.",
+    "ru": "Ваше назначение успешно отменено.",
+    "uk": "Ваш запис успішно скасовано."
+  },
+  "Appuntamento cancellato": {
+    "en": "Appointment Cancelled",
+    "ru": "Назначение отменено",
+    "uk": "Запис скасовано"
+  },
+  "Motivo": {
+    "en": "Reason",
+    "ru": "Причина",
+    "uk": "Причина"
+  },
+  "Il seguente appuntamento è stato rimosso dalla pianificazione aziendale.": {
+    "en": "The following appointment was removed from the company's schedule.",
+    "ru": "Следующее назначение было удалено из расписания компании.",
+    "uk": "Наступний запис був видалений з розкладу компанії."
+  },
+  "Ti è stata inviata una e-mail con i dettagli dell'appuntamento.": {
+    "en": "An email with the appointment details has been sent to you.",
+    "ru": "Письмо с деталями заказа уже вам отправлено.",
+    "uk": "На вашу електронну пошту надіслано лист з деталями запису."
+  },
+  "Aggiungi a Google Calendar": {
+    "en": "Add to Google Calendar",
+    "ru": "Добавить в Google-календарь",
+    "uk": "Додати в Google Календар"
+  },
+  "Il tuo appuntamento è stato riservato con successo.": {
+    "en": "Your appointment has been successfully booked",
+    "ru": "Ваше назначение успешно внесено в заказ.",
+    "uk": "Ваш запис успішно заброньовано"
+  },
+  "Grazie per aver pianificato un apputamento con noi. Sotto puoi vedere i dettagli dell'appuntamento. Effettua le modifiche facendo click sul link dell'appuntamento.": {
+    "en": "Thank you for arranging an appointment with us. Below you can see the appointment details. Make changes by clicking the appointment link.",
+    "ru": "Благодарим за оформление встречи с нами. Ниже вы сможете увидеть сведения о встречах. Можете делать изменения, нажав на ссылку назначения.",
+    "uk": "Дякуємо, що записались на прийом до нас. Нижче ви можете побачити деталі запису. Зміни можна внести, натиснувши на посилання запису."
+  },
+  "Dettagli appuntamento": {
+    "en": "Appointment Details",
+    "ru": "Детали назначения",
+    "uk": "Деталі запису"
+  },
+  "Dettagli cliente": {
+    "en": "Customer Details",
+    "ru": "Детали заказчика",
+    "uk": "Деталі клієнта"
+  },
+  "Servizio": {
+    "en": "Service",
+    "ru": "Услуга",
+    "uk": "Послуга"
+  },
+  "Fornitore": {
+    "en": "Provider",
+    "ru": "Исполнитель",
+    "uk": "Провайдер"
+  },
+  "Cliente": {
+    "en": "Customer",
+    "ru": "Заказчик",
+    "uk": "Клієнт"
+  },
+  "Inizio": {
+    "en": "Start",
+    "ru": "Начало",
+    "uk": "Початок"
+  },
+  "Fine": {
+    "en": "End",
+    "ru": "Окончание",
+    "uk": "Кінець"
+  },
+  "Link appuntamento": {
+    "en": "Appointment Link",
+    "ru": "Ссылка на назначение",
+    "uk": "Посилання на запис"
+  },
+  "Successo.": {
+    "en": "Success",
+    "ru": "Готово.",
+    "uk": "Успішно"
+  },
+  "Un nuovo appuntamento è stato aggiunto alla tua agenda.": {
+    "en": "A new appointment has been added to your plan.",
+    "ru": "Новое назначение было добавлено в ваш план.",
+    "uk": "Новий запис був доданий до вашого плану."
+  },
+  "Puoi modificare l'appuntamento facendo click sul link sotto.": {
+    "en": "You can make changes by clicking the appointment link below.",
+    "ru": "Вы можете внести изменения кликнув на ссылку назначения ниже.",
+    "uk": "Ви можете внести зміни, натиснувши на посилання запису нижче."
+  },
+  "Modifica impossibile.": {
+    "en": "Modification impossible!",
+    "ru": "Модификация невозможна.",
+    "uk": "Модифікація неможлива!"
+  },
+  "L'appuntamento non può essere modificato con meno di {$limit} ore di anticipo.": {
+    "en": "The appointment cannot be changed less than {$limit} hours in advance.",
+    "ru": "Назначенную встречу нельзя изменить менее чем за {$limit} часов.",
+    "uk": "Запис не можна змінити менш ніж за {$limit} годин до прийому."
+  },
+  "Appuntamento non trovato.": {
+    "en": "Appointment Not Found",
+    "ru": "Назначение не найдено.",
+    "uk": "Запис не знайдено"
+  },
+  "L'appuntamento da te richiesto non esiste più sull'archivio di sistema.": {
+    "en": "The appointment you requested does not exist in the system database anymore.",
+    "ru": "Назначение которое вы запросили в нашей базе данных вообще-то отсутствует.",
+    "uk": "Запис, який ви запросили, більше не існує в системній базі даних."
+  },
+  "Mostra calendario": {
+    "en": "Display Calendar",
+    "ru": "Отобразить календарь",
+    "uk": "Показати календар"
+  },
+  "Calendario": {
+    "en": "Calendar",
+    "ru": "Календарь",
+    "uk": "Календар"
+  },
+  "Utenti": {
+    "en": "Users",
+    "ru": "Пользователи",
+    "uk": "Користувачі"
+  },
+  "Impostazioni": {
+    "en": "Settings",
+    "ru": "Настройки",
+    "uk": "Налаштування"
+  },
+  "Sincronizza": {
+    "en": "Synchronize",
+    "ru": "Синхронизация",
+    "uk": "Синхронізувати"
+  },
+  "Abilita sincronizzazione": {
+    "en": "Enable Sync",
+    "ru": "Включить синхронизацию",
+    "uk": "Увімкнути синхронізацію"
+  },
+  "Disabilita sincronizzazione": {
+    "en": "Disable Sync",
+    "ru": "Отключить синхронизацию",
+    "uk": "Вимкнути синхронізацію"
+  },
+  "Sei sicuro di voler disattivare la sincronizzazione del calendario?": {
+    "en": "Are you sure that you want to disable the calendar synchronization?",
+    "ru": "Вы уверены, что хотите отключить синхронизацию календаря?",
+    "uk": "Ви впевнені, що хочете вимкнути синхронізацію календаря?"
+  },
+  "Ricarica": {
+    "en": "Reload",
+    "ru": "Перегрузить",
+    "uk": "Перезавантажити"
+  },
+  "Appuntamento": {
+    "en": "Appointment",
+    "ru": "Назначение",
+    "uk": "Запис"
+  },
+  "Non disponibile": {
+    "en": "Unavailability",
+    "ru": "Недоступно",
+    "uk": "Невідповідність"
+  },
+  "Settimana": {
+    "en": "Week",
+    "ru": "Неделя",
+    "uk": "Тиждень"
+  },
+  "Mese": {
+    "en": "Month",
+    "ru": "Месяц",
+    "uk": "Місяць"
+  },
+  "Giorno": {
+    "en": "Today",
+    "ru": "Сегодня",
+    "uk": "Сьогодні"
+  },
+  "Non lavorativo": {
+    "en": "Not Working",
+    "ru": "Не работает",
+    "uk": "Не працює"
+  },
+  "Aggiungi": {
+    "en": "Add",
+    "ru": "Добавить",
+    "uk": "Додати"
+  },
+  "Modifica": {
+    "en": "Edit",
+    "ru": "Редактировать",
+    "uk": "Редагувати"
+  },
+  "Ciao": {
+    "en": "Hello",
+    "ru": "Здравствуйте",
+    "uk": "Привіт"
+  },
+  "Tutto il giorno": {
+    "en": "All Day",
+    "ru": "Весь день",
+    "uk": "Увесь день"
+  },
+  "Gestisci tutti gli appuntamenti dei fornitori e servizi disponibili.": {
+    "en": "Manage all the appointment records of the available providers and services.",
+    "ru": "Управление назначениями которые доступны поставщикам и заказчикам.",
+    "uk": "Керуйте усіма записами про прийом доступних провайдерів та послуг."
+  },
+  "Seleziona un fornitore o un servizio e visualizza gli appuntamenti a calendario.": {
+    "en": "Select a provider or a service and view the appointments on the calendar.",
+    "ru": "Выберите поставщика или услугу и просматривайте соответствующее назначения в календаре.",
+    "uk": "Виберіть провайдера або послугу та перегляньте записи на календарі."
+  },
+  "Abilita la sincronizzazione con l'account Google Calendar del fornitore.": {
+    "en": "Enable appointment synchronization with an external calendar.",
+    "ru": "Включить синхронизацию назначений с Google-календарями поставщиков.",
+    "uk": "Увімкніть синхронізацію записів з зовнішнім календарем."
+  },
+  "Gestisci i clienti registrati ed visualizza la loro storia delle prenotazioni.": {
+    "en": "Manage the registered customers and view their booking history.",
+    "ru": "Управление зарегистрированными заказчиками и просмотр их истории заказов.",
+    "uk": "Керуйте зареєстрованими клієнтами та переглядайте їх історію бронювання."
+  },
+  "Gestisci i servizi disponibili e le categorie del sistema.": {
+    "en": "Manage the available services and categories of the system.",
+    "ru": "Управление доступными категориями и услугами компании.",
+    "uk": "Керуйте доступними послугами та категоріями системи."
+  },
+  "Gestisci gli utenti del backend (amministratori, fornitori, segretari).": {
+    "en": "Manage the backend users (admins, providers, secretaries).",
+    "ru": "Управление пользователей компании (администраторами, исполнителями, секретарями).",
+    "uk": "Керуйте користувачами бекенду (адміністратори, провайдери, секретарі)."
+  },
+  "Imposta le preferenze di sistema e utente.": {
+    "en": "Set system and user settings.",
+    "ru": "Перейти к настройкам пользователя.",
+    "uk": "Налаштуйте параметри системи та користувачів."
+  },
+  "Esci dal sistema.": {
+    "en": "Log out of the system.",
+    "ru": "Выйти из кабинета.",
+    "uk": "Вийти з системи."
+  },
+  "Durante i periodi di indisponibilità il fornitore non vuole accettare nuovi appuntamenti.": {
+    "en": "During unavailability periods the provider won't accept new appointments.",
+    "ru": "На протяжении недоступного периода исполнитель не будет принимать новые назначения.",
+    "uk": "Під час періодів невідповідності провайдер не буде приймати нові записи."
+  },
+  "Crea un nuovo appuntamento e memorizzalo nel database.": {
+    "en": "Create a new appointment and store it into the database.",
+    "ru": "Создать новое назначение и сохранить его в базе данных.",
+    "uk": "Створіть новий запис і збережіть його в базі даних."
+  },
+  "Ricarica gli appuntamenti a calendario.": {
+    "en": "Reload calendar appointments.",
+    "ru": "Перезагрузить календарь назначений.",
+    "uk": "Перезавантажте записи в календарі."
+  },
+  "Avvia il processo di sincronizzazione con Google Calendar.": {
+    "en": "Trigger the calendar synchronization process.",
+    "ru": "Инициировать процесс синхронизации Google-календаря.",
+    "uk": "Запустіть процес синхронізації календаря."
+  },
+  "Appuntamento aggiornato con successo.": {
+    "en": "Appointment updated successfully.",
+    "ru": "Назначение успешно обновлено.",
+    "uk": "Запис успішно оновлено."
+  },
+  "I dettagli dell'appuntamento sono cambiati.": {
+    "en": "Appointment details have changed",
+    "ru": "Детали назначения изменены.",
+    "uk": "Деталі запису змінено"
+  },
+  "Le modifiche all'appuntamento sono state salvate con successo.": {
+    "en": "Appointment changes have been successfully saved.",
+    "ru": "Назначение успешно изменено и сохранено.",
+    "uk": "Зміни в записі успішно збережено."
+  },
+  "Salva": {
+    "en": "Save",
+    "ru": "Сохранить",
+    "uk": "Зберегти"
+  },
+  "Nuovo": {
+    "en": "New",
+    "ru": "Новый",
+    "uk": "Новий"
+  },
+  "Seleziona": {
+    "en": "Select",
+    "ru": "Выбрать",
+    "uk": "Вибрати"
+  },
+  "Nascondi": {
+    "en": "Hide",
+    "ru": "Скрыть",
+    "uk": "Сховати"
+  },
+  "Digita per filtrare i clienti.": {
+    "en": "Type to filter customers.",
+    "ru": "Тип фильтрации заказчиков.",
+    "uk": "Введіть для фільтрації клієнтів."
+  },
+  "Cancella i campi e inserisci un nuovo cliente.": {
+    "en": "Clear the fields and enter a new customer.",
+    "ru": "Очистить поля и ввести нового заказчика.",
+    "uk": "Очистіть поля і введіть нового клієнта."
+  },
+  "Seleziona un cliente esistente.": {
+    "en": "Pick an existing customer.",
+    "ru": "Выберите существующего заказчика.",
+    "uk": "Виберіть існуючого клієнта."
+  },
+  "Nuovo appuntamento": {
+    "en": "New Appointment",
+    "ru": "Новое назначение",
+    "uk": "Новий запис"
+  },
+  "Modifica appuntamento": {
+    "en": "Edit Appointment",
+    "ru": "Редактировать назначение",
+    "uk": "Редагувати запис"
+  },
+  "Spendi un minuto per scrivere il motivo di annullamento dell'appuntamento:": {
+    "en": "Please take a minute to write the reason you are deleting the appointment:",
+    "ru": "Пожалуйста не пожалейте минутки и напишите причину удаления назначения:",
+    "uk": "Будь ласка, витратьте хвилину, щоб написати причину видалення запису:"
+  },
+  "Appuntamento salvato con successo.": {
+    "en": "Appointment saved successfully.",
+    "ru": "Назначение успешно сохранено.",
+    "uk": "Запис успішно збережено."
+  },
+  "Nuovo perido di indisponibilità": {
+    "en": "New Unavailability",
+    "ru": "Новый недоступный период",
+    "uk": "Нова невідповідність"
+  },
+  "Modifica periodo di indisponibilità": {
+    "en": "Edit Unavailability",
+    "ru": "Редактировать недоступный период",
+    "uk": "Редагувати невідповідність"
+  },
+  "Periodo di indisponibilità salvato con successo.": {
+    "en": "Unavailability saved successfully.",
+    "ru": "Недоступный период успешно сохранен.",
+    "uk": "Невідповідність успішно збережено."
+  },
+  "La data di inizio è successiva alla data di fine.": {
+    "en": "Start date value is later than end date.",
+    "ru": "Начальная дата больше чем конечная.",
+    "uk": "Дата початку пізніша за дату закінчення."
+  },
+  "Durata non valida.": {
+    "en": "Invalid duration.",
+    "ru": "Неверная продолжительность.",
+    "uk": "Невірна тривалість."
+  },
+  "Indirizzo e-mail non valido.": {
+    "en": "Invalid email address.",
+    "ru": "Недействительный e-mail адрес.",
+    "uk": "Невірна адреса електронної пошти."
+  },
+  "Clienti": {
+    "en": "Customers",
+    "ru": "Заказчики",
+    "uk": "Клієнти"
+  },
+  "Dettagli": {
+    "en": "Details",
+    "ru": "Детали",
+    "uk": "Деталі"
+  },
+  "Nessun record trovato...": {
+    "en": "No records found...",
+    "ru": "Нет записей...",
+    "uk": "Записів не знайдено..."
+  },
+  "Servizi": {
+    "en": "Services",
+    "ru": "Услуги",
+    "uk": "Послуги"
+  },
+  "Durata (minuti)": {
+    "en": "Duration (Minutes)",
+    "ru": "Длительность (минут)",
+    "uk": "Тривалість (хвилини)"
+  },
+  "Valuta": {
+    "en": "Currency",
+    "ru": "Валюта",
+    "uk": "Валюта"
+  },
+  "Categoria": {
+    "en": "Category",
+    "ru": "Категории",
+    "uk": "Категорія"
+  },
+  "Nessuna categoria": {
+    "en": "No Category",
+    "ru": "Нет категорий",
+    "uk": "Без категорії"
+  },
+  "Descrizione": {
+    "en": "Description",
+    "ru": "Описание",
+    "uk": "Опис"
+  },
+  "Categorie": {
+    "en": "Categories",
+    "ru": "Категории",
+    "uk": "Категорії"
+  },
+  "Amministratori": {
+    "en": "Admins",
+    "ru": "Администраторы",
+    "uk": "Адміністратори"
+  },
+  "Fornitori": {
+    "en": "Providers",
+    "ru": "Поставщики",
+    "uk": "Провайдери"
+  },
+  "Segretari": {
+    "en": "Secretaries",
+    "ru": "Секретари",
+    "uk": "Секретарі"
+  },
+  "Cellulare": {
+    "en": "Mobile Number",
+    "ru": "Мобильный",
+    "uk": "Мобільний номер"
+  },
+  "Stato": {
+    "en": "State",
+    "ru": "Область",
+    "uk": "Штат"
+  },
+  "Nome utente": {
+    "en": "Username",
+    "ru": "Логин",
+    "uk": "Ім’я користувача"
+  },
+  "Password": {
+    "en": "Password",
+    "ru": "Пароль",
+    "uk": "Пароль"
+  },
+  "Conferma password": {
+    "en": "Retype Password",
+    "ru": "Повтор пароля",
+    "uk": "Повторіть пароль"
+  },
+  "Current Password": {
+    "en": "Current Password",
+    "ru": "Current Password",
+    "uk": "Current Password"
+  },
+  "The current password is invalid.": {
+    "en": "The current password is invalid.",
+    "ru": "The current password is invalid.",
+    "uk": "The current password is invalid."
+  },
+  "Ricevi notifiche": {
+    "en": "Receive Notifications",
+    "ru": "Принимать уведомления",
+    "uk": "Отримувати сповіщення"
+  },
+  "Le password non coincidono.": {
+    "en": "Passwords mismatch.",
+    "ru": "Несоответвие паролей.",
+    "uk": "Паролі не співпадають."
+  },
+  "Amministratore salvato con successo.": {
+    "en": "Admin saved successfully.",
+    "ru": "Администратор успешно сохранён.",
+    "uk": "Адміністратор успішно збережений."
+  },
+  "Fornitore salvato con successo.": {
+    "en": "Provider saved successfully.",
+    "ru": "Исполнитель успешно сохранён.",
+    "uk": "Провайдер успішно збережений."
+  },
+  "Segretario salvato con successo.": {
+    "en": "Secretary saved successfully.",
+    "ru": "Секретарь успешно сохранён.",
+    "uk": "Секретар успішно збережений."
+  },
+  "Amministratore cancellato con successo.": {
+    "en": "Admin deleted successfully.",
+    "ru": "Администратор успешно удалён.",
+    "uk": "Адміністратор успішно видалений."
+  },
+  "Fornitore cancellato con successo.": {
+    "en": "Provider deleted successfully.",
+    "ru": "Исполнитель успешно удалён.",
+    "uk": "Провайдер успішно видалений."
+  },
+  "Segretario cancellato con successo.": {
+    "en": "Secretary deleted successfully.",
+    "ru": "Секретарь успешно удален.",
+    "uk": "Секретар успішно видалений."
+  },
+  "Servizio salvato con successo.": {
+    "en": "Service saved successfully.",
+    "ru": "Услуга успешно сохранена.",
+    "uk": "Послуга успішно збережена."
+  },
+  "Categoria servizio salvata con successo.": {
+    "en": "Service category saved successfully.",
+    "ru": "Категория услуги успешно сохранена.",
+    "uk": "Категорія послуги успішно збережена."
+  },
+  "Servizio cancellato con successo.": {
+    "en": "Service deleted successfully.",
+    "ru": "Услуга успешно удалена.",
+    "uk": "Послуга успішно видалена."
+  },
+  "Categoria servizio cancellata con successo.": {
+    "en": "Service category deleted successfully.",
+    "ru": "Категория услуги успешно удалена.",
+    "uk": "Категорія послуги успішно видалена."
+  },
+  "Cliente salvato con successo.": {
+    "en": "Customer saved successfully.",
+    "ru": "Заказчик успешно сохранён.",
+    "uk": "Клієнт успішно збережений."
+  },
+  "Cliente cancellato con successo.": {
+    "en": "Customer deleted successfully.",
+    "ru": "Заказчик успешно удалён.",
+    "uk": "Клієнт успішно видалений."
+  },
+  "Vista corrente": {
+    "en": "Current View",
+    "ru": "Текущий вид",
+    "uk": "Поточний перегляд"
+  },
+  "Piano di lavoro": {
+    "en": "Working Plan",
+    "ru": "Рабочий план",
+    "uk": "Робочий графік"
+  },
+  "Resetta piano": {
+    "en": "Reset Plan",
+    "ru": "Очистить план",
+    "uk": "Скинути план"
+  },
+  "Lunedì": {
+    "en": "Monday",
+    "ru": "Понедельник",
+    "uk": "Понеділок"
+  },
+  "Martedì": {
+    "en": "Tuesday",
+    "ru": "Вторник",
+    "uk": "Вівторок"
+  },
+  "Mercoledì": {
+    "en": "Wednesday",
+    "ru": "Среда",
+    "uk": "Середа"
+  },
+  "Giovedì": {
+    "en": "Thursday",
+    "ru": "Четверг",
+    "uk": "Четвер"
+  },
+  "Venerdì": {
+    "en": "Friday",
+    "ru": "Пятница",
+    "uk": "П'ятниця"
+  },
+  "Sabato": {
+    "en": "Saturday",
+    "ru": "Суббота",
+    "uk": "Субота"
+  },
+  "Domenica": {
+    "en": "Sunday",
+    "ru": "Воскресенье",
+    "uk": "Неділя"
+  },
+  "Pause": {
+    "en": "Breaks",
+    "ru": "Перерывы",
+    "uk": "Перерви"
+  },
+  "Aggiunti pause di lavoro durante il giorno. Durante le pause il fornitore non accetta alcun appuntamento.": {
+    "en": "Add the working breaks during each day. During breaks the provider will not accept any appointments.",
+    "ru": "Добавить рабочий перерыв для каждого рабочего дня.Во время перерывов исполнитель не сможет принимать какие-либо назначения.",
+    "uk": "Додайте робочі перерви протягом кожного дня. Під час перерв провайдер не буде приймати жодних записів."
+  },
+  "Giorni": {
+    "en": "Days",
+    "ru": "Дней",
+    "uk": "Дні"
+  },
+  "Azioni": {
+    "en": "Actions",
+    "ru": "События",
+    "uk": "Дії"
+  },
+  "Ripristina il piano di lavoro ai valori standard.": {
+    "en": "Reset the working plan back to the default values.",
+    "ru": "Очистить рабочий план к значениям по умолчанию.",
+    "uk": "Скинути робочий графік до значень за замовчуванням."
+  },
+  "Il nome dell'azienda sarà visualizzato ovunque sul sistema (richiesto).": {
+    "en": "Company name will be displayed everywhere on the system (required).",
+    "ru": "Имя компании будет отображатся на всех страницах приложения (написать обязательно).",
+    "uk": "Назва компанії буде відображатися на всіх сторінках системи (обов'язково)."
+  },
+  "E-mail aziendale": {
+    "en": "Company Email",
+    "ru": "Официальный Email",
+    "uk": "Електронна пошта компанії"
+  },
+  "Questo sarà l'indirizzo email aziendale e sarà utilizzato come mittente e indirizzo di risposta delle e-mail (richiesto).": {
+    "en": "This will be the company email address. It will be used as the sender and the reply address of the system emails (required).",
+    "ru": "Здесь должен быть e-mail компании. Он будет использован для отправки ответов адресам (написать обязательно).",
+    "uk": "Це буде електронна пошта компанії. Вона буде використовуватися як адреса відправника і відповіді для системних листів (обов'язково)."
+  },
+  "Sito aziendale": {
+    "en": "Company Link",
+    "ru": "Сайт",
+    "uk": "Посилання на компанію"
+  },
+  "Il link aziendale dovrebbe puntare al sito ufficiale dell'azienda (richiesto).": {
+    "en": "Company link should point to the official website of the company (required).",
+    "ru": "Сайт компании должен указывать на официальную страницу в интернете (написать обязательно).",
+    "uk": "Посилання на компанію повинно вказувати на офіційний вебсайт компанії (обов'язково)."
+  },
+  "Vai alla pagina delle prenotazioni": {
+    "en": "Go To Booking Page",
+    "ru": "Перейти на страницу заказов",
+    "uk": "Перейти на сторінку запису"
+  },
+  "Impostazioni salvate con successo.": {
+    "en": "Settings saved successfully.",
+    "ru": "Настройки сохранены.",
+    "uk": "Налаштування успішно збережено."
+  },
+  "Generale": {
+    "en": "General",
+    "ru": "Основные",
+    "uk": "Загальні"
+  },
+  "Prenotazione": {
+    "en": "Booking",
+    "ru": "Бронирование",
+    "uk": "Бронювання"
+  },
+  "Visibile": {
+    "en": "Visible",
+    "ru": "Видимый",
+    "uk": "Видимий"
+  },
+  "Nascosto": {
+    "en": "Hidden",
+    "ru": "Скрытый",
+    "uk": "Прихований"
+  },
+  "Logiche di business": {
+    "en": "Business Logic",
+    "ru": "Бизнес-логика",
+    "uk": "Бізнес-логіка"
+  },
+  "Utente corrente": {
+    "en": "Current User",
+    "ru": "Текущий пользователь",
+    "uk": "Поточний користувач"
+  },
+  "Info su Easy!Appointments": {
+    "en": "About Easy!Appointments",
+    "ru": "О приложении Easy!Appointments",
+    "uk": "Про Easy!Appointments"
+  },
+  "Marca i giorni e le ore sottostanti durante le quali la tua azienda accetterà appuntamenti. Tu sarai in grado di arrangiare gli appuntamenti negli orari non lavorativi, ma i clienti sono saranno in grado di prenotare appuntamenti nei periodi di indisponibilità. Questo piano di lavoro sarà predefinito per ogni nuovo fornitore, ma potrai cambiare la pianificazione di ogni fornitore separatamente modificando le sue impostazioni. Successivamente puoi aggiungere periodi di pausa.": {
+    "en": "Mark below the days and hours that your company will accept appointments. You will be able to adjust appointments in non-working hours but the customers will not be able to book appointments by themselves in non-working periods. This working plan will be the default for every new provider record, but you will be able to change each provider's plan separately by editing his record. After that you can add break periods.",
+    "ru": "Пометьте дни и часы в которые ваша компания будет принимать заявки. Вы сможете настроить назначения в нерабочее время, но клиенты не смогут забронировать назначений для себя в нерабочие периоды. Этот рабочий план должен быть по умолчанию для каждого исполнителя но вы сможете изменить каждый план исполнителя отдельно редактируя его план. После этого можно добавлять время для перерывов в вашем рабочем времени.",
+    "uk": "Позначте дні та години, коли ваша компанія буде приймати записи. Ви зможете налаштувати записи в неробочі години, але клієнти не зможуть забронювати запис самостійно в неробочі періоди. Цей робочий план буде стандартним для кожного нового запису провайдера, але ви зможете змінювати план кожного провайдера окремо, редагуючи його запис. Після цього ви зможете додавати перерви."
+  },
+  "Aggiungi le pause di lavoro ogni giorno. Queste pause saranno applicate per tutti i nuovi fornitori.": {
+    "en": "Add the working breaks during each day. These breaks will be applied for all new providers.",
+    "ru": "Укажите рабочие перерывы на каждый день. Эти перерывы не применяются для всех новых исполнителей.",
+    "uk": "Додайте робочі перерви протягом кожного дня. Ці перерви будуть застосовуватися для всіх нових провайдерів."
+  },
+  "Tempo limite prenotazione": {
+    "en": "Book Advance Timeout",
+    "ru": "Время ожидания перед заказом",
+    "uk": "Тайм-аут попереднього запису"
+  },
+  "Definisci il tempo limite (in minuti) entro cui i clienti posso prenotare o modificare gli appuntamento con l'azienda.": {
+    "en": "Define the timeout (in minutes) before the customers can book or re-arrange appointments with the company.",
+    "ru": "Определить перерыв (в минутах) до того как заказчик сделает заказ или переназначит назначение в компании.",
+    "uk": "Визначте тайм-аут (в хвилинах) перед тим, як клієнти зможуть забронювати або перенести записи в компанії."
+  },
+  "Tempo limite (Minuti)": {
+    "en": "Timeout (Minutes)",
+    "ru": "Время вышло (минут)",
+    "uk": "Тайм-аут (хвилини)"
+  },
+  "Easy!Appointments è un'applicazione web estremamente personalizzabile che permette ai tuoi clienti di prenotare appuntamenti con te attraverso il web. Inoltre, fornisce la possibilità di sincronizzare i tuoi dati con Google Calendar in modo da poterli usare in altri servizi.": {
+    "en": "Easy!Appointments is a highly customizable web application that allows your customers to book appointments with you via the web. Moreover, it provides the ability to sync your data with Google Calendar, so you can use them with other services.",
+    "ru": "Easy!Appointments хорошо настраиваемое веб приложение которое позволяет вашим заказчикам оформлять время предоставления услуг через интернет. Кроме того, имеется возможность синхронизации с вашими Google-календарями так что вы сможете использовать план заказанных мероприятий.",
+    "uk": "Easy!Appointments - це високо настроюваний веб-додаток, який дозволяє вашим клієнтам записуватися до вас через Інтернет. Крім того, він надає можливість синхронізувати дані з Google Календарем, щоб ви могли використовувати їх з іншими сервісами."
+  },
+  "Versione corrente": {
+    "en": "Current Version",
+    "ru": "Текущая версия",
+    "uk": "Поточна версія"
+  },
+  "Supporto": {
+    "en": "Support",
+    "ru": "Поддержка",
+    "uk": "Підтримка"
+  },
+  "Se incontri un problema quando utilizzi Easy!Appointments puoi cercare sul Gruppo Google ufficiale per le risposte. Potresti anche aver bisogno di creare una nuova segnalazione sulla pagina Google Code al fine di aiutarci negli sviluppi futuri.": {
+    "en": "If you encounter any problems when using Easy!Appointments you can search the official Google Group for answers. You might also need to create a new issue on the Google Code page in order to help the development progress.",
+    "ru": "Если произошли проблемы с использованием Easy!Appointments вы можете использовать официальную Google группу для поиска ответа. Вы можете также создать новый запрос на странице проекта в Google Code вопрос на странице Google Code для того, чтобы помочь проекту развиватся.",
+    "uk": "Якщо ви зіткнулися з проблемами при використанні Easy!Appointments, ви можете шукати відповіді на офіційному Google Групі. Можливо, вам також потрібно створити нову проблему на сторінці Google Code, щоб допомогти розвитку проекту."
+  },
+  "Sito ufficiale": {
+    "en": "Official Website",
+    "ru": "Оффициальный сайт",
+    "uk": "Офіційний вебсайт"
+  },
+  "Comunità Google+": {
+    "en": "Google+ Community",
+    "ru": "Google+ сообщество",
+    "uk": "Google+ Спільнота"
+  },
+  "Gruppo di supporto": {
+    "en": "Support Group",
+    "ru": "Группа техподдержка",
+    "uk": "Група підтримки"
+  },
+  "Problemi progetto": {
+    "en": "Project Issues",
+    "ru": "Вопросы по проекту",
+    "uk": "Проблеми проекту"
+  },
+  "Licenza": {
+    "en": "License",
+    "ru": "Лицензия",
+    "uk": "Ліцензія"
+  },
+  "Easy!Appointments è distributo sotto licenza GPLv3. Usando il codice di Easy!Appointments stai accettando i termini e le condizioni descritte al seguente URL:": {
+    "en": "Easy!Appointments is licensed under the GPLv3 license. By using the code of Easy!Appointments in any way you are agreeing to the terms described in the following url:",
+    "ru": "Easy!Appointments обладает лицензией GPLv3. При использовании кода приложения в любом случае вы соглашаетесь с условиями, описанными в следующей URL:",
+    "uk": "Easy!Appointments ліцензовано за ліцензією GPLv3. Використовуючи код Easy!Appointments будь-яким чином, ви погоджуєтеся з умовами, описаними за цим посиланням:"
+  },
+  "Logout effettuato correttamente! Clicca su uno dei seguenti bottoni per navigare su una pagina differente.": {
+    "en": "You have been successfully logged out! Click on one of the following buttons to navigate to a different page.",
+    "ru": "Вы успешно вышли из кабинета! Выберите если хотите интересующий вас раздел.",
+    "uk": "Ви успішно вийшли з системи! Натисніть одну з наступних кнопок, щоб перейти на іншу сторінку."
+  },
+  "Prenota appuntamento": {
+    "en": "Book Appointment",
+    "ru": "Предзаказы",
+    "uk": "Запис на прийом"
+  },
+  "Sezione Backend": {
+    "en": "Backend Section",
+    "ru": "Интерфейс управления",
+    "uk": "Розділ адміністрування"
+  },
+  "Benvenuto! Devi autenticarti per accedere al backend.": {
+    "en": "Welcome! You will need to login in order to view backend pages.",
+    "ru": "Добро пожаловать! Вам необходимо войти для управлениям вашими заказами.",
+    "uk": "Вітаємо! Для перегляду сторінок адміністрування вам потрібно увійти в систему."
+  },
+  "Inserisci il tuo username qui...": {
+    "en": "Enter your username here ...",
+    "ru": "Введите ваш логин здесь ...",
+    "uk": "Введіть своє ім'я користувача тут..."
+  },
+  "Inserisci la password qui ...": {
+    "en": "Enter your password here ...",
+    "ru": "Введите пароль здесь ...",
+    "uk": "Введіть пароль тут ..."
+  },
+  "Hai dimenticato la tua password?": {
+    "en": "Forgot Your Password?",
+    "ru": "Напоминание пароля",
+    "uk": "Забули пароль?"
+  },
+  "Autenticazione fallita, per cortesia inserisci le credenziali corrette e prova ancora.": {
+    "en": "Login failed, please enter the correct credentials and try again.",
+    "ru": "Логин недействителен. Пожалуйста введите правильные учетные данные и попробуйте еще раз.",
+    "uk": "Не вдалося увійти, будь ласка, введіть правильні дані та спробуйте ще раз."
+  },
+  "Inserisci il tuo nome utente e la tua e-mail per ottenere la nuova password.": {
+    "en": "Type your username and your email address to get your new password.",
+    "ru": "Введите ваш логин или E-mail адрес и мы отправим на вашу почту ваш пароль.",
+    "uk": "Введіть своє ім'я користувача та адресу електронної пошти, щоб отримати новий пароль."
+  },
+  "Inserisci il tuo indirizzo e-mail qui...": {
+    "en": "Enter your email here ...",
+    "ru": "Введите здесь ваш e-mail ...",
+    "uk": "Введіть свою електронну пошту тут ..."
+  },
+  "Reimposta password": {
+    "en": "Regenerate Password",
+    "ru": "Генерировать пароль заново",
+    "uk": "Відновити пароль"
+  },
+  "Torna alla pagina di autenticazione": {
+    "en": "Go Back To Login Page",
+    "ru": "Вернутся на страницу входа",
+    "uk": "Повернутися до сторінки входу"
+  },
+  "La tua nuova password è stata inviata al tuo indirizzo e-mail.": {
+    "en": "Your new password has been sent to you with an email.",
+    "ru": "Ваш новый пароль был отправлен на указанный вами e-mail.",
+    "uk": "Ваш новий пароль надіслано вам електронною поштою."
+  },
+  "Nuova password account": {
+    "en": "New Account Password",
+    "ru": "Новый пароль для пользователя",
+    "uk": "Новий пароль для облікового запису"
+  },
+  "La tua nuova password è $password. Memorizza questa e-mail per essere sicuro di recuperarla quando necessario. Puoi anche cambiare questa password con un'altra dalla pagina impostazioni.": {
+    "en": "Your new account password is $password. Please store this email to be able to retrieve your password if necessary. You can also change this password with a new one in the settings page.",
+    "ru": "Ваш новый пароль: $password. Пожалуйста сохраните его чтобы  если будет необходимо его вспомнить. Вы можете сменить его в кабинете на странице настроек.",
+    "uk": "Ваш новий пароль для облікового запису: $password. Будь ласка, збережіть цей електронний лист, щоб мати можливість відновити пароль при необхідності. Ви також можете змінити цей пароль на новий на сторінці налаштувань."
+  },
+  "Sei sicuro di voler cancellare questo record? Questa azione non può essere annullata.": {
+    "en": "Are you sure that you want to delete this record? This action cannot be undone.",
+    "ru": "Вы уверены что хотите удалить эту запись? Это действие не возможно будет отменить.",
+    "uk": "Ви впевнені, що хочете видалити цей запис? Цю дію неможливо скасувати."
+  },
+  "Cancella amministratore": {
+    "en": "Delete Admin",
+    "ru": "Удалить администратора",
+    "uk": "Видалити адміністратора"
+  },
+  "Cancella cliente": {
+    "en": "Delete Customer",
+    "ru": "Удалить заказчика",
+    "uk": "Видалити клієнта"
+  },
+  "Cancella servizio": {
+    "en": "Delete Service",
+    "ru": "Удалить услугу",
+    "uk": "Видалити послугу"
+  },
+  "Cancella categoria servizio": {
+    "en": "Delete Service Category",
+    "ru": "Удалить категорию услуги",
+    "uk": "Видалити категорію послуг"
+  },
+  "Cancella fornitore": {
+    "en": "Delete Provider",
+    "ru": "Удалить исполнителя",
+    "uk": "Видалити провайдера"
+  },
+  "Cancella segretario": {
+    "en": "Delete Secretary",
+    "ru": "Удалисть секретаря",
+    "uk": "Видалити секретаря"
+  },
+  "Cancella periodo indisponibilità": {
+    "en": "Delete Unavailability",
+    "ru": "Удалить недоступный период",
+    "uk": "Видалити період недоступності"
+  },
+  "Cancella": {
+    "en": "Delete",
+    "ru": "Удалить",
+    "uk": "Видалити"
+  },
+  "Problemi inaspettati": {
+    "en": "Unexpected Issues",
+    "ru": "Возникшие вопросы",
+    "uk": "Несподівані проблеми"
+  },
+  "L'operazione non può essere completata.": {
+    "en": "The operation could not be completed.",
+    "ru": "Операция не могла быть завершена.",
+    "uk": "Операцію не вдалося завершити."
+  },
+  "Chiudi": {
+    "en": "Close",
+    "ru": "Закрыть",
+    "uk": "Закрити"
+  },
+  "Pagina non trovata": {
+    "en": "Page Not Found",
+    "ru": "Страница не найдена",
+    "uk": "Сторінка не знайдена"
+  },
+  "Sfortunatamente la pagina richiesta non esiste. Controlla lo URL o naviga un indirizzo diverso usando i bottoni posti sotto.": {
+    "en": "Unfortunately the page you requested does not exist. Please check your browser URL or head to another location using the buttons below.",
+    "ru": "К сожалению страница, которую вы запросили, не существует. Пожалуйста проверьте запрос в строке браузера или перейдите по ссылке используя меню и кнопки сайта.",
+    "uk": "На жаль, сторінка, яку ви запитуєте, не існує. Перевірте URL у вашому браузері або перейдіть в інше місце, використовуючи кнопки нижче."
+  },
+  "Errore": {
+    "en": "Error",
+    "ru": "Ошибка",
+    "uk": "Помилка"
+  },
+  "Nessun privilegio": {
+    "en": "No Privileges",
+    "ru": "Отсутствуют необходимые привилегии",
+    "uk": "Немає прав"
+  },
+  "Non hai i privilegi richiesti per visualizzare questa pagina. Naviga una sezione differente.": {
+    "en": "You do not have the required privileges to view this page. Please navigate to a different section.",
+    "ru": "Вы не имеете необходимых разрешений на просмотр этой страницы. Пожалуйста используйте другие разделы.",
+    "uk": "У вас немає необхідних прав для перегляду цієї сторінки. Перейдіть в інший розділ."
+  },
+  "Calendario backend": {
+    "en": "Backend Calendar",
+    "ru": "бэкэнд Календарь",
+    "uk": "Календар адміністратора"
+  },
+  "Inizio Data / Ora": {
+    "en": "Start Date / Time",
+    "ru": "Начало дата/время",
+    "uk": "Дата / Час початку"
+  },
+  "Fine Data / Ora": {
+    "en": "End Date / Time",
+    "ru": "Окончание дата/время",
+    "uk": "Дата / Час завершення"
+  },
+  "Distribuito sotto licenza": {
+    "en": "Licensed Under",
+    "ru": "Лицензировано под",
+    "uk": "Ліцензовано за"
+  },
+  "Si sono verificati problemi inaspettati.": {
+    "en": "Unexpected issues occurred.",
+    "ru": "Произошла неожиданная ошибка.",
+    "uk": "Сталася несподівана проблема."
+  },
+  "Si è verificiato un errore di comunicazione con il server, prova di nuovo.": {
+    "en": "A server communication error occurred, please try again.",
+    "ru": "Произошла ошибка связи с сервером, пожалуйста повторите снова.",
+    "uk": "Сталася помилка при комунікації з сервером, будь ласка, спробуйте ще раз."
+  },
+  "Non hai i privilegi richiesti per modificare gli appuntamenti.": {
+    "en": "You do not have the required privileges to edit appointments.",
+    "ru": "Вы не имеете необходимых привилегий для редактирования назначения.",
+    "uk": "У вас немає необхідних прав для редагування записів."
+  },
+  "Periodo di indisponibilità aggiornato con successo.": {
+    "en": "Unavailability updated successfully.",
+    "ru": "Недоступный временной период успешно обновлён",
+    "uk": "Період недоступності успішно оновлено."
+  },
+  "Appuntamenti": {
+    "en": "Appointments",
+    "ru": "Назначения",
+    "uk": "Записи"
+  },
+  "Problema inaspettato": {
+    "en": "Unexpected Warnings",
+    "ru": "Неожиданные предупреждения",
+    "uk": "Несподівані попередження"
+  },
+  "Operazione completata ma con qualche avvertimento.": {
+    "en": "The operation completed but some warnings appeared.",
+    "ru": "Действие завершено но появлялись некоторые ошибки.",
+    "uk": "Операція завершена, але з'явилися деякі попередження."
+  },
+  "Filtra": {
+    "en": "Filter",
+    "ru": "Фильтр",
+    "uk": "Фільтр"
+  },
+  "Pulisci": {
+    "en": "Clear",
+    "ru": "Очистить",
+    "uk": "Очистити"
+  },
+  "Senza categoria": {
+    "en": "Uncategorized",
+    "ru": "Несортировано",
+    "uk": "Без категорії"
+  },
+  "Username già in uso.": {
+    "en": "Username already exists.",
+    "ru": "Такой логин уже зарегистрирован.",
+    "uk": "Ім'я користувача вже існує."
+  },
+  "La password deve essere lunga almeno $number caratteri.": {
+    "en": "Password must be at least $number characters long.",
+    "ru": "Пароль должен состоять не менее чем из $number символов.",
+    "uk": "Пароль повинен містити не менше $number символів."
+  },
+  "Impostazioni generali": {
+    "en": "General Settings",
+    "ru": "Общие настройки",
+    "uk": "Загальні налаштування"
+  },
+  "Informazioni personali": {
+    "en": "Personal Information",
+    "ru": "Личная информация",
+    "uk": "Особиста інформація"
+  },
+  "Login di sistema": {
+    "en": "System Login",
+    "ru": "Системный логин",
+    "uk": "Вхід в систему"
+  },
+  "Le impostazioni utente non sono valide! Rivedi le tue impostazione e prova ancora.": {
+    "en": "User settings are invalid! Please review your settings and try again.",
+    "ru": "Настройки пользователя недействительны! Пожалуйста проверьте настройки и повторите заново.",
+    "uk": "Налаштування користувача некоректні! Будь ласка, перевірте налаштування та спробуйте знову."
+  },
+  "Aggiungi pausa": {
+    "en": "Add Break",
+    "ru": "Добавить перерыв",
+    "uk": "Додати перерву"
+  },
+  "Gennaio": {
+    "en": "January",
+    "ru": "Январь",
+    "uk": "Січень"
+  },
+  "Febbraio": {
+    "en": "February",
+    "ru": "Февраль",
+    "uk": "Лютий"
+  },
+  "Marzo": {
+    "en": "March",
+    "ru": "Март",
+    "uk": "Березень"
+  },
+  "Aprile": {
+    "en": "April",
+    "ru": "Апрель",
+    "uk": "Квітень"
+  },
+  "Maggio": {
+    "en": "May",
+    "ru": "Май",
+    "uk": "Травень"
+  },
+  "Giugno": {
+    "en": "June",
+    "ru": "Июнь",
+    "uk": "Червень"
+  },
+  "Luglio": {
+    "en": "July",
+    "ru": "Июль",
+    "uk": "Липень"
+  },
+  "Agosto": {
+    "en": "August",
+    "ru": "Август",
+    "uk": "Серпень"
+  },
+  "Settembre": {
+    "en": "September",
+    "ru": "Сентябрь",
+    "uk": "Вересень"
+  },
+  "Ottobre": {
+    "en": "October",
+    "ru": "Октябрь",
+    "uk": "Жовтень"
+  },
+  "Novembre": {
+    "en": "November",
+    "ru": "Ноябрь",
+    "uk": "Листопад"
+  },
+  "Dicembre": {
+    "en": "December",
+    "ru": "Декабрь",
+    "uk": "Грудень"
+  },
+  "Successivo": {
+    "en": "Next",
+    "ru": "Следующий",
+    "uk": "Наступний"
+  },
+  "Adesso": {
+    "en": "Now",
+    "ru": "Сейчас",
+    "uk": "Зараз"
+  },
+  "Seleziona tempo": {
+    "en": "Select Time",
+    "ru": "Выберите время",
+    "uk": "Вибрати час"
+  },
+  "Tempo": {
+    "en": "Time",
+    "ru": "Время",
+    "uk": "Час"
+  },
+  "Ora": {
+    "en": "Hour",
+    "ru": "Часов",
+    "uk": "Година"
+  },
+  "Minuto": {
+    "en": "Minute",
+    "ru": "Минут",
+    "uk": "Хвилина"
+  },
+  "Sincronizzazione con Google completata con successo.": {
+    "en": "Calendar synchronization completed successfully.",
+    "ru": "Google синхронизация выполнена успешно.",
+    "uk": "Синхронізація календаря успішно завершена."
+  },
+  "Sincronizzazione con Google fallita: Non è stato possibile stabilire una connessione col server.": {
+    "en": "Calendar synchronization failed: Could not establish server connection.",
+    "ru": "Google синхронизация не удалась: сервер не доступен.",
+    "uk": "Не вдалося здійснити синхронізацію календаря: не вдалося встановити з'єднання з сервером."
+  },
+  "Seleziona Google Calendar": {
+    "en": "Select Calendar",
+    "ru": "Выберите Google-календарь",
+    "uk": "Вибрати календар"
+  },
+  "Seleziona il calendario con cui vuoi sincronizzare i tuoi appuntamenti. Se non vuoi selezionare un calendario specifico, sarà usato quello predefinito.": {
+    "en": "Select the calendar that you want to sync your appointments with.",
+    "ru": "Выберите календарь который вы хотите синхронизировать с вашими назначениями. Если вы не выберите будет использован ваш Google-календарь по умолчанию.",
+    "uk": "Виберіть календар, з яким ви хочете синхронізувати ваші записи."
+  },
+  "Il calendario Google è stato selezionato con successo.": {
+    "en": "Sync calendar has been successfully selected.",
+    "ru": "Google-календарь был успешно выбран.",
+    "uk": "Календар для синхронізації успішно вибрано."
+  },
+  "Oops! Qualcosa è andato storto.": {
+    "en": "Oops! Something Went Wrong.",
+    "ru": "Сорри! Возникла неопределённая ошибка.",
+    "uk": "Ой! Щось пішло не так."
+  },
+  "Easy!Appointments è stato aggiornato con successo.": {
+    "en": "Easy!Appointments has been successfully updated.",
+    "ru": "Готово! Успешно обновлено.",
+    "uk": "Easy!Appointments успішно оновлено."
+  },
+  "Richiedi CAPTCHA": {
+    "en": "Require CAPTCHA",
+    "ru": "Требуется CAPTCHA",
+    "uk": "Вимагати CAPTCHA"
+  },
+  "Quando abilitato, i clienti dovranno digitare il codice CAPTCHA prima di prenotare/aggiornare un appuntamento.": {
+    "en": "When enabled, the customers will have to type a random generated CAPTCHA string before booking/updating an appointment.",
+    "ru": "Если эта функция включена - клиенты должны будут ввести случайно сгенерированную строку CAPTCHA перед бронированием/обновлением записи на прием.",
+    "uk": "Коли ввімкнено, клієнти повинні будуть ввести випадково згенерований CAPTCHA код перед бронюванням/оновленням запису."
+  },
+  "Verifica del CAPTCHA fallita, prova di nuovo.": {
+    "en": "CAPTCHA verification failed, please try again.",
+    "ru": "Проверка CAPTCHA не прошла, пожалуйста, попробуйте еще раз.",
+    "uk": "Перевірка CAPTCHA не вдалася, будь ласка, спробуйте ще раз."
+  },
+  "Inserisci il CAPTCHA qui...": {
+    "en": "Enter CAPTCHA here...",
+    "ru": "Введите CAPTCHA здесь...",
+    "uk": "Введіть CAPTCHA тут..."
+  },
+  "Qualsiasi provider": {
+    "en": "Any Provider",
+    "ru": "Любой поставщик",
+    "uk": "Будь-який провайдер"
+  },
+  "Sfortunatamente l'appuntamento richiesto non è disponibile. Per cortesia seleziona un orario diverso per il tuo appuntamento.": {
+    "en": "The requested appointment is unfortunately not available. Please select a different hour for your appointment.",
+    "ru": "Запрашиваемая встреча, к сожалению, недоступна. Пожалуйста, выберите другой час для приема.",
+    "uk": "Запитуваний запис, на жаль, недоступний. Будь ласка, виберіть інший час для вашого запису."
+  },
+  "Notifiche cliente": {
+    "en": "Customer Notifications",
+    "ru": "Уведомления клиентов",
+    "uk": "Сповіщення для клієнтів"
+  },
+  "Definisce se il cliente riceverà notifiche email ogni volta che c'è un cambiamento di programma su uno dei suoi appuntamenti.": {
+    "en": "Defines whether the customer will receive email notifications whenever there is a schedule change on one of his appointments.",
+    "ru": "Определяет, будет ли клиент получать уведомления по электронной почте при изменении расписания одной из его встреч.",
+    "uk": "Визначає, чи буде клієнт отримувати сповіщення на електронну пошту при зміні графіка його записів."
+  },
+  "Formato data": {
+    "en": "Date Format",
+    "ru": "Формат даты",
+    "uk": "Формат дати"
+  },
+  "Cambia il formato di visualizzazione della data (D - Giorno, M - Mese, Y - Anno).": {
+    "en": "Change the date display format (D - Date, M - Month, Y - Year).",
+    "ru": "Изменение формата отображения даты (D - день, M - месяц, Y - год).",
+    "uk": "Змініть формат відображення дати (D - День, M - Місяць, Y - Рік)."
+  },
+  "Formato orario": {
+    "en": "Time Format",
+    "ru": "Формат времени",
+    "uk": "Формат часу"
+  },
+  "Cambia il formato di visualizzazione dell'orario. (H - Ore, M - Minuti)": {
+    "en": "Change the time display format (H - Hours, M - Minutes).",
+    "ru": "Изменение формата отображения времени (H - часы, M - минуты).",
+    "uk": "Змініть формат відображення часу (H - Години, M - Хвилини)."
+  },
+  "Primo giorno della settimana": {
+    "en": "First day of week",
+    "ru": "Первый день недели",
+    "uk": "Перший день тижня"
+  },
+  "Aggiungi il primo giorno della settimana del calendario.": {
+    "en": "Set the first day of the calendar week.",
+    "ru": "Установите первый день календарной недели.",
+    "uk": "Встановіть перший день календарного тижня."
+  },
+  "Aggiunti il tuo ID di Google Analytics per includerlo nella pagina di prenotazione.": {
+    "en": "Add your Google Analytics Code to enable Google Analytics tracking on the booking pages.",
+    "ru": "Добавьте свой идентификатор ID Google Аналитики для включения в страницу бронирования.",
+    "uk": "Додайте код Google Analytics, щоб увімкнути відстеження через Google Analytics на сторінках бронювання."
+  },
+  "Tipo Disponibilità": {
+    "en": "Availabilities Type",
+    "ru": "Тип доступности",
+    "uk": "Тип доступності"
+  },
+  "Flessibile": {
+    "en": "Flexible",
+    "ru": "Гибкий",
+    "uk": "Гнучкий"
+  },
+  "Fissa": {
+    "en": "Fixed",
+    "ru": "Фиксированный",
+    "uk": "Фіксований"
+  },
+  "Numero di partecipanti": {
+    "en": "Attendants Number (Concurrent Bookings)",
+    "ru": "Количество обслуживающего персонала",
+    "uk": "Кількість учасників"
+  },
+  "Resetta il piano di lavoro ai valori di default.": {
+    "en": "Reset the working plan back to the default values.",
+    "ru": "Вернуть рабочий план к значениям по умолчанию.",
+    "uk": "Скинути робочий план до значень за замовчуванням."
+  },
+  "Contenuti legali": {
+    "en": "Legal Contents",
+    "ru": "Правовое наполнение",
+    "uk": "Юридичні документи"
+  },
+  "Avviso sui cookie": {
+    "en": "Cookie Notice",
+    "ru": "Уведомление о cookie-файлах",
+    "uk": "Повідомлення про файли cookie"
+  },
+  "Visualizza avviso sui cokkie": {
+    "en": "Display Cookie Notice",
+    "ru": "Отобразить уведомление о cookie-файлах",
+    "uk": "Відображати повідомлення про файли cookie"
+  },
+  "Contenuto avviso sui cookie": {
+    "en": "Cookie Notice Content",
+    "ru": "Содержимое уведомления о cookie-файлах",
+    "uk": "Вміст повідомлення про файли cookie"
+  },
+  "Termini & Condizioni": {
+    "en": "Terms & Conditions",
+    "ru": "Условия и положения",
+    "uk": "Умови"
+  },
+  "Visualizza Termini & Condizioni": {
+    "en": "Display Terms & Conditions",
+    "ru": "Отобразить условия и положения",
+    "uk": "Відображати умови"
+  },
+  "Contenuto di Termini & Condizioni": {
+    "en": "Terms & Conditions Content",
+    "ru": "Содержимое условия и положения",
+    "uk": "Вміст умов"
+  },
+  "Informativa sulla privacy": {
+    "en": "Privacy Policy",
+    "ru": "Политика приватности",
+    "uk": "Політика конфіденційності"
+  },
+  "Visualizza Privacy Policy": {
+    "en": "Display Privacy Policy",
+    "ru": "Отобразить политику приватности",
+    "uk": "Відображати політику конфіденційності"
+  },
+  "Contenuto Privacy Policy": {
+    "en": "Privacy Policy Content",
+    "ru": "Содержимое политики приватности",
+    "uk": "Вміст політики конфіденційності"
+  },
+  "Questo sito utilizza i cookie per assicurarti una esperienza migliore di navigazione.": {
+    "en": "This website uses cookies to ensure you get the best experience on our website.",
+    "ru": "Этот сайт использует файлы cookie, чтобы обеспечить вам наилучшие впечатления от использования нашего сайта.",
+    "uk": "Цей вебсайт використовує файли cookie для забезпечення найкращого досвіду користування."
+  },
+  "Ho letto e accetto {$link}Termini & Condizioni{/$link}.": {
+    "en": "I have read and agree to the {$link}Terms & Conditions{/$link}.",
+    "ru": "Я прочитал и согласен с {$link}Условиями и положениями{/$link}.",
+    "uk": "Я прочитав і погоджуюсь з {$link}Умовами{/$link}."
+  },
+  "Ho letto e accetto la {$link}Privacy Policy{/$link}.": {
+    "en": "I have read and agree to the {$link}Privacy Policy{/$link}.",
+    "ru": "Я прочитал и согласен с {$link}Политикой приватности{/$link}.",
+    "uk": "Я прочитав і погоджуюсь з {$link}Політикою конфіденційності{/$link}."
+  },
+  "Cancella tutti i dati personali dal sistema.": {
+    "en": "Remove all your appointments and personal information from the system.",
+    "ru": "Удалить из системы все свои встречи и личную информацию.",
+    "uk": "Видалити всі ваші записи та особисту інформацію з системи."
+  },
+  "Cancella dati personali": {
+    "en": "Delete Personal Information",
+    "ru": "Удалить персональную информацию",
+    "uk": "Видалити особисту інформацію"
+  },
+  "Sicuro di voler cancellare i tuoi dati personali? Questa operazione è irreversibile.": {
+    "en": "Are you sure that you want to delete your personal information? This action cannot be undone.",
+    "ru": "Вы уверены, что хотите удалить свою личную информацию? Это действие нельзя отменить.",
+    "uk": "Ви впевнені, що хочете видалити вашу особисту інформацію? Цю дію неможливо скасувати."
+  },
+  "Ubicazione": {
+    "en": "Location",
+    "ru": "Местонахождение",
+    "uk": "Місцезнаходження"
+  },
+  "Giorno extra": {
+    "en": "Working Plan Exception",
+    "ru": "Исключение из рабочего плана",
+    "uk": "Виключення з робочого плану"
+  },
+  "Giorni Extra": {
+    "en": "Working Plan Exceptions",
+    "ru": "Исключения из рабочего плана",
+    "uk": "Виключення з робочого плану"
+  },
+  "Aggiungi una giornata lavorativa al di fuori del piano di lavoro.": {
+    "en": "Add a working plan exception day, outside the working plan.",
+    "ru": "Добавить день исключения из рабочего плана, вне рабочего плана.",
+    "uk": "Додати день виключення з робочого плану, поза графіком роботи."
+  },
+  "Nuova giornata lavorativa": {
+    "en": "New Working Plan Exception",
+    "ru": "Нновое исключение рабочего плана",
+    "uk": "Нове виключення з робочого плану"
+  },
+  "Giornata lavorativa salvata con successo.": {
+    "en": "Working plan exception saved successfully.",
+    "ru": "Исключение из рабочего плана успешно сохранено.",
+    "uk": "Виключення з робочого плану успішно збережено."
+  },
+  "Eccezione del piano di lavoro eliminata correttamente.": {
+    "en": "Working plan exception deleted successfully.",
+    "ru": "Исключение из рабочего плана успешно удалено.",
+    "uk": "Виключення з робочого плану успішно видалено."
+  },
+  "Aggiungi giornate lavorative al di fuori del piano di lavoro.": {
+    "en": "Add working plan exceptions, outside the working plan.",
+    "ru": "Добавить исключения из рабочего плана, вне рабочего плана.",
+    "uk": "Додати виключення з робочого плану для кожного дня."
+  },
+  "Aggiungi giornata lavorativa": {
+    "en": "Add Working Plan Exception",
+    "ru": "Добавить исключение рабочего плана",
+    "uk": "Додати виключення з робочого плану"
+  },
+  "Richiedi numero di telefono": {
+    "en": "Require phone number",
+    "ru": "Требуется номер телефона",
+    "uk": "Вимагати номер телефону"
+  },
+  "Quando abilitato i clienti e gli utenti necessitano di inserire il numero di telefono quando prenotano un appuntamento": {
+    "en": "When enabled, customers and users will need to enter the customer's phone number when booking an appointment",
+    "ru": "Когда эта функция включена, клиентам и пользователям необходимо будет ввести номер телефона клиента при бронировании встречи",
+    "uk": "Коли увімкнено, клієнти та користувачі повинні будуть вказати номер телефону клієнта при бронюванні запису."
+  },
+  "Controlla la cartella SPAM se non ricevi l'email di conferma entro pochi minuti.": {
+    "en": "Please check your spam folder if the email does not arrive within a few minutes.",
+    "ru": "Пожалуйста, проверьте папку спама, если письмо не пришло в течение нескольких минут.",
+    "uk": "Будь ласка, перевірте папку зі спамом, якщо електронна пошта не надійшла протягом кількох хвилин."
+  },
+  "Imposta un token segreto per abilitare l'autenticazione basata su token nelle API di Easy!Appointments.": {
+    "en": "Set a secret token in order to enable the token based authentication of the Easy!Appointments API.",
+    "ru": "Установите секретный токен, чтобы включить аутентификацию на основе токена в Easy!Appointments API.",
+    "uk": "Встановіть секретний токен, щоб увімкнути автентифікацію на основі токенів для API Easy!Appointments."
+  },
+  "Fuso Orario": {
+    "en": "Timezone",
+    "ru": "Часовой пояс",
+    "uk": "Часовий пояс"
+  },
+  "Questa operazione sovrascrive il Piano di Lavoro del fornitore esistente, sei sicuro di voler continuare?": {
+    "en": "This will overwrite the existing provider working plans, are you sure that you want to continue?",
+    "ru": "Это перезапишет существующие рабочие планы поставщика - Вы уверены что хотите продолжить?",
+    "uk": "Це перезапише існуючі робочі плани провайдерів, ви впевнені, що хочете продовжити?"
+  },
+  "Tutti i Piani di Lavoro sono stati aggiornati.": {
+    "en": "All the working plans got updated.",
+    "ru": "Все рабочие планы были обновлены.",
+    "uk": "Всі робочі плани були оновлені."
+  },
+  "Applica a tutti i Fornitori": {
+    "en": "Apply To All Providers",
+    "ru": "Применяется ко всем поставщикам услуг",
+    "uk": "Застосувати до всіх провайдерів"
+  },
+  "Visualizza l'opzione Qualsiasi Fornitore": {
+    "en": "Display Any Provider Option",
+    "ru": "Отображать параметры любого поставщика",
+    "uk": "Відображати опцію будь-якого провайдера"
+  },
+  "La pagina di prenotazione avrà un'opzione aggiuntiva che permetterà ai clienti di prenotare senza specificare un fornitore.": {
+    "en": "The booking page will get an additional option that allows customers to book without specifying a provider.",
+    "ru": "На странице бронирования появится дополнительная опция, позволяющая клиентам бронировать без указания поставщика услуг.",
+    "uk": "На сторінці бронювання з'явиться додаткова опція, що дозволить клієнтам бронювати без зазначення провайдера."
+  },
+  "Carica altri": {
+    "en": "Load More",
+    "ru": "Загрузить еще",
+    "uk": "Завантажити більше"
+  },
+  "Lista": {
+    "en": "List",
+    "ru": "Список",
+    "uk": "Список"
+  },
+  "Predefinito": {
+    "en": "Default",
+    "ru": "По-умолчанию",
+    "uk": "За замовчуванням"
+  },
+  "Tabella": {
+    "en": "Table",
+    "ru": "Таблица",
+    "uk": "Таблиця"
+  },
+  "Informazioni": {
+    "en": "About",
+    "ru": "О программе",
+    "uk": "Про нас"
+  },
+  "Impostazioni di Prenotazione": {
+    "en": "Booking Settings",
+    "ru": "Параметры бронирования",
+    "uk": "Налаштування бронювання"
+  },
+  "Visualizza": {
+    "en": "Display",
+    "ru": "Показать",
+    "uk": "Відображення"
+  },
+  "Richiedi": {
+    "en": "Require",
+    "ru": "Запросить",
+    "uk": "Вимагати"
+  },
+  "Colore": {
+    "en": "Color",
+    "ru": "Цвет",
+    "uk": "Колір"
+  },
+  "Aggiungi l'URL della tua installazione di Matomo per abilitare il tracciamento di Matomo nelle pagine di prenotazione.": {
+    "en": "Add the URL to your own Matomo installation to enable Matomo tracking on the booking pages.",
+    "ru": "Добавьте URL в собственную установку Matomo, чтобы включить отслеживание Matomo на страницах бронирования.",
+    "uk": "Додайте URL вашої установки Matomo, щоб увімкнути відстеження Matomo на сторінках бронювання."
+  },
+  "Numero di telefono non valido.": {
+    "en": "Invalid phone number.",
+    "ru": "Неверный номер телефона.",
+    "uk": "Невірний номер телефону."
+  },
+  "Legale": {
+    "en": "Legal",
+    "ru": "Юридический",
+    "uk": "Юридичні"
+  },
+  "Azienda": {
+    "en": "Business",
+    "ru": "Бизнес",
+    "uk": "Бізнес"
+  },
+  "Account": {
+    "en": "Account",
+    "ru": "Учетная запись",
+    "uk": "Обліковий запис"
+  },
+  "Disabilita Prenotazioni": {
+    "en": "Disable Booking",
+    "ru": "Отключить бронирование",
+    "uk": "Вимкнути бронювання"
+  },
+  "La pagina di prenotazione sarà disabilitata finché questa impostazione è attiva e i clienti non potranno registrare nuove prenotazioni.": {
+    "en": "The booking page will be disabled for as long as this setting is active and customers will not be able to register new appointments.",
+    "ru": "Пока эта настройка активна, страница бронирования будет отключена, и клиенты не смогут регистрировать новые встречи.",
+    "uk": "Сторінка бронювання буде вимкнена, поки ця опція активна, і клієнти не зможуть реєструвати нові записи."
+  },
+  "Visualizza Messaggio": {
+    "en": "Display Message",
+    "ru": "Показать сообщение",
+    "uk": "Відображати повідомлення"
+  },
+  "La Prenotazione è Disabilitata!": {
+    "en": "Booking Is Disabled!",
+    "ru": "Бронирование отключено!",
+    "uk": "Бронювання вимкнене!"
+  },
+  "Aspetto": {
+    "en": "Appearance",
+    "ru": "Внешний вид",
+    "uk": "Зовнішній вигляд"
+  },
+  "Logo Aziendale": {
+    "en": "Company Logo",
+    "ru": "Логотип компании",
+    "uk": "Логотип компанії"
+  },
+  "Il logo dell'azienda verrà visualizzato in molte parti dell'app, inclusa la pagina di prenotazione e le email di notifica (file immagine, max 2MB).": {
+    "en": "The company logo will be displayed in many places of the app, including the booking page and the notification emails (image file, max 2MB).",
+    "ru": "Логотип компании будет отображаться во многих местах приложения, включая страницу бронирования и электронные письма с уведомлениями (файл изображения, не более 2 МБ).",
+    "uk": "Логотип компанії буде відображатися в багатьох місцях додатку, включаючи сторінку бронювання та сповіщення на електронну пошту (файл зображення, макс. 2 МБ)."
+  },
+  "Colore Aziendale": {
+    "en": "Company Color",
+    "ru": "Цвет компании",
+    "uk": "Колір компанії"
+  },
+  "Il colore dell'azienda verrà applicato in tutta l'app per utilizzare il tuo branding.": {
+    "en": "The company color will be applied across the app so that it the app uses your branding.",
+    "ru": "Фирменный цвет будет использоваться во всем приложении, чтобы оно использовало ваш брендинг.",
+    "uk": "Колір компанії буде застосовано по всьому додатку, щоб додаток використовував вашу фірмову стилістику."
+  },
+  "Localizzazione": {
+    "en": "Localization",
+    "ru": "Локализация",
+    "uk": "Локалізація"
+  },
+  "Integrazioni": {
+    "en": "Integrations",
+    "ru": "Интеграции",
+    "uk": "Інтеграції"
+  },
+  "Rimuovi": {
+    "en": "Remove",
+    "ru": "Удаление",
+    "uk": "Видалити"
+  },
+  "Pulsante di Accesso": {
+    "en": "Login Button",
+    "ru": "Кнопка входа в систему",
+    "uk": "Кнопка входу"
+  },
+  "Definisce se il pulsante di accesso viene visualizzato nella pagina di prenotazione.": {
+    "en": "Defines whether the login button is being displayed in the booking page.",
+    "ru": "Определяет, отображается ли кнопка входа в систему на странице бронирования.",
+    "uk": "Визначає, чи буде кнопка входу відображатися на сторінці бронювання."
+  },
+  "Privato": {
+    "en": "Private",
+    "ru": "Частный",
+    "uk": "Приватний"
+  },
+  "I record privati non verranno visualizzati o elaborati in pagine pubbliche come la pagina di prenotazione.": {
+    "en": "Private records will not be displayed or processed in public pages such as the booking page.",
+    "ru": "Частные записи не будут отображаться или обрабатываться на публичных страницах, таких как страница бронирования.",
+    "uk": "Приватні записи не будуть відображатися або оброблятися на публічних сторінках, таких як сторінка бронювання."
+  },
+  "Reimposta": {
+    "en": "Reset",
+    "ru": "Сброс",
+    "uk": "Скинути"
+  },
+  "Tutti": {
+    "en": "All",
+    "ru": "Все",
+    "uk": "Усі"
+  },
+  "Link di Prenotazione": {
+    "en": "Booking Link",
+    "ru": "Ссылка для бронирования",
+    "uk": "Посилання на бронювання"
+  },
+  "Aggiungi Nuovo Evento": {
+    "en": "Add New Event",
+    "ru": "Добавить новое событие",
+    "uk": "Додати нову подію"
+  },
+  "Che tipo di evento vuoi aggiungere?": {
+    "en": "What kind of event would you like to add?",
+    "ru": "Какое событие вы хотели бы добавить?",
+    "uk": "Яку подію ви хочете додати?"
+  },
+  "Tema": {
+    "en": "Theme",
+    "ru": "Тема",
+    "uk": "Тема"
+  },
+  "Limita Accesso ai Clienti": {
+    "en": "Limit Customer Access",
+    "ru": "Ограничить доступ клиентов",
+    "uk": "Обмежити доступ клієнтів"
+  },
+  "Se abilitato, fornitori e segretari potranno accedere solo ai clienti con cui hanno un appuntamento.": {
+    "en": "If enabled, providers and secretaries will only be able to access customers they have an appointment with.",
+    "ru": "Если эта функция включена, поставщики и секретари смогут получить доступ только к тем клиентам, с которыми у них назначена встреча.",
+    "uk": "Якщо увімкнено, провайдери та секретарі зможуть отримати доступ лише до клієнтів, з якими у них є запис."
+  },
+  "URL": {
+    "en": "URL",
+    "ru": "URL",
+    "uk": "URL"
+  },
+  "Token Segreto": {
+    "en": "Secret Token",
+    "ru": "Секретный токен",
+    "uk": "Секретний токен"
+  },
+  "Verifica SSL": {
+    "en": "Verify SSL",
+    "ru": "Проверка SSL",
+    "uk": "Перевірити SSL"
+  },
+  "Salva Appuntamento": {
+    "en": "Appointment Save",
+    "ru": "Сохранить назначение",
+    "uk": "Зберегти запис"
+  },
+  "Elimina Appuntamento": {
+    "en": "Appointment Delete",
+    "ru": "Удалить назначение",
+    "uk": "Видалити запис"
+  },
+  "Salva Indisponibilità": {
+    "en": "Unavailability Save",
+    "ru": "Сохранить недоступность",
+    "uk": "Зберегти недоступність"
+  },
+  "Elimina Indisponibilità": {
+    "en": "Unavailability Delete",
+    "ru": "Удалить недоступность",
+    "uk": "Видалити недоступність"
+  },
+  "Salva Cliente": {
+    "en": "Customer Save",
+    "ru": "Сохранить клиента",
+    "uk": "Зберегти клієнта"
+  },
+  "Elimina Cliente": {
+    "en": "Customer Delete",
+    "ru": "Удалить клиента",
+    "uk": "Видалити клієнта"
+  },
+  "Salva Servizio": {
+    "en": "Service Save",
+    "ru": "Сохранить услугу",
+    "uk": "Зберегти послугу"
+  },
+  "Elimina Servizio": {
+    "en": "Service Delete",
+    "ru": "Удалить услугу",
+    "uk": "Видалити послугу"
+  },
+  "Salva Categoria": {
+    "en": "Service Category Save",
+    "ru": "Сохранить категорию",
+    "uk": "Зберегти категорію послуг"
+  },
+  "Elimina Categoria": {
+    "en": "Service Category Delete",
+    "ru": "Удалить категорию",
+    "uk": "Видалити категорію послуг"
+  },
+  "Salva Fornitore": {
+    "en": "Provider Save",
+    "ru": "Сохранить поставщика",
+    "uk": "Зберегти провайдера"
+  },
+  "Elimina Fornitore": {
+    "en": "Provider Delete",
+    "ru": "Удалить поставщика",
+    "uk": "Видалити провайдера"
+  },
+  "Salva Segretario": {
+    "en": "Secretary Save",
+    "ru": "Сохранить секретаря",
+    "uk": "Зберегти секретаря"
+  },
+  "Elimina Segretario": {
+    "en": "Secretary Delete",
+    "ru": "Удалить секретаря",
+    "uk": "Видалити секретаря"
+  },
+  "Salva Amministratore": {
+    "en": "Admin Save",
+    "ru": "Сохранить админа",
+    "uk": "Зберегти адміністратора"
+  },
+  "Elimina Amministratore": {
+    "en": "Admin Delete",
+    "ru": "Удалить админа",
+    "uk": "Видалити адміністратора"
+  },
+  "Opzioni": {
+    "en": "Options",
+    "ru": "Параметры",
+    "uk": "Опції"
+  },
+  "Webhook": {
+    "en": "Webhooks",
+    "ru": "Вебхуки",
+    "uk": "Вебхуки"
+  },
+  "I Webhooks ti permettono di inviare notifiche HTTP ad applicazioni web esterne in risposta a vari eventi dell'applicazione, come la creazione di un appuntamento o la rimozione di un cliente.": {
+    "en": "Webhooks enable you to send HTTP notifications to external web applications in response to various application events, such as the creation of an appointment or the removal of a customer.",
+    "ru": "Webhooks позволяют отправлять HTTP-уведомления внешним веб-приложениям в ответ на различные события приложения, такие как создание записи на прием или удаление клиента.",
+    "uk": "Вебхуки дозволяють відправляти HTTP сповіщення до зовнішніх веб-додатків у відповідь на різні події в додатку, такі як створення запису або видалення клієнта."
+  },
+  "Le Integrazioni ti permettono di stabilire connessioni con applicazioni e API di terze parti.": {
+    "en": "Integrations enable you to make third-party connections with external applications and APIs.",
+    "ru": "Интеграции позволяют вам устанавливать соединения с внешними приложениями и API.",
+    "uk": "Інтеграції дозволяють здійснювати підключення до зовнішніх додатків та API сторонніх розробників."
+  },
+  "Configura": {
+    "en": "Configure",
+    "ru": "Настроить",
+    "uk": "Налаштувати"
+  },
+  "Google Analytics": {
+    "en": "Google Analytics",
+    "ru": "Google Аналитика",
+    "uk": "Google Аналітика"
+  },
+  "Google Analytics ti permette di aggiungere automaticamente il codice di tracciamento e il markup HTML alla pagina pubblica e tracciare tutte le sessioni di prenotazione pubbliche.": {
+    "en": "Google Analytics enable you to automatically add the tracking code and HTML markup to the public page and track all the public booking sessions.",
+    "ru": "Google Аналитика позволяет автоматически добавлять код отслеживания и HTML-разметку на публичную страницу и отслеживать все публичные сеансы бронирования.",
+    "uk": "Google Analytics дозволяє автоматично додавати код відстеження та HTML-розмітку на публічну сторінку та відстежувати всі публічні сесії бронювання."
+  },
+  "Matomo Analytics": {
+    "en": "Matomo Analytics",
+    "ru": "Matomo Аналитика",
+    "uk": "Matomo Аналітика"
+  },
+  "Matomo Analytics ti permette di aggiungere automaticamente il codice di tracciamento e il markup HTML alla pagina pubblica e tracciare tutte le sessioni di prenotazione pubbliche.": {
+    "en": "Matomo Analytics enable you to automatically add the tracking code and HTML markup to the public page and track all the public booking sessions.",
+    "ru": "Matomo Аналитика позволяет автоматически добавлять код отслеживания и HTML-разметку на публичную страницу и отслеживать все публичные сеансы бронирования.",
+    "uk": "Matomo Analytics дозволяє автоматично додавати код відстеження та HTML-розмітку на публічну сторінку та відстежувати всі публічні сесії бронювання."
+  },
+  "API": {
+    "en": "API",
+    "ru": "API",
+    "uk": "API"
+  },
+  "Le API ti permettono di interagire con tutti i dati di Easy!Appointments tramite il protocollo HTTP e gli endpoint API disponibili e creare le tue integrazioni.": {
+    "en": "API enable you to interact with all the Easy!Appointments data via the HTTP protocol and the available API endpoints and create your own integrations.",
+    "ru": "API позволяют вам взаимодействовать со всеми данными Easy!Appointments через протокол HTTP и доступные конечные точки API и создавать собственные интеграции.",
+    "uk": "API дозволяє взаємодіяти з усіма даними Easy!Appointments через HTTP-протокол та доступні кінцеві точки API, а також створювати власні інтеграції."
+  },
+  "Codice Google Analytics": {
+    "en": "Google Analytics Code",
+    "ru": "Код Google Аналитики",
+    "uk": "Код Google Analytics"
+  },
+  "URL Matomo Analytics": {
+    "en": "Matomo Analytics URL",
+    "ru": "URL Matomo Аналитики",
+    "uk": "URL Matomo Analytics"
+  },
+  "Limite Prenotazioni Future": {
+    "en": "Future Booking Limit",
+    "ru": "Лимит будущего бронирования",
+    "uk": "Обмеження на майбутнє бронювання"
+  },
+  "Limite (Giorni)": {
+    "en": "Limit (Days)",
+    "ru": "Лимит (Дней)",
+    "uk": "Обмеження (дні)"
+  },
+  "Imposta il limite futuro in giorni entro i quali i clienti possono prenotare appuntamenti tramite la pagina di prenotazione pubblica.": {
+    "en": "Set the future limit in days customers can make appointments via the public booking page.",
+    "ru": "Установите будущее ограничение в днях, в течение которых клиенты могут назначать встречи через публичную страницу бронирования.",
+    "uk": "Встановіть обмеження на кількість днів, за які клієнти можуть бронювати записи через публічну сторінку бронювання."
+  },
+  "Token API": {
+    "en": "API Token",
+    "ru": "Токен API",
+    "uk": "API Токен"
+  },
+  "Permetti la Ripianificazione/Annullamento Prima di": {
+    "en": "Allow Rescheduling/Cancellation Before",
+    "ru": "Разрешить изменение расписания/отмену до",
+    "uk": "Дозволити перенесення/відміну до"
+  },
+  "Almeno un campo deve essere visualizzato nella pagina di prenotazione.": {
+    "en": "At least one field must be displayed in the booking page.",
+    "ru": "На странице бронирования должно отображаться хотя бы одно поле.",
+    "uk": "Має бути відображено хоча б одне поле на сторінці бронювання."
+  },
+  "Opzioni Stato Appuntamento": {
+    "en": "Appointment Status Options",
+    "ru": "Опции статуса назначения",
+    "uk": "Опції статусу запису"
+  },
+  "Definisci un elenco di opzioni di stato appuntamento disponibili che possono essere utilizzate nella pagina del calendario (la prima diventerà automaticamente il valore predefinito).": {
+    "en": "Define a list of available appointment status options that can be used in the calendar page (the first one will automatically become the default value).",
+    "ru": "Определите список доступных вариантов статуса встречи, которые могут быть использованы на странице календаря (первый из них автоматически станет значением по умолчанию).",
+    "uk": "Визначте список доступних опцій статусу запису, які можуть бути використані на сторінці календаря (перша опція автоматично стане значенням за замовчуванням)."
+  },
+  "Dom": {
+    "en": "Sun",
+    "ru": "Вос",
+    "uk": "Нд"
+  },
+  "Lun": {
+    "en": "Mon",
+    "ru": "Пон",
+    "uk": "Пн"
+  },
+  "Mar": {
+    "en": "Tue",
+    "ru": "Втр",
+    "uk": "Вт"
+  },
+  "Mer": {
+    "en": "Wed",
+    "ru": "Сре",
+    "uk": "Ср"
+  },
+  "Gio": {
+    "en": "Thu",
+    "ru": "Чет",
+    "uk": "Чт"
+  },
+  "Ven": {
+    "en": "Fri",
+    "ru": "Пят",
+    "uk": "Пт"
+  },
+  "Sab": {
+    "en": "Sat",
+    "ru": "Суб",
+    "uk": "Сб"
+  },
+  "Gen": {
+    "en": "Jan",
+    "ru": "Янв",
+    "uk": "Січ"
+  },
+  "Feb": {
+    "en": "Feb",
+    "ru": "Фев",
+    "uk": "Лют"
+  },
+  "Apr": {
+    "en": "Apr",
+    "ru": "Апр",
+    "uk": "Квіт"
+  },
+  "Mag": {
+    "en": "May",
+    "ru": "Май",
+    "uk": "Трав"
+  },
+  "Giu": {
+    "en": "Jun",
+    "ru": "Июн",
+    "uk": "Черв"
+  },
+  "Lug": {
+    "en": "Jul",
+    "ru": "Июл",
+    "uk": "Лип"
+  },
+  "Ago": {
+    "en": "Aug",
+    "ru": "Авг",
+    "uk": "Серп"
+  },
+  "Set": {
+    "en": "Sep",
+    "ru": "Сен",
+    "uk": "Вер"
+  },
+  "Ott": {
+    "en": "Oct",
+    "ru": "Окт",
+    "uk": "Жовт"
+  },
+  "Nov": {
+    "en": "Nov",
+    "ru": "Ноя",
+    "uk": "Лист"
+  },
+  "Dic": {
+    "en": "Dec",
+    "ru": "Дек",
+    "uk": "Груд"
+  },
+  "am": {
+    "en": "am",
+    "ru": "дп",
+    "uk": "AM"
+  },
+  "pm": {
+    "en": "pm",
+    "ru": "пп",
+    "uk": "PM"
+  },
+  "a": {
+    "en": "to",
+    "ru": "к",
+    "uk": "до"
+  },
+  "Clicca per Attivare/Disattivare": {
+    "en": "Click To Toggle",
+    "ru": "Нажмите для переключения",
+    "uk": "Натисніть для перемикання"
+  },
+  "Scorri per Incrementare": {
+    "en": "Scroll To Increment",
+    "ru": "Прокрутка для увеличения",
+    "uk": "Прокручуйте для збільшення"
+  },
+  "Anno": {
+    "en": "Year",
+    "ru": "Год",
+    "uk": "Рік"
+  },
+  "Questo fornitore non sarà disponibile per lavorare nel giorno selezionato.": {
+    "en": "This provider will not be available for work on the selected day.",
+    "ru": "Этот сотрудник не будет доступен для работы в выбранный день.",
+    "uk": "Цей провайдер не буде доступний для роботи в обраний день."
+  },
+  "Nessuna Pausa": {
+    "en": "No Breaks",
+    "ru": "Без Перерывов",
+    "uk": "Без перерв"
+  },
+  "Categorie di Servizi": {
+    "en": "Service Categories",
+    "ru": "Категории Услуг",
+    "uk": "Категорії послуг"
+  },
+  "Categoria di Servizio": {
+    "en": "Service Category",
+    "ru": "Категория Услуги",
+    "uk": "Категорія послуг"
+  },
+  "Periodo bloccato salvato con successo.": {
+    "en": "Blocked period saved successfully.",
+    "ru": "Заблокированный период успешно сохранен.",
+    "uk": "Переблокований період успішно збережений."
+  },
+  "Periodo bloccato eliminato con successo.": {
+    "en": "Blocked period deleted successfully.",
+    "ru": "Заблокированный период успешно удален.",
+    "uk": "Переблокований період успішно видалений."
+  },
+  "Elimina Periodo Bloccato": {
+    "en": "Delete Blocked Period",
+    "ru": "Удалить Заблокированный Период",
+    "uk": "Видалити переблокований період"
+  },
+  "Periodo Bloccato": {
+    "en": "Blocked Period",
+    "ru": "Заблокированный Период",
+    "uk": "Переблокований період"
+  },
+  "Periodi Bloccati": {
+    "en": "Blocked Periods",
+    "ru": "Заблокированные Периоды",
+    "uk": "Переблоковані періоди"
+  },
+  "Salva Periodo Bloccato": {
+    "en": "Blocked Period Save",
+    "ru": "Сохранить Заблокированный Период",
+    "uk": "Зберегти переблокований період"
+  },
+  "Definisci periodi di tempo in cui le prenotazioni pubbliche saranno disabilitate per tutti i fornitori (ad es. date di chiusura, festività, ecc.).": {
+    "en": "Define periods of time where public bookings will be disabled for all providers (e.g. closed dates, holidays etc.).",
+    "ru": "Определите периоды времени, когда общие бронирования будут отключены для всех сотрудников (например, закрытые даты, праздники и т. д.).",
+    "uk": "Визначте періоди часу, коли публічне бронювання буде відключено для всіх провайдерів (наприклад, вихідні дати, свята тощо)."
+  },
+  "Campo Personalizzato": {
+    "en": "Custom Field",
+    "ru": "Пользовательское Поле",
+    "uk": "Користувацьке поле"
+  },
+  "Campi Personalizzati": {
+    "en": "Custom Fields",
+    "ru": "Пользовательские Поля",
+    "uk": "Користувацькі поля"
+  },
+  "Etichetta": {
+    "en": "Label",
+    "ru": "Метка",
+    "uk": "Мітка"
+  },
+  "Webhook salvato con successo.": {
+    "en": "Webhook saved successfully.",
+    "ru": "Вебхук успешно сохранен.",
+    "uk": "Webhook успішно збережений."
+  },
+  "Webhook eliminato con successo.": {
+    "en": "Webhook deleted successfully.",
+    "ru": "Вебхук успешно удален.",
+    "uk": "Webhook успішно видалений."
+  },
+  "Elimina Webhook": {
+    "en": "Delete Webhook",
+    "ru": "Удалить Вебхук",
+    "uk": "Видалити Webhook"
+  },
+  "Informazioni di Contatto": {
+    "en": "Contact Info",
+    "ru": "Контактная Информация",
+    "uk": "Контактна інформація"
+  },
+  "Nascondi al Pubblico": {
+    "en": "Hide From Public",
+    "ru": "Скрыть от Публики",
+    "uk": "Сховати від публіки"
+  },
+  "ID Sito Matomo Analytics": {
+    "en": "Matomo Analytics Site ID",
+    "ru": "ID Сайта Matomo Analytics",
+    "uk": "Matomo Analytics Site ID"
+  },
+  "Imposta l'ID del sito che sarà tracciato da Matomo (il sito predefinito ha l'ID \"1\").": {
+    "en": "Set the site ID that will be tracked by Matomo (the default site has the ID \"1\").",
+    "ru": "Установите ID сайта, который будет отслеживаться Matomo (по умолчанию ID сайта \"1\").",
+    "uk": "Встановіть ID сайту, який буде відстежуватися в Matomo (за замовчуванням сайт має ID \"1\")."
+  },
+  "Fuso Orario Predefinito": {
+    "en": "Default Timezone",
+    "ru": "Часовой Пояс по Умолчанию",
+    "uk": "Часовий пояс за замовчуванням"
+  },
+  "Imposta il valore del fuso orario predefinito che sarà utilizzato per i nuovi record.": {
+    "en": "Set the default timezone value that will be used for new records.",
+    "ru": "Установите значение часового пояса по умолчанию, которое будет использоваться для новых записей.",
+    "uk": "Встановіть значення часового поясу, яке буде використовуватися для нових записів."
+  },
+  "Lingua Predefinita": {
+    "en": "Default Language",
+    "ru": "Язык по Умолчанию",
+    "uk": "Мова за замовчуванням"
+  },
+  "Imposta il valore della lingua predefinita che sarà utilizzato per i nuovi record.": {
+    "en": "Set the default language value that will be used for new records.",
+    "ru": "Установите значение языка по умолчанию, которое будет использоваться для новых записей.",
+    "uk": "Встановіть значення мови, яке буде використовуватися для нових записів."
+  },
+  "Quale metodo di sincronizzazione vuoi usare?": {
+    "en": "Which sync method would you like to use?",
+    "ru": "Какой метод синхронизации вы хотели бы использовать?",
+    "uk": "Який метод синхронізації ви хочете використовувати?"
+  },
+  "Server CalDAV": {
+    "en": "CalDAV Server",
+    "ru": "Сервер CalDAV",
+    "uk": "CalDAV сервер"
+  },
+  "Inserisci le informazioni di connessione del calendario CalDAV di destinazione.": {
+    "en": "Please enter the connection information of the target CalDAV Calendar.",
+    "ru": "Пожалуйста, введите информацию о подключении к целевому календарю CalDAV.",
+    "uk": "Будь ласка, введіть інформацію для підключення до цільового календаря CalDAV."
+  },
+  "Connetti": {
+    "en": "Connect",
+    "ru": "Подключить",
+    "uk": "Підключити"
+  },
+  "LDAP": {
+    "en": "LDAP",
+    "ru": "LDAP",
+    "uk": "LDAP"
+  },
+  "Questa integrazione ti consente di connetterti a un server LDAP esistente e importare automaticamente gli utenti in Easy!Appointments e di consentire loro l'SSO con la loro password di directory (il nome utente deve corrispondere).": {
+    "en": "This integration enables you to connect to an existing LDAP server and automatically import users into Easy!Appointments and let them SSO with their directory password (username must match).",
+    "ru": "Эта интеграция позволяет вам подключиться к существующему серверу LDAP и автоматически импортировать пользователей в Easy!Appointments и предоставить им возможность входа через SSO с их паролем из каталога (имя пользователя должно совпадать).",
+    "uk": "Ця інтеграція дозволяє підключатися до існуючого LDAP сервера та автоматично імпортувати користувачів у Easy!Appointments, дозволяючи їм здійснювати SSO з їх паролем каталогу (ім’я користувача має збігатися)."
+  },
+  "Host": {
+    "en": "Host",
+    "ru": "Хост",
+    "uk": "Хост"
+  },
+  "Porta": {
+    "en": "Port",
+    "ru": "Порт",
+    "uk": "Порт"
+  },
+  "DN Utente": {
+    "en": "User DN",
+    "ru": "DN Пользователя",
+    "uk": "User DN"
+  },
+  "DN Base": {
+    "en": "Base DN",
+    "ru": "Основной DN",
+    "uk": "Base DN"
+  },
+  "Parola Chiave": {
+    "en": "Keyword",
+    "ru": "Ключевое слово",
+    "uk": "Ключове слово"
+  },
+  "Fornisci una parola chiave per cercare nella directory LDAP gli utenti che corrispondono ai criteri di filtro.": {
+    "en": "Provide a keyword to search through the LDAP directory for users that match the filter criteria.",
+    "ru": "Укажите ключевое слово для поиска в каталоге LDAP пользователей, соответствующих критериям фильтра.",
+    "uk": "Надайте ключове слово для пошуку користувачів у каталозі LDAP, які відповідають критеріям фільтрації."
+  },
+  "L'estensione PHP LDAP non è caricata, ma è necessaria per far funzionare questa integrazione.": {
+    "en": "The LDAP PHP extension is not loaded, but is required for this integration to work.",
+    "ru": "Расширение LDAP для PHP не загружено, но оно требуется для работы этой интеграции.",
+    "uk": "Розширення LDAP PHP не завантажено, але воно необхідне для роботи цієї інтеграції."
+  },
+  "Mappatura dei Campi": {
+    "en": "Field Mapping",
+    "ru": "Сопоставление Полей",
+    "uk": "Маппінг полів"
+  },
+  "Contenuto": {
+    "en": "Content",
+    "ru": "Содержание",
+    "uk": "Контент"
+  },
+  "Attivo": {
+    "en": "Active",
+    "ru": "Активный",
+    "uk": "Активний"
+  },
+  "Il record dell'utente è stato importato con successo.": {
+    "en": "The user record was imported successfully.",
+    "ru": "Запись пользователя была успешно импортирована.",
+    "uk": "Запис користувача успішно імпортовано."
+  },
+  "Importa": {
+    "en": "Import",
+    "ru": "Импорт",
+    "uk": "Імпортувати"
+  },
+  "DN LDAP": {
+    "en": "LDAP DN",
+    "ru": "LDAP DN",
+    "uk": "LDAP DN"
+  },
+  "Ruolo": {
+    "en": "Role",
+    "ru": "Роль",
+    "uk": "Роль"
+  },
+  "Almeno un campo deve essere impostato come obbligatorio nella pagina di prenotazione.": {
+    "en": "At least one field must be set as required in the booking page.",
+    "ru": "Хотя бы одно поле должно быть установлено как обязательное на странице бронирования.",
+    "uk": "Принаймні одне поле повинно бути встановлено як обов’язкове на сторінці бронювання."
+  },
+  "Questo cliente ha già un appuntamento nel periodo di prenotazione richiesto.": {
+    "en": "This customer already has an appointment during the requested reservation period.",
+    "ru": "Этот клиент уже имеет запись на время, запрашиваемое для бронирования.",
+    "uk": "Цей клієнт вже має запис на обраний період бронювання."
+  },
+  "Campi": {
+    "en": "Fields",
+    "ru": "Поля",
+    "uk": "Поля"
+  },
+  "Credenziali fornite non valide, riprova.": {
+    "en": "Invalid credentials provided, please try again.",
+    "ru": "Предоставлены неверные учетные данные, пожалуйста, попробуйте снова.",
+    "uk": "Невірні облікові дані, будь ласка, спробуйте ще раз."
+  },
+  "URL Calendario": {
+    "en": "Calendar URL",
+    "ru": "URL Календаря",
+    "uk": "URL календаря"
+  },
+  "Intestazione segreta": {
+    "en": "Secret Header",
+    "ru": "Секретный заголовок",
+    "uk": "Секретний заголовок"
+  },
+  "Cerca": {
+    "en": "Search",
+    "ru": "Поиск",
+    "uk": "Пошук"
+  },
+  "Intervallo slot (Minuti)": {
+    "en": "Slot Interval (Minutes)",
+    "ru": "Интервал слотов (минуты)",
+    "uk": "Інтервал слотів (хвилини)"
+  },
+  "Jitsi": {
+    "en": "Jitsi",
+    "ru": "Jitsi",
+    "uk": "Jitsi"
+  },
+  "Abilita la generazione automatica di link per riunioni Jitsi per gli appuntamenti. Quando abilitato, verrà generato un link unico per videochiamata Jitsi e salvato come link della riunione.": {
+    "en": "Enable automatic Jitsi meeting link generation for appointments. When enabled, a unique Jitsi video call link will be generated and stored as the meeting link.",
+    "ru": "Включить автоматическое создание ссылок на конференции Jitsi для записей. При включении для каждой записи будет создана уникальная ссылка на видеозвонок Jitsi.",
+    "uk": "Увімкнути автоматичне створення посилань на конференції Jitsi для записів. При увімкненні для кожного запису буде створено унікальне посилання на відеодзвінок Jitsi."
+  },
+  "ALTCHA": {
+    "en": "ALTCHA",
+    "ru": "ALTCHA",
+    "uk": "ALTCHA"
+  },
+  "ALTCHA è un'alternativa CAPTCHA open-source incentrata sulla privacy che utilizza la prova di lavoro per verificare gli utenti umani senza tracciamento.": {
+    "en": "ALTCHA is a privacy-focused, open-source CAPTCHA alternative that uses proof-of-work to verify human users without tracking.",
+    "ru": "ALTCHA — это ориентированная на конфиденциальность альтернатива CAPTCHA с открытым исходным кодом, которая использует proof-of-work для проверки пользователей без отслеживания.",
+    "uk": "ALTCHA — це орієнтована на конфіденційність альтернатива CAPTCHA з відкритим вихідним кодом, яка використовує proof-of-work для перевірки користувачів без відстеження."
+  },
+  "Quando abilitato, ALTCHA verrà utilizzato al posto del CAPTCHA a immagine tradizionale per la verifica dei moduli.": {
+    "en": "When enabled, ALTCHA will be used instead of the traditional image CAPTCHA for form verification.",
+    "ru": "При включении ALTCHA будет использоваться вместо традиционной графической CAPTCHA для проверки форм.",
+    "uk": "При увімкненні ALTCHA використовуватиметься замість традиційної графічної CAPTCHA для перевірки форм."
+  },
+  "Chiave HMAC": {
+    "en": "HMAC Key",
+    "ru": "Ключ HMAC",
+    "uk": "Ключ HMAC"
+  },
+  "Una chiave segreta utilizzata per firmare e verificare le sfide ALTCHA. Clicca su Genera per creare una nuova chiave sicura.": {
+    "en": "A secret key used to sign and verify ALTCHA challenges. Click Generate to create a new secure key.",
+    "ru": "Секретный ключ, используемый для подписи и проверки вызовов ALTCHA. Нажмите «Сгенерировать» для создания нового безопасного ключа.",
+    "uk": "Секретний ключ, який використовується для підпису та перевірки викликів ALTCHA. Натисніть «Згенерувати» для створення нового безпечного ключа."
+  },
+  "Numero massimo": {
+    "en": "Max Number",
+    "ru": "Максимальное число",
+    "uk": "Максимальне число"
+  },
+  "Il numero massimo per la sfida di prova di lavoro. Valori più alti aumentano la difficoltà (predefinito: 100000).": {
+    "en": "The maximum number for the proof-of-work challenge. Higher values increase difficulty (default: 100000).",
+    "ru": "Максимальное число для задачи proof-of-work. Более высокие значения увеличивают сложность (по умолчанию: 100000).",
+    "uk": "Максимальне число для завдання proof-of-work. Вищі значення збільшують складність (за замовчуванням: 100000)."
+  },
+  "Scadenza (Secondi)": {
+    "en": "Expires (Seconds)",
+    "ru": "Срок действия (секунды)",
+    "uk": "Термін дії (секунди)"
+  },
+  "Per quanto tempo una sfida rimane valida in secondi (predefinito: 300).": {
+    "en": "How long a challenge remains valid in seconds (default: 300).",
+    "ru": "Время действия вызова в секундах (по умолчанию: 300).",
+    "uk": "Тривалість дії виклику в секундах (за замовчуванням: 300)."
+  },
+  "Nuova chiave HMAC generata con successo.": {
+    "en": "New HMAC key generated successfully.",
+    "ru": "Новый ключ HMAC успешно сгенерирован.",
+    "uk": "Новий ключ HMAC успішно згенеровано."
+  },
+  "Abilita ALTCHA": {
+    "en": "Enable ALTCHA",
+    "ru": "Включить ALTCHA",
+    "uk": "Увімкнути ALTCHA"
+  },
+  "L'impostazione CAPTCHA non è attualmente attiva. ALTCHA non verrà utilizzato a meno che CAPTCHA non sia abilitato nelle": {
+    "en": "The CAPTCHA setting is not currently active. ALTCHA will not be used unless CAPTCHA is enabled in the",
+    "ru": "Настройка CAPTCHA в данный момент не активна. ALTCHA не будет использоваться, пока CAPTCHA не будет включена в",
+    "uk": "Налаштування CAPTCHA наразі не активне. ALTCHA не буде використовуватися, доки CAPTCHA не буде увімкнено в"
+  },
+  "Genera": {
+    "en": "Generate",
+    "ru": "Сгенерировать",
+    "uk": "Згенерувати"
+  },
+  "Link della riunione": {
+    "en": "Meeting Link",
+    "ru": "Ссылка на встречу",
+    "uk": "Посилання на зустріч"
+  },
+  "Google Calendar": {
+    "en": "Google Calendar",
+    "ru": "Google Календарь",
+    "uk": "Google Календар"
+  },
+  "Abilita la sincronizzazione con Google Calendar per sincronizzare gli appuntamenti con gli account Google Calendar dei fornitori.": {
+    "en": "Enable Google Calendar synchronization to sync appointments with provider Google Calendar accounts.",
+    "ru": "Включите синхронизацию с Google Calendar для синхронизации записей с аккаунтами Google Calendar специалистов.",
+    "uk": "Увімкніть синхронізацію з Google Calendar для синхронізації записів з обліковими записами Google Calendar постачальників."
+  },
+  "ID client": {
+    "en": "Client ID",
+    "ru": "Client ID",
+    "uk": "Client ID"
+  },
+  "L'ID client del tuo progetto Google Cloud Console.": {
+    "en": "The Client ID from your Google Cloud Console project.",
+    "ru": "Client ID из вашего проекта Google Cloud Console.",
+    "uk": "Client ID з вашого проєкту Google Cloud Console."
+  },
+  "Segreto client": {
+    "en": "Client Secret",
+    "ru": "Client Secret",
+    "uk": "Client Secret"
+  },
+  "Il segreto client del tuo progetto Google Cloud Console.": {
+    "en": "The Client Secret from your Google Cloud Console project.",
+    "ru": "Client Secret из вашего проекта Google Cloud Console.",
+    "uk": "Client Secret з вашого проєкту Google Cloud Console."
+  },
+  "Per abilitare la sincronizzazione con Google Calendar, devi creare un progetto in Google Cloud Console, abilitare l'API Google Calendar e creare le credenziali OAuth 2.0. Visita:": {
+    "en": "To enable Google Calendar sync, you need to create a project in the Google Cloud Console, enable the Google Calendar API, and create OAuth 2.0 credentials. Visit:",
+    "ru": "Для включения синхронизации с Google Calendar необходимо создать проект в Google Cloud Console, включить Google Calendar API и создать учётные данные OAuth 2.0. Перейдите по ссылке:",
+    "uk": "Для увімкнення синхронізації з Google Calendar необхідно створити проєкт у Google Cloud Console, увімкнути Google Calendar API та створити облікові дані OAuth 2.0. Перейдіть за посиланням:"
+  },
+  "Genera link Google Meet": {
+    "en": "Generate Google Meet Links",
+    "ru": "Генерация ссылок Google Meet",
+    "uk": "Генерація посилань Google Meet"
+  },
+  "Crea automaticamente un link di videoconferenza Google Meet per gli appuntamenti sincronizzati. Il link della riunione verrà salvato nel campo link riunione dell'appuntamento.": {
+    "en": "Automatically create a Google Meet video conference link for synced appointments. The meeting link will be stored in the appointment's meeting link field.",
+    "ru": "Автоматически создавать ссылку на видеоконференцию Google Meet для синхронизированных записей. Ссылка на встречу будет сохранена в поле ссылки на встречу записи.",
+    "uk": "Автоматично створювати посилання на відеоконференцію Google Meet для синхронізованих записів. Посилання на зустріч буде збережено у полі посилання на зустріч запису."
+  },
+  "Mostra il pulsante \"Aggiungi a Google Calendar\"": {
+    "en": "Display \"Add to Google Calendar\" Button",
+    "ru": "Показать кнопку \"Добавить в Google Calendar\"",
+    "uk": "Показати кнопку \"Додати до Google Calendar\""
+  },
+  "Mostra il pulsante \"Aggiungi a Google Calendar\" nella pagina di conferma della prenotazione, consentendo ai clienti di aggiungere facilmente il loro appuntamento al proprio Google Calendar personale.": {
+    "en": "Show the \"Add to Google Calendar\" button on the booking confirmation page, allowing customers to easily add their appointment to their personal Google Calendar.",
+    "ru": "Показывать кнопку \"Добавить в Google Calendar\" на странице подтверждения бронирования, позволяя клиентам легко добавить запись в свой личный Google Calendar.",
+    "uk": "Показувати кнопку \"Додати до Google Calendar\" на сторінці підтвердження бронювання, дозволяючи клієнтам легко додати запис до свого особистого Google Calendar."
+  },
+  "Seleziona tutto": {
+    "en": "Select All",
+    "ru": "Выбрать все",
+    "uk": "Вибрати все"
+  },
+  "Deseleziona tutto": {
+    "en": "Select None",
+    "ru": "Снять выделение",
+    "uk": "Зняти виділення"
+  },
+  "Aggiornamento appuntamento": {
+    "en": "Appointment Update",
+    "ru": "Обновление записи",
+    "uk": "Оновлення запису"
+  },
+  "Vuoi inviare una notifica riguardo questa modifica?": {
+    "en": "Would you like to send out a notification about this change?",
+    "ru": "Хотите отправить уведомление об этом изменении?",
+    "uk": "Бажаєте надіслати сповіщення про цю зміну?"
+  },
+  "Sì": {
+    "en": "Yes",
+    "ru": "Да",
+    "uk": "Так"
+  },
+  "No": {
+    "en": "No",
+    "ru": "Нет",
+    "uk": "Ні"
+  },
+  "Ultimi articoli del blog": {
+    "en": "Latest Blog Posts",
+    "ru": "Последние записи в блоге",
+    "uk": "Останні записи в блозі"
+  },
+  "Caricamento": {
+    "en": "Loading",
+    "ru": "Загрузка",
+    "uk": "Завантаження"
+  },
+  "Impossibile caricare i post del blog. Visita il sito ufficiale per gli aggiornamenti.": {
+    "en": "Unable to load blog posts. Please visit the official website for updates.",
+    "ru": "Не удалось загрузить записи блога. Посетите официальный сайт для получения обновлений.",
+    "uk": "Не вдалося завантажити записи блогу. Відвідайте офіційний сайт для оновлень."
+  },
+  "Il fornitore selezionato ha già un altro appuntamento in quel momento. Si prega di selezionare un orario o un fornitore diverso.": {
+    "en": "The selected provider already has another appointment at that time. Please select a different time or provider.",
+    "ru": "У выбранного поставщика уже есть другая запись на это время. Пожалуйста, выберите другое время или поставщика.",
+    "uk": "У вибраного постачальника вже є інша зустріч у цей час. Будь ласка, виберіть інший час або постачальника."
+  },
+  "Vuoi procedere comunque?": {
+    "en": "Would you like to proceed anyway?",
+    "ru": "Вы хотите продолжить?",
+    "uk": "Бажаєте продовжити?"
+  },
+  "Procedi": {
+    "en": "Proceed",
+    "ru": "Продолжить",
+    "uk": "Продовжити"
+  },
+  "Nessun servizio disponibile": {
+    "en": "No Available Services",
+    "ru": "Нет доступных услуг",
+    "uk": "Немає доступних послуг"
+  },
+  "Al momento non ci sono servizi o fornitori disponibili per la prenotazione. Riprova più tardi o contattaci per assistenza.": {
+    "en": "There are currently no services or providers available for booking. Please check back later or contact us for assistance.",
+    "ru": "В настоящее время нет доступных услуг или поставщиков для бронирования. Пожалуйста, проверьте позже или свяжитесь с нами для получения помощи.",
+    "uk": "Наразі немає доступних послуг або постачальників для бронювання. Будь ласка, перевірте пізніше або зв'яжіться з нами для отримання допомоги."
+  },
+  "Nuova password": {
+    "en": "New Password",
+    "ru": "Новый пароль",
+    "uk": "Новий пароль"
+  },
+  "Inserisci la tua nuova password qui sotto.": {
+    "en": "Enter your new password below.",
+    "ru": "Введите новый пароль ниже.",
+    "uk": "Введіть свій новий пароль нижче."
+  },
+  "Richiesta di reimpostazione password": {
+    "en": "Password Reset Request",
+    "ru": "Запрос на сброс пароля",
+    "uk": "Запит на скидання пароля"
+  },
+  "Hai richiesto di reimpostare la tua password. Clicca sul pulsante qui sotto per impostare una nuova password per il tuo account.": {
+    "en": "You have requested to reset your password. Click the button below to set a new password for your account.",
+    "ru": "Вы запросили сброс пароля. Нажмите кнопку ниже, чтобы установить новый пароль для вашей учетной записи.",
+    "uk": "Ви запросили скидання пароля. Натисніть кнопку нижче, щоб встановити новий пароль для вашого облікового запису."
+  },
+  "Questo link scadrà tra 1 ora.": {
+    "en": "This link will expire in 1 hour.",
+    "ru": "Эта ссылка истечет через 1 час.",
+    "uk": "Це посилання закінчиться через 1 годину."
+  },
+  "Se non hai richiesto la reimpostazione della password, ignora questa email.": {
+    "en": "If you did not request a password reset, please ignore this email.",
+    "ru": "Если вы не запрашивали сброс пароля, пожалуйста, проигнорируйте это письмо.",
+    "uk": "Якщо ви не запитували скидання пароля, будь ласка, проігноруйте цей лист."
+  },
+  "Il link per reimpostare la password non è valido.": {
+    "en": "The password reset link is invalid.",
+    "ru": "Ссылка для сброса пароля недействительна.",
+    "uk": "Посилання для скидання пароля недійсне."
+  },
+  "Il link per reimpostare la password non è valido o è scaduto. Si prega di richiederne uno nuovo.": {
+    "en": "The password reset link is invalid or has expired. Please request a new one.",
+    "ru": "Ссылка для сброса пароля недействительна или устарела. Пожалуйста, запросите новую.",
+    "uk": "Посилання для скидання пароля недійсне або застаріло. Будь ласка, запросіть нове."
+  },
+  "La password è stata reimpostata con successo. Verrai reindirizzato alla pagina di accesso.": {
+    "en": "Your password has been successfully reset. You will be redirected to the login page.",
+    "ru": "Ваш пароль успешно сброшен. Вы будете перенаправлены на страницу входа.",
+    "uk": "Ваш пароль успішно скинуто. Вас буде перенаправлено на сторінку входу."
+  },
+  "Reimpostazione della password non riuscita. Si prega di riprovare.": {
+    "en": "Password reset failed. Please try again.",
+    "ru": "Сброс пароля не удался. Пожалуйста, попробуйте снова.",
+    "uk": "Не вдалося скинути пароль. Будь ласка, спробуйте ще раз."
+  },
+  "Si prega di inserire una password.": {
+    "en": "Please enter a password.",
+    "ru": "Пожалуйста, введите пароль.",
+    "uk": "Будь ласка, введіть пароль."
+  },
+  "Inserisci il tuo nome utente e indirizzo email per ricevere un link per reimpostare la password.": {
+    "en": "Type your username and email address to receive a password reset link.",
+    "ru": "Введите имя пользователя и адрес электронной почты, чтобы получить ссылку для сброса пароля.",
+    "uk": "Введіть своє ім'я користувача та адресу електронної пошти, щоб отримати посилання для скидання пароля."
+  },
+  "Invia link di ripristino": {
+    "en": "Send Reset Link",
+    "ru": "Отправить ссылку для сброса",
+    "uk": "Надіслати посилання для скидання"
+  },
+  "Se esiste un account con le credenziali fornite, un link per reimpostare la password è stato inviato alla tua email.": {
+    "en": "If an account exists with the provided credentials, a password reset link has been sent to your email.",
+    "ru": "Если аккаунт с указанными данными существует, ссылка для сброса пароля была отправлена на вашу электронную почту.",
+    "uk": "Якщо обліковий запис з наданими обліковими даними існує, посилання для скидання пароля було надіслано на вашу електронну пошту."
+  },
+  "Configurazione del piano di lavoro non valida.": {
+    "en": "Invalid working plan configuration found.",
+    "ru": "Обнаружена недопустимая конфигурация рабочего плана.",
+    "uk": "Виявлено недійсну конфігурацію робочого плану."
+  },
+  "Data di inizio": {
+    "en": "Start Date",
+    "ru": "Дата начала",
+    "uk": "Дата початку"
+  },
+  "Data di fine": {
+    "en": "End Date",
+    "ru": "Дата окончания",
+    "uk": "Дата закінчення"
+  },
+  "Ricorda le mie informazioni": {
+    "en": "Remember my information",
+    "ru": "Запомнить мои данные",
+    "uk": "Запам'ятати мої дані"
+  },
+  "Salva i tuoi dati per una prenotazione più rapida la prossima volta.": {
+    "en": "Save your details for faster booking next time.",
+    "ru": "Сохранить ваши данные для более быстрого бронирования в следующий раз.",
+    "uk": "Зберегти ваші дані для швидшого бронювання наступного разу."
+  },
+  "Avviso legale": {
+    "en": "Legal Notice",
+    "ru": "Правовая информация",
+    "uk": "Правова інформація"
+  },
+  "URL dell'avviso legale": {
+    "en": "Legal Notice URL",
+    "ru": "URL правовой информации",
+    "uk": "URL правової інформації"
+  },
+  "Inserisci l'URL della tua pagina di avviso legale.": {
+    "en": "Enter the URL to your legal notice page.",
+    "ru": "Введите URL страницы правовой информации.",
+    "uk": "Введіть URL сторінки правової інформації."
+  },
+  "Impressum": {
+    "en": "Imprint",
+    "ru": "Импрессум",
+    "uk": "Імпресум"
+  },
+  "URL dell'impressum": {
+    "en": "Imprint URL",
+    "ru": "URL импрессума",
+    "uk": "URL імпресуму"
+  },
+  "Inserisci l'URL della tua pagina di impressum.": {
+    "en": "Enter the URL to your imprint page.",
+    "ru": "Введите URL страницы импрессума.",
+    "uk": "Введіть URL сторінки імпресуму."
+  },
+  "Conservazione dei dati": {
+    "en": "Data Retention",
+    "ru": "Хранение данных",
+    "uk": "Зберігання даних"
+  },
+  "Giorni di conservazione dei dati": {
+    "en": "Data Retention Days",
+    "ru": "Срок хранения данных (дни)",
+    "uk": "Термін зберігання даних (дні)"
+  },
+  "Imposta il numero di giorni dopo i quali i dati dei clienti verranno eliminati automaticamente. Imposta 0 per disabilitare l'eliminazione automatica.": {
+    "en": "Set the number of days after which customer data will be automatically deleted. Set to 0 to disable automatic deletion.",
+    "ru": "Укажите количество дней, после которых данные клиентов будут автоматически удалены. Установите 0 для отключения автоматического удаления.",
+    "uk": "Встановіть кількість днів, після яких дані клієнтів будуть автоматично видалені. Встановіть 0 для вимкнення автоматичного видалення."
+  },
+  "Gestisci privacy": {
+    "en": "Manage Privacy",
+    "ru": "Управление конфиденциальностью",
+    "uk": "Керування конфіденційністю"
+  },
+  "Clicca sul link qui sotto per visualizzare, aggiornare o eliminare le tue informazioni personali.": {
+    "en": "Click the link below to view, update or delete your personal information.",
+    "ru": "Нажмите на ссылку ниже, чтобы просмотреть, обновить или удалить вашу личную информацию.",
+    "uk": "Натисніть на посилання нижче, щоб переглянути, оновити або видалити вашу особисту інформацію."
+  },
+  "Le tue informazioni personali sono state aggiornate con successo.": {
+    "en": "Your personal information has been updated successfully.",
+    "ru": "Ваша личная информация была успешно обновлена.",
+    "uk": "Вашу особисту інформацію було успішно оновлено."
+  },
+  "Verifica": {
+    "en": "Verify",
+    "ru": "Подтвердить",
+    "uk": "Підтвердити"
+  },
+  "Verifica in corso": {
+    "en": "Verifying",
+    "ru": "Проверка",
+    "uk": "Перевірка"
+  },
+  "Verificato": {
+    "en": "Verified",
+    "ru": "Подтверждено",
+    "uk": "Підтверджено"
+  },
+  "Verifica completata": {
+    "en": "Verification complete",
+    "ru": "Проверка завершена",
+    "uk": "Перевірку завершено"
+  },
+  "Verifica fallita. Clicca per riprovare.": {
+    "en": "Verification failed. Click to retry.",
+    "ru": "Проверка не удалась. Нажмите, чтобы повторить.",
+    "uk": "Перевірка не вдалася. Натисніть, щоб повторити."
+  },
+  "Clicca per verificare che sei umano": {
+    "en": "Click to verify you are human",
+    "ru": "Нажмите для подтверждения, что вы человек",
+    "uk": "Натисніть для підтвердження, що ви людина"
+  },
+  "Verifica ALTCHA fallita. Per favore riprova.": {
+    "en": "ALTCHA verification failed. Please try again.",
+    "ru": "Проверка ALTCHA не удалась. Пожалуйста, попробуйте снова.",
+    "uk": "Перевірка ALTCHA не вдалася. Будь ласка, спробуйте ще раз."
+  },
+  "Premium": {
+    "en": "Premium",
+    "ru": "Premium",
+    "uk": "Premium"
+  },
+  "Offriamo servizi completi per software self-hosted, inclusi sviluppo personalizzato, hosting gestito, contratti di supporto, rebranding e miglioramenti continui — così puoi concentrarti sulla tua attività mentre noi ci occupiamo del resto.": {
+    "en": "We offer end-to-end services for self-hosted software, including custom development, managed hosting, support contracts, rebranding, and ongoing enhancements — so you can focus on your business while we handle the rest.",
+    "ru": "Мы предлагаем комплексные услуги для самостоятельно размещаемого программного обеспечения, включая индивидуальную разработку, управляемый хостинг, контракты на поддержку, ребрендинг и постоянные улучшения — чтобы вы могли сосредоточиться на своём бизнесе, пока мы позаботимся обо всём остальном.",
+    "uk": "Ми пропонуємо комплексні послуги для самостійно розміщеного програмного забезпечення, включаючи індивідуальну розробку, керований хостинг, контракти на підтримку, ребрендинг та постійні вдосконалення — щоб ви могли зосередитися на своєму бізнесі, поки ми подбаємо про все інше."
+  },
+  "Passa a Premium": {
+    "en": "Go Premium",
+    "ru": "Перейти на Premium",
+    "uk": "Перейти на Premium"
+  },
+  "Vuoi notificare il cliente di questo nuovo appuntamento?": {
+    "en": "Would you like to send out a notification about this change?",
+    "ru": "Хотите уведомить клиента о новой записи?",
+    "uk": "Бажаєте повідомити клієнта про цей новий запис?"
+  },
+  "Vuoi notificare il cliente della cancellazione dell'appuntamento?": {
+    "en": "Would you like to send out a notification about this change?",
+    "ru": "Хотите уведомить клиента об отмене записи?",
+    "uk": "Бажаєте повідомити клієнта про скасування запису?"
+  },
+  "Prezzo non valido.": {
+    "en": "Invalid price.",
+    "ru": "Неверная цена.",
+    "uk": "Невірна ціна."
+  },
+  "Intervallo slot non valido.": {
+    "en": "Invalid slot interval.",
+    "ru": "Неверный интервал слотов.",
+    "uk": "Невірний інтервал слотів."
+  },
+  "Numero di partecipanti non valido.": {
+    "en": "Invalid attendants number.",
+    "ru": "Неверное количество обслуживающего персонала.",
+    "uk": "Невірна кількість учасників."
+  },
+  "Conflitto di pianificazione": {
+    "en": "Scheduling Conflict",
+    "ru": "Конфликт расписания",
+    "uk": "Конфлікт розписання"
+  },
+  "Seleziona un servizio e un fornitore prima di continuare.": {
+    "en": "Please select a service and a provider before continuing.",
+    "ru": "Пожалуйста выберите услугу и исполнителя перед продолжением.",
+    "uk": "Будь ласка, виберіть послугу та провайдера перед продовженням."
+  },
+  "CalDAV": {
+    "en": "CalDAV",
+    "ru": "CalDAV",
+    "uk": "CalDAV"
+  },
+  "Sincronizza gli appuntamenti dei tuoi operatori con un server di calendario CalDAV e controlla a quali host la sincronizzazione può connettersi.": {
+    "en": "Sync the appointments of your providers with a CalDAV calendar server, and control which hosts the synchronization is allowed to connect to.",
+    "ru": "Синхронизируйте записи ваших специалистов с сервером календарей CalDAV и укажите, к каким узлам синхронизации разрешено подключаться.",
+    "uk": "Синхронізуйте записи ваших надавачів послуг із сервером календарів CalDAV і визначте, до яких вузлів синхронізації дозволено підключатися."
+  },
+  "URL di connessione consentiti": {
+    "en": "Allowed Connection URLs",
+    "ru": "Разрешённые адреса подключения",
+    "uk": "Дозволені адреси підключення"
+  },
+  "Gli URL CalDAV che puntano a un indirizzo di rete privato o riservato vengono rifiutati, in modo che un URL inserito nel pannello di amministrazione non possa raggiungere la rete interna di questa installazione. Aggiungi un URL di connessione o un nome host per riga per consentirlo comunque. Aggiungi solo server che gestisci tu stesso.": {
+    "en": "CalDAV URLs that point to a private or reserved network address are rejected, so that a URL entered in the backend cannot reach into the internal network of this installation. Add one connection URL or host name per line to allow it anyway. Only add servers that you run yourself.",
+    "ru": "Адреса CalDAV, указывающие на частный или зарезервированный сетевой адрес, отклоняются, чтобы адрес, введённый в панели управления, не мог обратиться во внутреннюю сеть этой установки. Добавьте по одному адресу подключения или имени узла в строке, чтобы всё же разрешить его. Добавляйте только те серверы, которыми управляете сами.",
+    "uk": "Адреси CalDAV, які вказують на приватну або зарезервовану мережеву адресу, відхиляються, щоб адреса, введена в панелі керування, не могла дістатися до внутрішньої мережі цієї інсталяції. Додайте по одній адресі підключення або імені вузла в рядку, щоб усе ж дозволити її. Додавайте лише ті сервери, якими керуєте самі."
+  },
+  "Sincronizzazione CalDAV non riuscita": {
+    "en": "CalDAV synchronization failed",
+    "ru": "Синхронизация CalDAV не удалась",
+    "uk": "Не вдалося виконати синхронізацію CalDAV"
+  },
+  "Non è stato possibile utilizzare l'URL di connessione salvato. Se il tuo server CalDAV è nella rete locale, aggiungi il suo URL in Impostazioni, Integrazioni, CalDAV. Altrimenti disattiva la sincronizzazione e connettiti di nuovo con un URL corretto.": {
+    "en": "The stored connection URL could not be used. If your CalDAV server runs on your local network, add its URL under Settings, Integrations, CalDAV. Otherwise disable the synchronization and connect again with a correct URL.",
+    "ru": "Не удалось использовать сохранённый адрес подключения. Если ваш сервер CalDAV работает в локальной сети, добавьте его адрес в разделе Настройки, Интеграции, CalDAV. Иначе отключите синхронизацию и подключитесь заново с правильным адресом.",
+    "uk": "Не вдалося використати збережену адресу підключення. Якщо ваш сервер CalDAV працює у локальній мережі, додайте його адресу в розділі Налаштування, Інтеграції, CalDAV. Інакше вимкніть синхронізацію та підключіться знову з правильною адресою."
+  },
+  "Il server CalDAV ha rifiutato il nome utente e la password. Disattiva la sincronizzazione e connettiti di nuovo con le credenziali corrette.": {
+    "en": "The CalDAV server rejected the user name and the password. Disable the synchronization and connect again with the correct credentials.",
+    "ru": "Сервер CalDAV отклонил имя пользователя и пароль. Отключите синхронизацию и подключитесь заново с правильными учётными данными.",
+    "uk": "Сервер CalDAV відхилив ім'я користувача та пароль. Вимкніть синхронізацію та підключіться знову з правильними даними."
+  },
+  "Non è stato possibile raggiungere il server CalDAV. Verifica che sia in funzione e che l'URL di connessione sia corretto.": {
+    "en": "The CalDAV server could not be reached. Make sure that it is running and that the connection URL is correct.",
+    "ru": "Не удалось связаться с сервером CalDAV. Убедитесь, что он работает и что адрес подключения указан верно.",
+    "uk": "Не вдалося зв'язатися із сервером CalDAV. Переконайтеся, що він працює і що адресу підключення вказано правильно."
+  },
+  "Questo server si trova in una rete privata. Connettendosi, il suo host verrà aggiunto agli URL di connessione consentiti.": {
+    "en": "This server is on a private network. Connecting will add its host to the allowed connection URLs.",
+    "ru": "Этот сервер находится в частной сети. При подключении его узел будет добавлен в разрешённые адреса подключения.",
+    "uk": "Цей сервер перебуває у приватній мережі. Під час підключення його вузол буде додано до дозволених адрес підключення."
+  },
+  "Consenti e connetti": {
+    "en": "Allow and connect",
+    "ru": "Разрешить и подключиться",
+    "uk": "Дозволити та підключитися"
+  },
+  "Solo ambiente locale": {
+    "en": "Demonstration environment",
+    "ru": "Демонстрационная среда",
+    "uk": "Демонстраційне середовище"
+  },
+  "Beauty Studio · ambiente di prova": {
+    "en": "Beauty Studio · demonstration environment",
+    "ru": "Beauty Studio · демонстрационная среда",
+    "uk": "Beauty Studio · демонстраційне середовище"
+  },
+  "Beauty Studio · Prototipo locale": {
+    "en": "Beauty Studio · demonstration",
+    "ru": "Beauty Studio · демонстрация",
+    "uk": "Beauty Studio · демонстрація"
+  },
+  "Demo Center": {
+    "en": "Demo Center",
+    "ru": "Демонстрационный центр",
+    "uk": "Демонстраційний центр"
+  },
+  "CRM Integration Center": {
+    "en": "CRM Integration Center",
+    "ru": "Центр интеграций CRM",
+    "uk": "Центр інтеграцій CRM"
+  },
+  "Automation lab": {
+    "en": "Automation lab",
+    "ru": "Лаборатория автоматизации",
+    "uk": "Лабораторія автоматизації"
+  },
+  "01 / DISCOVER": {
+    "en": "01 / DISCOVER",
+    "ru": "01 / ОБЗОР",
+    "uk": "01 / ОГЛЯД"
+  },
+  "02 / BOOK": {
+    "en": "02 / BOOK",
+    "ru": "02 / ЗАПИСЬ",
+    "uk": "02 / ЗАПИС"
+  },
+  "03 / CHAT": {
+    "en": "03 / CHAT",
+    "ru": "03 / ЧАТ",
+    "uk": "03 / ЧАТ"
+  },
+  "04 / MANAGE · STAFF": {
+    "en": "04 / MANAGE · STAFF",
+    "ru": "04 / УПРАВЛЕНИЕ · ПЕРСОНАЛ",
+    "uk": "04 / КЕРУВАННЯ · ПЕРСОНАЛ"
+  },
+  "05 / CRM · STAFF": {
+    "en": "05 / CRM · STAFF",
+    "ru": "05 / CRM · ПЕРСОНАЛ",
+    "uk": "05 / CRM · ПЕРСОНАЛ"
+  },
+  "06 / AUTOMATE · STAFF": {
+    "en": "06 / AUTOMATE · STAFF",
+    "ru": "06 / АВТОМАТИЗАЦИЯ · ПЕРСОНАЛ",
+    "uk": "06 / АВТОМАТИЗАЦІЯ · ПЕРСОНАЛ"
+  },
+  "07 / CONNECT · STAFF": {
+    "en": "07 / CONNECT · STAFF",
+    "ru": "07 / ИНТЕГРАЦИИ · ПЕРСОНАЛ",
+    "uk": "07 / ІНТЕГРАЦІЇ · ПЕРСОНАЛ"
+  },
+  "EXPERIENCE CENTER": {
+    "en": "EXPERIENCE CENTER",
+    "ru": "ДЕМОНСТРАЦИОННЫЙ ЦЕНТР",
+    "uk": "ДЕМОНСТРАЦІЙНИЙ ЦЕНТР"
+  },
+  "DEMONSTRATION STUDIO": {
+    "en": "DEMONSTRATION STUDIO",
+    "ru": "ДЕМОНСТРАЦИОННАЯ СТУДИЯ",
+    "uk": "ДЕМОНСТРАЦІЙНА СТУДІЯ"
+  },
+  "LASH & BROW STUDIO": {
+    "en": "LASH & BROW STUDIO",
+    "ru": "СТУДИЯ РЕСНИЦ И БРОВЕЙ",
+    "uk": "СТУДІЯ ВІЙ ТА БРІВ"
+  },
+  "Studio Sofia · L'arte dello sguardo": {
+    "en": "Studio Sofia · The art of beauty",
+    "ru": "Studio Sofia · Искусство взгляда",
+    "uk": "Studio Sofia · Мистецтво погляду"
+  },
+  "Prenota | Beauty Studio": {
+    "en": "Book | Beauty Studio",
+    "ru": "Запись | Beauty Studio",
+    "uk": "Запис | Beauty Studio"
+  },
+  "WhatsApp demo | Beauty Studio": {
+    "en": "WhatsApp demo | Beauty Studio",
+    "ru": "Демо WhatsApp | Beauty Studio",
+    "uk": "Демо WhatsApp | Beauty Studio"
+  },
+  "Laboratorio | Beauty Studio": {
+    "en": "Laboratory | Beauty Studio",
+    "ru": "Лаборатория | Beauty Studio",
+    "uk": "Лабораторія | Beauty Studio"
+  },
+  "Area titolare | Beauty Studio": {
+    "en": "Owner area | Beauty Studio",
+    "ru": "Кабинет владельца | Beauty Studio",
+    "uk": "Кабінет власника | Beauty Studio"
+  },
+  "FAQ": {
+    "en": "FAQ",
+    "ru": "Вопросы",
+    "uk": "Запитання"
+  },
+  "Configura OWNER_TOKEN sul server.": {
+    "en": "Configure the owner token on the server.",
+    "ru": "Настройте токен владельца на сервере.",
+    "uk": "Налаштуйте токен власника на сервері."
+  },
+  "Configura CONNECTOR_ENCRYPTION_KEY sul server.": {
+    "en": "Configure the connector encryption key on the server.",
+    "ru": "Настройте ключ шифрования на сервере.",
+    "uk": "Налаштуйте ключ шифрування на сервері."
+  },
+  "Richiesta CRM rifiutata (": {
+    "en": "CRM request rejected (",
+    "ru": "Запрос CRM отклонён (",
+    "uk": "Запит CRM відхилено ("
+  },
+  "SimplyBook.me: accesso o metodo non consentito.": {
+    "en": "SimplyBook.me: access or method not allowed.",
+    "ru": "SimplyBook.me: доступ или метод запрещены.",
+    "uk": "SimplyBook.me: доступ або метод заборонено."
+  },
+  "Token SimplyBook.me non valido.": {
+    "en": "Invalid SimplyBook.me token.",
+    "ru": "Некорректный токен SimplyBook.me.",
+    "uk": "Некоректний токен SimplyBook.me."
+  },
+  "Token Setmore non valido.": {
+    "en": "Invalid Setmore token.",
+    "ru": "Некорректный токен Setmore.",
+    "uk": "Некоректний токен Setmore."
+  },
+  "Catalogo Setmore non valido.": {
+    "en": "Invalid Setmore catalog.",
+    "ru": "Некорректный каталог Setmore.",
+    "uk": "Некоректний каталог Setmore."
+  },
+  "Language": {
+    "it": "Lingua",
+    "en": "Language",
+    "ru": "Язык",
+    "uk": "Мова"
+  }
+}

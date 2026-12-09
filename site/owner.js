@@ -1,7 +1,8 @@
+import {language} from './i18n.js';
 import {$,el,option,status} from './client.js';
 let auth='',info=null,busy=false;
 async function call(path,body){
-  const r=await fetch('/studio/api/owner/'+path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},cache:'no-store',body:body===undefined?undefined:JSON.stringify(body)});
+  const r=await fetch('/studio/api/owner/'+path,{method:body===undefined?'GET':'POST',headers:{...(auth?{Authorization:'Bearer '+auth}:{}),'Content-Type':'application/json','X-Beauty-Language':language},cache:'no-store',body:body===undefined?undefined:JSON.stringify(body)});
   const x=await r.json();if(!r.ok)throw Error(x.error||'Errore');return x;
 }
 function render(){
@@ -43,3 +44,6 @@ async function run(action){
 $('connect').addEventListener('submit',e=>{e.preventDefault();run('probe');});
 $('activate').addEventListener('click',()=>{if($('connect').reportValidity())run('activate');});
 $('logout').addEventListener('click',()=>{auth='';info=null;$('secret').value='';$('company').value='';$('workspace').hidden=true;$('probe-result').textContent='';status('Disconnesso.');});
+
+// The HTTPS perimeter authenticates the owner without exposing a gateway token.
+try{await load();$('workspace').hidden=false;$('login').closest('section').hidden=true;}catch{}

@@ -1,0 +1,23 @@
+import {translator} from './i18n-core.js';
+export const language=['it','en','ru','uk'].includes(localStorage.getItem('beauty-language'))?localStorage.getItem('beauty-language'):'it';
+const messages=await (await fetch('/studio/messages.json')).json();
+export const t=translator(messages,language);
+export const dateLabel=value=>new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value.replace(' ','T')));
+document.documentElement.lang=language;
+document.cookie='beauty_language='+language+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+const original=new WeakMap();
+function translate(root){
+ if(root.nodeType===3){if(!root.parentElement?.closest('script,style,[data-no-translate],.lang-switch')){const old=original.get(root);const source=old&&root.textContent===old.output?old.source:root.textContent;const out=t(source);original.set(root,{source,output:out});if(out!==root.textContent)root.textContent=out;}return;}
+ if(root.nodeType!==1&&root!==document)return;
+ if(root.nodeType===1){for(const key of ['placeholder','title','aria-label','alt'])if(root.hasAttribute(key))root.setAttribute(key,t(root.getAttribute(key)));}
+ for(const c of root.childNodes)translate(c);
+}
+const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label','Language');
+for(const lang of ['it','en','ru','uk']){const b=document.createElement('button');b.type='button';b.textContent=lang.toUpperCase();b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};select.append(b);}
+if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else document.querySelector('header')?.append(select);
+translate(document);
+let pending=false;new MutationObserver(records=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;for(const r of records){if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);}});}).observe(document.body,{subtree:true,childList:true,characterData:true});
+// Native validation feedback follows the selected language even when the browser locale differs.
+const invalid={it:'Controlla questo campo.',en:'Please check this field.',ru:'Проверьте это поле.',uk:'Перевірте це поле.'};
+document.addEventListener('invalid',e=>e.target.setCustomValidity(invalid[language]),true);
+document.addEventListener('input',e=>e.target.setCustomValidity?.(''),true);

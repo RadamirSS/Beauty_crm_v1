@@ -5,6 +5,7 @@ services:
       dockerfile: infra/Dockerfile
     environment:
       BEAUTY_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
+      TZ: Europe/Rome
       DB_HOST: db
       DB_NAME: ${DB_NAME:-easyappointments}
       DB_USER: ${DB_USER:-beauty}
@@ -23,6 +24,10 @@ services:
       dockerfile: gateway/Dockerfile
     environment:
       TZ: Europe/Rome
+      DEMO_USER: ${DEMO_USER:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      ADMIN_USER: ${ADMIN_USER:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       EA_URL: http://crm/index.php/api/v1
       EA_API_KEY: ${EA_API_KEY:-}
       OWNER_TOKEN: ${OWNER_TOKEN:-}
@@ -40,6 +45,7 @@ services:
       - gateway_data:/data
     ports:
       - "127.0.0.1:${META_WEBHOOK_PORT:-8082}:3001"
+      - "127.0.0.1:8081:3002"
     depends_on:
       crm:
         condition: service_started

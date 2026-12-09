@@ -1,0 +1,35 @@
+// Public perimeter: only customer pages/API are anonymous. Staff tools require HTTP Basic over HTTPS.
+import http from 'node:http';
+import {timingSafeEqual} from 'node:crypto';
+const env=process.env;
+function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length&&timingSafeEqual(x,y);}
+const publicFiles=new Set(['','index.html','prenota.html','chat.html','demo.html','style.css','client.js','landing.js','booking.js','chat.js','i18n.js','demo.js','portfolio.svg','i18n-core.js','messages.json','crm.css','images/studio.jpg','images/beauty.jpg','images/portrait.jpg']);
+const publicApis=new Set(['health','catalog','slots','book','manage','waitlist','chat','profile']);
+const limits=new Map();
+http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');const p=url.pathname;
+ if(/%|\\|\/\//.test(p)){res.writeHead(400);return res.end('Invalid path.');}
+ const api=p.startsWith('/studio/api/')?p.slice(12):null;
+ const isPublic=p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
+ if(!isPublic){
+  const expected='Basic '+Buffer.from(env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
+  const owner=env.ADMIN_PASSWORD&&equal(req.headers.authorization,expected);
+  const demoExpected='Basic '+Buffer.from(env.DEMO_USER+':'+env.DEMO_PASSWORD).toString('base64');
+  const ownerOnly=p==='/studio/owner.html'||p==='/studio/owner.js'||p.startsWith('/studio/api/owner/');
+  const demo=!ownerOnly&&env.DEMO_PASSWORD&&equal(req.headers.authorization,demoExpected);
+  if(!owner&&!demo){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Studio Sofia staff", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Staff access required.');}
+ }
+ if(p==='/'){res.writeHead(302,{Location:'/studio/demo.html'});return res.end();}
+ if(api!==null&&req.method==='POST'){
+  const ip=req.headers['cf-connecting-ip']||req.socket.remoteAddress;const now=Date.now();let hit=limits.get(ip);if(!hit||now-hit.at>60000){hit={at:now,n:0};limits.set(ip,hit);}if(++hit.n>90){res.writeHead(429);return res.end('Please try again in a minute.');}
+  if(limits.size>10000)for(const [k,v]of limits)if(now-v.at>60000)limits.delete(k);
+ }
+ // Direct CRM API and native anonymous booking are never exposed. The shared gateway owns public writes.
+ if(/^\/index\.php\/(api|booking|booking_cancellation|booking_confirmation|installation|console|test)(\/|$)/i.test(p)){res.writeHead(403);return res.end('Use the booking gateway.');}
+ if(req.method!=='GET'&&/^\/index\.php\/(calendar\/(save_appointment|save_unavailability|save_working_plan_exception)|appointments\/(store|update)|unavailabilities\/(store|update))/i.test(p)){res.writeHead(403,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Demo: create and reschedule appointments through the shared website or chat booking gateway.'}));}
+ const headers={...req.headers,host:req.headers.host,'x-forwarded-proto':req.headers['x-forwarded-proto']||'http'};
+ if(!isPublic&&api!==null)headers.authorization='Bearer '+env.OWNER_TOKEN;
+ const upstream=http.request({hostname:'crm',port:80,path:req.url,method:req.method,headers},r=>{
+  res.writeHead(r.statusCode,{...r.headers,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});r.pipe(res);
+ });upstream.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end('Studio is starting. Please try again.');});req.pipe(upstream);
+}).listen(3002,'0.0.0.0');
