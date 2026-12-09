@@ -1,4 +1,5 @@
-const rows={series:["Serie appuntamenti","Booking series","Серия записей","Серія записів"],
+const rows={
+owner:['Titolare','Owner','Владелец','Власник'],series:["Serie appuntamenti","Booking series","Серия записей","Серія записів"],
 seriesNotice:["Ogni appuntamento viene salvato separatamente; un errore interrompe la serie.","Each appointment is saved separately; an error stops the series.","Каждая запись сохраняется отдельно; при ошибке серия останавливается.","Кожен запис зберігається окремо; при помилці серія зупиняється."],
 partialSeries:["Serie parziale: controlla il report","Partial series: check report","Серия выполнена частично: проверьте отчёт","Серія виконана частково: перевірте звіт"],
 resize:["Cambia durata","Change duration","Изменить длительность","Змінити тривалість"],
