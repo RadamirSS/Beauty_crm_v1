@@ -43,7 +43,7 @@ export function connectedServices({store,env,ea,fetcher=fetch}){
    if(!previous){const customer=await a.createCustomer({firstName:'Beauty',lastName:'Integration Test',phone:'+390000000000',email:'beauty-test-'+bookingId+'@example.invalid'});customerId=String(customer?.id||'');if(!customerId)fail(502,'Customer creation uncertain');}
    const record={provider:id,accountId:c.accountId,serviceId,providerId,customerId,start,end,status:'pending',remoteId:previous?.remoteId||null};store.put('vendor-booking',bookingId,record);
    const payload={serviceId,providerId,customerId,start,end,reference:bookingId};const r=previous?await a.reschedule(previous.remoteId,payload):await a.createBooking(payload);
-   const remoteId=String(r?.id??r?.booking?.id??r?.booking_id??previous?.remoteId??'');if(!remoteId||r?.require_confirm===true)fail(502,'External booking outcome requires reconciliation');await a.getBooking(remoteId);store.put('vendor-booking',bookingId,{...record,status:'confirmed',remoteId});return {id:bookingId,status:'confirmed',start};
+   const remoteId=String(r?.id??r?.booking?.id??r?.booking_id??previous?.remoteId??'');if(!remoteId||r?.require_confirm===true)fail(502,'External booking outcome requires reconciliation');const verified=await a.getBooking(remoteId);if(!verified||typeof verified!=='object')fail(502,'External booking could not be verified');store.put('vendor-booking',bookingId,{...record,status:'confirmed',remoteId});return {id:bookingId,status:'confirmed',start};
   }
   if(p==='stripe-checkout'){
    const c=config('stripe');if(!c)fail(409,'Connect Stripe test account first');const n=Number(b.appointmentId),a=await ea('appointments/'+n);if(!a?.id)fail(404,'Appointment not found');

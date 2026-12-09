@@ -12,6 +12,7 @@ import {openWorkspace} from './workspace-store.mjs';
 import {createWorkspace} from './workspace.mjs';
 import {createAuth} from './workspace-auth.mjs';
 import {createJobs} from './automation-jobs.mjs';
+import {classifyDemo,instagramAdapter} from './messaging-adapters.mjs';
 import {connectedServices} from './connected-services.mjs';
 import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
@@ -28,6 +29,7 @@ try{state=JSON.parse(await fs.readFile(statePath,'utf8'));}catch(e){if(e.code!==
 const lock=serial();
 const workspaceStore=openWorkspace(statePath+'.workspace.sqlite');
 const jobs=createJobs(workspaceStore);
+const instagram=instagramAdapter(env,workspaceStore);
 async function save(){await fs.writeFile(statePath+'.tmp',JSON.stringify(state),{mode:0o600});await fs.rename(statePath+'.tmp',statePath);}
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const now=()=>new Date();
@@ -143,7 +145,7 @@ async function tick(at=now()){
   const rules=workspaceStore.get('automation','rules',{reminder24:true,reminder2:true,waitlist:true});
   for(const b of Object.values(state.bookings)){if(b.status==='cancelled')continue;const a=await refresh(b);if(!a||!b.reminders)continue;for(const h of [24,2])if(rules['reminder'+h]!==false&&!b.sent.includes(h)&&reminderDue(b.start,at,h)){notify('reminder-'+h,b.id,'Promemoria: '+b.service+' · '+b.start);b.sent.push(h);}}
   // Local demo: one offer per request, no hold and no automatic booking.
-  for(const w of state.waitlist){if(!rules.waitlist||w.offered||w.date<localDay())continue;const times=await slots(w.serviceId,w.providerId,w.date);if(times.length){notify('waitlist',null,'Disponibilità per richiesta '+w.id.slice(0,8)+': '+w.date+' '+times[0]+' (da riconfermare)');w.offered=true;}}
+  for(const w of state.waitlist){if(!rules.waitlist||w.offered||w.date<localDay())continue;let times;try{times=await slots(w.serviceId,w.providerId,w.date);}catch(e){if(e instanceof PilotError&&[400,404,409].includes(e.status))continue;throw e;}if(times.length){notify('waitlist',null,'Disponibilità per richiesta '+w.id.slice(0,8)+': '+w.date+' '+times[0]+' (da riconfermare)');w.offered=true;}}
   jobs.run(at);await save();
 }
 function menu(){return 'Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.';}
@@ -161,7 +163,7 @@ async function chat(id,message,number,source){
   else if(c.step==='move-time'&&last){if(!c.times.includes(input))reply='Scegli un orario mostrato.';else{c.time=input;c.step='move-confirm';reply='Confermi lo spostamento? Scrivi SI.';}}
   else if(c.step==='move-confirm'&&/^s[iì]$/i.test(input)&&last){const b=await manage({token:last,action:'move',date:c.date,time:c.time});c={step:'home',last};reply='Appuntamento spostato: '+b.start;}
   else if(/^prenota$/i.test(input)){
-    const list=await catalog();c={step:'service',choices:list};reply=list.length?'Scegli il servizio (numero):\n'+list.map((s,i)=>(i+1)+'. '+s.name+' · '+s.price+' '+s.currency).join('\n'):'Nessun servizio configurato.';
+    const list=(await catalog()).map(({id,name,price,currency,providers})=>({id,name,price,currency,providers}));c={step:'service',choices:list};reply=list.length?'Scegli il servizio (numero):\n'+list.map((s,i)=>(i+1)+'. '+s.name+' · '+s.price+' '+s.currency).join('\n'):'Nessun servizio configurato.';
   }else if(c.step==='service'){
     const s=c.choices[Number(input)-1];if(!s)reply='Scegli un numero dalla lista.';else{c.serviceId=s.id;c.providers=s.providers;if(s.providers.length===1){c.providerId=s.providers[0].id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}else{c.step='provider';reply='Scegli operatore:\n'+s.providers.map((p,i)=>(i+1)+'. '+p.name+(p.location?' · '+p.location:'')+' · '+p.price+' '+s.currency).join('\n');}}
   }else if(c.step==='provider'){
@@ -242,7 +244,7 @@ async function api(req,res){
     const result=await lock(async()=>{
       if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
       if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
-      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='resize')return resizeAppointment(b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
+      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='messaging-status')return instagram.status();if(action==='ai-test'){if(b.confirmDemo!==true)fail(400,'Confirm fictional test message');return classifyDemo(env,b.text);}if(action==='instagram-test-reply')return instagram.reply(b);if(action==='resize')return resizeAppointment(b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
       if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
       if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
       if(p==='/api/owner/book')return book(b,'master');
@@ -266,6 +268,7 @@ async function replyMeta(to,text){
 async function webhook(req,res){
   try{
     const u=new URL(req.url,'http://localhost');
+    if(u.pathname==='/instagram-webhook'){if(!instagram.ready())return send(res,404,{error:'disabled'});if(req.method==='GET'){if(!instagram.verify(u.searchParams))return send(res,403,{error:'verification'});res.writeHead(200,{'Content-Type':'text/plain'});return res.end(u.searchParams.get('hub.challenge')||'');}if(req.method!=='POST')return send(res,405,{error:'method'});const raw=await rawBody(req);return send(res,200,await lock(()=>instagram.ingest(raw,req.headers['x-hub-signature-256'])));}
     if(u.pathname!=='/webhook'||!metaReady())return send(res,404,{error:'disabled'});
     if(req.method==='GET'){
       if(u.searchParams.get('hub.mode')==='subscribe'&&safeEqual(u.searchParams.get('hub.verify_token'),env.META_VERIFY_TOKEN)){res.writeHead(200,{'Content-Type':'text/plain'});return res.end(u.searchParams.get('hub.challenge')||'');}return send(res,403,{error:'verification'});
@@ -280,12 +283,13 @@ async function webhook(req,res){
       for(const msg of change.value?.messages||[]){
         if(msg.from!==allowed||msg.type!=='text'||typeof msg.id!=='string'||state.metaSeen[msg.id])continue;
         state.metaSeen[msg.id]=true;await save();let text;const convId='meta-test-'+allowed;const conversation=workspaceStore.get('conversation',convId,{customerId:null,customer:'Meta test',channel:'whatsapp-test',status:'open',messages:[]});conversation.messages.push({id:msg.id,text:String(msg.text?.body||'').slice(0,1500),direction:'inbound',delivery:'received',at:now().toISOString()});workspaceStore.put('conversation',convId,conversation);
+        if(conversation.status==='human'||conversation.status==='closed')continue;
         try{text=(await chat('meta:'+allowed,msg.text?.body,'+'+allowed,'meta-test')).reply;}catch(e){text=e instanceof PilotError?e.message:'Errore, contatta lo studio.';}
         await replyMeta(allowed,text);conversation.messages.push({id:randomUUID(),text,direction:'outbound',delivery:'sent',at:now().toISOString()});conversation.messages=conversation.messages.slice(-500);workspaceStore.put('conversation',convId,conversation);
       }
     }});
     send(res,200,{ok:true});
-  }catch{send(res,500,{error:'webhook processing failed'});}
+  }catch(e){send(res,e instanceof PilotError?e.status:500,{error:'webhook processing failed'});}
 }
 http.createServer((req,res)=>localeContext.run(/^\/api\/(workspace\/|site-content(?:\?|$))/.test(req.url)?'raw':String(req.headers['x-beauty-language']||'it'),()=>api(req,res))).listen(3000,'0.0.0.0');
 http.createServer(webhook).listen(3001,'0.0.0.0');

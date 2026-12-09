@@ -7,6 +7,7 @@ const publicFiles=new Set(['','index.html','prenota.html','chat.html','demo.html
 const publicApis=new Set(['health','catalog','slots','book','manage','waitlist','chat','profile','site-content']);
 const limits=new Map();
 http.createServer((req,res)=>{
+ const rawPath=String(req.url||'').split('?')[0];if(!rawPath.startsWith('/')||/%|\\|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(rawPath)){res.writeHead(400);return res.end('Invalid path.');}
  const url=new URL(req.url,'http://localhost');const p=url.pathname;
  if(/%|\\|\/\//.test(p)){res.writeHead(400);return res.end('Invalid path.');}
  const api=p.startsWith('/studio/api/')?p.slice(12):null;
@@ -16,7 +17,7 @@ http.createServer((req,res)=>{
   const expected='Basic '+Buffer.from(env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
   const owner=env.ADMIN_PASSWORD&&equal(req.headers.authorization,expected);
   const demoExpected='Basic '+Buffer.from(env.DEMO_USER+':'+env.DEMO_PASSWORD).toString('base64');
-  const ownerOnly=(p==='/studio/workspace'||p.startsWith('/studio/workspace/'))||p.startsWith('/studio/api/workspace/')||p==='/studio/owner.html'||p==='/studio/owner.js'||p.startsWith('/studio/api/owner/');
+  const ownerOnly=api!==null||p==='/studio/lab.html'||p==='/studio/lab.js'||p.startsWith('/index.php/')||(p==='/studio/workspace'||p.startsWith('/studio/workspace/'))||p.startsWith('/studio/api/workspace/')||p==='/studio/owner.html'||p==='/studio/owner.js'||p.startsWith('/studio/api/owner/');
   const demo=!ownerOnly&&env.DEMO_PASSWORD&&equal(req.headers.authorization,demoExpected);
   if(!owner&&!demo){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Studio Sofia staff", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Staff access required.');}
  }
