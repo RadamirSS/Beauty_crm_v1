@@ -10,6 +10,7 @@ import {providers,configuration,probe,seal,unseal,canChangeSource,externalBase} 
 import './edge.mjs';
 import {openWorkspace} from './workspace-store.mjs';
 import {createWorkspace} from './workspace.mjs';
+import {createAuth} from './workspace-auth.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
 let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
@@ -194,11 +195,13 @@ async function ownerAction(p,b){
 }
 async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){const a=await ea('appointments/'+Number(b.id));const s=await ea('services/'+a.serviceId);row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:a.serviceId,providerId:a.providerId,start:a.start,status:'confirmed',sent:[]};state.bookings[row.id]=row;}return manage({...b,token:row.token});}
 const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env))});
+const workspaceAuth=createAuth(workspaceStore,env,ea);
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
     if(m==='GET'&&p==='/api/site-content'){const data=workspaceStore.get('site','published');if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return send(res,200,{site:data});}
-    if(p.startsWith('/api/workspace/')){ownerAuth(req);if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await lock(()=>workspace.snapshot(u.searchParams)));}
+    let actor=null;
+    if(p.startsWith('/api/workspace/')&&p!=='/api/workspace/login'){actor=workspaceAuth.session(req);if(m==='GET'&&p==='/api/workspace/session')return send(res,200,workspaceAuth.info(actor));if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await lock(async()=>workspaceAuth.filterSnapshot(actor,await workspace.snapshot(u.searchParams))));if(m==='POST')workspaceAuth.csrf(req,actor);}
     if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
     if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
     if(m==='GET'&&p==='/api/catalog')return send(res,200,await lock(catalog));
@@ -212,7 +215,9 @@ async function api(req,res){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
     const result=await lock(async()=>{
-      if(p.startsWith('/api/workspace/'))return workspace.action(p.slice('/api/workspace/'.length),b);
+      if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
+      if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
+      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}return workspace.action(action,b,actor.username);}
       if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
       if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
       if(p==='/api/owner/book')return book(b,'master');

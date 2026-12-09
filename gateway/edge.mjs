@@ -10,7 +10,8 @@ http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');const p=url.pathname;
  if(/%|\\|\/\//.test(p)){res.writeHead(400);return res.end('Invalid path.');}
  const api=p.startsWith('/studio/api/')?p.slice(12):null;
- const isPublic=p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
+ const workspaceRoute=p==='/studio/workspace'||p.startsWith('/studio/workspace/')||p.startsWith('/studio/api/workspace/');
+ const isPublic=workspaceRoute||p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
  if(!isPublic){
   const expected='Basic '+Buffer.from(env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
   const owner=env.ADMIN_PASSWORD&&equal(req.headers.authorization,expected);
@@ -30,6 +31,6 @@ http.createServer((req,res)=>{
  const headers={...req.headers,host:req.headers.host,'x-forwarded-proto':req.headers['x-forwarded-proto']||'http'};
  if(!isPublic&&api!==null)headers.authorization='Bearer '+env.OWNER_TOKEN;
  const upstream=http.request({hostname:'crm',port:80,path:req.url,method:req.method,headers},r=>{
-  res.writeHead(r.statusCode,{...r.headers,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});r.pipe(res);
+  res.writeHead(r.statusCode,{...r.headers,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()',...(workspaceRoute?{'Cache-Control':'no-store'}:{})});r.pipe(res);
  });upstream.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end('Studio is starting. Please try again.');});req.pipe(upstream);
 }).listen(3002,'0.0.0.0');
