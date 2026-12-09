@@ -27,7 +27,7 @@ http.createServer((req,res)=>{
  }
  // Direct CRM API and native anonymous booking are never exposed. The shared gateway owns public writes.
  if(/^\/index\.php\/(api|booking|booking_cancellation|booking_confirmation|installation|console|test)(\/|$)/i.test(p)){res.writeHead(403);return res.end('Use the booking gateway.');}
- if(req.method!=='GET'&&/^\/index\.php\/(calendar\/(save_appointment|save_unavailability|save_working_plan_exception)|appointments\/(store|update)|unavailabilities\/(store|update))/i.test(p)){res.writeHead(403,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Demo: create and reschedule appointments through the shared website or chat booking gateway.'}));}
+ if(!['GET','HEAD'].includes(req.method)&&p.startsWith('/index.php/')&&!['/index.php/login/validate','/index.php/login','/index.php/logout'].includes(p)){res.writeHead(403,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Demo: create and reschedule appointments through the shared website or chat booking gateway.'}));}
  const headers={...req.headers,host:req.headers.host,'x-forwarded-proto':req.headers['x-forwarded-proto']||'http'};
  if(!isPublic&&api!==null)headers.authorization='Bearer '+env.OWNER_TOKEN;
  const upstream=http.request({hostname:'crm',port:80,path:req.url,method:req.method,headers},r=>{

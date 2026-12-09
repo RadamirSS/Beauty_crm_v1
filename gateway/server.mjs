@@ -13,6 +13,7 @@ import {createWorkspace} from './workspace.mjs';
 import {createAuth} from './workspace-auth.mjs';
 import {createJobs} from './automation-jobs.mjs';
 import {connectedServices} from './connected-services.mjs';
+import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
 let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
@@ -43,19 +44,38 @@ async function all(resource,query=''){
   for(let page=1;page<=100;page++){const rows=await ea(resource+'?'+query+(query?'&':'')+'page='+page+'&length=100');if(!Array.isArray(rows))fail(502,'Risposta CRM non valida.');result.push(...rows);if(rows.length<100)return result;}
   fail(502,'Limite di paginazione del prototipo.');
 }
-async function catalog(){return safeCatalog(await all('services'),await all('providers')).filter(s=>!workspaceStore.get('service',s.id,{}).archived).map(s=>{const m=workspaceStore.get('service',s.id,{});return {...s,translations:m.translations||{},photo:m.photo||'',depositCents:m.deposit||0};});}
+async function catalog(){return safeCatalog(await all('services'),await all('providers')).filter(s=>!workspaceStore.get('service',s.id,{}).archived).map(s=>{const m=workspaceStore.get('service',s.id,{}),resource=m.resourceId&&workspaceStore.get('resource',m.resourceId);const providers=s.providers.map(p=>{const loc=workspaceStore.get('provider',p.id,{}).locationId||'',location=loc?workspaceStore.get('location',loc)?.name||'':'';return {...p,locationId:loc,location,price:m.prices?.[p.id]===undefined?s.price:m.prices[p.id]/100};}).filter(p=>!resource?.locationId||p.locationId===resource.locationId);return {...s,providers,translations:m.translations||{},photo:m.photo||'',depositCents:m.deposit||0};}).filter(s=>s.providers.length);}
 async function selection(serviceId,providerId){
   const s=(await catalog()).find(x=>x.id===Number(serviceId)&&x.providers.some(p=>p.id===Number(providerId)));
   if(!s)fail(400,'Servizio o operatore non disponibile.');
-  return s;
+  return {...s,price:s.providers.find(p=>p.id===Number(providerId)).price??s.price};
 }
 async function slots(serviceId,providerId,date){
   date=validDay(date);const horizon=workspaceStore.get('business','settings',{bookingDays:60}).bookingDays;const last=new Date(localDay()+'T00:00:00Z');last.setUTCDate(last.getUTCDate()+horizon);if(date>last.toISOString().slice(0,10))fail(400,'Outside booking window');await selection(serviceId,providerId);
   const a=await ea('availabilities?'+new URLSearchParams({serviceId,providerId,date}));
   if(!Array.isArray(a))fail(502,'Orari CRM non validi.');
-  const meta=workspaceStore.get('service',serviceId,{}),resource=meta.resourceId&&workspaceStore.get('resource',meta.resourceId);const service=await selection(serviceId,providerId);const appointments=resource?(await all('appointments')).filter(a=>a.start.slice(0,10)===date&&workspaceStore.get('service',a.serviceId,{}).resourceId===meta.resourceId):[];const busy=await connected.busy(providerId,date);const free=t=>{const start=Date.parse(date+'T'+t+':00'),end=start+service.duration*60000;if(busy.some(a=>Date.parse(a.start)<end&&Date.parse(a.end)>start))return false;if(!resource)return true;return appointments.filter(a=>Date.parse(a.start.replace(' ','T'))<end&&Date.parse(a.end.replace(' ','T'))>start).length<resource.capacity;};
+  const meta=workspaceStore.get('service',serviceId,{}),service=await selection(serviceId,providerId);
+  const check=await constraints({serviceId,providerId,date,duration:service.duration,before:meta.before||0,after:meta.after||0,resourceId:meta.resourceId||''});
+  const free=t=>check(date+' '+t+':00');
   return a.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&new Date(date+'T'+t+':00')>now()&&free(t));
 }
+async function constraints({serviceId,providerId,date,duration,before=0,after=0,resourceId='',excludeId=null}){
+ const provider=await ea('providers/'+Number(providerId));const weekdays=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];const weekday=weekdays[new Date(date+'T12:00:00Z').getUTCDay()];
+ const exceptions=provider.settings?.workingPlanExceptions;let plan=provider.settings?.workingPlan?.[weekday];
+ if(exceptions&&typeof exceptions==='object'&&!Array.isArray(exceptions)&&Object.hasOwn(exceptions,date))plan=exceptions[date];
+ // For exception structures not understood, the native availability remains the stricter first check.
+ const working=normalizePlanTimes(plan),resource=resourceId?workspaceStore.get('resource',resourceId):null;
+ if(resourceId&&!resource)fail(409,'Resource unavailable');
+ const providerLocation=workspaceStore.get('provider',providerId,{}).locationId||'';if(resource?.locationId&&providerLocation!==resource.locationId)fail(409,'Resource belongs to another location');
+ const [appointments,blocks,busy]=await Promise.all([all('appointments','date='+encodeURIComponent(date)),all('unavailabilities'),connected.busy(providerId,date)]);
+ const mapped=appointments.filter(a=>String(a.id)!==String(excludeId)).map(a=>{const m=workspaceStore.get('appointment',a.id,{}),sm=workspaceStore.get('service',a.serviceId,{});return {providerId:a.providerId,resourceId:m.resourceId??sm.resourceId??'',start:wall(a.start)-(m.before??sm.before??0)*60000,end:wall(a.end)+(m.after??sm.after??0)*60000};});
+ return start=>{const candidate=intervalFor(start,duration,before,after);if(!workingIntervalAllowed(candidate,date,working))return false;
+  if(mapped.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,a)))return false;
+  if(blocks.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,{start:wall(a.start),end:wall(a.end)})))return false;
+  if(busy.some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
+  return !resource||capacityAvailable(candidate,mapped.filter(a=>a.resourceId===resourceId),resource.capacity);};
+}
+async function resizeAppointment(b){const id=Number(b.id),minutes=Number(b.duration);if(!Number.isSafeInteger(id)||id<1||!Number.isInteger(minutes)||minutes<5||minutes>720)fail(400,'Invalid duration');const a=await ea('appointments/'+id);if(wall(a.start)<=Date.now())fail(409,'Appointment already started');const m=workspaceStore.get('appointment',id,{}),sm=workspaceStore.get('service',a.serviceId,{});const check=await constraints({serviceId:a.serviceId,providerId:a.providerId,date:a.start.slice(0,10),duration:minutes,before:m.before??sm.before??0,after:m.after??sm.after??0,resourceId:m.resourceId??sm.resourceId??'',excludeId:id});if(!check(a.start))fail(409,'Requested duration conflicts with availability');const end=wallString(new Date(wall(a.start)+minutes*60000));const row=await ea('appointments/'+id,'PUT',{end});notify('changed',String(id),'Durata appuntamento aggiornata');await save();return {id:row.id,end:row.end};}
 function notify(kind,id,text){const eventId=randomUUID();jobs.enqueue({key:eventId,kind,bookingId:id,text});state.outbox.push({id:eventId,kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
 function publicBooking(b){return {id:b.id,service:b.service,start:b.start,manageToken:b.token,status:b.status};}
 async function book(raw,source='site'){
@@ -64,7 +84,7 @@ async function book(raw,source='site'){
   const fingerprint=digest(JSON.stringify(b));
   const existing=state.requests[key];
   if(existing){if(existing.fingerprint!==fingerprint)fail(409,'Richiesta già utilizzata.');if(existing.id)return publicBooking(state.bookings[existing.id]);fail(409,'Esito precedente incerto: controlla il CRM prima di riprovare.');}
-  const s=await selection(b.serviceId,b.providerId);
+  const s=await selection(b.serviceId,b.providerId);if(raw.expectedPriceCents!==undefined&&Number(raw.expectedPriceCents)!==Math.round(s.price*100))fail(409,'Price changed; confirm the new price');
   if(!(await slots(b.serviceId,b.providerId,b.date)).includes(b.time))fail(409,'Orario non più disponibile.');
   // Resolve exact phone; never update an existing customer using anonymous input.
   const matches=(await all('customers','q='+encodeURIComponent(b.phone))).filter(c=>{try{return phone(c.phone)===b.phone;}catch{return false;}});
@@ -79,7 +99,7 @@ async function book(raw,source='site'){
   if(!a?.id||!a.start)fail(502,'Esito incerto: controlla il CRM.');
   const row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:b.serviceId,providerId:b.providerId,phone:b.phone,start:a.start,reminders:b.reminders,status:'confirmed',sent:[]};
   state.bookings[row.id]=row;state.requests[key]={fingerprint,id:row.id,status:'done'};
-  workspaceStore.put('appointment',row.id,{status:'confirmed',source,agreedCents:Math.round(s.price*100),paidCents:0,customerId:customer.id,createdAt:now().toISOString(),resourceId:workspaceStore.get('service',s.id,{})?.resourceId||''});
+  workspaceStore.put('appointment',row.id,{status:'confirmed',source,agreedCents:Math.round(s.price*100),paidCents:0,customerId:customer.id,createdAt:now().toISOString(),resourceId:workspaceStore.get('service',s.id,{})?.resourceId||'',before:workspaceStore.get('service',s.id,{}).before||0,after:workspaceStore.get('service',s.id,{}).after||0,locationId:workspaceStore.get('provider',b.providerId,{}).locationId||'',serviceName:s.name});
   notify('confirmation',row.id,'Prenotazione confermata: '+s.name+' · '+a.start);await save();
   return publicBooking(row);
 }
@@ -143,7 +163,7 @@ async function chat(id,message,number,source){
   else if(/^prenota$/i.test(input)){
     const list=await catalog();c={step:'service',choices:list};reply=list.length?'Scegli il servizio (numero):\n'+list.map((s,i)=>(i+1)+'. '+s.name+' · '+s.price+' '+s.currency).join('\n'):'Nessun servizio configurato.';
   }else if(c.step==='service'){
-    const s=c.choices[Number(input)-1];if(!s)reply='Scegli un numero dalla lista.';else{c.serviceId=s.id;c.providers=s.providers;if(s.providers.length===1){c.providerId=s.providers[0].id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}else{c.step='provider';reply='Scegli operatore:\n'+s.providers.map((p,i)=>(i+1)+'. '+p.name).join('\n');}}
+    const s=c.choices[Number(input)-1];if(!s)reply='Scegli un numero dalla lista.';else{c.serviceId=s.id;c.providers=s.providers;if(s.providers.length===1){c.providerId=s.providers[0].id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}else{c.step='provider';reply='Scegli operatore:\n'+s.providers.map((p,i)=>(i+1)+'. '+p.name+(p.location?' · '+p.location:'')+' · '+p.price+' '+s.currency).join('\n');}}
   }else if(c.step==='provider'){
     const p=c.providers[Number(input)-1];if(!p)reply='Scegli un numero dalla lista.';else{c.providerId=p.id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}
   }else if(c.step==='date'){
@@ -156,7 +176,7 @@ async function chat(id,message,number,source){
   }else if(c.step==='name'){
     c.name=input;c.step='reminder';reply='Vuoi i promemoria simulati? Scrivi SI o NO.';
   }else if(c.step==='reminder'&&/^(s[iì]|no)$/i.test(input)){
-    c.reminders=/^s[iì]$/i.test(input);c.step='confirm';reply='Confermi '+c.date+' alle '+c.time+'? Scrivi SI oppure RESET. Usa solo dati di prova.';
+    c.reminders=/^s[iì]$/i.test(input);c.step='confirm';const chosen=await selection(c.serviceId,c.providerId);c.expectedPriceCents=Math.round(chosen.price*100);reply='Confermi '+c.date+' alle '+c.time+' · '+chosen.price+' '+chosen.currency+'? Scrivi SI oppure RESET. Usa solo dati di prova.';
   }else if(c.step==='confirm'&&/^s[iì]$/i.test(input)){
     c.requestId=c.requestId||randomUUID();state.chats[id]=c;await save();
     const b=await book({...c,phone:number,email:'',reminders:c.reminders===true},source);
@@ -222,7 +242,7 @@ async function api(req,res){
     const result=await lock(async()=>{
       if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
       if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
-      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
+      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='resize')return resizeAppointment(b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
       if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
       if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
       if(p==='/api/owner/book')return book(b,'master');

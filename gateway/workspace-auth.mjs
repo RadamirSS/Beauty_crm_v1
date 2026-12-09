@@ -4,10 +4,10 @@ const hash=v=>createHash('sha256').update(v).digest('hex');
 const eq=(a,b)=>{const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''));return x.length===y.length&&timingSafeEqual(x,y);};
 const roles=['manager','reception','provider','accountant'];
 const roleActions={
- manager:new Set(['book','move','cancel','appointment-status','customer-create','customer-edit','customer-note','customer-details','customer-history','customer-photo','customer-photo-delete','service-save','service-options','assign','schedule-save','block-add','block-remove','provider-save','location-save','resource-save','stock-save','stock-move','package-save','package-issue','package-redeem','conversation-create','conversation-send','conversation-status','rules','template-save']),
- reception:new Set(['book','move','cancel','appointment-status','customer-create','customer-edit','customer-note','customer-history','conversation-create','conversation-send','conversation-status']),
+ manager:new Set(['book','book-series','resize','move','cancel','appointment-status','customer-create','customer-edit','customer-note','customer-details','customer-history','customer-photo','customer-photo-delete','service-save','service-options','assign','schedule-save','block-add','block-remove','provider-save','location-save','resource-save','stock-save','stock-move','package-save','package-issue','package-redeem','conversation-create','conversation-send','conversation-status','rules','template-save']),
+ reception:new Set(['book','book-series','move','cancel','appointment-status','customer-create','customer-edit','customer-note','customer-history','conversation-create','conversation-send','conversation-status']),
  provider:new Set(['appointment-status']),
- accountant:new Set(['ledger-entry','expense','commission-save'])
+ accountant:new Set(['ledger-entry','expense','commission-save','cash-close'])
 };
 const pages={owner:null,manager:['overview','calendar','clients','services','team','messages','automation','inventory','packages','analytics'],reception:['overview','calendar','clients','messages'],provider:['calendar'],accountant:['finance','analytics']};
 export function createAuth(store,env,ea){
@@ -42,12 +42,12 @@ export function createAuth(store,env,ea){
  }
  function filterSnapshot(a,s){
   if(a.role==='owner')return {...s,accounts:store.list('account').map(({id,role,providerId,disabled})=>({id,role,providerId,disabled}))};
-  const emptyAdvanced={locations:[],resources:[],stock:[],stockMoves:[],packages:[],memberships:[],ledger:[],commissions:[],templates:[],inbox:[],audit:[],jobs:[],privacy:[],blocks:[],settings:{bookingDays:60},cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[]};
+  const emptyAdvanced={locations:[],resources:[],stock:[],stockMoves:[],packages:[],memberships:[],ledger:[],commissions:[],templates:[],inbox:[],audit:[],jobs:[],privacy:[],blocks:[],settings:{bookingDays:60},cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]};
   const clean={...s,integration:{providers:[]},site:{name:s.site.name},published:false,accounts:[],advanced:{...emptyAdvanced},expenses:[],outbox:[],waitlist:[]};
-  if(a.role==='manager'){return {...clean,advanced:{...s.advanced,ledger:[],commissions:[],audit:[],privacy:[],cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[]},expenses:[],outbox:s.outbox,waitlist:s.waitlist,appointments:s.appointments.map(x=>({...x,paidCents:0,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};}
+  if(a.role==='manager'){return {...clean,advanced:{...s.advanced,ledger:[],commissions:[],audit:[],privacy:[],cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]},expenses:[],outbox:s.outbox,waitlist:s.waitlist,appointments:s.appointments.map(x=>({...x,paidCents:0,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};}
   if(a.role==='reception')return {...clean,advanced:{...emptyAdvanced,inbox:s.advanced.inbox},appointments:s.appointments.map(x=>({...x,paidCents:0,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};
   if(a.role==='provider'){return {...clean,customers:[],providers:s.providers.filter(p=>Number(p.id)===Number(a.providerId)).map(({email,phone,...p})=>p),services:s.services.filter(p=>p.providers.map(Number).includes(Number(a.providerId))),appointments:s.appointments.filter(x=>Number(x.providerId)===Number(a.providerId)).map(x=>({...x,paidCents:0,agreedCents:null}))};}
-  if(a.role==='accountant'){return {...clean,customers:[],providers:s.providers.map(({email,phone,workingPlan,...p})=>p),appointments:s.appointments.map(x=>({...x,customer:'',customerId:null})),expenses:s.expenses,advanced:{...emptyAdvanced,ledger:s.advanced.ledger,commissions:s.advanced.commissions}};}
+  if(a.role==='accountant'){return {...clean,customers:[],providers:s.providers.map(({email,phone,workingPlan,...p})=>p),appointments:s.appointments.map(x=>({...x,customer:'',customerId:null})),expenses:s.expenses,advanced:{...emptyAdvanced,ledger:s.advanced.ledger,commissions:s.advanced.commissions,cashClose:s.advanced.cashClose}};}
   fail(403,'Unknown role');
  }
  async function accountSave(b){

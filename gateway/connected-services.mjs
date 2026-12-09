@@ -2,6 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {fail} from './core.mjs';
 import {seal,unseal,requestJson} from './connectors.mjs';
 import {setmoreAdapter,simplyBookAdapter} from './vendor-adapters.mjs';
+import {wallString} from './booking-constraints.mjs';
 const text=(v,max=2048)=>{if(typeof v!=='string'||!v.trim()||v.length>max||/[\r\n]/.test(v))fail(400,'Invalid integration field');return v.trim();};
 const safeId=v=>{if(typeof v!=='string'||!/^[a-zA-Z0-9_-]{1,160}$/.test(v))fail(400,'Invalid identifier');return v;};
 export function connectedServices({store,env,ea,fetcher=fetch}){
@@ -37,7 +38,7 @@ export function connectedServices({store,env,ea,fetcher=fetch}){
    const serviceId=previous?.serviceId||safeId(b.serviceId),providerId=previous?.providerId||safeId(b.providerId),cat=await a.catalog();if(cat.accountId!==c.accountId)fail(409,'External account changed');
    const svc=cat.services.find(s=>String(s.id)===serviceId);if(!svc||!Number.isFinite(svc.duration)||svc.duration<1)fail(400,'Service not available');
    const slots=await a.availability({serviceId,providerId,date});const start=String(b.start||''),slot=slots.find(t=>t.start===start);if(!slot)fail(409,'Slot not available');
-   const d=new Date(start);if(!Number.isFinite(+d))fail(400,'Invalid start');const end=slot.end||new Date(+d+svc.duration*60000).toISOString().slice(0,19);
+   const d=new Date(start);if(!Number.isFinite(+d))fail(400,'Invalid start');const end=slot.end||wallString(new Date(+d+svc.duration*60000)).replace(' ','T');
    let bookingId=previous?b.id:randomUUID(),customerId=previous?.customerId;
    if(!previous){const customer=await a.createCustomer({firstName:'Beauty',lastName:'Integration Test',phone:'+390000000000',email:'beauty-test-'+bookingId+'@example.invalid'});customerId=String(customer?.id||'');if(!customerId)fail(502,'Customer creation uncertain');}
    const record={provider:id,accountId:c.accountId,serviceId,providerId,customerId,start,end,status:'pending',remoteId:previous?.remoteId||null};store.put('vendor-booking',bookingId,record);

@@ -19,7 +19,7 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
  const add=(kind,data)=>{const id=randomUUID();store.put(kind,id,data);return {id,...data};};
  const update=(kind,id,fn)=>{const old=store.get(kind,id);if(!old)fail(404,'Record not found');return store.put(kind,id,fn(old));};
  const exists=async(kind,id)=>{const n=integer(id);const row=await ea(kind+'/'+n);if(!row?.id)fail(404,'Record not found');return row;};
- const metadata=()=>({locations:store.list('location'),resources:store.list('resource'),stock:store.list('stock'),stockMoves:store.list('stock-move').slice(0,100),packages:store.list('package'),memberships:store.list('membership'),ledger:store.list('ledger').slice(0,1000),commissions:store.list('commission'),templates:store.list('template'),inbox:store.list('conversation').map(c=>({...c,messages:(c.messages||[]).slice(-100)})),audit:store.list('audit').slice(0,100),jobs:store.list('job').slice(0,500),privacy:store.list('privacy-request').slice(0,100),blocks:store.list('block'),settings:store.get('business','settings',{bookingDays:60,currency:'EUR',timezone:'Europe/Rome'}),cmsAssets:store.list('site-asset').map(({id,label})=>({id,label})),siteVersions:store.list('site-version').map(({id,created})=>({id,created})),integrations:store.list('integration-config').map(({id,status,updated})=>({id,status,updated})),vendorBookings:store.list('vendor-booking').map(({id,provider,serviceId,providerId,start,status})=>({id,provider,serviceId,providerId,start,status})),stripe:store.list('stripe-checkout').map(({id,status,amount})=>({id,status,amount}))});
+ const metadata=()=>({locations:store.list('location'),resources:store.list('resource'),stock:store.list('stock'),stockMoves:store.list('stock-move').slice(0,100),packages:store.list('package'),memberships:store.list('membership'),ledger:store.list('ledger').slice(0,1000),commissions:store.list('commission'),templates:store.list('template'),inbox:store.list('conversation').map(c=>({...c,messages:(c.messages||[]).slice(-100)})),audit:store.list('audit').slice(0,100),jobs:store.list('job').slice(0,500),privacy:store.list('privacy-request').slice(0,100),blocks:store.list('block'),settings:store.get('business','settings',{bookingDays:60,currency:'EUR',timezone:'Europe/Rome'}),cmsAssets:store.list('site-asset').map(({id,label})=>({id,label})),siteVersions:store.list('site-version').map(({id,created})=>({id,created})),integrations:store.list('integration-config').map(({id,status,updated})=>({id,status,updated})),vendorBookings:store.list('vendor-booking').map(({id,provider,serviceId,providerId,start,status})=>({id,provider,serviceId,providerId,start,status})),stripe:store.list('stripe-checkout').map(({id,status,amount})=>({id,status,amount})),cashClose:store.list('cash-close')});
  async function action(p,b,actor='owner'){
   if(p==='privacy-request'){const c=await exists('customers',b.customerId);if(!['access','correction','erasure','restriction','withdrawal'].includes(b.type))fail(400,'Invalid request');return add('privacy-request',{customerId:c.id,type:b.type,notes:txt(b.notes,500),status:'open',created:new Date().toISOString()});}
   if(p==='privacy-resolve'){return update('privacy-request',uid(b.id),o=>({...o,status:'reviewed',resolution:required(b.resolution,500),reviewed:new Date().toISOString()}));}
@@ -51,10 +51,10 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
   }
   if(p==='provider-save'){
    const firstName=required(b.firstName,80),lastName=required(b.lastName,80),email=required(b.email,150);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Invalid email');
-   const body={firstName,lastName,email,phone:txt(b.phone,30),timezone:'Europe/Rome',language:'italian'};
-   if(b.id){const c=await exists('providers',b.id);await ea('providers/'+c.id,'PUT',body);return {id:c.id};}
+   const locationId=b.locationId?uid(b.locationId):'';if(locationId&&!store.get('location',locationId))fail(400,'Unknown location');const body={firstName,lastName,email,phone:txt(b.phone,30),timezone:'Europe/Rome',language:'italian'};
+   if(b.id){const c=await exists('providers',b.id);await ea('providers/'+c.id,'PUT',body);store.put('provider',c.id,{locationId});return {id:c.id};}
    const username='provider_'+randomBytes(8).toString('hex'),password=randomBytes(24).toString('base64url');
-   const c=await ea('providers','POST',{...body,services:[],settings:{username,password,notifications:false}});return {id:c.id};
+   const c=await ea('providers','POST',{...body,services:[],settings:{username,password,notifications:false}});store.put('provider',c.id,{locationId});return {id:c.id};
   }
   if(p==='block-add'){
    const provider=await exists('providers',b.providerId),d=date(b.date),r=range(d+' '+time(b.start)+':00',d+' '+time(b.end)+':00');
@@ -69,8 +69,9 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
    const c=await exists('services',b.id),old=store.get('service',c.id,{}),resourceId=b.resourceId?uid(b.resourceId):'';
    if(resourceId&&!store.get('resource',resourceId))fail(400,'Unknown resource');
    const translations={};for(const l of ['it','en','ru','uk'])translations[l]={name:txt(b.translations?.[l]?.name,100),description:txt(b.translations?.[l]?.description,1000)};
+   const before=integer(b.before||0,0,180),after=integer(b.after||0,0,180),prices={};for(const [pid,value]of Object.entries(b.prices||{})){const n=integer(pid);const p=await exists('providers',n);if(!p.services?.map(Number).includes(Number(c.id)))fail(400,'Price provider not assigned');if(value!==''&&value!==null)prices[n]=amountCents(value);}
    const deposit=amountCents(b.deposit||0);if(deposit>Math.round(Number(c.price)*100))fail(400,'Deposit exceeds price');
-   return store.put('service',c.id,{...old,archived:b.archived===true,resourceId,translations,deposit,photo:b.photo?imageData(b.photo):old.photo||''});
+   return store.put('service',c.id,{...old,archived:b.archived===true,resourceId,translations,deposit,before,after,prices,photo:b.photo?imageData(b.photo):old.photo||''});
   }
   if(p==='stock-save'){const row={name:required(b.name,100),unit:required(b.unit,30),minimum:integer(b.minimum,0),quantity:0};if(b.id)return update('stock',uid(b.id),o=>({...o,...row,quantity:o.quantity}));return add('stock',row);}
   if(p==='stock-move'){
@@ -86,6 +87,7 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
    const amount=amountCents(b.amount);if(!amount)fail(400,'Amount required');const meta=store.get('appointment',n,{status:'confirmed',paidCents:0});const net=Number(meta.paidCents||0)+(type==='refund'?-amount:amount);if(net<0)fail(409,'Refund exceeds recorded payments');
    return store.transaction(()=>{const entry=add('ledger',{appointmentId:n,type,amount,method:b.method,date:date(b.date),note:txt(b.note,200)});store.put('appointment',n,{...meta,paidCents:net});if(cancelled)store.put('cancelled',n,{...cancelled,paidCents:net});return entry;});
   }
+  if(p==='cash-close'){const d=date(b.date);if(store.get('cash-close',d))fail(409,'Day already closed');const counted=amountCents(b.counted),entries=store.list('ledger').filter(x=>x.date===d&&x.method==='cash'),recorded=entries.reduce((n,x)=>n+(x.type==='refund'?-x.amount:x.amount),0);return store.put('cash-close',d,{date:d,counted,recorded,difference:counted-recorded,notes:txt(b.notes,500)});}
   if(p==='commission-save'){const provider=await exists('providers',b.providerId),rate=integer(b.rate,0,100);return store.put('commission',provider.id,{rate});}
   if(p==='template-save'){const id=b.id?uid(b.id):randomUUID(),channel=b.channel;if(!['simulation','whatsapp','email'].includes(channel))fail(400,'Invalid channel');return store.put('template',id,{name:required(b.name,100),channel,event:txt(b.event,50),body:required(b.body,1500)});}
   if(p==='conversation-create'){const c=await exists('customers',b.customerId);return add('conversation',{customerId:c.id,customer:[c.firstName,c.lastName].join(' '),status:'open',channel:'simulation',messages:[]});}
