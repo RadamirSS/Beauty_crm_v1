@@ -39,17 +39,18 @@ async function all(resource,query=''){
   for(let page=1;page<=100;page++){const rows=await ea(resource+'?'+query+(query?'&':'')+'page='+page+'&length=100');if(!Array.isArray(rows))fail(502,'Risposta CRM non valida.');result.push(...rows);if(rows.length<100)return result;}
   fail(502,'Limite di paginazione del prototipo.');
 }
-async function catalog(){return safeCatalog(await all('services'),await all('providers'));}
+async function catalog(){return safeCatalog(await all('services'),await all('providers')).filter(s=>!workspaceStore.get('service',s.id,{}).archived).map(s=>{const m=workspaceStore.get('service',s.id,{});return {...s,translations:m.translations||{},photo:m.photo||'',depositCents:m.deposit||0};});}
 async function selection(serviceId,providerId){
   const s=(await catalog()).find(x=>x.id===Number(serviceId)&&x.providers.some(p=>p.id===Number(providerId)));
   if(!s)fail(400,'Servizio o operatore non disponibile.');
   return s;
 }
 async function slots(serviceId,providerId,date){
-  date=validDay(date);await selection(serviceId,providerId);
+  date=validDay(date);const horizon=workspaceStore.get('business','settings',{bookingDays:60}).bookingDays;const last=new Date(localDay()+'T00:00:00Z');last.setUTCDate(last.getUTCDate()+horizon);if(date>last.toISOString().slice(0,10))fail(400,'Outside booking window');await selection(serviceId,providerId);
   const a=await ea('availabilities?'+new URLSearchParams({serviceId,providerId,date}));
   if(!Array.isArray(a))fail(502,'Orari CRM non validi.');
-  return a.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&new Date(date+'T'+t+':00')>now());
+  const meta=workspaceStore.get('service',serviceId,{}),resource=meta.resourceId&&workspaceStore.get('resource',meta.resourceId);const service=await selection(serviceId,providerId);const appointments=resource?(await all('appointments')).filter(a=>a.start.slice(0,10)===date&&workspaceStore.get('service',a.serviceId,{}).resourceId===meta.resourceId):[];const free=t=>{if(!resource)return true;const start=Date.parse(date+'T'+t+':00'),end=start+service.duration*60000;return appointments.filter(a=>Date.parse(a.start.replace(' ','T'))<end&&Date.parse(a.end.replace(' ','T'))>start).length<resource.capacity;};
+  return a.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&new Date(date+'T'+t+':00')>now()&&free(t));
 }
 function notify(kind,id,text){state.outbox.push({id:randomUUID(),kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
 function publicBooking(b){return {id:b.id,service:b.service,start:b.start,manageToken:b.token,status:b.status};}
@@ -161,7 +162,7 @@ async function chat(id,message,number,source){
 }
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const lang=localeContext.getStore()||'it';if(lang==='raw'){res.end(JSON.stringify(data));return;}const t=translator(messages,lang);
 const localize=(v,key)=>typeof v==='string'&&['reply','text','error','service','name','description','label','kind'].includes(key)?t(v):Array.isArray(v)?v.map(x=>localize(x,key)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,localize(x,k)])):v;res.end(JSON.stringify(localize(data,'')));}
-async function rawBody(req){let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>65536)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
+async function rawBody(req){let chunks=[],size=0;const max=req.url.startsWith('/api/workspace/')?524288:65536;for await(const chunk of req){size+=chunk.length;if(size>max)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
 function parse(raw){try{return JSON.parse(raw.toString());}catch{fail(400,'JSON non valido.');}}
 function bodyObject(raw){const b=parse(raw);if(!b||Array.isArray(b)||typeof b!=='object')fail(400,'JSON non valido.');return b;}
 function ownerAuth(req){
@@ -196,7 +197,7 @@ const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspace
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
-    if(m==='GET'&&p==='/api/site-content'){const data=workspaceStore.get('site','published');return send(res,200,{site:data});}
+    if(m==='GET'&&p==='/api/site-content'){const data=workspaceStore.get('site','published');if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return send(res,200,{site:data});}
     if(p.startsWith('/api/workspace/')){ownerAuth(req);if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await lock(()=>workspace.snapshot(u.searchParams)));}
     if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
     if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
