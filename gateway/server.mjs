@@ -12,6 +12,7 @@ import {openWorkspace} from './workspace-store.mjs';
 import {createWorkspace} from './workspace.mjs';
 import {createAuth} from './workspace-auth.mjs';
 import {createJobs} from './automation-jobs.mjs';
+import {connectedServices} from './connected-services.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
 let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
@@ -52,7 +53,7 @@ async function slots(serviceId,providerId,date){
   date=validDay(date);const horizon=workspaceStore.get('business','settings',{bookingDays:60}).bookingDays;const last=new Date(localDay()+'T00:00:00Z');last.setUTCDate(last.getUTCDate()+horizon);if(date>last.toISOString().slice(0,10))fail(400,'Outside booking window');await selection(serviceId,providerId);
   const a=await ea('availabilities?'+new URLSearchParams({serviceId,providerId,date}));
   if(!Array.isArray(a))fail(502,'Orari CRM non validi.');
-  const meta=workspaceStore.get('service',serviceId,{}),resource=meta.resourceId&&workspaceStore.get('resource',meta.resourceId);const service=await selection(serviceId,providerId);const appointments=resource?(await all('appointments')).filter(a=>a.start.slice(0,10)===date&&workspaceStore.get('service',a.serviceId,{}).resourceId===meta.resourceId):[];const free=t=>{if(!resource)return true;const start=Date.parse(date+'T'+t+':00'),end=start+service.duration*60000;return appointments.filter(a=>Date.parse(a.start.replace(' ','T'))<end&&Date.parse(a.end.replace(' ','T'))>start).length<resource.capacity;};
+  const meta=workspaceStore.get('service',serviceId,{}),resource=meta.resourceId&&workspaceStore.get('resource',meta.resourceId);const service=await selection(serviceId,providerId);const appointments=resource?(await all('appointments')).filter(a=>a.start.slice(0,10)===date&&workspaceStore.get('service',a.serviceId,{}).resourceId===meta.resourceId):[];const busy=await connected.busy(providerId,date);const free=t=>{const start=Date.parse(date+'T'+t+':00'),end=start+service.duration*60000;if(busy.some(a=>Date.parse(a.start)<end&&Date.parse(a.end)>start))return false;if(!resource)return true;return appointments.filter(a=>Date.parse(a.start.replace(' ','T'))<end&&Date.parse(a.end.replace(' ','T'))>start).length<resource.capacity;};
   return a.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&new Date(date+'T'+t+':00')>now()&&free(t));
 }
 function notify(kind,id,text){const eventId=randomUUID();jobs.enqueue({key:eventId,kind,bookingId:id,text});state.outbox.push({id:eventId,kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
@@ -198,6 +199,7 @@ async function ownerAction(p,b){
 async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){const a=await ea('appointments/'+Number(b.id));const s=await ea('services/'+a.serviceId);row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:a.serviceId,providerId:a.providerId,start:a.start,status:'confirmed',sent:[]};state.bookings[row.id]=row;}return manage({...b,token:row.token});}
 const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env)),jobs});
 const workspaceAuth=createAuth(workspaceStore,env,ea);
+const connected=connectedServices({store:workspaceStore,env,ea});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
 async function api(req,res){
   try{
@@ -220,7 +222,7 @@ async function api(req,res){
     const result=await lock(async()=>{
       if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
       if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
-      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
+      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
       if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
       if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
       if(p==='/api/owner/book')return book(b,'master');
