@@ -22,3 +22,6 @@ Status: not executed. The repository has been prepared via GitHub API; Docker is
 - A public launch is blocked: unresolved atomic cross-channel conflicts, customer identity verification, native and staff booking notification ingestion, persistence/reconciliation under failures, authentication for lab, rate limiting, secure deployment, privacy, encrypted Flow endpoint and production templates.
 
 - Optional write smoke: `CONFIRM_DEMO=yes node scripts/e2e.mjs` (isolated demo only). Creates/cancels a fictional appointment and checks idempotency, conflicts and availability; fictional customer remains for cleanup.
+
+## CRM integrations
+See docs/crm-connectors.md for owner auth, secret storage, switch, probe and runtime test requirements. Do not mark the alternative CRM integrations booking-capable until their adapters and tests are complete.

@@ -11,11 +11,16 @@ Clone with submodules, then run `bash scripts/setup.sh` (generates DB passwords 
 | http://localhost:8080/studio/ | Demo studio website; live service catalog |
 | http://localhost:8080/studio/prenota.html | Custom booking, cancellation and move (session token) |
 | http://localhost:8080/studio/chat.html | WhatsApp-like local chat simulator |
+| http://localhost:8080/studio/owner.html | Owner portal / CRM integrations (local token) |
 | http://localhost:8080/studio/lab.html | Simulated notification outbox and waitlist check |
 | http://localhost:8080/index.php/calendar | CRM staff calendar |
 | http://localhost:8082/webhook | Optional dedicated Meta webhook (off by default) |
 
 Tests: `TZ=Europe/Rome node --test gateway/core.test.mjs`, `node --check gateway/server.mjs`, `node scripts/smoke.mjs` (requires running CRM). For a write smoke test on an isolated demo only: `CONFIRM_DEMO=yes node scripts/e2e.mjs`. See [acceptance](docs/acceptance.md), [WhatsApp testing](docs/whatsapp.md), [integration](docs/integration.md), [status](STATUS.md).
+
+## CRM integrations
+
+Use the owner portal to configure the local EA API key or test an operator-approved external EA instance. SimplyBook.me and Setmore currently support read-only connection checks, not bookings. See [CRM connectors](docs/crm-connectors.md). Run setup.sh to generate owner credentials; no real client data.
 
 ## Manual start (alternative)
 

@@ -11,6 +11,15 @@ if [[ ! -f .env ]]; then
   printf 'DB_PASSWORD=%s\nDB_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" >> .env.tmp
   mv .env.tmp .env
 fi
+# Add owner secrets to existing environments without overwriting existing values.
+umask 077
+for key in OWNER_TOKEN CONNECTOR_ENCRYPTION_KEY; do
+  if ! grep -Eq "^$key=.+$" .env; then
+    awk -v k="$key" 'index($0,k"=")!=1' .env > .env.tmp
+    printf '%s=%s\n' "$key" "$(openssl rand -hex 32)" >> .env.tmp
+    mv .env.tmp .env
+  fi
+done
 git submodule update --init --recursive
 docker compose config --quiet
 docker compose up -d --build

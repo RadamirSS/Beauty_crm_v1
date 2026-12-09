@@ -6,3 +6,5 @@
 - Default Meta off. Real test-number integration only with explicit credentials and allowlisted recipient. Never migrate the master's number without explicit approval.
 - Do not claim native WhatsApp Flows, live notifications, payments, AI or production readiness; see docs/acceptance.md, docs/whatsapp.md and docs/integration.md.
 - Update STATUS.md with actual test results and blockers after each milestone.
+
+- CRM integrations: one source per pilot; owner portal only. Never activate probe-only providers, accept arbitrary URLs, store plaintext connector keys, automatically migrate records, or silently fall back to another CRM. See docs/crm-connectors.md.

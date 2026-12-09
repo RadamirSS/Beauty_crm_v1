@@ -25,6 +25,9 @@ services:
       TZ: Europe/Rome
       EA_URL: http://crm/index.php/api/v1
       EA_API_KEY: ${EA_API_KEY:-}
+      OWNER_TOKEN: ${OWNER_TOKEN:-}
+      CONNECTOR_ENCRYPTION_KEY: ${CONNECTOR_ENCRYPTION_KEY:-}
+      EA_EXTERNAL_TEST_URL: ${EA_EXTERNAL_TEST_URL:-}
       PUBLIC_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
       META_MODE: ${META_MODE:-off}
       META_GRAPH_VERSION: ${META_GRAPH_VERSION:-}

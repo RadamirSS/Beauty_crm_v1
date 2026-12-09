@@ -2,7 +2,15 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import {randomUUID,createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {PilotError,fail,phone,localDay,validDay,normalizeBooking,safeCatalog,serial,reminderDue} from './core.mjs';
-const env=process.env, statePath=env.STATE_PATH||'/data/state.json', base=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
+import {providers,configuration,probe,seal,unseal,canChangeSource,externalBase} from './connectors.mjs';
+const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
+const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
+let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
+try{
+  const saved=unseal(JSON.parse(await fs.readFile(connectorPath,'utf8')),env.CONNECTOR_ENCRYPTION_KEY);
+  if(!['easy-local','easy-external'].includes(saved.id)||!saved.key||saved.base!==(saved.id==='easy-local'?localBase:externalBase(env)))throw Error('Connector configuration mismatch');
+  active=saved;
+}catch(e){if(e.code!=='ENOENT')throw Error('Cannot read saved CRM connection; restore configuration before startup.');}
 const empty=()=>({requests:{},bookings:{},waitlist:[],outbox:[],chats:{},metaSeen:{}});
 let state;
 try{state=JSON.parse(await fs.readFile(statePath,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;state=empty();}
@@ -12,8 +20,8 @@ const digest=s=>createHash('sha256').update(s).digest('hex');
 const now=()=>new Date();
 function safeEqual(a,b){const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''));return x.length===y.length&&timingSafeEqual(x,y);}
 async function ea(path,method='GET',body){
-  if(!env.EA_API_KEY)fail(503,'Configura EA_API_KEY e riavvia il gateway.');
-  let r;try{r=await fetch(base+'/'+path,{method,headers:{Authorization:'Bearer '+env.EA_API_KEY,Accept:'application/json','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(12000)});}catch{fail(503,'CRM non raggiungibile.');}
+  if(!active.key)fail(503,'Configura il collegamento CRM nel pannello titolare.');
+  let r;try{r=await fetch(active.base+'/'+path,{method,redirect:'error',headers:{Authorization:'Bearer '+active.key,Accept:'application/json','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(12000)});}catch{fail(503,'CRM non raggiungibile.');}
   if(!r.ok){if(r.status===404)fail(404,'Elemento non trovato nel CRM.');fail(502,'Il CRM ha rifiutato la richiesta ('+r.status+').');}
   if(r.status===204)return null;
   try{return await r.json();}catch{fail(502,'Risposta CRM non valida. Completa l’installazione.');}
@@ -137,18 +145,47 @@ function send(res,status,data){res.writeHead(status,{'Content-Type':'application
 async function rawBody(req){let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>65536)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
 function parse(raw){try{return JSON.parse(raw.toString());}catch{fail(400,'JSON non valido.');}}
 function bodyObject(raw){const b=parse(raw);if(!b||Array.isArray(b)||typeof b!=='object')fail(400,'JSON non valido.');return b;}
+function ownerAuth(req){
+  if(!/^[a-f0-9]{64}$/i.test(env.OWNER_TOKEN||''))fail(503,'Configura OWNER_TOKEN sul server.');
+  if(!safeEqual(req.headers.authorization,'Bearer '+env.OWNER_TOKEN))fail(401,'Accesso titolare richiesto.');
+}
+function ownerInfo(){return {active:active.id,configured:!!active.key,externalEnabled:!!env.EA_EXTERNAL_TEST_URL,canSwitch:canChangeSource(state),providers};}
+async function ownerAction(p,b){
+  const c=configuration(b,env);
+  if(p==='/api/owner/probe')return probe(c);
+  if(p!=='/api/owner/activate')fail(404,'Non trovato.');
+  if(!c.id.startsWith('easy-'))fail(409,'Solo verifica in lettura: prenotazioni non abilitate.');
+  if(b.confirmDemo!==true)fail(400,'Conferma ambiente demo isolato.');
+  const switching=c.id!==active.id||c.base!==active.base;
+  if(switching&&!canChangeSource(state))fail(409,'Cambio CRM bloccato: esistono prenotazioni o richieste da riconciliare.');
+  // No automatic migration or fallback. A switch is only allowed before the pilot has any data.
+  if(switching){
+    if(!active.key)fail(409,'Collega prima il CRM attuale per verificare che sia vuoto.');
+    const existing=await ea('appointments?length=1');
+    if(!Array.isArray(existing)||existing.length)fail(409,'Il CRM attuale contiene appuntamenti.');
+  }
+  const result=await probe(c);
+  const sealed=seal(c,env.CONNECTOR_ENCRYPTION_KEY);
+  await fs.writeFile(connectorPath+'.tmp',JSON.stringify(sealed),{mode:0o600});
+  await fs.rename(connectorPath+'.tmp',connectorPath);
+  active=c;
+  if(switching){state.chats={};await save();}
+  return {...result,active:active.id};
+}
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
-    if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,crmConfigured:!!env.EA_API_KEY,metaMode:env.META_MODE||'off',simulation:true});
-    if(m==='GET'&&p==='/api/catalog')return send(res,200,await catalog());
-    if(m==='GET'&&p==='/api/slots')return send(res,200,await slots(u.searchParams.get('serviceId'),u.searchParams.get('providerId'),u.searchParams.get('date')));
+    if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
+    if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
+    if(m==='GET'&&p==='/api/catalog')return send(res,200,await lock(catalog));
+    if(m==='GET'&&p==='/api/slots')return send(res,200,await lock(()=>slots(u.searchParams.get('serviceId'),u.searchParams.get('providerId'),u.searchParams.get('date'))));
     if(m==='GET'&&p==='/api/outbox')return send(res,200,state.outbox);
     if(m!=='POST')fail(404,'Non trovato.');
     if(req.headers.origin&&req.headers.origin!==new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin)fail(403,'Origine non consentita.');
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
     const result=await lock(async()=>{
+      if(p.startsWith('/api/owner/'))return ownerAction(p,b);
       if(p==='/api/book')return book(b);
       if(p==='/api/manage')return manage(b);
       if(p==='/api/waitlist')return joinWaitlist(b);
@@ -190,4 +227,4 @@ async function webhook(req,res){
 }
 http.createServer(api).listen(3000,'0.0.0.0');
 http.createServer(webhook).listen(3001,'0.0.0.0');
-setInterval(()=>{if(env.EA_API_KEY)lock(tick).catch(()=>console.warn('CRM reconciliation failed'));},60000).unref();
+setInterval(()=>{if(active.key)lock(tick).catch(()=>console.warn('CRM reconciliation failed'));},60000).unref();
