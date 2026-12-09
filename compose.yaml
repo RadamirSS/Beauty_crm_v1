@@ -1,0 +1,37 @@
+services:
+  crm:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    environment:
+      BEAUTY_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-easyappointments}
+      DB_USER: ${DB_USER:-beauty}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${BEAUTY_PORT:-8080}:80"
+    volumes:
+      - crm_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-easyappointments}
+      MYSQL_USER: ${DB_USER:-beauty}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+volumes:
+  mysql_data:
+  crm_storage:
