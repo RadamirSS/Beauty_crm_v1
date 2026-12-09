@@ -15,6 +15,7 @@ export function cleanSite(raw){
  for(const l of langs){const r=raw.content?.[l]||{};s.content[l]={headline:cleanText(r.headline||'',150),intro:cleanText(r.intro||'',1000),about:cleanText(r.about||'',3000),faq:(Array.isArray(r.faq)?r.faq:[]).slice(0,20).map(x=>({q:cleanText(x.q,200),a:cleanText(x.a,1000)})).filter(x=>x.q&&x.a)};}
  s.logoId=typeof raw.logoId==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(raw.logoId)?raw.logoId:'';
  s.gallery=(Array.isArray(raw.gallery)?raw.gallery:[]).filter(x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x)).slice(0,12);
+ const blocks=['services','studio','portfolio','faq','contatti'];s.order=[...new Set((Array.isArray(raw.order)?raw.order:[]).filter(x=>blocks.includes(x)).concat(blocks))];s.accent=/^#[0-9a-f]{6}$/i.test(raw.accent||'')?raw.accent:'';s.font=['serif','sans'].includes(raw.font)?raw.font:'serif';
  s.seo={title:cleanText(raw.seo?.title||'',120),description:cleanText(raw.seo?.description||'',300)};
  return s;
 }

@@ -19,8 +19,10 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
  const add=(kind,data)=>{const id=randomUUID();store.put(kind,id,data);return {id,...data};};
  const update=(kind,id,fn)=>{const old=store.get(kind,id);if(!old)fail(404,'Record not found');return store.put(kind,id,fn(old));};
  const exists=async(kind,id)=>{const n=integer(id);const row=await ea(kind+'/'+n);if(!row?.id)fail(404,'Record not found');return row;};
- const metadata=()=>({locations:store.list('location'),resources:store.list('resource'),stock:store.list('stock'),stockMoves:store.list('stock-move').slice(0,100),packages:store.list('package'),memberships:store.list('membership'),ledger:store.list('ledger').slice(0,1000),commissions:store.list('commission'),templates:store.list('template'),inbox:store.list('conversation').map(c=>({...c,messages:(c.messages||[]).slice(-100)})),audit:store.list('audit').slice(0,100),blocks:store.list('block'),settings:store.get('business','settings',{bookingDays:60,currency:'EUR',timezone:'Europe/Rome'}),cmsAssets:store.list('site-asset').map(({id,label})=>({id,label})),siteVersions:store.list('site-version').map(({id,created})=>({id,created})),integrations:store.list('integration-config').map(({id,status,updated})=>({id,status,updated}))});
+ const metadata=()=>({locations:store.list('location'),resources:store.list('resource'),stock:store.list('stock'),stockMoves:store.list('stock-move').slice(0,100),packages:store.list('package'),memberships:store.list('membership'),ledger:store.list('ledger').slice(0,1000),commissions:store.list('commission'),templates:store.list('template'),inbox:store.list('conversation').map(c=>({...c,messages:(c.messages||[]).slice(-100)})),audit:store.list('audit').slice(0,100),jobs:store.list('job').slice(0,500),privacy:store.list('privacy-request').slice(0,100),blocks:store.list('block'),settings:store.get('business','settings',{bookingDays:60,currency:'EUR',timezone:'Europe/Rome'}),cmsAssets:store.list('site-asset').map(({id,label})=>({id,label})),siteVersions:store.list('site-version').map(({id,created})=>({id,created})),integrations:store.list('integration-config').map(({id,status,updated})=>({id,status,updated}))});
  async function action(p,b,actor='owner'){
+  if(p==='privacy-request'){const c=await exists('customers',b.customerId);if(!['access','correction','erasure','restriction','withdrawal'].includes(b.type))fail(400,'Invalid request');return add('privacy-request',{customerId:c.id,type:b.type,notes:txt(b.notes,500),status:'open',created:new Date().toISOString()});}
+  if(p==='privacy-resolve'){return update('privacy-request',uid(b.id),o=>({...o,status:'reviewed',resolution:required(b.resolution,500),reviewed:new Date().toISOString()}));}
   if(p==='customer-edit'){
    const c=await exists('customers',b.id),firstName=required(b.firstName,80),lastName=txt(b.lastName,80),ph=phone(b.phone),email=txt(b.email,150).toLowerCase();
    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Invalid email');
@@ -30,7 +32,7 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
   if(p==='customer-details'){
    const c=await exists('customers',b.id),old=store.get('customer',c.id,{});
    const tags=String(b.tags||'').split(',').map(x=>txt(x,40)).filter(Boolean).slice(0,20);
-   return store.put('customer',c.id,{...old,tags,marketingConsent:b.marketingConsent===true,photoConsent:b.photoConsent===true,consentAt:new Date().toISOString()});
+   return store.transaction(()=>{if(old.photoConsent&&b.photoConsent!==true)for(const p of store.list('customer-photo'))if(Number(p.customerId)===Number(c.id))store.remove('customer-photo',p.id);return store.put('customer',c.id,{...old,tags,marketingConsent:b.marketingConsent===true,photoConsent:b.photoConsent===true,consentAt:new Date().toISOString()});});
   }
   if(p==='customer-photo'){
    const c=await exists('customers',b.id),meta=store.get('customer',c.id,{});
@@ -85,10 +87,10 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
    return store.transaction(()=>{const entry=add('ledger',{appointmentId:n,type,amount,method:b.method,date:date(b.date),note:txt(b.note,200)});store.put('appointment',n,{...meta,paidCents:net});if(cancelled)store.put('cancelled',n,{...cancelled,paidCents:net});return entry;});
   }
   if(p==='commission-save'){const provider=await exists('providers',b.providerId),rate=integer(b.rate,0,100);return store.put('commission',provider.id,{rate});}
-  if(p==='template-save'){const id=b.id?uid(b.id):randomUUID(),channel=b.channel;if(!['simulation','whatsapp','email'].includes(channel))fail(400,'Invalid channel');return store.put('template',id,{name:required(b.name,100),channel,body:required(b.body,1500)});}
+  if(p==='template-save'){const id=b.id?uid(b.id):randomUUID(),channel=b.channel;if(!['simulation','whatsapp','email'].includes(channel))fail(400,'Invalid channel');return store.put('template',id,{name:required(b.name,100),channel,event:txt(b.event,50),body:required(b.body,1500)});}
   if(p==='conversation-create'){const c=await exists('customers',b.customerId);return add('conversation',{customerId:c.id,customer:[c.firstName,c.lastName].join(' '),status:'open',channel:'simulation',messages:[]});}
   if(p==='conversation-send'||p==='conversation-status'){
-   const id=uid(b.id);return update('conversation',id,o=>{if(p==='conversation-status'){if(!['open','closed','human'].includes(b.status))fail(400,'Invalid conversation status');return {...o,status:b.status};}if(o.status==='closed')fail(409,'Conversation closed');return {...o,messages:[...o.messages,{id:randomUUID(),text:required(b.text,1500),direction:'outbound',delivery:'simulated',at:new Date().toISOString()}].slice(-500)};});
+   const id=uid(b.id);return update('conversation',id,o=>{if(p==='conversation-status'){if(!['open','closed','human'].includes(b.status))fail(400,'Invalid conversation status');return {...o,status:b.status};}if(o.status==='closed')fail(409,'Conversation closed');if(o.channel!=='simulation')fail(409,'Live replies require a verified messaging channel');return {...o,messages:[...o.messages,{id:randomUUID(),text:required(b.text,1500),direction:'outbound',delivery:'simulated',at:new Date().toISOString()}].slice(-500)};});
   }
   if(p==='site-asset'){const {id}=add('site-asset',{label:required(b.label,100),image:imageData(b.image)});return {id};}
   if(p==='site-asset-read'){const a=store.get('site-asset',uid(b.id));if(!a)fail(404,'Image not found');return a;}

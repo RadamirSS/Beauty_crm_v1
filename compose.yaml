@@ -45,7 +45,7 @@ services:
       - gateway_data:/data
     ports:
       - "127.0.0.1:${META_WEBHOOK_PORT:-8082}:3001"
-      - "127.0.0.1:8081:3002"
+      - "127.0.0.1:${EDGE_PORT:-8081}:3002"
     depends_on:
       crm:
         condition: service_started
