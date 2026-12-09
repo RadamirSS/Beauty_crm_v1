@@ -1,0 +1,64 @@
+import {randomUUID} from 'node:crypto';
+import {fail,phone,localDay} from './core.mjs';
+import {cleanText,cleanSite,defaultSite,statuses,amountCents} from './workspace-store.mjs';
+const id=v=>{const n=Number(v);if(!Number.isSafeInteger(n)||n<1)fail(400,'Invalid ID');return n;};
+const day=v=>{const s=String(v||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||!Number.isFinite(Date.parse(s+'T00:00:00Z'))||new Date(s+'T00:00:00Z').toISOString().slice(0,10)!==s)fail(400,'Invalid date');return s;};
+const name=x=>[x.firstName,x.lastName].filter(Boolean).join(' ');
+const interval=(s,e)=>Math.max(0,(Date.parse(String(e).replace(' ','T'))-Date.parse(String(s).replace(' ','T')))/60000);
+export function createWorkspace({store,ea,all,book,move,slots,activeId,state,ownerInfo,probeAction}){
+ async function snapshot(q){
+  const from=day(q.get('from')||localDay()),to=day(q.get('to')||from);
+  if(to<from||(Date.parse(to)-Date.parse(from))/86400000>62)fail(400,'Date range must be at most 63 days');
+  const [appointments,customers,services,providers]=await Promise.all(['appointments','customers','services','providers'].map(x=>all(x)));
+  const customerMap=new Map(customers.map(c=>[Number(c.id),c]));const serviceMap=new Map(services.map(s=>[Number(s.id),s]));
+  const rows=appointments.filter(a=>String(a.start).slice(0,10)>=from&&String(a.start).slice(0,10)<=to).map(a=>{
+   const m=store.get('appointment',a.id,{}),s=serviceMap.get(Number(a.serviceId)),c=customerMap.get(Number(a.customerId));
+   return {id:a.id,start:a.start,end:a.end,providerId:a.providerId,serviceId:a.serviceId,customerId:a.customerId,customer:name(c||{}),service:s?.name||'',status:m.status||'confirmed',source:m.source||'unknown',agreedCents:m.agreedCents??null,paidCents:m.paidCents||0,duration:interval(a.start,a.end)};
+  });
+  const selected=new Set(rows.map(a=>String(a.id)));
+  const cancelled=store.list('cancelled').filter(a=>a.start?.slice(0,10)>=from&&a.start?.slice(0,10)<=to&&!selected.has(a.id));
+  const resultRows=[...rows,...cancelled].sort((a,b)=>a.start.localeCompare(b.start));
+  return {business:{id:'studio',mode:store.mode(),source:activeId()},appointments:resultRows,customers:customers.map(c=>({id:c.id,firstName:c.firstName,lastName:c.lastName,phone:c.phone,email:c.email,notes:store.get('customer',c.id,{notes:''}).notes})),services:services.map(s=>({id:s.id,name:s.name,description:s.description,duration:s.duration,price:s.price,currency:s.currency,category:store.get('service',s.id,{category:''}).category,providers:providers.filter(p=>p.services?.map(Number).includes(Number(s.id))).map(p=>p.id)})),providers:providers.map(p=>({id:p.id,name:name(p),timezone:p.timezone,services:p.services||[],workingPlan:p.settings?.workingPlan||{}})),waitlist:state.waitlist.map(({id,date,serviceId,providerId,offered})=>({id,date,serviceId,providerId,offered})),outbox:state.outbox.map(({id,kind,at,text,channel})=>({id,kind,at,text,channel})),expenses:store.list('expense').filter(e=>e.date>=from&&e.date<=to),site:store.get('site','draft',defaultSite),published:!!store.get('site','published'),rules:store.get('automation','rules',{reminder24:true,reminder2:true,waitlist:true}),integration:ownerInfo()};
+ }
+ async function action(p,b){
+  if(p==='rules'){const rules={reminder24:b.reminder24===true,reminder2:b.reminder2===true,waitlist:b.waitlist===true};return store.put('automation','rules',rules);}
+  if(p==='mode')return {mode:store.setMode(b.mode)};
+  if(p==='site-save'||p==='site-publish'){const draft=cleanSite(b.site);store.put('site','draft',draft);if(p==='site-publish')store.put('site','published',draft);return {ok:true};}
+  if(p==='book'){const r=await book(b,'master');const a=await ea('appointments/'+id(r.id));const s=await ea('services/'+id(a.serviceId));const old=store.get('appointment',r.id);if(!old)store.put('appointment',r.id,{status:'confirmed',source:'master',agreedCents:amountCents(s.price),paidCents:0});return {id:r.id,start:r.start,status:r.status};}
+  if(p==='move'||p==='cancel'){
+   const n=id(b.id),a=await ea('appointments/'+n),m=store.get('appointment',n,{});
+   if(p==='cancel'){const c=await ea('customers/'+id(a.customerId)),s=await ea('services/'+id(a.serviceId));const r=await move({id:n,action:'cancel'});store.put('cancelled',n,{start:a.start,end:a.end,customerId:a.customerId,serviceId:a.serviceId,providerId:a.providerId,customer:name(c),service:s.name,status:'cancelled',source:m.source||'unknown',agreedCents:m.agreedCents??null,paidCents:m.paidCents||0});return {id:r.id,status:r.status};}
+   const r=await move({id:n,action:'move',date:b.date,time:b.time});return {id:r.id,start:r.start,status:r.status};
+  }
+  if(p==='appointment-status'||p==='payment'){
+   const n=id(b.id);await ea('appointments/'+n);const m=store.get('appointment',n,{status:'confirmed',source:'unknown',agreedCents:null,paidCents:0});
+   if(p==='appointment-status'){if(!statuses.includes(b.status))fail(400,'Invalid status');m.status=b.status;}else{m.paidCents=amountCents(b.amount);}
+   store.put('appointment',n,m);return {ok:true};
+  }
+  if(p==='service-save'){
+   const data={name:cleanText(b.name,100),description:cleanText(b.description||'',1000),duration:Number(b.duration),price:amountCents(b.price)/100,currency:'EUR'};
+   if(!data.name||!Number.isInteger(data.duration)||data.duration<5||data.duration>720)fail(400,'Invalid service');
+   const n=b.id?id(b.id):null;
+   const s=n?await ea('services/'+n,'PUT',data):await ea('services','POST',{...data,availabilitiesType:'flexible',attendantsNumber:1,slotInterval:15});
+   const sid=id(s?.id||n);store.put('service',sid,{category:cleanText(b.category||'',100)});return {id:sid};
+  }
+  if(p==='assign'){
+   const n=id(b.providerId),s=id(b.serviceId);await ea('services/'+s);const provider=await ea('providers/'+n);
+   const services=new Set((provider.services||[]).map(Number));if(b.enabled===true)services.add(s);else services.delete(s);
+   await ea('providers/'+n,'PUT',{services:[...services]});return {ok:true};
+  }
+  if(p==='customer-note'){
+   const n=id(b.id);await ea('customers/'+n);store.put('customer',n,{notes:cleanText(b.notes||'',2000)});return {ok:true};
+  }
+  if(p==='customer-create'){
+   const firstName=cleanText(b.firstName,80),lastName=cleanText(b.lastName||'',80),ph=phone(b.phone),email=cleanText(b.email||'',150).toLowerCase();
+   if(!firstName||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Invalid customer');
+   const existing=await all('customers');if(existing.some(c=>{let same=false;try{same=phone(c.phone)===ph;}catch{}return same||!!email&&String(c.email||'').toLowerCase()===email;}))fail(409,'Customer already exists');
+   const c=await ea('customers','POST',{firstName,lastName,phone:ph,email,timezone:'Europe/Rome',language:'italian'});return {id:c.id};
+  }
+  if(p==='expense'){const n=amountCents(b.amount);if(!n)fail(400,'Amount required');const description=cleanText(b.description,200);if(!description)fail(400,'Description required');store.addExpense(n,description,day(b.date));return {ok:true};}
+  if(p==='integration-probe')return probeAction(b);
+  fail(404,'Unknown workspace action');
+ }
+ return {snapshot,action};
+}
