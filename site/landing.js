@@ -1,0 +1,2 @@
+import {$,api,el,status} from './client.js';
+try{const c=await api('catalog');status(c.length?'':'Nessun servizio configurato.','catalog-status');for(const s of c){const a=el('article','');a.append(el('h3',s.name),el('p',s.description),el('p',s.duration+' min · '+s.price+' '+s.currency));const link=el('a','Prenota →');link.href='/studio/prenota.html?service='+s.id;a.append(link);$('catalog').append(a);}}catch(e){status(e.message,'catalog-status');}

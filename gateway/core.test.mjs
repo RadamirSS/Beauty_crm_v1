@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {phone,validDay,normalizeBooking,safeCatalog,serial,reminderDue,localDay} from './core.mjs';
+test('phone accepts international Italy and rejects malformed',()=>{assert.equal(phone('+39 333 123 4567'),'+393331234567');assert.throws(()=>phone('123'));});
+test('date validation rejects impossible dates and past',()=>{const now=new Date('2026-12-09T12:00Z');assert.equal(validDay('2026-12-10',now),'2026-12-10');assert.throws(()=>validDay('2026-12-08',now));assert.throws(()=>validDay('2026-12-32',now));});
+test('Rome date accounts for timezone',()=>assert.equal(localDay(new Date('2026-12-09T23:15Z')),'2026-12-10'));
+test('catalog strips credentials and unassigned services',()=>{const c=safeCatalog([{id:1,name:'Lash',duration:90,price:50},{id:2,name:'Other',duration:60,price:20}],[{id:2,firstName:'Demo',timezone:'Europe/Rome',services:[1],settings:{token:'secret'}}]);assert.equal(c.length,1);assert.deepEqual(c[0].providers,[{id:2,name:'Demo'}]);assert.ok(!JSON.stringify(c).includes('secret'));});
+test('serialization runs tasks in order after failure',async()=>{const s=serial(),a=[];const first=s(async()=>{a.push(1);throw Error('fail');});const second=s(async()=>a.push(2));await assert.rejects(first);await second;assert.deepEqual(a,[1,2]);});
+test('reminder windows do not send stale 24h reminders',()=>{const start='2026-12-10 12:00:00';const at=new Date('2026-12-10T11:00:00');assert.equal(reminderDue(start,at,24),false);assert.equal(reminderDue(start,at,2),true);});
+test('booking rejects invalid time',()=>{assert.throws(()=>normalizeBooking({name:'Demo',phone:'+393331234567',serviceId:1,providerId:1,time:'25:00'}));});

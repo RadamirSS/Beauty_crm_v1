@@ -1,8 +1,8 @@
 # Beauty CRM v1 agent rules
-- Preserve the pinned upstream code and original license. No edits to the submodule for this pilot.
-- Keep the CRM as the authoritative booking database. Do not invent availability or duplicate records in a second scheduler.
-- Scope first: local Docker setup, Italian landing, real upstream booking UI and smoke tests.
-- Do not expose admin/API keys in the browser, commit secrets, publish a public deployment, or import real customers.
-- Use Europe/Rome for demo provider; verify cancellation, reschedule and concurrent booking before any rollout.
-- Later API integration must be server-side and verify exact upstream contracts. No WhatsApp or AI in this milestone.
-- Update docs/acceptance.md with actual test results, including failures. Do not mark unexecuted tests passed.
+- Preserve pinned upstream source and license. No changes inside upstream submodule without a documented review.
+- CRM is the sole source of truth for availability, clients and appointments. Gateway state is only local tracking metadata.
+- Local pilot only; use fictional data. No secrets in commits, browser or logs; do not expose CRM/lab publicly.
+- Test source/API contracts, installation, phone-only booking, availability, cancellation, reschedule, idempotency and cross-channel races. Do not claim tests passed unless executed.
+- Default Meta off. Real test-number integration only with explicit credentials and allowlisted recipient. Never migrate the master's number without explicit approval.
+- Do not claim native WhatsApp Flows, live notifications, payments, AI or production readiness; see docs/acceptance.md, docs/whatsapp.md and docs/integration.md.
+- Update STATUS.md with actual test results and blockers after each milestone.

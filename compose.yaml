@@ -17,6 +17,30 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      TZ: Europe/Rome
+      EA_URL: http://crm/index.php/api/v1
+      EA_API_KEY: ${EA_API_KEY:-}
+      PUBLIC_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
+      META_MODE: ${META_MODE:-off}
+      META_GRAPH_VERSION: ${META_GRAPH_VERSION:-}
+      META_PHONE_ID: ${META_PHONE_ID:-}
+      META_ACCESS_TOKEN: ${META_ACCESS_TOKEN:-}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
+      META_TEST_RECIPIENT: ${META_TEST_RECIPIENT:-}
+    volumes:
+      - gateway_data:/data
+    ports:
+      - "127.0.0.1:${META_WEBHOOK_PORT:-8082}:3001"
+    depends_on:
+      crm:
+        condition: service_started
+    restart: unless-stopped
   db:
     image: mysql:8.4
     environment:
@@ -35,3 +59,4 @@ services:
 volumes:
   mysql_data:
   crm_storage:
+  gateway_data:
