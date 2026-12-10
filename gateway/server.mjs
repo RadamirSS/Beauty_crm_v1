@@ -21,6 +21,7 @@ import {createJobs} from './automation-jobs.mjs';
 import {classifyDemo,instagramAdapter} from './messaging-adapters.mjs';
 import {connectedServices} from './connected-services.mjs';
 import {createIntegrationHub} from './integration-hub.mjs';
+import {createAnalytics,createMcpHandler} from './mcp-analytics.mjs';
 import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
@@ -246,9 +247,11 @@ const workspaceAuth=createAuth(workspaceStore,env,ea);
 const connected=connectedServices({store:workspaceStore,env,ea});
 const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock,getBooking:id=>state.bookings[String(id)],getChatStep:id=>state.chats[id]?.step});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
+const mcp=createMcpHandler({env,store:workspaceStore,analytics:createAnalytics({store:workspaceStore,snapshot:workspace.snapshot,catalog,slots,all,lock}),readBody:rawBody});
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
+    if(p==='/mcp'||p==='/.well-known/oauth-protected-resource'||p==='/.well-known/oauth-protected-resource/mcp')return await mcp.handle(req,res,u);
     if(m==='GET'&&p==='/api/site-content')return send(res,200,{site:sitePayload('published')});
     let actor=null;
     if(p.startsWith('/api/workspace/')&&p!=='/api/workspace/login'){actor=workspaceAuth.session(req);if(m==='GET'&&/^\/api\/workspace\/integration-oauth-(google|outlook)$/.test(p)){await integrationHub.oauthFinish(p.endsWith('google')?'google':'outlook',actor,u.searchParams);res.writeHead(303,{Location:'/studio/workspace/#integrations','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();}if(m==='GET'&&p==='/api/workspace/session')return send(res,200,workspaceAuth.info(actor));if(m==='GET'&&p==='/api/workspace/site-preview'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,{site:sitePayload('draft')});}if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await read('snapshot:'+actor.role+':'+actor.providerId+':'+u.search,async()=>workspaceAuth.filterSnapshot(actor,await workspace.snapshot(u.searchParams))));if(m==='POST')workspaceAuth.csrf(req,actor);}
@@ -265,6 +268,7 @@ async function api(req,res){
     if(req.headers.origin&&![new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin,'http://localhost:8080','http://localhost:8081'].includes(req.headers.origin))fail(403,'Origine non consentita.');
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
+    if(p==='/api/workspace/mcp-status'||p==='/api/workspace/mcp-toggle'){if(actor?.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,p.endsWith('status')?mcp.status():mcp.toggle(b));}
     if(p.startsWith('/api/workspace/integration-')&&p!=='/api/workspace/integration-probe'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,await integrationHub.action(p.slice('/api/workspace/'.length),b,actor));}
     const result=await lock(async()=>{
       if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
