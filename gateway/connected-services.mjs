@@ -33,13 +33,14 @@ export function connectedServices({store,env,ea,fetcher=fetch}){
    if(p==='external-slots')return {slots:await a.availability({serviceId:safeId(b.serviceId),providerId:safeId(b.providerId),date})};
    if(b.confirmDemo!==true)fail(400,'Confirm isolated test account and fictional data');
    if(p==='external-test-cancel'){const row=store.get('vendor-booking',safeId(b.id));if(!row||row.provider!==id||row.accountId!==c.accountId||row.status!=='confirmed')fail(409,'Test booking not available');await a.cancel(row.remoteId);store.put('vendor-booking',b.id,{...row,status:'cancelled'});return {ok:true};}
+   const requestId=b.requestId===undefined?randomUUID():safeId(b.requestId);const requestKey=id+':'+requestId;const fingerprint=JSON.stringify([p,b.id||null,b.serviceId||null,b.providerId||null,date,b.start]);const request=store.get('vendor-request',requestKey);if(request){if(request.fingerprint!==fingerprint)fail(409,'Request already used');if(request.status==='done')return request.result;fail(409,'Previous operation outcome uncertain; reconcile with provider');}
    const previous=p==='external-test-move'?store.get('vendor-booking',safeId(b.id)):null;
    if(p==='external-test-move'&&(!previous||previous.provider!==id||previous.accountId!==c.accountId||previous.status!=='confirmed'))fail(409,'Test booking not available');
    const serviceId=previous?.serviceId||safeId(b.serviceId),providerId=previous?.providerId||safeId(b.providerId),cat=await a.catalog();if(cat.accountId!==c.accountId)fail(409,'External account changed');
    const svc=cat.services.find(s=>String(s.id)===serviceId);if(!svc||!Number.isFinite(svc.duration)||svc.duration<1)fail(400,'Service not available');
    const slots=await a.availability({serviceId,providerId,date});const start=String(b.start||''),slot=slots.find(t=>t.start===start);if(!slot)fail(409,'Slot not available');
    const d=new Date(start);if(!Number.isFinite(+d))fail(400,'Invalid start');const end=slot.end||wallString(new Date(+d+svc.duration*60000)).replace(' ','T');
-   const requestId=b.requestId===undefined?randomUUID():safeId(b.requestId);const requestKey=id+':'+requestId;const fingerprint=JSON.stringify([p,b.id||null,serviceId,providerId,start,end]);const request=store.get('vendor-request',requestKey);if(request){if(request.fingerprint!==fingerprint)fail(409,'Request already used');if(request.status==='done')return request.result;fail(409,'Previous operation outcome uncertain; reconcile with provider');}
+   
    let bookingId=previous?b.id:randomUUID(),customerId=previous?.customerId;
    store.put('vendor-request',requestKey,{fingerprint,status:'pending',bookingId,created:new Date().toISOString()});
    if(!previous){const customer=await a.createCustomer({firstName:'Beauty',lastName:'Integration Test',phone:'+390000000000',email:'beauty-test-'+bookingId+'@example.invalid'});customerId=String(customer?.id||'');if(!customerId)fail(502,'Customer creation uncertain');}

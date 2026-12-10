@@ -14,7 +14,7 @@ export const catalog=Object.freeze([
  {id:'whatsapp',group:'messaging',name:'WhatsApp Business',fields:['phoneId','graphVersion','token','appSecret','verifyToken','testRecipient'],capabilities:['inbound-text','outbound-text','templates','delivery-status'],stage:'test'},
  {id:'instagram',group:'messaging',name:'Instagram Direct',fields:['accountId','graphVersion','token','appSecret','verifyToken','testRecipient'],capabilities:['inbound-text','outbound-text'],stage:'test'},
  {id:'telegram',group:'messaging',name:'Telegram Bot',fields:['token','testRecipient'],capabilities:['inbound-text','outbound-text'],stage:'test'},
- {id:'email',group:'messaging',name:'Email (Resend)',fields:['token','from','testRecipient'],capabilities:['outbound-email'],stage:'test'},
+ {id:'email',group:'messaging',name:'Email (Resend)',fields:['token','from','testRecipient','inboundAddress','webhookSecret'],capabilities:['outbound-email','inbound-email','delivery-status'],stage:'test'},
  {id:'google',group:'calendar',name:'Google Calendar',fields:[],capabilities:['oauth','busy','event-export'],stage:'test'},
  {id:'outlook',group:'calendar',name:'Microsoft Outlook',fields:[],capabilities:['oauth','busy'],stage:'test'},
  {id:'ics',group:'calendar',name:'iCalendar / ICS',fields:[],capabilities:['private-export'],stage:'test'},

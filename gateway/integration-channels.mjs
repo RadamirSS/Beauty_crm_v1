@@ -5,7 +5,7 @@ export function channelConfig(provider,b){
  if(provider==='whatsapp')return {phoneId:digits(b.phoneId),graphVersion:graphVersion(b.graphVersion),token:string(b.token),appSecret:string(b.appSecret),verifyToken:string(b.verifyToken,200),testRecipient:phoneNumber(b.testRecipient)};
  if(provider==='instagram')return {accountId:digits(b.accountId),graphVersion:graphVersion(b.graphVersion),token:string(b.token),appSecret:string(b.appSecret),verifyToken:string(b.verifyToken,200),testRecipient:digits(b.testRecipient)};
  if(provider==='telegram'){const token=string(b.token);if(!/^\d+:[A-Za-z0-9_-]{20,}$/.test(token))fail(400,'Invalid bot token');return {token,testRecipient:digits(b.testRecipient),verifyToken:randomBytes(32).toString('hex')};}
- if(provider==='email')return {token:string(b.token),from:email(b.from),testRecipient:email(b.testRecipient)};
+ if(provider==='email'){const c={token:string(b.token),from:email(b.from),testRecipient:email(b.testRecipient),inboundAddress:b.inboundAddress?email(b.inboundAddress):'',webhookSecret:b.webhookSecret?string(b.webhookSecret,512):''};if((c.inboundAddress||c.webhookSecret)&&(!c.inboundAddress||!/^whsec_[A-Za-z0-9+/=]+$/.test(c.webhookSecret)))fail(400,'Inbound email requires address and signing secret');return c;}
  fail(400,'Unsupported channel');
 }
 const bearer=c=>({Authorization:'Bearer '+c.token});
