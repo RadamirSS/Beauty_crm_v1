@@ -1,6 +1,7 @@
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {fail,phone,localDay} from './core.mjs';
 import {cleanText,amountCents} from './workspace-store.mjs';
+import {normalizeWorkPlan,assertScheduleCompatible} from './work-schedule.mjs';
 export const integer=(v,min=1,max=1000000000)=>{const n=Number(v);if(!Number.isSafeInteger(n)||n<min||n>max)fail(400,'Invalid number');return n;};
 export const date=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v+'T00:00:00Z'))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)fail(400,'Invalid date');return v;};
 const time=v=>{if(typeof v!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))fail(400,'Invalid time');return v;};
@@ -52,9 +53,10 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
   if(p==='provider-save'){
    const firstName=required(b.firstName,80),lastName=required(b.lastName,80),email=required(b.email,150);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Invalid email');
    const locationId=b.locationId?uid(b.locationId):'';if(locationId&&!store.get('location',locationId))fail(400,'Unknown location');const body={firstName,lastName,email,phone:txt(b.phone,30),timezone:'Europe/Rome',language:'italian'};
-   if(b.id){const c=await exists('providers',b.id);await ea('providers/'+c.id,'PUT',body);store.put('provider',c.id,{locationId});return {id:c.id};}
+   const plan=b.plan===undefined?undefined:normalizeWorkPlan(b.plan);let services;if(b.serviceIds!==undefined){if(!Array.isArray(b.serviceIds)||b.serviceIds.length>200)fail(400,'Invalid services');services=[...new Set(b.serviceIds.map(x=>integer(x)))];const existing=await all('services');if(services.some(id=>!existing.some(s=>Number(s.id)===id)))fail(400,'Unknown service');}
+   if(b.id){const c=await exists('providers',b.id);if(plan)assertScheduleCompatible(plan,await all('appointments'),c.id,store,c.settings?.workingPlanExceptions||{});await ea('providers/'+c.id,'PUT',{...body,...(services?{services}:{}),...(plan?{settings:{workingPlan:plan}}:{})});store.put('provider',c.id,{...store.get('provider',c.id,{}),locationId});return {id:c.id};}
    const username='provider_'+randomBytes(8).toString('hex'),password=randomBytes(24).toString('base64url');
-   const c=await ea('providers','POST',{...body,services:[],settings:{username,password,notifications:false}});store.put('provider',c.id,{locationId});return {id:c.id};
+   const c=await ea('providers','POST',{...body,services:services||[],settings:{username,password,notifications:false,...(plan?{workingPlan:plan}:{})}});store.put('provider',c.id,{locationId});return {id:c.id};
   }
   if(p==='block-add'){
    const provider=await exists('providers',b.providerId),d=date(b.date),r=range(d+' '+time(b.start)+':00',d+' '+time(b.end)+':00');

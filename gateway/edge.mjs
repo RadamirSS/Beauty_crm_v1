@@ -4,7 +4,7 @@ import {timingSafeEqual} from 'node:crypto';
 const env=process.env;
 function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length&&timingSafeEqual(x,y);}
 const publicFiles=new Set(['','index.html','prenota.html','chat.html','demo.html','style.css','client.js','landing.js','booking.js','chat.js','i18n.js','demo.js','portfolio.svg','i18n-core.js','messages.json','crm.css','images/studio.jpg','images/beauty.jpg','images/portrait.jpg']);
-const publicApis=new Set(['health','catalog','slots','book','manage','waitlist','chat','profile','site-content']);
+const publicApis=new Set(['health','catalog','slots','booking-days','book','manage','waitlist','chat','profile','site-content']);
 const limits=new Map();
 http.createServer((req,res)=>{
  const rawPath=String(req.url||'').split('?')[0];if(!rawPath.startsWith('/')||/%|\\|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(rawPath)){res.writeHead(400);return res.end('Invalid path.');}
