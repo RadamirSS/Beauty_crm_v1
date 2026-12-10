@@ -52,8 +52,9 @@ export function createWorkspace({store,ea,all,book,move,slots,activeId,state,own
    const data={name:cleanText(b.name,100),description:cleanText(b.description||'',1000),duration:Number(b.duration),price:amountCents(b.price)/100,currency:'EUR'};
    if(!data.name||!Number.isInteger(data.duration)||data.duration<5||data.duration>720)fail(400,'Invalid service');
    const n=b.id?id(b.id):null;
+   let target=null,staff=[];if(b.providerIds!==undefined){if(!Array.isArray(b.providerIds)||b.providerIds.length>200)fail(400,'Invalid professionals');target=new Set(b.providerIds.map(id));staff=await all('providers');if([...target].some(pid=>!staff.some(p=>Number(p.id)===pid)))fail(400,'Unknown professional');}
    const s=n?await ea('services/'+n,'PUT',data):await ea('services','POST',{...data,availabilitiesType:'flexible',attendantsNumber:1,slotInterval:15});
-   const sid=id(s?.id||n);store.put('service',sid,{...store.get('service',sid,{}),category:cleanText(b.category||'',100)});return {id:sid};
+   const sid=id(s?.id||n);store.put('service',sid,{...store.get('service',sid,{}),category:cleanText(b.category||'',100)});const assignmentErrors=[];if(target)for(const p of staff){const assigned=new Set((p.services||[]).map(Number));if(assigned.has(sid)===target.has(Number(p.id)))continue;if(target.has(Number(p.id)))assigned.add(sid);else assigned.delete(sid);try{await ea('providers/'+p.id,'PUT',{services:[...assigned]});}catch{assignmentErrors.push(Number(p.id));}}return {id:sid,assignmentErrors};
   }
   if(p==='assign'){
    const n=id(b.providerId),s=id(b.serviceId);await ea('services/'+s);const provider=await ea('providers/'+n);
