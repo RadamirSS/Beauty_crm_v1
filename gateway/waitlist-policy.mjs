@@ -1,0 +1,5 @@
+import {fail} from './core.mjs';
+export function priority(v=3){if(!Number.isInteger(v)||v<1||v>5)fail(400,'Priority must be 1–5');return v;}
+export function waitStatus(w,at=Date.now()){if(w.status==='offered'&&w.offerExpires<=at)return 'expired';return w.status||(w.offered?'notified':'pending');}
+export function rankWaitlist(rows,at=Date.now()){return [...rows].filter(w=>waitStatus(w,at)==='pending').sort((a,b)=>(b.priority??3)-(a.priority??3)||String(a.createdAt||'').localeCompare(String(b.createdAt||''))||String(a.id).localeCompare(String(b.id)));}
+export async function offerWaitlist(rows,{at=Date.now(),today,slots,notify}){const occupied=new Set(rows.filter(w=>waitStatus(w,at)==='offered').map(w=>w.providerId+':'+w.date));let offered=0;for(const w of rankWaitlist(rows,at)){if(w.date<today)continue;const key=w.providerId+':'+w.date;if(occupied.has(key))continue;const times=await slots(w);if(!times.length)continue;w.status='offered';w.offered=true;w.offerTime=times[0];w.offerExpires=at+30*60000;w.offerCount=(w.offerCount||0)+1;notify(w);occupied.add(key);offered++;}return offered;}
