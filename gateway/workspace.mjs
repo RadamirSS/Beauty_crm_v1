@@ -11,14 +11,15 @@ export function createWorkspace({store,ea,all,book,move,slots,activeId,state,own
  async function snapshot(q){
   const from=day(q.get('from')||localDay()),to=day(q.get('to')||from);
   if(to<from||(Date.parse(to)-Date.parse(from))/86400000>62)fail(400,'Date range must be at most 63 days');
-  const [appointments,customers,services,providers]=await Promise.all([all('appointments','from='+encodeURIComponent(from)+'&till='+encodeURIComponent(to)),all('customers'),all('services'),all('providers')]);
+  const prior=new Date(from+'T12:00:00Z');prior.setUTCDate(prior.getUTCDate()-1);const after=new Date(to+'T12:00:00Z');after.setUTCDate(after.getUTCDate()+1);const previous=prior.toISOString().slice(0,10),following=after.toISOString().slice(0,10);
+  const [appointments,customers,services,providers]=await Promise.all([all('appointments','from='+encodeURIComponent(previous)+'&till='+encodeURIComponent(following)),all('customers'),all('services'),all('providers')]);
   const customerMap=new Map(customers.map(c=>[Number(c.id),c]));const serviceMap=new Map(services.map(s=>[Number(s.id),s]));
-  const rows=appointments.filter(a=>String(a.start).slice(0,10)>=from&&String(a.start).slice(0,10)<=to).map(a=>{
+  const rows=appointments.filter(a=>a.start<following+' 00:00:00'&&a.end>from+' 00:00:00').map(a=>{
    const m=store.get('appointment',a.id,{}),s=serviceMap.get(Number(a.serviceId)),c=customerMap.get(Number(a.customerId));
    return {id:a.id,start:a.start,end:a.end,providerId:a.providerId,serviceId:a.serviceId,customerId:a.customerId,locationId:m.locationId??store.get('provider',a.providerId,{})?.locationId??'',customer:name(c||{}),service:m.serviceName||s?.name||'',status:m.status||'confirmed',source:m.source||'unknown',agreedCents:m.agreedCents??null,paidCents:m.paidCents||0,duration:interval(a.start,a.end)};
   });
   const selected=new Set(rows.map(a=>String(a.id)));
-  const cancelled=store.list('cancelled').filter(a=>a.start?.slice(0,10)>=from&&a.start?.slice(0,10)<=to&&!selected.has(a.id));
+  const cancelled=store.list('cancelled').filter(a=>a.start<following+' 00:00:00'&&a.end>from+' 00:00:00'&&!selected.has(a.id));
   const resultRows=[...rows,...cancelled].sort((a,b)=>a.start.localeCompare(b.start));
   return {business:{id:'studio',mode:store.mode(),source:activeId()},appointments:resultRows,customers:customers.map(c=>({id:c.id,firstName:c.firstName,lastName:c.lastName,phone:c.phone,email:c.email,...store.get('customer',c.id,{notes:''})})),services:services.map(s=>({id:s.id,name:s.name,description:s.description,duration:s.duration,price:s.price,currency:s.currency,...store.get('service',s.id,{category:''}),providers:providers.filter(p=>p.services?.map(Number).includes(Number(s.id))).map(p=>p.id)})),providers:providers.map(p=>({id:p.id,name:name(p),firstName:p.firstName,lastName:p.lastName,email:p.email,phone:p.phone,locationId:store.get('provider',p.id,{}).locationId||'',timezone:p.timezone,services:p.services||[],workingPlan:p.settings?.workingPlan||{}})),waitlist:state.waitlist.map(({id,date,serviceId,providerId,offered})=>({id,date,serviceId,providerId,offered})),outbox:state.outbox.map(({id,kind,at,text,channel})=>({id,kind,at,text,channel})),expenses:store.list('expense').filter(e=>e.date>=from&&e.date<=to),site:store.get('site','draft',defaultSite),published:!!store.get('site','published'),rules:store.get('automation','rules',{reminder24:true,reminder2:true,waitlist:true}),integration:ownerInfo(),advanced:advanced.metadata()};
  }
@@ -37,7 +38,8 @@ export function createWorkspace({store,ea,all,book,move,slots,activeId,state,own
    if(p==='cancel'){const c=await ea('customers/'+id(a.customerId)),s=await ea('services/'+id(a.serviceId));const r=await move({id:n,action:'cancel'});store.put('cancelled',n,{start:a.start,end:a.end,customerId:a.customerId,serviceId:a.serviceId,providerId:a.providerId,customer:name(c),service:s.name,status:'cancelled',source:m.source||'unknown',agreedCents:m.agreedCents??null,paidCents:m.paidCents||0});return {id:r.id,status:r.status};}
    const r=await move({id:n,action:'move',date:b.date,time:b.time});return {id:r.id,start:r.start,status:r.status};
   }
-  if(p==='appointment-status'||p==='payment'){
+  if(p==='payment')fail(409,'Use the idempotent payment ledger');
+  if(p==='appointment-status'){
    const n=id(b.id),appointment=await ea('appointments/'+n);const m=store.get('appointment',n,{status:'confirmed',source:'unknown',agreedCents:null,paidCents:0});
    if(p==='appointment-status'){if(!statuses.includes(b.status))fail(400,'Invalid status');m.status=b.status;}else{if(store.list('ledger').some(e=>Number(e.appointmentId)===n))fail(409,'Use the payment ledger');m.paidCents=amountCents(b.amount);}
    store.put('appointment',n,m);if(p==='appointment-status'&&m.status==='completed')jobs?.followups(appointment,m,store.get('automation','rules',{}));return {ok:true};

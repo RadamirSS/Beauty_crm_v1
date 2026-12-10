@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile
+      args:
+        BEAUTY_REVISION: ${BEAUTY_REVISION:-local}
     environment:
       BEAUTY_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
       TZ: Europe/Rome
@@ -22,6 +24,8 @@ services:
     build:
       context: .
       dockerfile: gateway/Dockerfile
+      args:
+        BEAUTY_REVISION: ${BEAUTY_REVISION:-local}
     environment:
       TZ: Europe/Rome
       DEMO_USER: ${DEMO_USER:-}

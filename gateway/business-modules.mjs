@@ -1,4 +1,4 @@
-import {randomUUID,randomBytes} from 'node:crypto';
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {fail,phone,localDay} from './core.mjs';
 import {cleanText,amountCents} from './workspace-store.mjs';
 export const integer=(v,min=1,max=1000000000)=>{const n=Number(v);if(!Number.isSafeInteger(n)||n<min||n>max)fail(400,'Invalid number');return n;};
@@ -82,14 +82,18 @@ export function makeBusinessModules({store,ea,all,book,move,state}){
   if(p==='package-issue'){const c=await exists('customers',b.customerId),p=store.get('package',uid(b.packageId));if(!p)fail(404,'Package not found');return add('membership',{customerId:c.id,packageId:b.packageId,name:p.name,serviceId:p.serviceId,total:p.visits,remaining:p.visits,priceCents:p.priceCents});}
   if(p==='package-redeem'){const a=await exists('appointments',b.appointmentId),id=uid(b.id),m=store.get('membership',id);if(!m||m.remaining<1||Number(a.customerId)!==Number(m.customerId)||Number(a.serviceId)!==Number(m.serviceId)||store.get('redemption',a.id)||store.get('appointment',a.id)?.status!=='completed')fail(409,'Package does not match a completed appointment');return store.transaction(()=>{store.put('redemption',a.id,{membershipId:id});return store.put('membership',id,{...m,remaining:m.remaining-1});});}
   if(p==='ledger-entry'){
+   const requestId=uid(b.requestId);if(requestId.length<16)fail(400,'Payment request ID required');
+   const fingerprint=createHash('sha256').update(JSON.stringify([b.appointmentId,b.type,b.method,b.amount,b.date,b.note||''])).digest('hex');
+   const prior=store.get('ledger-request',requestId);if(prior){if(prior.fingerprint!==fingerprint)fail(409,'Payment request already used');return {id:prior.id,...store.get('ledger',prior.id)};}
    const n=integer(b.appointmentId),a=await ea('appointments/'+n).catch(e=>{if(e.status===404)return null;throw e;});const cancelled=store.get('cancelled',n);if(!a&&!cancelled)fail(404,'Appointment not found');
    const type=b.type;if(!['payment','refund'].includes(type)||!currencies.includes(b.method))fail(400,'Invalid payment type');
-   const amount=amountCents(b.amount);if(!amount)fail(400,'Amount required');const meta=store.get('appointment',n,{status:'confirmed',paidCents:0});const net=Number(meta.paidCents||0)+(type==='refund'?-amount:amount);if(net<0)fail(409,'Refund exceeds recorded payments');
-   return store.transaction(()=>{const entry=add('ledger',{appointmentId:n,type,amount,method:b.method,date:date(b.date),note:txt(b.note,200)});store.put('appointment',n,{...meta,paidCents:net});if(cancelled)store.put('cancelled',n,{...cancelled,paidCents:net});return entry;});
+   if(b.method==='cash'&&store.get('cash-close',date(b.date)))fail(409,'Cash day is closed; choose an open accounting date');
+   const amount=amountCents(b.amount);if(!amount)fail(400,'Amount required');const meta=store.get('appointment',n,{status:'confirmed',paidCents:0});const net=Number(meta.paidCents||0)+(type==='refund'?-amount:amount);if(net<0)fail(409,'Refund exceeds recorded payments');if(type==='payment'&&(!Number.isSafeInteger(meta.agreedCents)||net>meta.agreedCents))fail(409,'Payment exceeds agreed price or historical price is unknown');
+   return store.transaction(()=>{const entry=add('ledger',{appointmentId:n,type,amount,method:b.method,date:date(b.date),note:txt(b.note,200)});store.put('appointment',n,{...meta,paidCents:net});if(cancelled)store.put('cancelled',n,{...cancelled,paidCents:net});store.put('ledger-request',requestId,{fingerprint,id:entry.id});return entry;});
   }
   if(p==='cash-close'){const d=date(b.date);if(store.get('cash-close',d))fail(409,'Day already closed');const counted=amountCents(b.counted),entries=store.list('ledger').filter(x=>x.date===d&&x.method==='cash'),recorded=entries.reduce((n,x)=>n+(x.type==='refund'?-x.amount:x.amount),0);return store.put('cash-close',d,{date:d,counted,recorded,difference:counted-recorded,notes:txt(b.notes,500)});}
   if(p==='commission-save'){const provider=await exists('providers',b.providerId),rate=integer(b.rate,0,100);return store.put('commission',provider.id,{rate});}
-  if(p==='template-save'){const id=b.id?uid(b.id):randomUUID(),channel=b.channel;if(!['simulation','whatsapp','email'].includes(channel))fail(400,'Invalid channel');return store.put('template',id,{name:required(b.name,100),channel,event:txt(b.event,50),body:required(b.body,1500)});}
+  if(p==='template-save'){const id=b.id?uid(b.id):randomUUID(),channel=b.channel;if(!['simulation','whatsapp','email'].includes(channel))fail(400,'Invalid channel');return {id,...store.put('template',id,{name:required(b.name,100),channel,event:txt(b.event,50),body:required(b.body,1500)})};}
   if(p==='conversation-create'){const c=await exists('customers',b.customerId);return add('conversation',{customerId:c.id,customer:[c.firstName,c.lastName].join(' '),status:'open',channel:'simulation',messages:[]});}
   if(p==='conversation-send'||p==='conversation-status'){
    const id=uid(b.id);return update('conversation',id,o=>{if(p==='conversation-status'){if(!['open','closed','human'].includes(b.status))fail(400,'Invalid conversation status');return {...o,status:b.status};}if(o.status==='closed')fail(409,'Conversation closed');if(o.channel!=='simulation')fail(409,'Live replies require a verified messaging channel');return {...o,messages:[...o.messages,{id:randomUUID(),text:required(b.text,1500),direction:'outbound',delivery:'simulated',at:new Date().toISOString()}].slice(-500)};});

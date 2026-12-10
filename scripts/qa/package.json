@@ -1,0 +1,1 @@
+{"name":"beauty-acceptance-tools","private":true,"type":"module","devDependencies":{"playwright":"1.62.1"},"scripts":{"browser":"node browser.mjs","integration":"node integration.mjs","extended":"node extended.mjs","security":"node security.mjs","load":"node load.mjs"}}

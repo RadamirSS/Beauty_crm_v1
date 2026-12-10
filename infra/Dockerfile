@@ -1,3 +1,8 @@
+FROM composer:2 AS security-deps
+WORKDIR /security
+COPY infra/php-deps/composer.json infra/php-deps/composer.lock ./
+RUN composer install --no-dev --no-scripts --no-plugins --no-interaction --prefer-dist
+
 FROM node:22-bookworm-slim AS workspace-build
 WORKDIR /build
 COPY workspace-ui/package.json workspace-ui/package-lock.json ./workspace-ui/
@@ -19,6 +24,14 @@ RUN curl --fail --location --retry 3 "https://github.com/alextselegidis/easyappo
     && test -f /var/www/html/LICENSE \
     && rm -rf /tmp/ea /tmp/ea.zip \
     && chown -R www-data:www-data /var/www/html/storage
+COPY --from=security-deps /security/vendor /tmp/security-vendor
+COPY --from=security-deps /usr/bin/composer /tmp/composer
+COPY infra/patch-vendor.php /tmp/patch-vendor.php
+RUN cp -a /tmp/security-vendor/phpmailer/. /var/www/html/vendor/phpmailer/ \
+    && cp -a /tmp/security-vendor/phpseclib/. /var/www/html/vendor/phpseclib/ \
+    && php /tmp/patch-vendor.php \
+    && cd /var/www/html && php /tmp/composer dump-autoload --no-dev --no-scripts --no-plugins --optimize \
+    && rm -rf /tmp/security-vendor /tmp/patch-vendor.php
 COPY infra/config.php /var/www/html/config.php
 COPY infra/apache.conf /etc/apache2/conf-available/beauty.conf
 COPY site/ /var/www/html/studio/
@@ -26,3 +39,6 @@ COPY --from=workspace-build /build/workspace-ui/dist/workspace.bundle.js /var/ww
 COPY infra/localize-runtime.php /tmp/localize-runtime.php
 RUN php /tmp/localize-runtime.php && rm /tmp/localize-runtime.php
 RUN a2enmod rewrite headers proxy proxy_http && a2enconf beauty
+
+ARG BEAUTY_REVISION=local
+LABEL org.opencontainers.image.revision=$BEAUTY_REVISION

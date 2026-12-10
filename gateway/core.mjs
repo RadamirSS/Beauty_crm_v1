@@ -19,6 +19,11 @@ export function validDay(value, now = new Date()) {
   if(s<today || s>max.toISOString().slice(0,10)) fail(400,'Scegli una data nei prossimi 60 giorni.');
   return s;
 }
+export function validWallTime(day,time){
+  const d=new Date(day+'T'+time+':00'),same=x=>Number.isFinite(+x)&&localDay(x)===day&&String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')===time;
+  if(!same(d)||same(new Date(+d+3600000))||same(new Date(+d-3600000)))fail(400,'Orario non valido.');
+  return time;
+}
 export function normalizeBooking(b) {
   const name=String(b.name??'').trim();
   if(name.length<2||name.length>80) fail(400,'Inserisci il nome.');
@@ -28,7 +33,8 @@ export function normalizeBooking(b) {
   if(!Number.isSafeInteger(serviceId)||serviceId<1||!Number.isSafeInteger(providerId)||providerId<1) fail(400,'Servizio non valido.');
   const time=String(b.time??'');
   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) fail(400,'Orario non valido.');
-  return {name,email,phone:phone(b.phone),serviceId,providerId,date:validDay(b.date),time,reminders:b.reminders===true};
+  const day=validDay(b.date);validWallTime(day,time);
+  return {name,email,phone:phone(b.phone),serviceId,providerId,date:day,time,reminders:b.reminders===true};
 }
 export function safeCatalog(services,providers) {
   return services.map(s=>({id:Number(s.id),name:String(s.name),duration:Number(s.duration),price:Number(s.price),currency:String(s.currency||'EUR'),description:String(s.description||''),providers:providers.filter(p=>p.timezone==='Europe/Rome'&&Array.isArray(p.services)&&p.services.map(Number).includes(Number(s.id))).map(p=>({id:Number(p.id),name:[p.firstName,p.lastName].filter(Boolean).join(' ')}))})).filter(s=>s.providers.length && s.duration>0 && Number.isFinite(s.price));

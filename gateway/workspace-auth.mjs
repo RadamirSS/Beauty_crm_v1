@@ -29,6 +29,8 @@ export function createAuth(store,env,ea){
   let a;const isOwner=env.ADMIN_USER&&env.ADMIN_PASSWORD&&eq(u,String(env.ADMIN_USER).toLowerCase())&&eq(password,env.ADMIN_PASSWORD);
   if(isOwner)a={role:'owner',providerId:null,version:hash(String(env.ADMIN_USER)+'\0'+String(env.ADMIN_PASSWORD))};
   else{const candidate=store.get('account',u);const salt=candidate?.salt||'00000000000000000000000000000000';const derived=scryptSync(password,salt,32).toString('hex');if(!candidate||candidate.disabled||!eq(derived,candidate.hash))fail(401,'Invalid credentials');a=candidate;}
+  // Successful logins must not exhaust the failed-attempt budget.
+  attempts.delete('user:'+u);attempts.delete('ip:'+ip);
   const token=randomBytes(32).toString('hex'),csrf=randomBytes(24).toString('hex');
   for(const row of store.list('session'))if(row.expires<Date.now())store.remove('session',row.id);
   const old=cookies(req)[key];if(/^[a-f0-9]{64}$/.test(old||''))store.remove('session',hash(old));
@@ -45,9 +47,9 @@ export function createAuth(store,env,ea){
   if(a.role==='owner')return {...s,accounts:store.list('account').map(({id,role,providerId,disabled})=>({id,role,providerId,disabled}))};
   const emptyAdvanced={locations:[],resources:[],stock:[],stockMoves:[],packages:[],memberships:[],ledger:[],commissions:[],templates:[],inbox:[],audit:[],jobs:[],privacy:[],blocks:[],settings:{bookingDays:60},cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]};
   const clean={...s,integration:{providers:[]},site:{name:s.site.name},published:false,accounts:[],advanced:{...emptyAdvanced},expenses:[],outbox:[],waitlist:[]};
-  if(a.role==='manager'){return {...clean,advanced:{...s.advanced,ledger:[],commissions:[],audit:[],privacy:[],cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]},expenses:[],outbox:s.outbox,waitlist:s.waitlist,appointments:s.appointments.map(x=>({...x,paidCents:0,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};}
-  if(a.role==='reception')return {...clean,advanced:{...emptyAdvanced,inbox:s.advanced.inbox},appointments:s.appointments.map(x=>({...x,paidCents:0,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};
-  if(a.role==='provider'){return {...clean,customers:[],providers:s.providers.filter(p=>Number(p.id)===Number(a.providerId)).map(({email,phone,...p})=>p),services:s.services.filter(p=>p.providers.map(Number).includes(Number(a.providerId))),appointments:s.appointments.filter(x=>Number(x.providerId)===Number(a.providerId)).map(x=>({...x,paidCents:0,agreedCents:null}))};}
+  if(a.role==='manager'){return {...clean,advanced:{...s.advanced,ledger:[],commissions:[],audit:[],privacy:[],cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]},expenses:[],outbox:s.outbox,waitlist:s.waitlist,appointments:s.appointments.map(x=>({...x,paidCents:null,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};}
+  if(a.role==='reception')return {...clean,advanced:{...emptyAdvanced,inbox:s.advanced.inbox},appointments:s.appointments.map(x=>({...x,paidCents:null,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};
+  if(a.role==='provider'){return {...clean,customers:[],providers:s.providers.filter(p=>Number(p.id)===Number(a.providerId)).map(({email,phone,...p})=>p),services:s.services.filter(p=>p.providers.map(Number).includes(Number(a.providerId))),appointments:s.appointments.filter(x=>Number(x.providerId)===Number(a.providerId)).map(x=>({...x,paidCents:null,agreedCents:null}))};}
   if(a.role==='accountant'){return {...clean,customers:[],providers:s.providers.map(({email,phone,workingPlan,...p})=>p),appointments:s.appointments.map(x=>({...x,customer:'',customerId:null})),expenses:s.expenses,advanced:{...emptyAdvanced,ledger:s.advanced.ledger,commissions:s.advanced.commissions,cashClose:s.advanced.cashClose}};}
   fail(403,'Unknown role');
  }

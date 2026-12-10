@@ -21,5 +21,6 @@ export function createJobs(store){
    store.put('job',j.id,{...j,text:tpl?.body||j.text,status:'simulated',attempts:j.attempts+1,finished:at.toISOString()});
   }
  }
- return {enqueue,followups,run};
+ function invalidate(bookingId,reason){for(const j of store.list('job'))if(String(j.bookingId)===String(bookingId)&&['pending','retry'].includes(j.status))store.put('job',j.id,{...j,status:'suppressed',reason});}
+ return {enqueue,followups,run,invalidate};
 }
