@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile
+      args:
+        BEAUTY_REVISION: ${BEAUTY_REVISION:-local}
     environment:
       BEAUTY_BASE_URL: ${BEAUTY_BASE_URL:-http://localhost:8080}
       TZ: Europe/Rome
@@ -22,6 +24,8 @@ services:
     build:
       context: .
       dockerfile: gateway/Dockerfile
+      args:
+        BEAUTY_REVISION: ${BEAUTY_REVISION:-local}
     environment:
       TZ: Europe/Rome
       DEMO_USER: ${DEMO_USER:-}
@@ -41,11 +45,21 @@ services:
       META_APP_SECRET: ${META_APP_SECRET:-}
       META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
       META_TEST_RECIPIENT: ${META_TEST_RECIPIENT:-}
+      IG_MODE: ${IG_MODE:-off}
+      IG_ACCOUNT_ID: ${IG_ACCOUNT_ID:-}
+      IG_TEST_SENDER_ID: ${IG_TEST_SENDER_ID:-}
+      IG_GRAPH_VERSION: ${IG_GRAPH_VERSION:-}
+      IG_APP_SECRET: ${IG_APP_SECRET:-}
+      IG_VERIFY_TOKEN: ${IG_VERIFY_TOKEN:-}
+      IG_ACCESS_TOKEN: ${IG_ACCESS_TOKEN:-}
+      AI_MODE: ${AI_MODE:-off}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
     volumes:
       - gateway_data:/data
     ports:
       - "127.0.0.1:${META_WEBHOOK_PORT:-8082}:3001"
-      - "127.0.0.1:8081:3002"
+      - "127.0.0.1:${EDGE_PORT:-8081}:3002"
     depends_on:
       crm:
         condition: service_started

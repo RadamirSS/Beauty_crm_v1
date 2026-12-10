@@ -1,0 +1,30 @@
+# Isolated destructive QA stack. Always use -p beautyqa and .local/qa/env.
+services:
+  crm:
+    image: beautyqa-crm:latest
+    ports: !override
+      - "127.0.0.1:8380:80"
+  gateway:
+    image: beautyqa-gateway:latest
+    environment:
+      EA_URL: http://fault:3000/index.php/api/v1
+    ports: !override
+      - "127.0.0.1:8381:3002"
+      - "127.0.0.1:8382:3001"
+    volumes:
+      - ./gateway:/qa/gateway:ro
+      - ./site:/qa/site:ro
+      - ./scripts/qa:/qa/scripts/qa:ro
+      - ./.local/qa:/qa/.local/qa:ro
+  db:
+    command: ["--max-connections=200"]
+  fault:
+    image: node:22-bookworm-slim
+    command: ["node", "/qa/scripts/qa/fault-proxy.mjs"]
+    volumes:
+      - ./gateway:/qa/gateway:ro
+      - ./site:/qa/site:ro
+      - ./scripts/qa:/qa/scripts/qa:ro
+      - ./.local/qa:/qa/.local/qa:ro
+    ports:
+      - "127.0.0.1:8384:3000"

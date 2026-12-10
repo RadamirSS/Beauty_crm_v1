@@ -1,13 +1,26 @@
+import {singleFlight} from './read-flight.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {translator} from './i18n-core.js';
 const messages=JSON.parse(await fs.readFile(new URL('./messages.json',import.meta.url)));
+const translators=new Map(['it','en','ru','uk'].map(lang=>[lang,translator(messages,lang)]));
 const localeContext=new AsyncLocalStorage();
+const requestCache=new AsyncLocalStorage();
+// Booking-only native metadata cache; availability and customer data are never shared/cached.
+// All supported metadata mutations pass through this single writer and invalidate it.
+const bookingMetadata=new Map();let metadataGeneration=0;
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import {randomUUID,createHash,createHmac,timingSafeEqual} from 'node:crypto';
-import {PilotError,fail,phone,localDay,validDay,normalizeBooking,safeCatalog,serial,reminderDue} from './core.mjs';
+import {PilotError,fail,phone,localDay,validDay,validWallTime,normalizeBooking,safeCatalog,serial,reminderDue} from './core.mjs';
 import {providers,configuration,probe,seal,unseal,canChangeSource,externalBase} from './connectors.mjs';
 import './edge.mjs';
+import {openWorkspace} from './workspace-store.mjs';
+import {createWorkspace} from './workspace.mjs';
+import {createAuth} from './workspace-auth.mjs';
+import {createJobs} from './automation-jobs.mjs';
+import {classifyDemo,instagramAdapter} from './messaging-adapters.mjs';
+import {connectedServices} from './connected-services.mjs';
+import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
 let active={id:'easy-local',base:localBase,key:env.EA_API_KEY||''};
@@ -20,78 +33,123 @@ const empty=()=>({requests:{},bookings:{},waitlist:[],outbox:[],chats:{},metaSee
 let state;
 try{state=JSON.parse(await fs.readFile(statePath,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;state=empty();}
 const lock=serial();
+const flight=singleFlight();
+const read=(key,fn)=>flight(key,()=>lock(fn));
+const workspaceStore=openWorkspace(statePath+'.workspace.sqlite');
+const jobs=createJobs(workspaceStore);
+const instagram=instagramAdapter(env,workspaceStore);
 async function save(){await fs.writeFile(statePath+'.tmp',JSON.stringify(state),{mode:0o600});await fs.rename(statePath+'.tmp',statePath);}
+const revision=await fs.readFile(new URL('./REVISION',import.meta.url),'utf8').catch(()=> 'local');
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const now=()=>new Date();
 function safeEqual(a,b){const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''));return x.length===y.length&&timingSafeEqual(x,y);}
 async function ea(path,method='GET',body){
+  const cache=requestCache.getStore(),cacheable=method==='GET'&&/^(services|providers)(?:\/|\?|$)/.test(path);
+  if(method!=='GET'){cache?.clear();if(/^(services|providers)(?:\/|\?|$)/.test(path)){bookingMetadata.clear();metadataGeneration++;}}
+  const generation=metadataGeneration;
+  if(cacheable&&cache?.has(path))return structuredClone(cache.get(path));
+  const shared=cache?.booking&&cacheable&&bookingMetadata.get(path);if(shared&&shared.until>performance.now())return structuredClone(shared.data);
   if(!active.key)fail(503,'Configura il collegamento CRM nel pannello titolare.');
   let r;try{r=await fetch(active.base+'/'+path,{method,redirect:'error',headers:{Authorization:'Bearer '+active.key,Accept:'application/json','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(12000)});}catch{fail(503,'CRM non raggiungibile.');}
   if(!r.ok){if(r.status===404)fail(404,'Elemento non trovato nel CRM.');fail(502,'Il CRM ha rifiutato la richiesta ('+r.status+').');}
   if(r.status===204)return null;
-  try{return await r.json();}catch{fail(502,'Risposta CRM non valida. Completa l’installazione.');}
+  try{const data=await r.json();if(cacheable){cache?.set(path,data);if(cache?.booking&&generation===metadataGeneration)bookingMetadata.set(path,{data,until:performance.now()+5000});}return data;}catch{fail(502,'Risposta CRM non valida. Completa l’installazione.');}
 }
 async function all(resource,query=''){
   const result=[];
   for(let page=1;page<=100;page++){const rows=await ea(resource+'?'+query+(query?'&':'')+'page='+page+'&length=100');if(!Array.isArray(rows))fail(502,'Risposta CRM non valida.');result.push(...rows);if(rows.length<100)return result;}
   fail(502,'Limite di paginazione del prototipo.');
 }
-async function catalog(){return safeCatalog(await all('services'),await all('providers'));}
+async function catalog(){const [rawServices,rawProviders]=await Promise.all([all('services'),all('providers')]);for(const p of rawProviders)requestCache.getStore()?.set('providers/'+p.id,p);return safeCatalog(rawServices,rawProviders).filter(s=>!workspaceStore.get('service',s.id,{}).archived).map(s=>{const m=workspaceStore.get('service',s.id,{}),resource=m.resourceId&&workspaceStore.get('resource',m.resourceId);const providers=s.providers.map(p=>{const loc=workspaceStore.get('provider',p.id,{}).locationId||'',location=loc?workspaceStore.get('location',loc)?.name||'':'';return {...p,locationId:loc,location,price:m.prices?.[p.id]===undefined?s.price:m.prices[p.id]/100};}).filter(p=>!resource?.locationId||p.locationId===resource.locationId);return {...s,providers,translations:m.translations||{},photo:m.photo||'',depositCents:m.deposit||0};}).filter(s=>s.providers.length);}
 async function selection(serviceId,providerId){
   const s=(await catalog()).find(x=>x.id===Number(serviceId)&&x.providers.some(p=>p.id===Number(providerId)));
   if(!s)fail(400,'Servizio o operatore non disponibile.');
-  return s;
+  return {...s,price:s.providers.find(p=>p.id===Number(providerId)).price??s.price};
 }
 async function slots(serviceId,providerId,date){
-  date=validDay(date);await selection(serviceId,providerId);
+  date=validDay(date);const horizon=workspaceStore.get('business','settings',{bookingDays:60}).bookingDays;const last=new Date(localDay()+'T00:00:00Z');last.setUTCDate(last.getUTCDate()+horizon);if(date>last.toISOString().slice(0,10))fail(400,'Outside booking window');await selection(serviceId,providerId);
   const a=await ea('availabilities?'+new URLSearchParams({serviceId,providerId,date}));
   if(!Array.isArray(a))fail(502,'Orari CRM non validi.');
-  return a.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&new Date(date+'T'+t+':00')>now());
+  const meta=workspaceStore.get('service',serviceId,{}),service=await selection(serviceId,providerId);
+  const check=await constraints({serviceId,providerId,date,duration:service.duration,before:meta.before||0,after:meta.after||0,resourceId:meta.resourceId||''});
+  const free=t=>check(date+' '+t+':00');
+  return a.filter(t=>{if(typeof t!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))return false;try{validWallTime(date,t);}catch{return false;}return new Date(date+'T'+t+':00')>now()&&free(t);});
 }
-function notify(kind,id,text){state.outbox.push({id:randomUUID(),kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
+async function constraints({serviceId,providerId,date,duration,before=0,after=0,resourceId='',excludeId=null}){
+ const provider=await ea('providers/'+Number(providerId));const weekdays=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];const weekday=weekdays[new Date(date+'T12:00:00Z').getUTCDay()];
+ const exceptions=provider.settings?.workingPlanExceptions;let plan=provider.settings?.workingPlan?.[weekday];
+ if(exceptions&&typeof exceptions==='object'&&!Array.isArray(exceptions)&&Object.hasOwn(exceptions,date))plan=exceptions[date];
+ // For exception structures not understood, the native availability remains the stricter first check.
+ const working=normalizePlanTimes(plan),resource=resourceId?workspaceStore.get('resource',resourceId):null;
+ if(resourceId&&!resource)fail(409,'Resource unavailable');
+ const providerLocation=workspaceStore.get('provider',providerId,{}).locationId||'';if(resource?.locationId&&providerLocation!==resource.locationId)fail(409,'Resource belongs to another location');
+ const [appointments,blocks,busy]=await Promise.all([all('appointments','date='+encodeURIComponent(date)),all('unavailabilities'),connected.busy(providerId,date)]);
+ const mapped=appointments.filter(a=>String(a.id)!==String(excludeId)).map(a=>{const m=workspaceStore.get('appointment',a.id,{}),sm=workspaceStore.get('service',a.serviceId,{});return {providerId:a.providerId,resourceId:m.resourceId??sm.resourceId??'',start:wall(a.start)-(m.before??sm.before??0)*60000,end:wall(a.end)+(m.after??sm.after??0)*60000};});
+ return start=>{const candidate=intervalFor(start,duration,before,after);if(!workingIntervalAllowed(candidate,date,working))return false;
+  if(mapped.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,a)))return false;
+  if(blocks.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,{start:wall(a.start),end:wall(a.end)})))return false;
+  if(busy.some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
+  return !resource||capacityAvailable(candidate,mapped.filter(a=>a.resourceId===resourceId),resource.capacity);};
+}
+async function resizeAppointment(b){const id=Number(b.id),minutes=Number(b.duration);if(!Number.isSafeInteger(id)||id<1||!Number.isInteger(minutes)||minutes<5||minutes>720)fail(400,'Invalid duration');const a=await ea('appointments/'+id);if(wall(a.start)<=Date.now())fail(409,'Appointment already started');const m=workspaceStore.get('appointment',id,{}),sm=workspaceStore.get('service',a.serviceId,{});const check=await constraints({serviceId:a.serviceId,providerId:a.providerId,date:a.start.slice(0,10),duration:minutes,before:m.before??sm.before??0,after:m.after??sm.after??0,resourceId:m.resourceId??sm.resourceId??'',excludeId:id});if(!check(a.start))fail(409,'Requested duration conflicts with availability');const end=wallString(new Date(wall(a.start)+minutes*60000));const row=await ea('appointments/'+id,'PUT',{end});notify('changed',String(id),'Durata appuntamento aggiornata');await save();return {id:row.id,end:row.end};}
+function notify(kind,id,text,key=randomUUID()){const eventId=digest(key);if(state.outbox.some(x=>x.id===eventId))return;jobs.enqueue({key,kind,bookingId:id,text});state.outbox.push({id:eventId,kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
 function publicBooking(b){return {id:b.id,service:b.service,start:b.start,manageToken:b.token,status:b.status};}
 async function book(raw,source='site'){
+  if(requestCache.getStore())requestCache.getStore().booking=true;
   const b=normalizeBooking(raw), key=String(raw.requestId||'');
   if(!/^[a-zA-Z0-9_-]{16,100}$/.test(key))fail(400,'Richiesta non valida.');
   const fingerprint=digest(JSON.stringify(b));
-  const existing=state.requests[key];
+  const existing=state.requests[key]||workspaceStore.get('booking-request',key);
   if(existing){if(existing.fingerprint!==fingerprint)fail(409,'Richiesta già utilizzata.');if(existing.id)return publicBooking(state.bookings[existing.id]);fail(409,'Esito precedente incerto: controlla il CRM prima di riprovare.');}
-  const s=await selection(b.serviceId,b.providerId);
-  if(!(await slots(b.serviceId,b.providerId,b.date)).includes(b.time))fail(409,'Orario non più disponibile.');
+  const s=await selection(b.serviceId,b.providerId);if(raw.expectedPriceCents!==undefined&&Number(raw.expectedPriceCents)!==Math.round(s.price*100))fail(409,'Price changed; confirm the new price');
+  const [available,customerRows]=await Promise.all([slots(b.serviceId,b.providerId,b.date),all('customers','q='+encodeURIComponent(b.phone))]);if(!available.includes(b.time))fail(409,'Orario non più disponibile.');
   // Resolve exact phone; never update an existing customer using anonymous input.
-  const matches=(await all('customers','q='+encodeURIComponent(b.phone))).filter(c=>{try{return phone(c.phone)===b.phone;}catch{return false;}});
+  const matches=customerRows.filter(c=>{try{return phone(c.phone)===b.phone;}catch{return false;}});
   if(matches.length>1)fail(409,'Contatta lo studio: più schede con questo telefono.');
   let customer=matches[0];
   if(customer&&b.email&&customer.email&&customer.email.toLowerCase()!==b.email)fail(409,'Contatta lo studio per verificare i dati.');
+  if(!customer&&b.email){const em=(await all('customers','q='+encodeURIComponent(b.email))).find(c=>String(c.email||'').toLowerCase()===b.email);if(em)fail(409,'Contatta lo studio per verificare i dati.');}
   if(!customer){const parts=b.name.split(/\s+/);customer=await ea('customers','POST',{firstName:parts.shift(),lastName:parts.join(' '),email:b.email,phone:b.phone,timezone:'Europe/Rome',language:'italian'});}
-  if(!(await slots(b.serviceId,b.providerId,b.date)).includes(b.time))fail(409,'Orario non più disponibile.');
-  state.requests[key]={fingerprint,status:'pending'};await save();
+  // Full resource/buffer/schedule validation above and the write are in one exclusive gateway operation.
+  // Recheck the live authoritative engine immediately before committing; no security check is skipped.
+  const latest=await ea('availabilities?'+new URLSearchParams({serviceId:b.serviceId,providerId:b.providerId,date:b.date}));if(!Array.isArray(latest)||!latest.includes(b.time))fail(409,'Orario non più disponibile.');
+  state.requests[key]={fingerprint,status:'pending'};
+  // Durable intent before the remote write, without rewriting the full historical JSON checkpoint.
+  workspaceStore.put('booking-request',key,state.requests[key]);
   const a=await ea('appointments','POST',{start:b.date+' '+b.time+':00',serviceId:b.serviceId,providerId:b.providerId,customerId:customer.id,notes:'Beauty pilot '+source+' / '+key});
   if(!a?.id||!a.start)fail(502,'Esito incerto: controlla il CRM.');
   const row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:b.serviceId,providerId:b.providerId,phone:b.phone,start:a.start,reminders:b.reminders,status:'confirmed',sent:[]};
   state.bookings[row.id]=row;state.requests[key]={fingerprint,id:row.id,status:'done'};
-  notify('confirmation',row.id,'Prenotazione confermata: '+s.name+' · '+a.start);await save();
+  workspaceStore.put('appointment',row.id,{status:'confirmed',source,agreedCents:Math.round(s.price*100),paidCents:0,customerId:customer.id,createdAt:now().toISOString(),resourceId:workspaceStore.get('service',s.id,{})?.resourceId||'',before:workspaceStore.get('service',s.id,{}).before||0,after:workspaceStore.get('service',s.id,{}).after||0,locationId:workspaceStore.get('provider',b.providerId,{}).locationId||'',serviceName:s.name});
+  notify('confirmation',row.id,'Prenotazione confermata: '+s.name+' · '+a.start,'confirmation:'+key);await save();workspaceStore.remove('booking-request',key);
   return publicBooking(row);
 }
 function getManaged(token){const b=Object.values(state.bookings).find(x=>x.token===token);if(!b)fail(404,'Prenotazione non trovata.');return b;}
-async function refresh(b){try{const a=await ea('appointments/'+encodeURIComponent(b.id));if(a.start!==b.start){b.start=a.start;b.sent=[];notify('changed',b.id,'Appuntamento spostato nel CRM: '+b.start);}return a;}catch(e){if(e.status!==404)throw e;if(b.status!=='cancelled'){b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato nel CRM.');}return null;}}
+async function refresh(b){try{const a=await ea('appointments/'+encodeURIComponent(b.id));if(a.start!==b.start){b.start=a.start;b.sent=[];notify('changed',b.id,'Appuntamento spostato nel CRM: '+b.start);}return a;}catch(e){if(e.status!==404)throw e;if(b.status!=='cancelled'){workspaceStore.put('appointment',b.id,{...meta,status:'cancelled'});jobs.invalidate(b.id,'Appointment cancelled');b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato nel CRM.');}return null;}}
 async function manage(input){
   const b=getManaged(input.token);
   const a=await refresh(b);await save();
   if(!a)fail(409,'Appuntamento già annullato.');
   if(new Date(b.start.replace(' ','T'))<=now())fail(409,'Appuntamento passato.');
   if(input.action==='cancel'){
-    await ea('appointments/'+b.id,'DELETE');b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato.');await save();return publicBooking(b);
+    const c=await ea('customers/'+Number(a.customerId));const meta=workspaceStore.get('appointment',b.id,{});
+    await ea('appointments/'+b.id,'DELETE');
+    workspaceStore.put('cancelled',b.id,{start:a.start,end:a.end,customerId:a.customerId,serviceId:a.serviceId,providerId:a.providerId,customer:[c.firstName,c.lastName].filter(Boolean).join(' '),service:b.service,status:'cancelled',source:meta.source||'unknown',agreedCents:meta.agreedCents??null,paidCents:meta.paidCents||0});
+    workspaceStore.put('appointment',b.id,{...meta,status:'cancelled'});jobs.invalidate(b.id,'Appointment cancelled');b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato.');await save();return publicBooking(b);
   }
   if(input.action!=='move')fail(400,'Azione non valida.');
   const date=validDay(input.date),time=String(input.time||'');
   if(!(await slots(b.serviceId,b.providerId,date)).includes(time))fail(409,'Orario non disponibile.');
   const s=await selection(b.serviceId,b.providerId);
+  // Preserve the booked duration. If it differs from current availability duration, fail closed.
+  const originalMinutes=(Date.parse(a.end.replace(' ','T'))-Date.parse(a.start.replace(' ','T')))/60000;
+  const meta=workspaceStore.get('appointment',b.id,{});
+  const check=await constraints({serviceId:b.serviceId,providerId:b.providerId,date,duration:originalMinutes,before:meta.before||0,after:meta.after||0,resourceId:meta.resourceId||'',excludeId:b.id});if(!check(date+' '+time+':00'))fail(409,'Orario non disponibile.');
   // Compute end as local wall time, not UTC; daytime pilot only.
-  const d=new Date(date+'T'+time+':00');d.setMinutes(d.getMinutes()+s.duration);
+  const d=new Date(date+'T'+time+':00');d.setMinutes(d.getMinutes()+originalMinutes);
   const end=localDay(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':00';
   const moved=await ea('appointments/'+b.id,'PUT',{start:date+' '+time+':00',end});
-  b.start=moved.start;b.sent=[];notify('changed',b.id,'Nuovo orario: '+b.start);await save();return publicBooking(b);
+  jobs.invalidate(b.id,'Appointment rescheduled');b.start=moved.start;b.sent=[];notify('changed',b.id,'Nuovo orario: '+b.start);await save();return publicBooking(b);
 }
 async function joinWaitlist(raw){
   const serviceId=Number(raw.serviceId),providerId=Number(raw.providerId),date=validDay(raw.date);
@@ -104,10 +162,11 @@ async function joinWaitlist(raw){
 }
 async function tick(at=now()){
   if(!Number.isFinite(+at))fail(400,'Data non valida.');
-  for(const b of Object.values(state.bookings)){if(b.status==='cancelled')continue;const a=await refresh(b);if(!a||!b.reminders)continue;for(const h of [24,2])if(!b.sent.includes(h)&&reminderDue(b.start,at,h)){notify('reminder-'+h,b.id,'Promemoria: '+b.service+' · '+b.start);b.sent.push(h);}}
+  const rules=workspaceStore.get('automation','rules',{reminder24:true,reminder2:true,waitlist:true});
+  for(const b of Object.values(state.bookings)){if(b.status==='cancelled')continue;const a=await refresh(b);if(!a||!b.reminders)continue;for(const h of [24,2])if(rules['reminder'+h]!==false&&!b.sent.includes(h)&&reminderDue(b.start,at,h)){notify('reminder-'+h,b.id,'Promemoria: '+b.service+' · '+b.start,'reminder:'+h+':'+b.id+':'+b.start);b.sent.push(h);}}
   // Local demo: one offer per request, no hold and no automatic booking.
-  for(const w of state.waitlist){if(w.offered||w.date<localDay())continue;const times=await slots(w.serviceId,w.providerId,w.date);if(times.length){notify('waitlist',null,'Disponibilità per richiesta '+w.id.slice(0,8)+': '+w.date+' '+times[0]+' (da riconfermare)');w.offered=true;}}
-  await save();
+  for(const w of state.waitlist){if(!rules.waitlist||w.offered||w.date<localDay())continue;let times;try{times=await slots(w.serviceId,w.providerId,w.date);}catch(e){if(e instanceof PilotError&&[400,404,409].includes(e.status))continue;throw e;}if(times.length){notify('waitlist',null,'Disponibilità per richiesta '+w.id.slice(0,8)+': '+w.date+' '+times[0]+' (da riconfermare)');w.offered=true;}}
+  jobs.run(at);await save();
 }
 function menu(){return 'Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.';}
 async function chat(id,message,number,source){
@@ -124,9 +183,9 @@ async function chat(id,message,number,source){
   else if(c.step==='move-time'&&last){if(!c.times.includes(input))reply='Scegli un orario mostrato.';else{c.time=input;c.step='move-confirm';reply='Confermi lo spostamento? Scrivi SI.';}}
   else if(c.step==='move-confirm'&&/^s[iì]$/i.test(input)&&last){const b=await manage({token:last,action:'move',date:c.date,time:c.time});c={step:'home',last};reply='Appuntamento spostato: '+b.start;}
   else if(/^prenota$/i.test(input)){
-    const list=await catalog();c={step:'service',choices:list};reply=list.length?'Scegli il servizio (numero):\n'+list.map((s,i)=>(i+1)+'. '+s.name+' · '+s.price+' '+s.currency).join('\n'):'Nessun servizio configurato.';
+    const list=(await catalog()).map(({id,name,price,currency,providers})=>({id,name,price,currency,providers}));c={step:'service',choices:list};reply=list.length?'Scegli il servizio (numero):\n'+list.map((s,i)=>(i+1)+'. '+s.name+' · '+s.price+' '+s.currency).join('\n'):'Nessun servizio configurato.';
   }else if(c.step==='service'){
-    const s=c.choices[Number(input)-1];if(!s)reply='Scegli un numero dalla lista.';else{c.serviceId=s.id;c.providers=s.providers;if(s.providers.length===1){c.providerId=s.providers[0].id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}else{c.step='provider';reply='Scegli operatore:\n'+s.providers.map((p,i)=>(i+1)+'. '+p.name).join('\n');}}
+    const s=c.choices[Number(input)-1];if(!s)reply='Scegli un numero dalla lista.';else{c.serviceId=s.id;c.providers=s.providers;if(s.providers.length===1){c.providerId=s.providers[0].id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}else{c.step='provider';reply='Scegli operatore:\n'+s.providers.map((p,i)=>(i+1)+'. '+p.name+(p.location?' · '+p.location:'')+' · '+p.price+' '+s.currency).join('\n');}}
   }else if(c.step==='provider'){
     const p=c.providers[Number(input)-1];if(!p)reply='Scegli un numero dalla lista.';else{c.providerId=p.id;c.step='date';reply='Indica la data (AAAA-MM-GG).';}
   }else if(c.step==='date'){
@@ -139,7 +198,7 @@ async function chat(id,message,number,source){
   }else if(c.step==='name'){
     c.name=input;c.step='reminder';reply='Vuoi i promemoria simulati? Scrivi SI o NO.';
   }else if(c.step==='reminder'&&/^(s[iì]|no)$/i.test(input)){
-    c.reminders=/^s[iì]$/i.test(input);c.step='confirm';reply='Confermi '+c.date+' alle '+c.time+'? Scrivi SI oppure RESET. Usa solo dati di prova.';
+    c.reminders=/^s[iì]$/i.test(input);c.step='confirm';const chosen=await selection(c.serviceId,c.providerId);c.expectedPriceCents=Math.round(chosen.price*100);reply='Confermi '+c.date+' alle '+c.time+' · '+chosen.price+' '+chosen.currency+'? Scrivi SI oppure RESET. Usa solo dati di prova.';
   }else if(c.step==='confirm'&&/^s[iì]$/i.test(input)){
     c.requestId=c.requestId||randomUUID();state.chats[id]=c;await save();
     const b=await book({...c,phone:number,email:'',reminders:c.reminders===true},source);
@@ -147,9 +206,9 @@ async function chat(id,message,number,source){
   }else reply=menu();
   c.number=number;if(c.last===undefined&&last)c.last=last;state.chats[id]=c;await save();return {reply,step:c.step,choices:c.step==='service'?c.choices.map((s,i)=>({value:String(i+1),label:s.name})):c.step==='provider'?c.providers.map((p,i)=>({value:String(i+1),label:p.name})):c.step==='time'||c.step==='move-time'?c.times.map(t=>({value:t,label:t})):[]};
 }
-function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const t=translator(messages,localeContext.getStore()||'it');
+function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const lang=localeContext.getStore()||'it';if(lang==='raw'){res.end(JSON.stringify(data));return;}const t=translators.get(lang)||translators.get('it');
 const localize=(v,key)=>typeof v==='string'&&['reply','text','error','service','name','description','label','kind'].includes(key)?t(v):Array.isArray(v)?v.map(x=>localize(x,key)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,localize(x,k)])):v;res.end(JSON.stringify(localize(data,'')));}
-async function rawBody(req){let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>65536)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
+async function rawBody(req){let chunks=[],size=0;const max=req.url.startsWith('/api/workspace/')?524288:65536;for await(const chunk of req){size+=chunk.length;if(size>max)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
 function parse(raw){try{return JSON.parse(raw.toString());}catch{fail(400,'JSON non valido.');}}
 function bodyObject(raw){const b=parse(raw);if(!b||Array.isArray(b)||typeof b!=='object')fail(400,'JSON non valido.');return b;}
 function ownerAuth(req){
@@ -175,17 +234,25 @@ async function ownerAction(p,b){
   const sealed=seal(c,env.CONNECTOR_ENCRYPTION_KEY);
   await fs.writeFile(connectorPath+'.tmp',JSON.stringify(sealed),{mode:0o600});
   await fs.rename(connectorPath+'.tmp',connectorPath);
-  active=c;
+  active=c;bookingMetadata.clear();metadataGeneration++;
   if(switching){state.chats={};await save();}
   return {...result,active:active.id};
 }
+async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){const a=await ea('appointments/'+Number(b.id));const s=await ea('services/'+a.serviceId);row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:a.serviceId,providerId:a.providerId,start:a.start,status:'confirmed',sent:[]};state.bookings[row.id]=row;}return manage({...b,token:row.token});}
+const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env)),jobs});
+const workspaceAuth=createAuth(workspaceStore,env,ea);
+const connected=connectedServices({store:workspaceStore,env,ea});
+function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
-    if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
+    if(m==='GET'&&p==='/api/site-content')return send(res,200,{site:sitePayload('published')});
+    let actor=null;
+    if(p.startsWith('/api/workspace/')&&p!=='/api/workspace/login'){actor=workspaceAuth.session(req);if(m==='GET'&&p==='/api/workspace/session')return send(res,200,workspaceAuth.info(actor));if(m==='GET'&&p==='/api/workspace/site-preview'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,{site:sitePayload('draft')});}if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await read('snapshot:'+actor.role+':'+actor.providerId+':'+u.search,async()=>workspaceAuth.filterSnapshot(actor,await workspace.snapshot(u.searchParams))));if(m==='POST')workspaceAuth.csrf(req,actor);}
+    if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,revision,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
     if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
-    if(m==='GET'&&p==='/api/catalog')return send(res,200,await lock(catalog));
-    if(m==='GET'&&p==='/api/slots')return send(res,200,await lock(()=>slots(u.searchParams.get('serviceId'),u.searchParams.get('providerId'),u.searchParams.get('date'))));
+    if(m==='GET'&&p==='/api/catalog')return send(res,200,await read('catalog',catalog));
+    if(m==='GET'&&p==='/api/slots')return send(res,200,await read('slots:'+u.search,()=>slots(u.searchParams.get('serviceId'),u.searchParams.get('providerId'),u.searchParams.get('date'))));
     if(p==='/api/outbox'||p==='/api/tick')ownerAuth(req);
     if(m==='GET'&&p==='/api/outbox')return send(res,200,state.outbox);
     if(m==='GET'&&p==='/api/profile')return send(res,200,await lock(async()=>({name:(await ea('settings/company_name')).value,timezone:'Europe/Rome',providers:(await all('providers')).map(p=>({id:p.id,name:p.firstName+' '+p.lastName,workingPlan:p.settings?.workingPlan}))})));
@@ -195,10 +262,13 @@ async function api(req,res){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
     const result=await lock(async()=>{
+      if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
+      if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
+      if(p.startsWith('/api/workspace/')){const action=p.slice('/api/workspace/'.length);await workspaceAuth.authorize(actor,action,b);if(action==='messaging-status')return instagram.status();if(action==='ai-test'){if(b.confirmDemo!==true)fail(400,'Confirm fictional test message');return classifyDemo(env,b.text);}if(action==='instagram-test-reply')return instagram.reply(b);if(action==='resize')return resizeAppointment(b);if(action==='jobs-run'){await tick(b.at?new Date(b.at):now());return {ok:true};}if(action==='connector-probe'||action==='connector-activate')return ownerAction(action==='connector-probe'?'/api/owner/probe':'/api/owner/activate',b);if(action.startsWith('external-')||action.startsWith('stripe-')){const result=await connected.action(action,b);if(result===undefined)fail(404,'Unknown integration action');return result;}if(action==='account-save'){const result=await workspaceAuth.accountSave(b);workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}const result=await workspace.action(action,b,actor.username);if(!['customer-history','customer-export','site-asset-read','integration-probe'].includes(action))workspaceStore.put('audit',randomUUID(),{action,actor:actor.username,at:now().toISOString()});return result;}
       if(p==='/api/owner/automation'){await tick(b.at?new Date(b.at):now());return {ok:true,outbox:state.outbox};}
       if(p==='/api/owner/service'){const id=Number(b.id);if(!Number.isSafeInteger(id)||!b.name||!(Number(b.duration)>0)||!(Number(b.price)>=0))fail(400,'Dati servizio non validi.');return ea('services/'+id,'PUT',{name:String(b.name).slice(0,100),duration:Number(b.duration),price:Number(b.price),currency:'EUR'});}
       if(p==='/api/owner/book')return book(b,'master');
-      if(p==='/api/owner/manage'){let row=state.bookings[String(b.id)];if(!row){const a=await ea('appointments/'+Number(b.id));const s=await ea('services/'+a.serviceId);row={id:String(a.id),token:randomUUID(),service:s.name,serviceId:a.serviceId,providerId:a.providerId,start:a.start,status:'confirmed',sent:[]};state.bookings[row.id]=row;}return manage({...b,token:row.token});}
+      if(p==='/api/owner/manage')return workspaceManage(b);
       if(p.startsWith('/api/owner/'))return ownerAction(p,b);
       if(p==='/api/book')return book(b);
       if(p==='/api/manage')return manage(b);
@@ -218,6 +288,7 @@ async function replyMeta(to,text){
 async function webhook(req,res){
   try{
     const u=new URL(req.url,'http://localhost');
+    if(u.pathname==='/instagram-webhook'){if(!instagram.ready())return send(res,404,{error:'disabled'});if(req.method==='GET'){if(!instagram.verify(u.searchParams))return send(res,403,{error:'verification'});res.writeHead(200,{'Content-Type':'text/plain'});return res.end(u.searchParams.get('hub.challenge')||'');}if(req.method!=='POST')return send(res,405,{error:'method'});const raw=await rawBody(req);return send(res,200,await lock(()=>instagram.ingest(raw,req.headers['x-hub-signature-256'])));}
     if(u.pathname!=='/webhook'||!metaReady())return send(res,404,{error:'disabled'});
     if(req.method==='GET'){
       if(u.searchParams.get('hub.mode')==='subscribe'&&safeEqual(u.searchParams.get('hub.verify_token'),env.META_VERIFY_TOKEN)){res.writeHead(200,{'Content-Type':'text/plain'});return res.end(u.searchParams.get('hub.challenge')||'');}return send(res,403,{error:'verification'});
@@ -231,14 +302,15 @@ async function webhook(req,res){
       if(change.value?.metadata?.phone_number_id!==env.META_PHONE_ID)continue;
       for(const msg of change.value?.messages||[]){
         if(msg.from!==allowed||msg.type!=='text'||typeof msg.id!=='string'||state.metaSeen[msg.id])continue;
-        state.metaSeen[msg.id]=true;await save();let text;
+        state.metaSeen[msg.id]=true;await save();let text;const convId='meta-test-'+allowed;const conversation=workspaceStore.get('conversation',convId,{customerId:null,customer:'Meta test',channel:'whatsapp-test',status:'open',messages:[]});conversation.messages.push({id:msg.id,text:String(msg.text?.body||'').slice(0,1500),direction:'inbound',delivery:'received',at:now().toISOString()});workspaceStore.put('conversation',convId,conversation);
+        if(conversation.status==='human'||conversation.status==='closed')continue;
         try{text=(await chat('meta:'+allowed,msg.text?.body,'+'+allowed,'meta-test')).reply;}catch(e){text=e instanceof PilotError?e.message:'Errore, contatta lo studio.';}
-        await replyMeta(allowed,text);
+        await replyMeta(allowed,text);conversation.messages.push({id:randomUUID(),text,direction:'outbound',delivery:'sent',at:now().toISOString()});conversation.messages=conversation.messages.slice(-500);workspaceStore.put('conversation',convId,conversation);
       }
     }});
     send(res,200,{ok:true});
-  }catch{send(res,500,{error:'webhook processing failed'});}
+  }catch(e){send(res,e instanceof PilotError?e.status:500,{error:'webhook processing failed'});}
 }
-http.createServer((req,res)=>localeContext.run(String(req.headers['x-beauty-language']||'it'),()=>api(req,res))).listen(3000,'0.0.0.0');
+http.createServer((req,res)=>localeContext.run(/^\/api\/(workspace\/|site-content(?:\?|$))/.test(req.url)?'raw':String(req.headers['x-beauty-language']||'it'),()=>requestCache.run(new Map(),()=>api(req,res)))).listen(3000,'0.0.0.0');
 http.createServer(webhook).listen(3001,'0.0.0.0');
 setInterval(()=>{if(active.key)lock(tick).catch(()=>console.warn('CRM reconciliation failed'));},60000).unref();

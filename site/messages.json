@@ -4447,5 +4447,143 @@
     "en": "Language",
     "ru": "Язык",
     "uk": "Мова"
+  },
+  "Invalid credentials": {
+    "it": "Credenziali non valide",
+    "en": "Invalid credentials",
+    "ru": "Неверные данные для входа",
+    "uk": "Неправильні дані для входу"
+  },
+  "Login required": {
+    "it": "Accesso richiesto",
+    "en": "Login required",
+    "ru": "Войдите в систему",
+    "uk": "Увійдіть у систему"
+  },
+  "Session expired": {
+    "it": "Sessione scaduta",
+    "en": "Session expired",
+    "ru": "Сессия истекла",
+    "uk": "Сесія завершилася"
+  },
+  "Account changed": {
+    "it": "Account modificato: accedi di nuovo",
+    "en": "Account changed",
+    "ru": "Аккаунт изменён: войдите снова",
+    "uk": "Акаунт змінено: увійдіть знову"
+  },
+  "Insufficient permissions": {
+    "it": "Permessi insufficienti",
+    "en": "Insufficient permissions",
+    "ru": "Недостаточно прав",
+    "uk": "Недостатньо прав"
+  },
+  "Invalid CSRF token": {
+    "it": "Sessione non valida: ricarica la pagina",
+    "en": "Invalid CSRF token",
+    "ru": "Недействительная сессия: обновите страницу",
+    "uk": "Недійсна сесія: оновіть сторінку"
+  },
+  "Too many login attempts": {
+    "it": "Troppi tentativi: riprova più tardi",
+    "en": "Too many login attempts",
+    "ru": "Слишком много попыток: повторите позже",
+    "uk": "Забагато спроб: повторіть пізніше"
+  },
+  "Payment request ID required": {
+    "it": "Identificativo del pagamento richiesto",
+    "en": "Payment request ID required",
+    "ru": "Необходим идентификатор платежа",
+    "uk": "Потрібен ідентифікатор платежу"
+  },
+  "Payment request already used": {
+    "it": "Richiesta di pagamento già utilizzata",
+    "en": "Payment request already used",
+    "ru": "Этот запрос платежа уже использован",
+    "uk": "Цей запит платежу вже використано"
+  },
+  "Payment exceeds agreed price or historical price is unknown": {
+    "it": "Pagamento superiore al prezzo concordato o prezzo storico non disponibile",
+    "en": "Payment exceeds agreed price or historical price is unknown",
+    "ru": "Оплата превышает согласованную цену или историческая цена неизвестна",
+    "uk": "Оплата перевищує узгоджену ціну або історична ціна невідома"
+  },
+  "Refund exceeds recorded payments": {
+    "it": "Rimborso superiore ai pagamenti registrati",
+    "en": "Refund exceeds recorded payments",
+    "ru": "Возврат превышает зарегистрированные оплаты",
+    "uk": "Повернення перевищує зареєстровані оплати"
+  },
+  "Cash day is closed; choose an open accounting date": {
+    "it": "Cassa chiusa: scegli una data contabile aperta",
+    "en": "Cash day is closed; choose an open accounting date",
+    "ru": "Кассовый день закрыт: выберите открытую учётную дату",
+    "uk": "Касовий день закрито: оберіть відкриту облікову дату"
+  },
+  "Day already closed": {
+    "it": "Cassa già chiusa per questa data",
+    "en": "Day already closed",
+    "ru": "Кассовый день уже закрыт",
+    "uk": "Касовий день уже закрито"
+  },
+  "Customer already exists": {
+    "it": "Cliente già presente",
+    "en": "Customer already exists",
+    "ru": "Клиент уже существует",
+    "uk": "Клієнт уже існує"
+  },
+  "Existing appointments conflict with the new schedule": {
+    "it": "Appuntamenti esistenti in conflitto con il nuovo orario",
+    "en": "Existing appointments conflict with the new schedule",
+    "ru": "Новый график конфликтует с существующими записями",
+    "uk": "Новий графік конфліктує з наявними записами"
+  },
+  "Photo consent required": {
+    "it": "Consenso per le foto richiesto",
+    "en": "Photo consent required",
+    "ru": "Необходимо согласие на фотографии",
+    "uk": "Потрібна згода на фотографії"
+  },
+  "Image exceeds 330 KB": {
+    "it": "Immagine superiore a 330 KB",
+    "en": "Image exceeds 330 KB",
+    "ru": "Изображение превышает 330 КБ",
+    "uk": "Зображення перевищує 330 КБ"
+  },
+  "Only JPEG, PNG and WebP are supported": {
+    "it": "Sono supportati solo JPEG, PNG e WebP",
+    "en": "Only JPEG, PNG and WebP are supported",
+    "ru": "Поддерживаются только JPEG, PNG и WebP",
+    "uk": "Підтримуються лише JPEG, PNG та WebP"
+  },
+  "Invalid image signature": {
+    "it": "File immagine non valido",
+    "en": "Invalid image signature",
+    "ru": "Некорректный файл изображения",
+    "uk": "Некоректний файл зображення"
+  },
+  "Insufficient stock": {
+    "it": "Scorte insufficienti",
+    "en": "Insufficient stock",
+    "ru": "Недостаточно товара на складе",
+    "uk": "Недостатньо товару на складі"
+  },
+  "Conversation closed": {
+    "it": "Conversazione chiusa",
+    "en": "Conversation closed",
+    "ru": "Диалог закрыт",
+    "uk": "Діалог закрито"
+  },
+  "Price changed; confirm the new price": {
+    "it": "Prezzo modificato: conferma il nuovo prezzo",
+    "en": "Price changed; confirm the new price",
+    "ru": "Цена изменилась: подтвердите новую цену",
+    "uk": "Ціна змінилася: підтвердьте нову ціну"
+  },
+  "Package does not match a completed appointment": {
+    "it": "Pacchetto non applicabile a un appuntamento completato",
+    "en": "Package does not match a completed appointment",
+    "ru": "Пакет не соответствует завершённой записи",
+    "uk": "Пакет не відповідає завершеному запису"
   }
 }

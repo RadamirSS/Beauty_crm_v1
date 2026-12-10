@@ -5,3 +5,9 @@ upstream
 docs
 
 .local/
+
+workspace-ui/node_modules/
+workspace-ui/dist/
+
+scripts/qa/node_modules/
+scripts/qa/node_modules/

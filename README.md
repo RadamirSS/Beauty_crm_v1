@@ -65,3 +65,7 @@ Easy!Appointments is by Alex Tselegidis; upstream code GPL-3.0 and upstream cont
 ## Status
 
 Expanded local pilot: code and infrastructure prepared; runtime build, installation and end-to-end booking remain unverified. Simulated reminders only. No public deployment, live migration or real client data. Do not deploy publicly: see production blockers in docs/acceptance.md.
+
+## Professional Workspace (feature branch)
+
+Owner-only workspace: `http://localhost:8081/studio/workspace/` (or existing protected HTTPS edge). Uses existing administrator edge credentials; not the shared demo master credential. Keep `main` running until acceptance. Review [workspace scope and rollout](docs/workspace-v2.md) before merging. Existing native CRM is retained as a technical console. This branch adds SQLite business metadata in the existing gateway volume; do not delete or copy a live SQLite database without its WAL or a consistent backup. Node 22.13+ required for node:sqlite.

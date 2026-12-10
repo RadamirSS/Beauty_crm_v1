@@ -1,0 +1,16 @@
+{
+  "name": "beauty-workspace-ui",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5"
+  },
+  "scripts": {
+    "build": "NODE_PATH=\"$PWD/node_modules\" esbuild ../site/workspace/workspace.js --bundle --minify --format=esm --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/workspace.bundle.js"
+  }
+}
