@@ -12,15 +12,16 @@ http.createServer((req,res)=>{
  if(/%|\\|\/\//.test(p)){res.writeHead(400);return res.end('Invalid path.');}
  const api=p.startsWith('/studio/api/')?p.slice(12):null;
  const workspaceRoute=p==='/studio/workspace'||p.startsWith('/studio/workspace/')||p.startsWith('/studio/api/workspace/');
+ if(workspaceRoute&&env.STAFF_EDGE_PASSWORD){const expected='Basic '+Buffer.from(String(env.STAFF_EDGE_USER||'staff')+':'+env.STAFF_EDGE_PASSWORD).toString('base64');if(!equal(req.headers.authorization,expected)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Beauty CRM staff", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Staff access required.');}}
  const integrationRoute=env.INTEGRATION_PLATFORM==='test'&&(/^\/integrations\/webhook\/[a-zA-Z0-9_-]{1,160}$/.test(p)||/^\/integrations\/calendar\/[a-zA-Z0-9_-]{1,160}\/[a-zA-Z0-9_-]{43}\.ics$/.test(p));
  const mcpRoute=env.BEAUTY_MCP_MODE==='test'&&['/mcp','/.well-known/oauth-protected-resource','/.well-known/oauth-protected-resource/mcp'].includes(p);
  const isPublic=mcpRoute||integrationRoute||workspaceRoute||p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
  if(!isPublic){
-  const expected='Basic '+Buffer.from(env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
+  const expected='Basic '+Buffer.from(env.STAFF_EDGE_PASSWORD?String(env.STAFF_EDGE_USER||'staff')+':'+env.STAFF_EDGE_PASSWORD:env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
   const owner=env.ADMIN_PASSWORD&&equal(req.headers.authorization,expected);
   const demoExpected='Basic '+Buffer.from(env.DEMO_USER+':'+env.DEMO_PASSWORD).toString('base64');
   const ownerOnly=api!==null||p==='/studio/lab.html'||p==='/studio/lab.js'||p.startsWith('/index.php/')||(p==='/studio/workspace'||p.startsWith('/studio/workspace/'))||p.startsWith('/studio/api/workspace/')||p==='/studio/owner.html'||p==='/studio/owner.js'||p.startsWith('/studio/api/owner/');
-  const demo=!ownerOnly&&env.DEMO_PASSWORD&&equal(req.headers.authorization,demoExpected);
+  const demo=!env.STAFF_EDGE_PASSWORD&&!ownerOnly&&env.DEMO_PASSWORD&&equal(req.headers.authorization,demoExpected);
   if(!owner&&!demo){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Studio Sofia staff", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Staff access required.');}
  }
  if(p==='/'){res.writeHead(302,{Location:'/studio/demo.html'});return res.end();}

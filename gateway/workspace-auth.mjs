@@ -57,7 +57,7 @@ export function createAuth(store,env,ea){
  }
  async function accountSave(b){
   const u=String(b.username||'').toLowerCase();if(!/^[a-z0-9_.-]{3,60}$/.test(u)||u===String(env.ADMIN_USER||'').toLowerCase()||!roles.includes(b.role))fail(400,'Invalid account');
-  const old=store.get('account',u),password=String(b.password||'');if((!old||password)&&(!/^[\x20-\x7e]{12,128}$/.test(password)))fail(400,'Password must have 12–128 characters');
+  const old=store.get('account',u),password=String(b.password||''),demo=env.INTEGRATION_PLATFORM==='test'&&env.BEAUTY_DEMO_SHORT_PASSWORDS==='1';if((!old||password)&&!(demo?/^[A-Za-z0-9]{6,7}$/.test(password):/^[\x20-\x7e]{12,128}$/.test(password)))fail(400,demo?'Demo password must have 6–7 letters or digits':'Password must have 12–128 characters');
   let providerId=null;if(b.role==='provider'){providerId=Number(b.providerId);if(!Number.isSafeInteger(providerId)||providerId<1||!(await ea('providers/'+providerId))?.id)fail(400,'Provider required');}
   const salt=password?randomBytes(16).toString('hex'):old.salt,derived=password?scryptSync(password,salt,32).toString('hex'):old.hash;
   store.put('account',u,{role:b.role,providerId,disabled:b.disabled===true,checkoutEnabled:['manager','reception','provider'].includes(b.role)&&(b.checkoutEnabled===undefined?old?.checkoutEnabled===true:b.checkoutEnabled===true),salt,hash:derived,version:randomBytes(16).toString('hex')});return {username:u};

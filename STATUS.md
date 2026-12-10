@@ -55,3 +55,8 @@ Added opt-in visit checkout permission per staff account (provider limited to ow
 
 ## ChatGPT without plugin publication
 Dedicated owner ChatGPT route, opt-in WebMCP page tools, localized Work/JSON setup and analytics prompts, session-bound setup preview/apply with partial-result journal, optional test Resend daily aggregate reports for Gmail-triggered/scheduled Work tasks. See docs/CHATGPT_BROWSER_AND_AUTOMATIONS.md. Native/browser/real Gmail verification pending. No plugin registration or deployment performed.
+
+## Isolated integration deployment — 2026-12-10
+- `feature/integration-platform` deployed as the separate `beautyintegration` Compose project. Stable beta project, volumes and tunnel retained; private pre-deployment backup exists. New CRM/gateway/MySQL services use independent volumes and loopback ports 8480/8481/8482.
+- Node 22 gateway tests: 78/78 pass with Europe/Rome timezone. React frontend and Docker builds passed. Five application roles logged in, external browser opened all visible navigation sections and the owner's ChatGPT/integration pages. Service, professional, schedule, booking, fictional visit checkout, journal and ChatGPT plan operations passed against the isolated CRM; state survived a gateway restart.
+- External Quick Tunnel is protected by a separate strong staff Basic gate; weak application credentials alone cannot access owner routes. No live third-party connections or permanent OAuth callback hostname are configured. See docs/INTEGRATION_DEPLOYMENT_STATUS.md for results, limits and commands.
