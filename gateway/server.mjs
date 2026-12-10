@@ -20,6 +20,7 @@ import {createAuth} from './workspace-auth.mjs';
 import {createJobs} from './automation-jobs.mjs';
 import {classifyDemo,instagramAdapter} from './messaging-adapters.mjs';
 import {connectedServices} from './connected-services.mjs';
+import {createIntegrationHub} from './integration-hub.mjs';
 import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
@@ -125,7 +126,7 @@ async function book(raw,source='site'){
   return publicBooking(row);
 }
 function getManaged(token){const b=Object.values(state.bookings).find(x=>x.token===token);if(!b)fail(404,'Prenotazione non trovata.');return b;}
-async function refresh(b){try{const a=await ea('appointments/'+encodeURIComponent(b.id));if(a.start!==b.start){b.start=a.start;b.sent=[];notify('changed',b.id,'Appuntamento spostato nel CRM: '+b.start);}return a;}catch(e){if(e.status!==404)throw e;if(b.status!=='cancelled'){workspaceStore.put('appointment',b.id,{...meta,status:'cancelled'});jobs.invalidate(b.id,'Appointment cancelled');b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato nel CRM.');}return null;}}
+async function refresh(b){try{const a=await ea('appointments/'+encodeURIComponent(b.id));if(a.start!==b.start){b.start=a.start;b.sent=[];notify('changed',b.id,'Appuntamento spostato nel CRM: '+b.start);}return a;}catch(e){if(e.status!==404)throw e;if(b.status!=='cancelled'){const meta=workspaceStore.get('appointment',b.id,{});workspaceStore.put('appointment',b.id,{...meta,status:'cancelled'});jobs.invalidate(b.id,'Appointment cancelled');b.status='cancelled';notify('cancelled',b.id,'Appuntamento annullato nel CRM.');}return null;}}
 async function manage(input){
   const b=getManaged(input.token);
   const a=await refresh(b);await save();
@@ -242,13 +243,14 @@ async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){
 const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env)),jobs});
 const workspaceAuth=createAuth(workspaceStore,env,ea);
 const connected=connectedServices({store:workspaceStore,env,ea});
+const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
     if(m==='GET'&&p==='/api/site-content')return send(res,200,{site:sitePayload('published')});
     let actor=null;
-    if(p.startsWith('/api/workspace/')&&p!=='/api/workspace/login'){actor=workspaceAuth.session(req);if(m==='GET'&&p==='/api/workspace/session')return send(res,200,workspaceAuth.info(actor));if(m==='GET'&&p==='/api/workspace/site-preview'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,{site:sitePayload('draft')});}if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await read('snapshot:'+actor.role+':'+actor.providerId+':'+u.search,async()=>workspaceAuth.filterSnapshot(actor,await workspace.snapshot(u.searchParams))));if(m==='POST')workspaceAuth.csrf(req,actor);}
+    if(p.startsWith('/api/workspace/')&&p!=='/api/workspace/login'){actor=workspaceAuth.session(req);if(m==='GET'&&/^\/api\/workspace\/integration-oauth-(google|outlook)$/.test(p)){await integrationHub.oauthFinish(p.endsWith('google')?'google':'outlook',actor,u.searchParams);res.writeHead(303,{Location:'/studio/workspace/#integrations','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();}if(m==='GET'&&p==='/api/workspace/session')return send(res,200,workspaceAuth.info(actor));if(m==='GET'&&p==='/api/workspace/site-preview'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,{site:sitePayload('draft')});}if(m==='GET'&&p==='/api/workspace/snapshot')return send(res,200,await read('snapshot:'+actor.role+':'+actor.providerId+':'+u.search,async()=>workspaceAuth.filterSnapshot(actor,await workspace.snapshot(u.searchParams))));if(m==='POST')workspaceAuth.csrf(req,actor);}
     if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,revision,crmConfigured:!!active.key,metaMode:env.META_MODE||'off',simulation:true});
     if(p.startsWith('/api/owner/')){ownerAuth(req);if(m==='GET'&&p==='/api/owner/status')return send(res,200,ownerInfo());}
     if(m==='GET'&&p==='/api/catalog')return send(res,200,await read('catalog',catalog));
@@ -261,6 +263,7 @@ async function api(req,res){
     if(req.headers.origin&&![new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin,'http://localhost:8080','http://localhost:8081'].includes(req.headers.origin))fail(403,'Origine non consentita.');
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
+    if(p.startsWith('/api/workspace/integration-')&&p!=='/api/workspace/integration-probe'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,await integrationHub.action(p.slice('/api/workspace/'.length),b,actor));}
     const result=await lock(async()=>{
       if(p==='/api/workspace/login')return workspaceAuth.login(req,res,b);
       if(p==='/api/workspace/logout')return workspaceAuth.logout(req,res,actor);
@@ -288,6 +291,8 @@ async function replyMeta(to,text){
 async function webhook(req,res){
   try{
     const u=new URL(req.url,'http://localhost');
+    if(env.INTEGRATION_PLATFORM==='test'&&/^\/integrations\/webhook\/[a-zA-Z0-9_-]{1,160}$/.test(u.pathname)){const connection=u.pathname.split('/').at(-1);if(req.method==='GET'){if(!integrationHub.verify(connection,u.searchParams))return send(res,403,{error:'verification'});res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});return res.end(u.searchParams.get('hub.challenge')||'');}if(req.method!=='POST')return send(res,405,{error:'method'});return send(res,200,integrationHub.ingest(connection,req.headers,await rawBody(req)));}
+    if(env.INTEGRATION_PLATFORM==='test'&&/^\/integrations\/calendar\/[a-zA-Z0-9_-]{1,160}\/[a-zA-Z0-9_-]{43}\.ics$/.test(u.pathname)&&req.method==='GET'){const [, , ,connection,token]=u.pathname.split('/');const body=await lock(()=>integrationHub.feed.render(connection,token.slice(0,-4)));res.writeHead(200,{'Content-Type':'text/calendar; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end(body);}
     if(u.pathname==='/instagram-webhook'){if(!instagram.ready())return send(res,404,{error:'disabled'});if(req.method==='GET'){if(!instagram.verify(u.searchParams))return send(res,403,{error:'verification'});res.writeHead(200,{'Content-Type':'text/plain'});return res.end(u.searchParams.get('hub.challenge')||'');}if(req.method!=='POST')return send(res,405,{error:'method'});const raw=await rawBody(req);return send(res,200,await lock(()=>instagram.ingest(raw,req.headers['x-hub-signature-256'])));}
     if(u.pathname!=='/webhook'||!metaReady())return send(res,404,{error:'disabled'});
     if(req.method==='GET'){
@@ -313,4 +318,5 @@ async function webhook(req,res){
 }
 http.createServer((req,res)=>localeContext.run(/^\/api\/(workspace\/|site-content(?:\?|$))/.test(req.url)?'raw':String(req.headers['x-beauty-language']||'it'),()=>requestCache.run(new Map(),()=>api(req,res)))).listen(3000,'0.0.0.0');
 http.createServer(webhook).listen(3001,'0.0.0.0');
+setInterval(()=>{integrationHub.run().catch(()=>console.warn('Integration worker failed'));},2000).unref();
 setInterval(()=>{if(active.key)lock(tick).catch(()=>console.warn('CRM reconciliation failed'));},60000).unref();

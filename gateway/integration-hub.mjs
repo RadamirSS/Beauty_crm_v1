@@ -1,0 +1,81 @@
+import {randomUUID,createHash} from 'node:crypto';
+import {fail} from './core.mjs';
+import {seal,unseal} from './connectors.mjs';
+import {registry,durableQueue,catalog,string,id,equal,providerError,nowISO} from './integration-platform.mjs';
+import {channelConfig,probeChannel,configureTelegram,verifyWebhook,normalizeInbound,whatsappStatuses,sendChannel} from './integration-channels.mjs';
+import {calendarOAuth,publicOrigin,privateCalendarFeed} from './integration-calendars.mjs';
+import {crmAdapter,validateMapping} from './integration-crm.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const channelIds=['whatsapp','instagram','telegram','email'];
+const calendarIds=['google','outlook'];
+const ensureDemo=b=>{if(b.confirmDemo!==true)fail(400,'Confirm isolated test account and fictional data');};
+const text=v=>{if(typeof v!=='string'||!v.trim()||v.length>4000)fail(400,'Message required');return v.trim();};
+export function createIntegrationHub({store,env,ea,all,chat,lock,fetcher=fetch}){
+ const enabled=()=>env.INTEGRATION_PLATFORM==='test';
+ const reg=registry(store,env.CONNECTOR_ENCRYPTION_KEY),queue=durableQueue(store),cal=calendarOAuth({store,env,registry:reg,fetcher}),feed=privateCalendarFeed({store,registry:reg,ea,all});
+ queue.recover();
+ const callback=connection=>publicOrigin(env)+'/integrations/webhook/'+id(connection);
+ const conversationId=(connection,sender)=>'integration-'+hash(connection+':'+sender);
+ const safeConnection=row=>({id:row.id,provider:row.provider,status:row.status,label:row.label,providerId:row.providerId,updated:row.updated,lastSync:row.lastSync||null,identity:row.identity||null});
+ const guard=()=>{if(!enabled())fail(409,'Integration platform disabled by operator');};
+ const testConfig=connection=>{const x=reg.secret(connection);if(x.row.status==='disconnected')fail(409,'Disconnected');return x;};
+ function list(){return {enabled:enabled(),catalog,connections:reg.list().map(safeConnection),jobs:queue.summary(),oauth:{google:!!(env.GOOGLE_OAUTH_CLIENT_ID&&env.GOOGLE_OAUTH_CLIENT_SECRET),outlook:!!(env.OUTLOOK_OAUTH_CLIENT_ID&&env.OUTLOOK_OAUTH_CLIENT_SECRET)}};}
+ async function providerId(v){const n=Number(v);if(!Number.isSafeInteger(n)||n<1||!(await lock(()=>ea('providers/'+n)))?.id)fail(400,'Select a professional');return n;}
+ function addMessage(cid,base,message){const conv=store.get('conversation',cid,base);if(!conv.messages.some(m=>m.id===message.id)){conv.messages=[...conv.messages,message].slice(-500);if(message.direction==='inbound')conv.lastInbound=Math.max(conv.lastInbound||0,message.timestamp||0);store.put('conversation',cid,conv);}return conv;}
+ function enqueueSend(row,config,b,key=randomUUID()){const cid=conversationId(row.id,config.testRecipient),conv=store.get('conversation',cid);
+  if(['whatsapp','instagram','telegram'].includes(row.provider)&&(!conv||conv.status==='closed'))fail(409,'Start a verified test conversation first');
+  if(['whatsapp','instagram'].includes(row.provider)&&!b.template&&Date.now()-(conv.lastInbound||0)>=86400000)fail(409,'Outside the 24-hour messaging window');
+  if(b.template&&(row.provider!=='whatsapp'||b.confirmTemplate!==true))fail(400,'Confirm approved test template and opt-in');
+  return queue.enqueue({key,kind:'send',connection:row.id,version:row.version,payload:{recipient:config.testRecipient,text:text(b.text),subject:b.subject||'Beauty CRM test',template:b.template||null,cid}});
+ }
+ async function action(p,b,actor){
+  if(actor.role!=='owner')fail(403,'Insufficient permissions');
+  if(p==='integration-list')return list();guard();
+  if(p==='integration-configure'){ensureDemo(b);if(!channelIds.includes(b.provider))fail(400,'Unsupported channel');const config=channelConfig(b.provider,b),row=reg.save(b.provider,config,{label:b.label||undefined});return safeConnection(row);}
+  if(p==='integration-check'){const {row,config}=testConfig(b.connection);if(!channelIds.includes(row.provider))fail(400,'Unsupported probe');try{const r=await probeChannel(row.provider,config,fetcher);reg.mark(row.id,row.version,{status:r.status||'identity-verified',identity:r.identity,label:r.label});return r;}catch(e){reg.mark(row.id,row.version,{status:'connection-error'});throw e;}}
+  if(p==='integration-webhook'){const {row,config}=testConfig(b.connection);if(!['whatsapp','instagram','telegram'].includes(row.provider))fail(400,'No webhook for provider');return {url:callback(row.id)};}
+  if(p==='integration-register-telegram'){ensureDemo(b);const {row,config}=testConfig(b.connection);if(row.provider!=='telegram'||row.status!=='identity-verified')fail(409,'Verify bot first');await configureTelegram(config,callback(row.id),fetcher);reg.mark(row.id,row.version,{status:'webhook-registered'});return {ok:true};}
+  if(p==='integration-send'){ensureDemo(b);const {row,config}=testConfig(b.connection);if(!channelIds.includes(row.provider))fail(400,'Invalid channel');if(!['identity-verified','webhook-registered','inbound-verified','send-verified','send-test-required'].includes(row.status))fail(409,'Verify connection first');return {jobId:enqueueSend(row,config,b)};}
+  if(p==='integration-disconnect'){const row=reg.read(b.connection);queue.cancel(row.id);store.remove('ip-busy',row.id);return reg.disconnect(row.id);}
+  if(p==='integration-oauth-start'){ensureDemo(b);return cal.start(b.provider,actor,await providerId(b.providerId));}
+  if(p==='integration-calendars')return {calendars:await cal.calendars(b.connection)};
+  if(p==='integration-calendar-select')return cal.selectCalendars(b.connection,b.calendars);
+  if(p==='integration-calendar-refresh'){const {row}=testConfig(b.connection);if(!calendarIds.includes(row.provider))fail(400,'Invalid calendar');const from=new Date(Date.now()-86400000).toISOString(),to=new Date(Date.now()+30*86400000).toISOString();return {jobId:queue.enqueue({key:randomUUID(),kind:'calendar-refresh',connection:row.id,version:row.version,payload:{from,to}})};}
+  if(p==='integration-google-test-event'){ensureDemo(b);const {row}=testConfig(b.connection);if(row.provider!=='google')fail(400,'Google connection required');const reference=id(b.reference),calendarId=string(b.calendarId,512),start=string(b.start,40),end=string(b.end,40);return {jobId:queue.enqueue({key:randomUUID(),kind:'google-event',connection:row.id,version:row.version,payload:{calendarId,reference,start,end,cancel:b.cancel===true}})};}
+  if(p==='integration-ics-create'){ensureDemo(b);const origin=publicOrigin(env),x=feed.create(await providerId(b.providerId));return {id:x.id,url:origin+'/integrations/calendar/'+x.id+'/'+x.token+'.ics'};}
+  if(p==='integration-crm-map'){ensureDemo(b);if(!['setmore','simplybook'].includes(b.provider))fail(400,'Unsupported CRM');const secret=store.get('integration-secret',b.provider);if(!secret)fail(409,'Use existing test connector first');const cfg=unseal(secret,env.CONNECTOR_ENCRYPTION_KEY),remote=await crmAdapter(b.provider,cfg,fetcher).catalog();if(remote.accountId!==cfg.accountId)fail(409,'External account changed');const local=await lock(async()=>({services:await all('services'),providers:await all('providers')}));const mapped=validateMapping(remote,local,b.mapping||{});if(b.save===true)store.put('ip-crm-map',b.provider,{accountId:remote.accountId,mapping:mapped,updated:nowISO()});return {remote,local:{services:local.services.map(({id,name})=>({id,name})),providers:local.providers.map(({id,firstName,lastName})=>({id,name:[firstName,lastName].join(' ')}))},mapping:mapped};}
+  if(p==='integration-altegio-probe'){ensureDemo(b);return crmAdapter('altegio',b,fetcher).probe();}
+  fail(404,'Unknown integration operation');
+ }
+ async function oauthFinish(provider,actor,query){guard();if(actor.role!=='owner')fail(403,'Insufficient permissions');return cal.finish(provider,actor,query);}
+ function verify(connection,query){guard();const {row,config}=testConfig(connection);return ['whatsapp','instagram'].includes(row.provider)&&query.get('hub.mode')==='subscribe'&&equal(query.get('hub.verify_token'),config.verifyToken);}
+ function ingest(connection,headers,raw){guard();const {row,config}=testConfig(connection);if(!verifyWebhook(row.provider,config,headers,raw))fail(403,'Invalid webhook signature');let payload;try{payload=JSON.parse(raw.toString());}catch{fail(400,'Invalid webhook body');}if(!payload||typeof payload!=='object'||Array.isArray(payload))fail(400,'Invalid webhook object');
+  const events=normalizeInbound(row.provider,config,payload),statuses=row.provider==='whatsapp'?whatsappStatuses(config,payload):[];
+  store.transaction(()=>{for(const m of events)queue.enqueue({key:m.remoteId,kind:'inbound',connection:row.id,version:row.version,payload:m});for(const s of statuses){const key=hash(row.id+':'+s.remoteId),record=store.get('ip-delivery',key,{});const order={sent:1,delivered:2,read:3};if(!record.status||s.status==='failed'&&record.status==='sent'||(order[s.status]||0)>(order[record.status]||0))store.put('ip-delivery',key,{...record,status:s.status,at:s.at});}});
+  return {accepted:events.length,statuses:statuses.length};
+ }
+ async function worker(j){let x;try{x=testConfig(j.connection);}catch{return {status:'suppressed'};}const {row,config}=x;if(row.version!==j.version||!enabled())return {status:'suppressed'};
+  if(j.kind==='calendar-refresh')return {result:await cal.refresh(row.id,j.payload.from,j.payload.to)};
+  if(j.kind==='google-event')return {result:await cal.exportGoogle(row.id,j.payload)};
+  if(j.kind==='inbound'){const m=j.payload,cid=conversationId(row.id,m.sender),base={customerId:null,customer:row.label+' · test',channel:row.provider+'-test',status:row.provider==='whatsapp'?'open':'human',messages:[]};let conv=addMessage(cid,base,{id:m.remoteId,text:m.text,direction:'inbound',delivery:'received',at:new Date(m.timestamp).toISOString(),timestamp:m.timestamp});reg.mark(row.id,row.version,{status:'inbound-verified'});if(conv.status!=='open'||row.provider!=='whatsapp')return {result:'Inbox / human handoff'};
+   // Existing booking state machine is authoritative. Only the authenticated allowlisted WhatsApp phone enters it.
+   let reply;try{reply=(await lock(()=>chat('integration:'+row.id+':'+m.sender,m.text,m.sender,'whatsapp-test'))).reply;}catch{reply='Test request could not be completed. Please contact the studio.';}
+   const latest=store.get('conversation',cid);if(latest?.status!=='open')return {result:'Human handoff'};
+   const current=reg.secret(row.id);if(current.row.version!==row.version)return {status:'suppressed'};
+   enqueueSend(row,config,{text:reply},'reply:'+m.remoteId);return {result:'Reply queued'};
+  }
+  if(j.kind==='send'){const m=j.payload,conv=store.get('conversation',m.cid);
+   if(row.provider!=='email'&&(!conv||conv.status==='closed'))return {status:'suppressed'};
+   if(['whatsapp','instagram'].includes(row.provider)&&!m.template&&Date.now()-(conv?.lastInbound||0)>=86400000)return {status:'suppressed'};
+   if(m.auto&&conv?.status!=='open')return {status:'suppressed'};
+   const remoteId=await sendChannel(row.provider,config,{...m,jobId:j.id},fetcher);
+   const cid=m.cid,base={customerId:null,customer:row.label+' · test',channel:row.provider+'-test',status:'human',messages:[]};addMessage(cid,base,{id:j.id,remoteId,text:m.text,direction:'outbound',delivery:'accepted',at:nowISO()});
+   const key=hash(row.id+':'+remoteId),prior=store.get('ip-delivery',key,{});store.put('ip-delivery',key,{...prior,connection:row.id,jobId:j.id,status:prior.status||'accepted',at:prior.at||Date.now()});reg.mark(row.id,row.version,{status:'send-verified'});return {result:{remoteId}};
+  }
+  throw providerError('Unknown integration job');
+ }
+ async function run(){if(!enabled())return 0;return queue.run(worker,10);}
+ function busy(providerId,date){const start=new Date(date+'T00:00:00'),end=new Date(start);end.setDate(end.getDate()+1);const rows=[];for(const row of reg.list()){if(!calendarIds.includes(row.provider)||row.providerId!==Number(providerId)||row.status==='disconnected')continue;const config=store.get('ip-calendar-policy',row.id);if(!config?.block)continue;const cache=store.get('ip-busy',row.id);if(!cache||Date.now()-cache.at>180000||Date.parse(cache.from)>+start||Date.parse(cache.to)<+end)fail(503,'External calendar not fresh; booking temporarily unavailable');rows.push(...cache.intervals);}return rows;}
+ // Calendar overlay deliberately remains off until end-to-end account testing. No public availability change by default.
+ return {action,oauthFinish,verify,ingest,run,list,feed,busy};
+}

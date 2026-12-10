@@ -18,7 +18,7 @@ export function createAuth(store,env,ea){
   if(record.role!=='owner'){const a=store.get('account',record.username);if(!a||a.disabled||a.version!==record.version)fail(401,'Account changed');}
   return {...record,id};
  }
- function cookie(res,token,secure,maxAge){res.setHeader('Set-Cookie',key+'='+token+'; Path=/studio/api/workspace/; HttpOnly; SameSite=Strict; Max-Age='+maxAge+(secure?'; Secure':''));}
+ function cookie(res,token,secure,maxAge){res.setHeader('Set-Cookie',key+'='+token+'; Path=/studio/api/workspace/; HttpOnly; SameSite=Lax; Max-Age='+maxAge+(secure?'; Secure':''));}
  function secure(req){return String(req.headers['x-forwarded-proto']||'').split(',')[0].trim()==='https'||String(env.PUBLIC_BASE_URL||'').startsWith('https://')&&!/^localhost(?::|$)|^127\.0\.0\.1(?::|$)/.test(req.headers.host||'');}
  function login(req,res,b){
   const u=String(b.username||'').toLowerCase(),password=String(b.password||'');

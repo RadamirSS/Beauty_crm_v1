@@ -12,7 +12,8 @@ http.createServer((req,res)=>{
  if(/%|\\|\/\//.test(p)){res.writeHead(400);return res.end('Invalid path.');}
  const api=p.startsWith('/studio/api/')?p.slice(12):null;
  const workspaceRoute=p==='/studio/workspace'||p.startsWith('/studio/workspace/')||p.startsWith('/studio/api/workspace/');
- const isPublic=workspaceRoute||p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
+ const integrationRoute=env.INTEGRATION_PLATFORM==='test'&&(/^\/integrations\/webhook\/[a-zA-Z0-9_-]{1,160}$/.test(p)||/^\/integrations\/calendar\/[a-zA-Z0-9_-]{1,160}\/[a-zA-Z0-9_-]{43}\.ics$/.test(p));
+ const isPublic=integrationRoute||workspaceRoute||p==='/'||(p.startsWith('/studio/')&&publicFiles.has(p.slice(8)))||(api!==null&&publicApis.has(api));
  if(!isPublic){
   const expected='Basic '+Buffer.from(env.ADMIN_USER+':'+env.ADMIN_PASSWORD).toString('base64');
   const owner=env.ADMIN_PASSWORD&&equal(req.headers.authorization,expected);
@@ -31,7 +32,7 @@ http.createServer((req,res)=>{
  if(!['GET','HEAD'].includes(req.method)&&p.startsWith('/index.php/')&&!['/index.php/login/validate','/index.php/login','/index.php/logout'].includes(p)){res.writeHead(403,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Demo: create and reschedule appointments through the shared website or chat booking gateway.'}));}
  const headers={...req.headers,connection:'close',host:req.headers.host,'x-forwarded-proto':req.headers['x-forwarded-proto']||'http'};
  if(!isPublic&&api!==null)headers.authorization='Bearer '+env.OWNER_TOKEN;
- const upstream=http.request({agent:false,hostname:api!==null?'127.0.0.1':'crm',port:api!==null?3000:80,path:api!==null?'/api/'+api+url.search:req.url,method:req.method,headers},r=>{
-  res.writeHead(r.statusCode,{...r.headers,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()',...(workspaceRoute?{'Cache-Control':'no-store'}:{})});r.pipe(res);
+ const upstream=http.request({agent:false,hostname:integrationRoute||api!==null?'127.0.0.1':'crm',port:integrationRoute?3001:api!==null?3000:80,path:api!==null?'/api/'+api+url.search:req.url,method:req.method,headers},r=>{
+  res.writeHead(r.statusCode,{...r.headers,'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()',...(workspaceRoute||integrationRoute?{'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}:{})});r.pipe(res);
  });upstream.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end('Studio is starting. Please try again.');});req.pipe(upstream);
 }).listen(3002,'0.0.0.0');
