@@ -420,9 +420,9 @@
     "uk": "На сайт"
   },
   "Prenotazione registrata nel CRM.": {
-    "en": "Your appointment is saved in the CRM.",
-    "ru": "Запись сохранена в CRM.",
-    "uk": "Запис збережено в CRM."
+    "en": "Booking saved in the studio calendar.",
+    "ru": "Запись сохранена в календаре студии.",
+    "uk": "Запис збережено в календарі студії."
   },
   "Modifica registrata.": {
     "en": "Changes saved.",
@@ -1122,9 +1122,9 @@
     "it": "Domenica"
   },
   "Riepilogo": {
-    "en": "Booking summary",
-    "ru": "Детали записи",
-    "uk": "Деталі запису"
+    "en": "Summary",
+    "ru": "Итого",
+    "uk": "Підсумок"
   },
   "Seleziona un orario": {
     "en": "Choose a time",
@@ -4585,5 +4585,285 @@
     "en": "Package does not match a completed appointment",
     "ru": "Пакет не соответствует завершённой записи",
     "uk": "Пакет не відповідає завершеному запису"
+  },
+  "Il tuo momento, quando vuoi.": {
+    "en": "Your moment, on your time.",
+    "ru": "Ваше время — тогда, когда удобно вам.",
+    "uk": "Ваш час — тоді, коли зручно вам."
+  },
+  "Scegli il trattamento": {
+    "en": "Choose a treatment",
+    "ru": "Выберите процедуру",
+    "uk": "Оберіть процедуру"
+  },
+  "Scegli il professionista": {
+    "en": "Choose your specialist",
+    "ru": "Выберите мастера",
+    "uk": "Оберіть майстра"
+  },
+  "Scegli giorno e orario": {
+    "en": "Choose a day and time",
+    "ru": "Выберите день и время",
+    "uk": "Оберіть день і час"
+  },
+  "I tuoi dati": {
+    "en": "Your details",
+    "ru": "Ваши данные",
+    "uk": "Ваші дані"
+  },
+  "Durata e prezzo sono aggiornati dal listino dello studio.": {
+    "en": "Duration and price are taken from the studio's current service menu.",
+    "ru": "Длительность и стоимость берутся из актуального прайс-листа студии.",
+    "uk": "Тривалість і вартість беруться з актуального прайсу студії."
+  },
+  "Mostriamo solo chi offre il trattamento selezionato.": {
+    "en": "Only specialists who offer this treatment are shown.",
+    "ru": "Показываем только мастеров, которые выполняют выбранную процедуру.",
+    "uk": "Показуємо лише майстрів, які виконують обрану процедуру."
+  },
+  "Le disponibilità si aggiornano in base al trattamento e alla durata.": {
+    "en": "Availability updates according to the selected treatment and its duration.",
+    "ru": "Свободное время рассчитывается с учётом выбранной процедуры и её длительности.",
+    "uk": "Вільний час розраховується з урахуванням обраної процедури та її тривалості."
+  },
+  "Disponibilità aggiornata dal calendario dello studio.": {
+    "en": "Availability is updated from the studio calendar.",
+    "ru": "Доступность обновляется по календарю студии.",
+    "uk": "Доступність оновлюється за календарем студії."
+  },
+  "Verifica del calendario dello studio…": {
+    "en": "Checking the studio calendar…",
+    "ru": "Проверяем календарь студии…",
+    "uk": "Перевіряємо календар студії…"
+  },
+  "Caricamento disponibilità…": {
+    "en": "Loading availability…",
+    "ru": "Загружаем доступность…",
+    "uk": "Завантажуємо доступність…"
+  },
+  "orari liberi": {
+    "en": "available times",
+    "ru": "свободных окон",
+    "uk": "вільних вікон"
+  },
+  "Chiuso": {
+    "en": "Closed",
+    "ru": "Выходной",
+    "uk": "Вихідний"
+  },
+  "Completo": {
+    "en": "Fully booked",
+    "ru": "Нет свободных окон",
+    "uk": "Немає вільних вікон"
+  },
+  "Da verificare": {
+    "en": "Checking",
+    "ru": "Проверяется",
+    "uk": "Перевіряється"
+  },
+  "Mattina": {
+    "en": "Morning",
+    "ru": "Утро",
+    "uk": "Ранок"
+  },
+  "Pomeriggio": {
+    "en": "Afternoon",
+    "ru": "День",
+    "uk": "День"
+  },
+  "Sera": {
+    "en": "Evening",
+    "ru": "Вечер",
+    "uk": "Вечір"
+  },
+  "Orari disponibili": {
+    "en": "Available times",
+    "ru": "Свободное время",
+    "uk": "Вільний час"
+  },
+  "Seleziona un giorno per vedere gli orari.": {
+    "en": "Select a day to see available times.",
+    "ru": "Выберите день, чтобы увидеть свободное время.",
+    "uk": "Оберіть день, щоб побачити вільний час."
+  },
+  "Seleziona un orario per proseguire.": {
+    "en": "Select a time to continue.",
+    "ru": "Выберите время, чтобы продолжить.",
+    "uk": "Оберіть час, щоб продовжити."
+  },
+  "Nessun orario disponibile in questa giornata.": {
+    "en": "No available times on this day.",
+    "ru": "В этот день свободного времени нет.",
+    "uk": "У цей день немає вільного часу."
+  },
+  "Nessun giorno disponibile nei prossimi sette giorni.": {
+    "en": "No available days in the next seven days.",
+    "ru": "В ближайшие семь дней нет доступных дней.",
+    "uk": "У найближчі сім днів немає доступних днів."
+  },
+  "Prova la settimana successiva o lascia una richiesta di avviso.": {
+    "en": "Try the following week or join the waitlist.",
+    "ru": "Попробуйте следующую неделю или оставьте заявку в лист ожидания.",
+    "uk": "Спробуйте наступний тиждень або залиште заявку в списку очікування."
+  },
+  "Calendario momentaneamente non disponibile. Riprova.": {
+    "en": "The calendar is temporarily unavailable. Please try again.",
+    "ru": "Календарь временно недоступен. Попробуйте ещё раз.",
+    "uk": "Календар тимчасово недоступний. Спробуйте ще раз."
+  },
+  "Calendario momentaneamente non disponibile": {
+    "en": "Calendar temporarily unavailable",
+    "ru": "Календарь временно недоступен",
+    "uk": "Календар тимчасово недоступний"
+  },
+  "Scegli un servizio per vedere il calendario.": {
+    "en": "Choose a service to see the calendar.",
+    "ru": "Выберите услугу, чтобы увидеть календарь.",
+    "uk": "Оберіть послугу, щоб побачити календар."
+  },
+  "Riepilogo della prenotazione": {
+    "en": "Booking summary",
+    "ru": "Детали записи",
+    "uk": "Деталі запису"
+  },
+  "Scegli un trattamento e un orario per visualizzare qui i dettagli.": {
+    "en": "Choose a treatment and time to see your booking details here.",
+    "ru": "Выберите процедуру и время, чтобы увидеть здесь детали записи.",
+    "uk": "Оберіть процедуру та час, щоб побачити тут деталі запису."
+  },
+  "Da selezionare": {
+    "en": "To be selected",
+    "ru": "Нужно выбрать",
+    "uk": "Потрібно обрати"
+  },
+  "professionisti disponibili": {
+    "en": "specialists available",
+    "ru": "доступных мастеров",
+    "uk": "доступних майстрів"
+  },
+  "Prenota questo trattamento →": {
+    "en": "Book this treatment →",
+    "ru": "Записаться на эту процедуру →",
+    "uk": "Записатися на цю процедуру →"
+  },
+  "Non trovi l'orario che cerchi? Richiedi un avviso ↗": {
+    "en": "Can't find a suitable time? Join the waitlist ↗",
+    "ru": "Не нашли подходящее время? В лист ожидания ↗",
+    "uk": "Не знайшли зручний час? До списку очікування ↗"
+  },
+  "Ti avvisiamo se si libera un posto.": {
+    "en": "We'll let you know if a time becomes available.",
+    "ru": "Сообщим, если появится свободное время.",
+    "uk": "Повідомимо, якщо з'явиться вільний час."
+  },
+  "Indica la data che preferisci. La richiesta non è una prenotazione; in questa anteprima gli avvisi sono simulati.": {
+    "en": "Choose your preferred date. This is a waitlist request, not a booking; notifications are simulated in this preview.",
+    "ru": "Укажите желаемую дату. Это заявка в лист ожидания, а не запись; уведомления в этой демонстрации симулируются.",
+    "uk": "Вкажіть бажану дату. Це заявка до списку очікування, а не запис; сповіщення в цій демонстрації симулюються."
+  },
+  "Data desiderata": {
+    "en": "Preferred date",
+    "ru": "Желаемая дата",
+    "uk": "Бажана дата"
+  },
+  "Acconsento a essere contattato per questa richiesta.": {
+    "en": "I agree to be contacted about this request.",
+    "ru": "Я согласен(на), чтобы со мной связались по этой заявке.",
+    "uk": "Я погоджуюся, щоб зі мною зв'язалися щодо цієї заявки."
+  },
+  "Invia richiesta ↗": {
+    "en": "Send request ↗",
+    "ru": "Отправить заявку ↗",
+    "uk": "Надіслати заявку ↗"
+  },
+  "Richiesta di prova registrata. Non è una prenotazione.": {
+    "en": "Demo request saved. This is not a booking.",
+    "ru": "Тестовая заявка сохранена. Это ещё не запись.",
+    "uk": "Тестову заявку збережено. Це ще не запис."
+  },
+  "Il tuo appuntamento viene registrato direttamente nel calendario dello studio.": {
+    "en": "Your appointment is added directly to the studio calendar.",
+    "ru": "Ваша запись сразу добавляется в календарь студии.",
+    "uk": "Ваш запис одразу додається до календаря студії."
+  },
+  "Prenotazione confermata": {
+    "en": "Booking confirmed",
+    "ru": "Запись подтверждена",
+    "uk": "Запис підтверджено"
+  },
+  "Conferma la prenotazione": {
+    "en": "Confirm booking",
+    "ru": "Подтвердить запись",
+    "uk": "Підтвердити запис"
+  },
+  "Conferma la prenotazione ↗": {
+    "en": "Confirm booking ↗",
+    "ru": "Подтвердить запись ↗",
+    "uk": "Підтвердити запис ↗"
+  },
+  "Ricevi un promemoria prima dell'appuntamento": {
+    "en": "Receive a reminder before your appointment",
+    "ru": "Получить напоминание перед визитом",
+    "uk": "Отримати нагадування перед візитом"
+  },
+  "Email (facoltativa)": {
+    "en": "Email (optional)",
+    "ru": "Email (необязательно)",
+    "uk": "Email (необов'язково)"
+  },
+  "Il calendario tiene conto della durata del trattamento, delle pause e degli appuntamenti già confermati.": {
+    "en": "The calendar accounts for treatment duration, breaks, and existing appointments.",
+    "ru": "Календарь учитывает длительность процедуры, перерывы и уже подтверждённые записи.",
+    "uk": "Календар враховує тривалість процедури, перерви та вже підтверджені записи."
+  },
+  "Orari in Europe/Rome.": {
+    "en": "Times shown in Europe/Rome.",
+    "ru": "Время указано для Europe/Rome.",
+    "uk": "Час указано для Europe/Rome."
+  },
+  "Non ci sono servizi configurati.": {
+    "en": "No services have been configured yet.",
+    "ru": "Услуги пока не настроены.",
+    "uk": "Послуги ще не налаштовані."
+  },
+  "Da": {
+    "en": "From",
+    "ru": "От",
+    "uk": "Від"
+  },
+  "min": {
+    "en": "min",
+    "ru": "мин",
+    "uk": "хв"
+  },
+  "Orari dello studio": {
+    "en": "Studio opening hours",
+    "ru": "График работы студии",
+    "uk": "Графік роботи студії"
+  },
+  "Gli orari vengono mostrati nel calendario di prenotazione.": {
+    "en": "Working hours are shown in the booking calendar.",
+    "ru": "Рабочее время отображается в календаре записи.",
+    "uk": "Робочий час відображається в календарі запису."
+  },
+  "Il momento giusto inizia da qui.": {
+    "en": "The right moment starts here.",
+    "ru": "Подходящий момент начинается здесь.",
+    "uk": "Вдалий момент починається тут."
+  },
+  "Prenota online": {
+    "en": "Book online",
+    "ru": "Записаться онлайн",
+    "uk": "Записатися онлайн"
+  },
+  "Il tuo appuntamento è stato confermato.": {
+    "en": "Your appointment is confirmed.",
+    "ru": "Ваша запись подтверждена.",
+    "uk": "Ваш запис підтверджено."
+  },
+  "Conferma un orario prima di prenotare.": {
+    "en": "Select a time before booking.",
+    "ru": "Перед записью выберите время.",
+    "uk": "Перед записом оберіть час."
   }
 }

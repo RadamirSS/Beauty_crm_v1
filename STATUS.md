@@ -63,3 +63,6 @@ Dedicated owner ChatGPT route, opt-in WebMCP page tools, localized Work/JSON set
 
 ## Daily operations and integration UX refinement
 Dedicated prioritized waitlist, single-professional mode, categorized provider-specific integration forms with OAuth readiness/return flow, live visit attention panel and explicit quick checkout, anonymized attention MCP tool/digest. See docs/DAILY_OPERATIONS_AND_CONNECTIONS.md. Native tests added; browser/runtime and real provider tests pending. No changes to running deployment.
+
+## Public studio website and customer booking journey
+Added a premium responsive public studio website and guided customer booking flow. Public calendar now distinguishes available/full/closed/unverified days and displays slot counts. Booking times include calculated end time and are backed by the authoritative CRM availability calculation; the final booking rechecks duration, buffers, working plan, breaks, blocks, and connected calendar busy intervals. See `docs/PUBLIC_STUDIO_SITE_AND_BOOKING.md`. Added three regression tests; runtime/browser validation and deployment remain pending.
