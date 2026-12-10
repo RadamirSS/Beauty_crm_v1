@@ -1,0 +1,23 @@
+# Executed test matrix
+
+All runtime suites below target the isolated restored `beautyqa` Compose project unless marked as reused evidence. Raw JSON and browser traces are private under ignored `.local/qa/`; they contain authenticated state and must not be committed.
+
+| Test identifier | Module | Scenario | Expected result | Actual result | Status | Evidence | Related fix | Commit |
+|---|---|---|---|---|---|---|---|---|
+| UNIT-01..44 | Core / storage / adapters | Validation, SQLite persistence, payment idempotency, DST, dates, translations and connector failure boundaries | Invariants hold; unsafe requests fail closed | 44 passed | PASS | Native `node --test gateway/*.test.mjs` | FIN-01/02, AUTO-02, AUTH-BUDGET, CAL-CARRY, FIN-RANGE | ee9de52 |
+| API-01..27 | Booking / customers / CMS / finance | Real CRM lifecycle, channel concurrency, customer data, publish, notifications, ledger and auth | Persisted values and permissions correct; no conflicts | 27 passed | PASS | `integration.json` | Booking, FIN, AUTH defects | ee9de52 |
+| EXT-01..16 | Business operations | Resources/buffers, archive/schedule, payment races, uncertain booking reply, cash close, series and simulator | One valid result; safe recovery | 16 passed | PASS | `extended.json` | BOOK-RESIZE, FIN-03, AUTO-02, uncertain write | ee9de52 |
+| MOD-01..11 | Customers / services / site / waitlist / automation | Editing, privacy, gallery, waitlist, followups and unknown history | Authorized changes persist; unknown data remains unknown | 11 passed | PASS | `modules.json` | CMS, privacy, notification fixes | ee9de52 |
+| PERM-01..05 | Authentication / permissions | Provider scope, accountant and reception restrictions, forged scopes, solo/salon | Server rejects unauthorized access | 5 passed | PASS | `permissions.json` | AUTH-REDACT | ee9de52 |
+| SEC-01..09 | Security | Traversal, native write block, cookies, origin, exports/photos, rate limit, webhook and injection probes | Denied or safely bounded | 9 passed | PASS | `security.json` | Security controls | ee9de52 |
+| CAL-01..03 | Calendar | View/filter modes, overnight carryover, mobile agenda/grid and overflow | Persisted appointments appear on both relevant dates; usable mobile toggle | 3 passed on final source | PASS | `overnight.json`, `calendar-ui.json` | CAL-CARRY, calendar harness selector | ee9de52 + QA selector |
+| UI-ACT-01..07 | Browser actions | Customer, appointment, profile, service, CMS publication, finance and JS errors | Real forms persist and no blocking runtime errors | 7 passed | PASS | `ui-actions.json` | Business workflow fixes | ee9de52 |
+| PUB-01..04 | Public booking | Four locales, service selection, create, reload confirmation and cancel | Correct shared CRM lifecycle | 4 passed on final source | PASS | `public-browser.json` | BOOK-RELOAD | ee9de52 |
+| BROWSER-01..36 | CRM routes / responsive / localization | 14 routes × 3 engines × 4 locales × 3 viewports | Routes render, 14 links, correct locale, no horizontal overflow | 36 passed in prior successful matrix; reused because route UI was unchanged | PASS (reused) | `browser.json`, private screenshots/traces | No UI changes in checkpoint | ee9de52 |
+| BOOK-LOAD-10/25/50 | Booking concurrency | Unique appointments written concurrently through gateway to real CRM | All succeed without overlapping records | 10/10, 25/25, 50/50; P95 at 50 = 2.70 s | PASS | `booking-performance.json` | Booking contention | ee9de52 |
+| REC-02..DB-03 | Persistence / recovery | Gateway and CRM restarts, DB interruption, SQLite/MySQL integrity | No lost fixture records; stores recover cleanly | 6 passed | PASS | `recovery.json` | Uncertain-write recovery | ee9de52 |
+| LOAD-READ | Local read load | 10-minute health/catalog/snapshot load with 10/25/50 client bursts | Zero errors and bounded latency | 3,240 requests / 603 s / zero errors; P95 88/174/197 ms | PASS (reused) | `performance-final.json` | Read contention | ee9de52 |
+| EXT-SANDBOX | External vendors | Real WhatsApp/Instagram/Setmore/SimplyBook/Google/Stripe/OpenAI sandbox lifecycle | Dedicated test accounts required | Not run; no dedicated credentials enabled | BLOCKED | `INTEGRATION_STATUS.md` | N/A | ee9de52 |
+| POWER-LOSS | Physical host power interruption | Abrupt host power loss during write | Recover without repair | Not simulated | NOT TESTED | N/A | N/A | N/A |
+
+Reproduce the latest core sequence with `node scripts/qa/run.mjs`; browser suites use `QA_CHROMIUM_PATH` if Playwright's bundled Chromium is not installed. Ten-minute load remains optional via `node scripts/qa/load.mjs` and was intentionally not repeated for this release-finalization pass.
