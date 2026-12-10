@@ -14,7 +14,7 @@ export function resendEvent(c,payload){
   if(!c.inboundAddress||address(d.from)!==c.testRecipient||!Array.isArray(d.to)||!d.to.some(t=>address(t)===c.inboundAddress))return null;
   return {kind:'email-inbound',remoteId:d.email_id};
  }
- const statuses={'email.sent':'sent','email.delivered':'delivered','email.bounced':'failed','email.failed':'failed','email.complained':'failed','email.opened':'read'};
+ const statuses={'email.sent':'sent','email.delivered':'delivered','email.bounced':'failed','email.failed':'failed','email.complained':'failed','email.opened':'opened'};
  if(statuses[payload.type]&&Array.isArray(d.to)&&d.to.some(t=>address(t)===c.testRecipient))return {kind:'status',remoteId:d.email_id,status:statuses[payload.type],at:Date.parse(payload.created_at)||Date.now()};
  return null;
 }

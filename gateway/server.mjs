@@ -282,7 +282,7 @@ async function api(req,res){
       fail(404,'Non trovato.');
     });
     send(res,200,result);
-  }catch(e){send(res,e instanceof PilotError?e.status:500,{error:e instanceof PilotError?e.message:'Errore interno. Controlla il CRM.'});}
+  }catch(e){send(res,e instanceof PilotError?e.status:e.safeMessage?502:500,{error:e instanceof PilotError?e.message:e.safeMessage||'Errore interno. Controlla il CRM.'});}
 }
 function metaReady(){return env.INTEGRATION_PLATFORM!=='test'&&env.META_MODE==='test'&&/^\d+$/.test(env.META_PHONE_ID||'')&&/^v\d+\.\d+$/.test(env.META_GRAPH_VERSION||'')&&env.META_ACCESS_TOKEN&&env.META_APP_SECRET&&env.META_VERIFY_TOKEN&&/^\+[1-9]\d{7,14}$/.test(env.META_TEST_RECIPIENT||'');}
 async function replyMeta(to,text){

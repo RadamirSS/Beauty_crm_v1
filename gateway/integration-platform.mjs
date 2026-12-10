@@ -52,7 +52,7 @@ export function registry(store,key){
 export function durableQueue(store,{clock=()=>Date.now(),maxAttempts=4}={}){
  function enqueue({key,kind,connection,version,payload,due=clock()}){
   const jobId=sha(JSON.stringify([kind,connection,version,key]));
-  if(store.get('ip-job',jobId))return jobId;
+  const previous=store.get('ip-job',jobId);if(previous){if(JSON.stringify(previous.payload)!==JSON.stringify(payload))fail(409,'Integration request payload changed');return jobId;}
   store.put('ip-job',jobId,{kind,connection,version,payload,status:'pending',attempts:0,due,created:clock()});return jobId;
  }
  function recover(){for(const j of store.list('ip-job'))if(j.status==='processing')store.put('ip-job',j.id,{...j,status:'uncertain',reason:'Interrupted operation; reconcile before retry'});}
@@ -75,5 +75,5 @@ export async function remoteJson(url,{method='GET',headers={},body,write=false,f
  let response;try{response=await fetcher(url,{method,headers,body,redirect:'error',signal:AbortSignal.timeout(10000)});}catch{throw providerError('Provider connection failed',{retryable:!write,uncertain:write});}
  if(!response.ok){const s=response.status;throw providerError('Provider HTTP '+s,{retryable:!write&&(s===429||s>=500),uncertain:write&&s>=500});}
  if(response.status===204)return null;
- try{return await response.json();}catch{throw providerError('Invalid provider response',{retryable:!write,uncertain:write});}
+ try{if(!response.body?.getReader)return await response.json();const reader=response.body.getReader(),chunks=[];let size=0;try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>2000000){await reader.cancel();throw Error('Response limit');}chunks.push(value);}}finally{reader.releaseLock();}return JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw providerError('Invalid or oversized provider response',{retryable:!write,uncertain:write});}
 }
