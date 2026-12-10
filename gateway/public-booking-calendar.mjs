@@ -1,1 +1,1 @@
-export function publicDayState(plan,slots,verified=true){if(!verified)return {available:false,count:null,working:!!plan,status:'unverified'};const count=Array.isArray(slots)?slots.length:0;return {available:count>0,count,working:!!plan,status:count?'available':plan?'full':'closed'};}
+export function publicDayState(plan,slots,verified=true){if(!verified)return {available:false,count:null,working:!!plan,status:'unverified'};const count=Array.isArray(slots)?slots.length:0;return {available:count>0,count,working:!!plan,status:count?'available':plan?'unavailable':'closed'};}
