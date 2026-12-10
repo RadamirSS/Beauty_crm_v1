@@ -41,8 +41,9 @@ export function createWorkspace({store,ea,all,book,move,slots,activeId,state,own
    if(p==='cancel'){const c=await ea('customers/'+id(a.customerId)),s=await ea('services/'+id(a.serviceId));const r=await move({id:n,action:'cancel'});store.put('cancelled',n,{start:a.start,end:a.end,customerId:a.customerId,serviceId:a.serviceId,providerId:a.providerId,customer:name(c),service:s.name,status:'cancelled',source:m.source||'unknown',agreedCents:m.agreedCents??null,paidCents:m.paidCents||0});return {id:r.id,status:r.status};}
    const r=await move({id:n,action:'move',date:b.date,time:b.time});return {id:r.id,start:r.start,status:r.status};
   }
+  if(p==='visit-context'){const n=id(b.id),a=await ea('appointments/'+n);if(!a?.id||Number(a.id)!==n)fail(404,'Appointment not found');const m=store.get('appointment',n,{});return {id:n,agreedCents:m.agreedCents??null,paidCents:m.paidCents||0,status:m.status||'confirmed',checkedOut:!!store.get('visit-checkout',n)};}
   if(p==='visit-checkout')return checkout.complete(b,actor);
-  if(p==='visit-details'){const receipt=store.get('visit-checkout',id(b.id));if(!receipt)fail(404,'Checkout not found');const m=store.get('appointment',id(b.id),{});return {...receipt,currentPaidCents:m.paidCents??receipt.paid,currentBalanceCents:Math.max(0,receipt.total-(m.paidCents??receipt.paid))};}
+  if(p==='visit-details'){const receipt=store.get('visit-checkout',id(b.id));if(!receipt)fail(404,'Checkout not found');const m=store.get('appointment',id(b.id),{});const {actor:recordedBy,entryIds,...details}=receipt;return {...details,currentPaidCents:m.paidCents??receipt.paid,currentBalanceCents:Math.max(0,receipt.total-(m.paidCents??receipt.paid))};}
   if(p==='payment')fail(409,'Use the idempotent payment ledger');
   if(p==='appointment-status'){
    const n=id(b.id),appointment=await ea('appointments/'+n);const m=store.get('appointment',n,{status:'confirmed',source:'unknown',agreedCents:null,paidCents:0});

@@ -1,4 +1,6 @@
 const rows={
+checkoutAccess:['Può registrare pagamenti','May record visit payments','Может регистрировать оплату визита','Може реєструвати оплату візиту'],
+checkoutAccessHelp:['Solo visite consentite, senza accesso ai report finanziari.','Authorized visits only, without access to financial reports.','Только разрешённые визиты, без доступа к финансовой отчётности.','Лише дозволені візити, без доступу до фінансової звітності.'],
 checkoutDetails:['Riepilogo visita','Visit receipt','Итоги визита','Підсумки візиту'],
 quickVisit:["Completa visita","Complete visit","Завершить визит","Завершити візит"],
 arrivedNow:["Cliente arrivato","Client arrived","Клиент пришёл","Клієнт прийшов"],

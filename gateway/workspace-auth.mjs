@@ -34,17 +34,19 @@ export function createAuth(store,env,ea){
   const token=randomBytes(32).toString('hex'),csrf=randomBytes(24).toString('hex');
   for(const row of store.list('session'))if(row.expires<Date.now())store.remove('session',row.id);
   const old=cookies(req)[key];if(/^[a-f0-9]{64}$/.test(old||''))store.remove('session',hash(old));
-  store.put('session',hash(token),{username:u,role:a.role,providerId:a.providerId||null,version:a.version,csrf,expires:Date.now()+8*3600000});
-  cookie(res,token,secure(req),28800);return {username:u,role:a.role,csrf,pages:pages[a.role]};
+  store.put('session',hash(token),{username:u,role:a.role,providerId:a.providerId||null,checkoutEnabled:a.role==='owner'||a.checkoutEnabled===true,version:a.version,csrf,expires:Date.now()+8*3600000});
+  cookie(res,token,secure(req),28800);return {username:u,role:a.role,csrf,pages:pages[a.role],checkoutEnabled:a.role==='owner'||a.checkoutEnabled===true};
  }
- function info(a){return {username:a.username,role:a.role,csrf:a.csrf,pages:pages[a.role]};}
+ function info(a){return {username:a.username,role:a.role,csrf:a.csrf,pages:pages[a.role],checkoutEnabled:a.role==='owner'||a.checkoutEnabled===true};}
  function csrf(req,a){if(!eq(req.headers['x-beauty-csrf'],a.csrf))fail(403,'Invalid CSRF token');}
  function logout(req,res,a){store.remove('session',a.id);cookie(res,'',secure(req),0);return {ok:true};}
- async function authorize(a,action,b){if(a.role==='owner')return;if(!roleActions[a.role]?.has(action))fail(403,'Insufficient permissions');
-  if(a.role==='provider'){const ap=await ea('appointments/'+Number(b.id));if(Number(ap.providerId)!==Number(a.providerId))fail(403,'Appointment outside your scope');}
+ async function authorize(a,action,b){if(a.role==='owner')return;
+  const checkoutAction=['visit-context','visit-checkout','visit-details'].includes(action);
+  if(checkoutAction){if(!['manager','reception','provider'].includes(a.role)||a.checkoutEnabled!==true)fail(403,'Visit payment permission required');}else if(!roleActions[a.role]?.has(action))fail(403,'Insufficient permissions');
+  if(a.role==='provider'){const id=Number(b.id);if(!Number.isSafeInteger(id)||id<1)fail(400,'Invalid appointment ID');const ap=await ea('appointments/'+id);if(!ap?.id||Number(ap.providerId)!==Number(a.providerId))fail(403,'Appointment outside your scope');}
  }
  function filterSnapshot(a,s){
-  if(a.role==='owner')return {...s,accounts:store.list('account').map(({id,role,providerId,disabled})=>({id,role,providerId,disabled}))};
+  if(a.role==='owner')return {...s,accounts:store.list('account').map(({id,role,providerId,disabled,checkoutEnabled})=>({id,role,providerId,disabled,checkoutEnabled:checkoutEnabled===true}))};
   const emptyAdvanced={locations:[],resources:[],stock:[],stockMoves:[],packages:[],memberships:[],ledger:[],commissions:[],templates:[],inbox:[],audit:[],jobs:[],privacy:[],blocks:[],settings:{bookingDays:60},cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]};
   const clean={...s,integration:{providers:[]},site:{name:s.site.name},published:false,accounts:[],advanced:{...emptyAdvanced},expenses:[],outbox:[],waitlist:[]};
   if(a.role==='manager'){return {...clean,advanced:{...s.advanced,ledger:[],commissions:[],audit:[],privacy:[],cmsAssets:[],siteVersions:[],integrations:[],vendorBookings:[],stripe:[],cashClose:[]},expenses:[],outbox:s.outbox,waitlist:s.waitlist,appointments:s.appointments.map(x=>({...x,paidCents:null,agreedCents:null})),customers:s.customers.map(({marketingConsent,photoConsent,consentAt,...c})=>c)};}
@@ -58,7 +60,7 @@ export function createAuth(store,env,ea){
   const old=store.get('account',u),password=String(b.password||'');if((!old||password)&&(!/^[\x20-\x7e]{12,128}$/.test(password)))fail(400,'Password must have 12–128 characters');
   let providerId=null;if(b.role==='provider'){providerId=Number(b.providerId);if(!Number.isSafeInteger(providerId)||providerId<1||!(await ea('providers/'+providerId))?.id)fail(400,'Provider required');}
   const salt=password?randomBytes(16).toString('hex'):old.salt,derived=password?scryptSync(password,salt,32).toString('hex'):old.hash;
-  store.put('account',u,{role:b.role,providerId,disabled:b.disabled===true,salt,hash:derived,version:randomBytes(16).toString('hex')});return {username:u};
+  store.put('account',u,{role:b.role,providerId,disabled:b.disabled===true,checkoutEnabled:['manager','reception','provider'].includes(b.role)&&(b.checkoutEnabled===undefined?old?.checkoutEnabled===true:b.checkoutEnabled===true),salt,hash:derived,version:randomBytes(16).toString('hex')});return {username:u};
  }
  return {login,session,info,csrf,logout,authorize,filterSnapshot,accountSave};
 }

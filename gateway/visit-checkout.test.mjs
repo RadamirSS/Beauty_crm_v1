@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {createAuth} from './workspace-auth.mjs';
 import {openWorkspace} from './workspace-store.mjs';
 import {makeVisitCheckout,calculateCheckout} from './visit-checkout.mjs';
 import {normalizeWorkPlan,workingDay,weekdays,assertScheduleCompatible} from './work-schedule.mjs';
@@ -20,3 +21,5 @@ const week=()=>Object.fromEntries(weekdays.map((k,i)=>[k,i<5?{start:'09:00',end:
 test('weekly hours preserve days off and enforce breaks and exceptions',()=>{const p=normalizeWorkPlan(week());assert.equal(workingDay(p,'2026-12-13'),null);assert.equal(workingDay(p,date,{[date]:null}),null);assert.equal(workingIntervalAllowed(intervalFor(date+' 12:30:00',60),date,p.thursday),false);assert.equal(workingIntervalAllowed(intervalFor(date+' 14:00:00',60),date,p.thursday),true);});
 test('invalid schedules and overlapping breaks are rejected',()=>{const p=week();p.thursday.breaks.push({start:'13:30',end:'14:30'});assert.throws(()=>normalizeWorkPlan(p));const p2=week();p2.monday.end='08:00';assert.throws(()=>normalizeWorkPlan(p2));});
 test('schedule changes protect future appointments including preparation buffer',()=>{const store=openWorkspace(':memory:'),p=week(),a={id:1,providerId:1,serviceId:1,start:'2099-12-07 09:00:00',end:'2099-12-07 10:00:00'};const day=weekdays[(new Date('2099-12-07T12:00:00Z').getUTCDay()+6)%7];p[day]={start:'09:00',end:'18:00',breaks:[]};store.put('service',1,{before:15});assert.throws(()=>assertScheduleCompatible(p,[a],1,store));store.close();});
+
+test('checkout permission is opt-in and provider access is limited to own visits',async()=>{const store=openWorkspace(':memory:'),auth=createAuth(store,{},async path=>({id:1,providerId:path==='appointments/1'?3:4}));for(const role of ['manager','reception','provider','accountant'])await assert.rejects(auth.authorize({role,providerId:3,checkoutEnabled:false},'visit-checkout',{id:1}));await auth.authorize({role:'reception',checkoutEnabled:true},'visit-context',{id:1});await auth.authorize({role:'provider',providerId:3,checkoutEnabled:true},'visit-checkout',{id:1});await assert.rejects(auth.authorize({role:'provider',providerId:3,checkoutEnabled:true},'visit-checkout',{id:2}));await assert.rejects(auth.authorize({role:'reception',checkoutEnabled:true},'ledger-entry',{id:1}));await assert.rejects(auth.authorize({role:'accountant',checkoutEnabled:true},'visit-checkout',{id:1}));store.close();});
