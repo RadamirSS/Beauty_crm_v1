@@ -244,7 +244,7 @@ async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){
 const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env)),jobs});
 const workspaceAuth=createAuth(workspaceStore,env,ea);
 const connected=connectedServices({store:workspaceStore,env,ea});
-const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock,getBooking:id=>state.bookings[String(id)]});
+const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock,getBooking:id=>state.bookings[String(id)],getChatStep:id=>state.chats[id]?.step});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
 async function api(req,res){
   try{

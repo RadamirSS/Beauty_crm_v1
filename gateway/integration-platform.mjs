@@ -31,7 +31,7 @@ export const catalog=Object.freeze([
  {id:'booksy',group:'crm',name:'Booksy',fields:[],capabilities:[],stage:'planned'},
  {id:'treatwell',group:'crm',name:'Treatwell',fields:[],capabilities:[],stage:'planned'},
  {id:'stripe',group:'payment',name:'Stripe',fields:[],capabilities:['sandbox-checkout'],stage:'existing'},
- {id:'ai',group:'automation',name:'AI receptionist',fields:[],capabilities:['existing-intent-test'],stage:'existing'}
+ {id:'ai',group:'automation',name:'AI receptionist',fields:[],capabilities:['test-intent-bridge','deterministic-confirmation'],stage:'existing'}
 ]);
 export function registry(store,key){
  function descriptor(provider){const d=catalog.find(x=>x.id===provider);if(!d)fail(400,'Unknown integration');return d;}
@@ -67,7 +67,7 @@ export function durableQueue(store,{clock=()=>Date.now(),maxAttempts=4}={}){
    }return n;
   }finally{running=false;}
  }
- function summary(){return store.list('ip-job').slice(0,100).map(({id,kind,connection,status,attempts,created,finished,reason})=>({id,kind,connection,status,attempts,created,finished,reason}));}
+ function summary(){return store.list('ip-job').slice(0,100).map(({id,kind,connection,status,attempts,created,finished,reason,result})=>({id,kind,connection,status,attempts,created,finished,reason,result:typeof result==='object'&&result!==null?Object.fromEntries(Object.entries(result).filter(([k])=>['remoteId','eventId','status','intervals','from','to'].includes(k))):typeof result==='string'?result:undefined}));}
  return {enqueue,recover,cancel,run,summary};
 }
 export function providerError(message,{retryable=false,uncertain=false}={}){return Object.assign(new Error(message),{safeMessage:message,retryable,uncertain});}
