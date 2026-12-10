@@ -52,3 +52,6 @@ Separate feature/integration-platform branch; encrypted connection registry, dur
 Added guided booking/customer/service/provider forms, visual weekly schedule and break editor, actual bookable-day selector, mobile week rail, atomic owner checkout with extra services/discount/tip/partial or no payment, receipt detail, and read-only OAuth-protected MCP analytics server with seven tools. All new MCP access off by default. See docs/DAILY_WORKFLOWS_AND_CHATGPT.md. New native tests added; browser, native runtime and actual OAuth/plugin connection still require isolated validation. No changes to the existing public beta or stable branch.
 
 Added opt-in visit checkout permission per staff account (provider limited to own visits; general financial access remains restricted), one-date blocking form, 14 new native test cases total and 19 source fixture checks from prior step. Native validation pending.
+
+## ChatGPT without plugin publication
+Dedicated owner ChatGPT route, opt-in WebMCP page tools, localized Work/JSON setup and analytics prompts, session-bound setup preview/apply with partial-result journal, optional test Resend daily aggregate reports for Gmail-triggered/scheduled Work tasks. See docs/CHATGPT_BROWSER_AND_AUTOMATIONS.md. Native/browser/real Gmail verification pending. No plugin registration or deployment performed.

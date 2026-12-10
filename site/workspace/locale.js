@@ -1,4 +1,5 @@
 const rows={
+cgSchema:['Schema del piano','Plan format','Формат плана','Формат плану'],cgSiteGuide:['Guida Site tools','Site tools guide','Инструкция Site tools','Інструкція Site tools'],
 cgMail:["4 · Report email per Gmail / ChatGPT","4 · Email reports for Gmail / ChatGPT","4 · Отчёты через Gmail / ChatGPT","4 · Звіти через Gmail / ChatGPT"],
 cgMailHelp:["Alternativa alle sessioni browser: invio alle 08:00 (Roma) tramite Resend, solo destinatario di prova già configurato. Nessun dato cliente.","Browser-independent option: send at 08:00 Rome time via Resend, only to the configured test recipient. No customer data.","Альтернатива браузерной сессии: отправка в 08:00 по Риму через Resend, только настроенному тестовому получателю. Без данных клиентов.","Альтернатива браузерній сесії: надсилання о 08:00 за Римом через Resend, лише тестовому отримувачу. Без даних клієнтів."],
 cgMailEnabled:["Report giornaliero attivo (test)","Daily report enabled (test)","Ежедневный отчёт включён (тест)","Щоденний звіт увімкнено (тест)"],
