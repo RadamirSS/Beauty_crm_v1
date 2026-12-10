@@ -85,11 +85,12 @@ async function constraints({serviceId,providerId,date,duration,before=0,after=0,
  if(resourceId&&!resource)fail(409,'Resource unavailable');
  const providerLocation=workspaceStore.get('provider',providerId,{}).locationId||'';if(resource?.locationId&&providerLocation!==resource.locationId)fail(409,'Resource belongs to another location');
  const [appointments,blocks,busy]=await Promise.all([all('appointments','date='+encodeURIComponent(date)),all('unavailabilities'),connected.busy(providerId,date)]);
+ const integrationBusy=integrationHub.busy(providerId,date);
  const mapped=appointments.filter(a=>String(a.id)!==String(excludeId)).map(a=>{const m=workspaceStore.get('appointment',a.id,{}),sm=workspaceStore.get('service',a.serviceId,{});return {providerId:a.providerId,resourceId:m.resourceId??sm.resourceId??'',start:wall(a.start)-(m.before??sm.before??0)*60000,end:wall(a.end)+(m.after??sm.after??0)*60000};});
  return start=>{const candidate=intervalFor(start,duration,before,after);if(!workingIntervalAllowed(candidate,date,working))return false;
   if(mapped.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,a)))return false;
   if(blocks.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,{start:wall(a.start),end:wall(a.end)})))return false;
-  if([...busy,...integrationHub.busy(providerId,date)].some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
+  if([...busy,...integrationBusy].some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
   return !resource||capacityAvailable(candidate,mapped.filter(a=>a.resourceId===resourceId),resource.capacity);};
 }
 async function resizeAppointment(b){const id=Number(b.id),minutes=Number(b.duration);if(!Number.isSafeInteger(id)||id<1||!Number.isInteger(minutes)||minutes<5||minutes>720)fail(400,'Invalid duration');const a=await ea('appointments/'+id);if(wall(a.start)<=Date.now())fail(409,'Appointment already started');const m=workspaceStore.get('appointment',id,{}),sm=workspaceStore.get('service',a.serviceId,{});const check=await constraints({serviceId:a.serviceId,providerId:a.providerId,date:a.start.slice(0,10),duration:minutes,before:m.before??sm.before??0,after:m.after??sm.after??0,resourceId:m.resourceId??sm.resourceId??'',excludeId:id});if(!check(a.start))fail(409,'Requested duration conflicts with availability');const end=wallString(new Date(wall(a.start)+minutes*60000));const row=await ea('appointments/'+id,'PUT',{end});notify('changed',String(id),'Durata appuntamento aggiornata');await save();return {id:row.id,end:row.end};}
