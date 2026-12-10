@@ -47,3 +47,6 @@ Executed HTTPS browser checks using demo-master: role owner, salon mode, all 14 
 
 ## Integration platform — sandbox preparation (2026-12-10)
 Separate feature/integration-platform branch; encrypted connection registry, durable job queue, signed webhooks, test WhatsApp/Instagram/Telegram/Resend transport, Google/Outlook OAuth and busy snapshots, Google test events, ICS export and limited CalDAV/iCloud/ICS probes, CRM mapping/preview, optional AI initial-intent bridge and owner connection center. All disabled by default; live credentials and native runtime validation pending. Existing beta branch and public deployment untouched. See docs/INTEGRATION_PLATFORM.md for acceptance and explicit limitations.
+
+## Daily workflow UX and ChatGPT integration preparation
+Added guided booking/customer/service/provider forms, visual weekly schedule and break editor, actual bookable-day selector, mobile week rail, atomic owner checkout with extra services/discount/tip/partial or no payment, receipt detail, and read-only OAuth-protected MCP analytics server with seven tools. All new MCP access off by default. See docs/DAILY_WORKFLOWS_AND_CHATGPT.md. New native tests added; browser, native runtime and actual OAuth/plugin connection still require isolated validation. No changes to the existing public beta or stable branch.
