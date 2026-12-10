@@ -24,7 +24,7 @@ http.createServer((req,res)=>{
   if(!owner&&!demo){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Studio Sofia staff", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Staff access required.');}
  }
  if(p==='/'){res.writeHead(302,{Location:'/studio/demo.html'});return res.end();}
- if(api!==null&&['POST','GET'].includes(req.method)){
+ if((api!==null||mcpRoute)&&['POST','GET'].includes(req.method)){
   const ip=String(req.headers['cf-connecting-ip']||req.socket.remoteAddress)+':'+req.method;const now=Date.now();let hit=limits.get(ip);if(!hit||now-hit.at>60000){hit={at:now,n:0};limits.set(ip,hit);}if(++hit.n>(req.method==='POST'?90:240)){res.writeHead(429,{'Content-Type':'application/json','Retry-After':'60'});return res.end(JSON.stringify({error:'Please try again in a minute.'}));}
   if(limits.size>10000)for(const [k,v]of limits)if(now-v.at>60000)limits.delete(k);
  }

@@ -1,4 +1,5 @@
 const rows={
+checkoutDetails:['Riepilogo visita','Visit receipt','Итоги визита','Підсумки візиту'],
 quickVisit:["Completa visita","Complete visit","Завершить визит","Завершити візит"],
 arrivedNow:["Cliente arrivato","Client arrived","Клиент пришёл","Клієнт прийшов"],
 checkoutIntro:["Conferma il servizio e registra solo il denaro effettivamente ricevuto.","Confirm the service and record only the money actually received.","Подтвердите услугу и укажите только фактически полученные деньги.","Підтвердьте послугу та вкажіть лише фактично отримані кошти."],
