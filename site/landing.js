@@ -41,7 +41,7 @@ async function applyPublished(){
   const preview=new URL(location.href).searchParams.get('preview')==='1';
   const {site}=preview?await api('workspace/site-preview'):await api('site-content');if(!site)return;
   const lang=document.documentElement.lang,content=site.content[lang]||site.content.it;
-  const write=(selector,value)=>{const e=document.querySelector(selector);if(e&&value){e.dataset.noTranslate='';e.textContent=value;if(selector==='[data-site-headline]')e.style.whiteSpace='pre-line';}};
+  const write=(selector,value)=>{const nodes=document.querySelectorAll(selector);if(value)for(const e of nodes){e.dataset.noTranslate='';e.textContent=value;if(selector==='[data-site-headline]')e.style.whiteSpace='pre-line';}};
   write('[data-site-name]',site.name);write('[data-site-headline]',content.headline);write('[data-site-intro]',content.intro);write('[data-site-about]',content.about);write('[data-site-address]',site.contact.address);write('[data-site-phone]',site.contact.phone);write('[data-site-email]',site.contact.email);
   const tel=document.querySelector('[data-site-phone]');if(tel&&site.contact.phone)tel.href='tel:'+site.contact.phone.replace(/[^+\\d]/g,'');
   if(site.contact.email)document.querySelector('[data-site-email]').href='mailto:'+site.contact.email;

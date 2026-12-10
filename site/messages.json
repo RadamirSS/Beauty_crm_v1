@@ -1237,9 +1237,9 @@
     "uk": "Некоректна дія."
   },
   "Conferma la richiesta di avviso.": {
-    "en": "Confirm the notification request.",
-    "ru": "Подтвердите запрос уведомления.",
-    "uk": "Підтвердьте запит сповіщення."
+    "en": "Please confirm the waitlist request.",
+    "ru": "Подтвердите запрос на уведомление.",
+    "uk": "Підтвердьте запит на сповіщення."
   },
   "Lista demo piena.": {
     "en": "Demo waitlist is full.",
@@ -4865,5 +4865,25 @@
     "en": "Select a time before booking.",
     "ru": "Перед записью выберите время.",
     "uk": "Перед записом оберіть час."
+  },
+  "Seleziona prima un trattamento.": {
+    "en": "Choose a treatment first.",
+    "ru": "Сначала выберите процедуру.",
+    "uk": "Спочатку оберіть процедуру."
+  },
+  "Scegli una data valida.": {
+    "en": "Choose a valid date.",
+    "ru": "Выберите корректную дату.",
+    "uk": "Оберіть коректну дату."
+  },
+  "Seleziona un orario prima di continuare.": {
+    "en": "Select a time before continuing.",
+    "ru": "Выберите время, чтобы продолжить.",
+    "uk": "Оберіть час, щоб продовжити."
+  },
+  "Seleziona un nuovo orario prima di spostare.": {
+    "en": "Select a new time before rescheduling.",
+    "ru": "Выберите новое время перед переносом.",
+    "uk": "Оберіть новий час перед перенесенням."
   }
 }
