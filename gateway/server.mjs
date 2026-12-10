@@ -21,7 +21,8 @@ import {createJobs} from './automation-jobs.mjs';
 import {classifyDemo,instagramAdapter} from './messaging-adapters.mjs';
 import {connectedServices} from './connected-services.mjs';
 import {createIntegrationHub} from './integration-hub.mjs';
-import {createAnalytics,createMcpHandler} from './mcp-analytics.mjs';
+import {createAnalytics,createMcpHandler,toolDescriptors} from './mcp-analytics.mjs';
+import {createSetupAssistant} from './chatgpt-setup.mjs';
 import {overlap,wall,wallString,intervalFor,capacityAvailable,workingIntervalAllowed,normalizePlanTimes} from './booking-constraints.mjs';
 const env=process.env, statePath=env.STATE_PATH||'/data/state.json', connectorPath=statePath+'.connector';
 const localBase=(env.EA_URL||'http://crm/index.php/api/v1').replace(/\/$/,'');
@@ -247,7 +248,9 @@ const workspaceAuth=createAuth(workspaceStore,env,ea);
 const connected=connectedServices({store:workspaceStore,env,ea});
 const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock,getBooking:id=>state.bookings[String(id)],getChatStep:id=>state.chats[id]?.step});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
-const mcp=createMcpHandler({env,store:workspaceStore,analytics:createAnalytics({store:workspaceStore,snapshot:workspace.snapshot,catalog,slots,all,lock}),readBody:rawBody});
+const analytics=createAnalytics({store:workspaceStore,snapshot:workspace.snapshot,catalog,slots,all,lock});
+const mcp=createMcpHandler({env,store:workspaceStore,analytics,readBody:rawBody});
+const setupAssistant=createSetupAssistant({store:workspaceStore,all,action:workspace.action});
 async function api(req,res){
   try{
     const u=new URL(req.url,'http://localhost'), p=u.pathname,m=req.method;
@@ -268,6 +271,7 @@ async function api(req,res){
     if(req.headers.origin&&![new URL(env.PUBLIC_BASE_URL||'http://localhost:8080').origin,'http://localhost:8080','http://localhost:8081'].includes(req.headers.origin))fail(403,'Origine non consentita.');
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'JSON richiesto.');
     const b=bodyObject(await rawBody(req));
+    if(p.startsWith('/api/workspace/chatgpt-')){if(actor?.role!=='owner')fail(403,'Insufficient permissions');const op=p.slice('/api/workspace/chatgpt-'.length);if(op==='analytics')return send(res,200,await analytics.call(b.name,b.arguments||{}));if(op==='tools')return send(res,200,{tools:toolDescriptors.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations}))});return send(res,200,await lock(async()=>{if(op==='context')return setupAssistant.context(actor);if(op==='preview')return setupAssistant.preview(b.plan,actor);if(op==='apply')return setupAssistant.apply(b,actor);fail(404,'Unknown ChatGPT action');}));}
     if(p==='/api/workspace/mcp-status'||p==='/api/workspace/mcp-toggle'){if(actor?.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,p.endsWith('status')?mcp.status():mcp.toggle(b));}
     if(p.startsWith('/api/workspace/integration-')&&p!=='/api/workspace/integration-probe'){if(actor.role!=='owner')fail(403,'Insufficient permissions');return send(res,200,await integrationHub.action(p.slice('/api/workspace/'.length),b,actor));}
     const result=await lock(async()=>{
