@@ -1,4 +1,14 @@
 const rows={
+cgMail:["4 · Report email per Gmail / ChatGPT","4 · Email reports for Gmail / ChatGPT","4 · Отчёты через Gmail / ChatGPT","4 · Звіти через Gmail / ChatGPT"],
+cgMailHelp:["Alternativa alle sessioni browser: invio alle 08:00 (Roma) tramite Resend, solo destinatario di prova già configurato. Nessun dato cliente.","Browser-independent option: send at 08:00 Rome time via Resend, only to the configured test recipient. No customer data.","Альтернатива браузерной сессии: отправка в 08:00 по Риму через Resend, только настроенному тестовому получателю. Без данных клиентов.","Альтернатива браузерній сесії: надсилання о 08:00 за Римом через Resend, лише тестовому отримувачу. Без даних клієнтів."],
+cgMailEnabled:["Report giornaliero attivo (test)","Daily report enabled (test)","Ежедневный отчёт включён (тест)","Щоденний звіт увімкнено (тест)"],
+cgMailDisabled:["Report giornaliero disattivato","Daily report disabled","Ежедневный отчёт выключен","Щоденний звіт вимкнено"],
+cgMailConsent:["Confermo dati fittizi e destinatario di prova autorizzato.","I confirm fictional data and the authorized test recipient.","Подтверждаю вымышленные данные и разрешённого тестового получателя.","Підтверджую вигадані дані та дозволеного тестового отримувача."],
+cgMailNoEmail:["Configura Resend e verifica un invio di prova.","Configure Resend and verify a test send first.","Настройте Resend и проверьте тестовую отправку.","Налаштуйте Resend та перевірте тестове надсилання."],
+cgMailEnable:["Attiva report","Enable reports","Включить отчёты","Увімкнути звіти"],
+cgMailSend:["Invia report di oggi (una volta)","Send today's report (once)","Отправить сегодняшний отчёт (однократно)","Надіслати сьогоднішній звіт (один раз)"],
+cgMailPrompt:["Copia prompt per Gmail","Copy Gmail task prompt","Скопировать промпт для Gmail","Скопіювати промпт для Gmail"],
+
 chatgpt:["ChatGPT","ChatGPT","ChatGPT","ChatGPT"],
 cgSubtitle:["Configura il tuo studio con ChatGPT, senza plugin pubblicato","Set up your business with ChatGPT, no published plugin required","Настройка кабинета через ChatGPT без опубликованного плагина","Налаштування кабінету через ChatGPT без опублікованого плагіна"],
 cgOpen:["Apri assistente ChatGPT","Open ChatGPT assistant","Открыть помощника ChatGPT","Відкрити помічника ChatGPT"],
