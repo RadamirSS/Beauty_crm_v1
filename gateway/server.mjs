@@ -89,11 +89,11 @@ async function constraints({serviceId,providerId,date,duration,before=0,after=0,
  return start=>{const candidate=intervalFor(start,duration,before,after);if(!workingIntervalAllowed(candidate,date,working))return false;
   if(mapped.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,a)))return false;
   if(blocks.some(a=>Number(a.providerId)===Number(providerId)&&overlap(candidate,{start:wall(a.start),end:wall(a.end)})))return false;
-  if(busy.some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
+  if([...busy,...integrationHub.busy(providerId,date)].some(a=>overlap(candidate,{start:Date.parse(a.start),end:Date.parse(a.end)})))return false;
   return !resource||capacityAvailable(candidate,mapped.filter(a=>a.resourceId===resourceId),resource.capacity);};
 }
 async function resizeAppointment(b){const id=Number(b.id),minutes=Number(b.duration);if(!Number.isSafeInteger(id)||id<1||!Number.isInteger(minutes)||minutes<5||minutes>720)fail(400,'Invalid duration');const a=await ea('appointments/'+id);if(wall(a.start)<=Date.now())fail(409,'Appointment already started');const m=workspaceStore.get('appointment',id,{}),sm=workspaceStore.get('service',a.serviceId,{});const check=await constraints({serviceId:a.serviceId,providerId:a.providerId,date:a.start.slice(0,10),duration:minutes,before:m.before??sm.before??0,after:m.after??sm.after??0,resourceId:m.resourceId??sm.resourceId??'',excludeId:id});if(!check(a.start))fail(409,'Requested duration conflicts with availability');const end=wallString(new Date(wall(a.start)+minutes*60000));const row=await ea('appointments/'+id,'PUT',{end});notify('changed',String(id),'Durata appuntamento aggiornata');await save();return {id:row.id,end:row.end};}
-function notify(kind,id,text,key=randomUUID()){const eventId=digest(key);if(state.outbox.some(x=>x.id===eventId))return;jobs.enqueue({key,kind,bookingId:id,text});state.outbox.push({id:eventId,kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();}
+function notify(kind,id,text,key=randomUUID()){const eventId=digest(key);if(state.outbox.some(x=>x.id===eventId))return;jobs.enqueue({key,kind,bookingId:id,text});state.outbox.push({id:eventId,kind,bookingId:id,at:now().toISOString(),text,channel:'simulation'});if(state.outbox.length>500)state.outbox.shift();integrationHub.notification(kind,state.bookings[String(id)],text,key);}
 function publicBooking(b){return {id:b.id,service:b.service,start:b.start,manageToken:b.token,status:b.status};}
 async function book(raw,source='site'){
   if(requestCache.getStore())requestCache.getStore().booking=true;
@@ -243,7 +243,7 @@ async function workspaceManage(b){let row=state.bookings[String(b.id)];if(!row){
 const workspace=createWorkspace({store:workspaceStore,ea,all,book,move:workspaceManage,slots,activeId:()=>active.id,state,ownerInfo,probeAction:b=>probe(configuration(b,env)),jobs});
 const workspaceAuth=createAuth(workspaceStore,env,ea);
 const connected=connectedServices({store:workspaceStore,env,ea});
-const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock});
+const integrationHub=createIntegrationHub({store:workspaceStore,env,ea,all,chat,lock,getBooking:id=>state.bookings[String(id)]});
 function sitePayload(kind){const data=workspaceStore.get('site',kind);if(data){data.logo=data.logoId?workspaceStore.get('site-asset',data.logoId)?.image||'':'';data.galleryImages=(data.gallery||[]).map(id=>workspaceStore.get('site-asset',id)).filter(Boolean).map(a=>({label:a.label,image:a.image}));}return data;}
 async function api(req,res){
   try{

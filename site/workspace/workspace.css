@@ -321,3 +321,5 @@ body.signed-out main{display:grid;justify-items:center;align-content:center;min-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
 
 .sidebar-role{font-size:12px;color:var(--ink);font-weight:650;overflow-wrap:anywhere}.sidefoot a{display:block;min-height:26px}.nav-label{overflow-wrap:anywhere}
+
+.ip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.ip-card{border:1px solid var(--line);border-radius:10px;padding:13px;display:grid;gap:8px;align-content:start;min-width:0}.ip-card .muted{font-size:12px;overflow-wrap:anywhere}.ip-card>button{justify-self:start}.ip-connection{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:10px}.ip-connection button{font-size:12px;min-height:36px}
