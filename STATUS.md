@@ -44,3 +44,25 @@ Executed HTTPS browser checks using demo-master: role owner, salon mode, all 14 
 - The recursive Easy!Appointments submodule pin (d30cba6d90772e3a76dcba358322e55746704339) is present and reachable from upstream main. The Dockerfile independently downloads the official 1.6.1 runtime archive and applies tracked overlays; see docs/CODE_AUDIT_HANDOVER.md.
 - All application source, deployment patches, manifests, tests and sanitized QA reports are tracked. `.env`, `.local`, backups/customer database contents, browser auth traces, downloaded dependencies, and generated workspace bundle remain deliberately ignored. The local external smoke script has been replaced by an opt-in environment-driven repository version.
 - Final closed-beta verification remains recorded in QA_STATUS.md and docs/qa. No containers, databases or tunnel were restarted during this handover.
+
+## Integration platform — sandbox preparation (2026-12-10)
+Separate feature/integration-platform branch; encrypted connection registry, durable job queue, signed webhooks, test WhatsApp/Instagram/Telegram/Resend transport, Google/Outlook OAuth and busy snapshots, Google test events, ICS export and limited CalDAV/iCloud/ICS probes, CRM mapping/preview, optional AI initial-intent bridge and owner connection center. All disabled by default; live credentials and native runtime validation pending. Existing beta branch and public deployment untouched. See docs/INTEGRATION_PLATFORM.md for acceptance and explicit limitations.
+
+## Daily workflow UX and ChatGPT integration preparation
+Added guided booking/customer/service/provider forms, visual weekly schedule and break editor, actual bookable-day selector, mobile week rail, atomic owner checkout with extra services/discount/tip/partial or no payment, receipt detail, and read-only OAuth-protected MCP analytics server with seven tools. All new MCP access off by default. See docs/DAILY_WORKFLOWS_AND_CHATGPT.md. New native tests added; browser, native runtime and actual OAuth/plugin connection still require isolated validation. No changes to the existing public beta or stable branch.
+
+Added opt-in visit checkout permission per staff account (provider limited to own visits; general financial access remains restricted), one-date blocking form, 14 new native test cases total and 19 source fixture checks from prior step. Native validation pending.
+
+## ChatGPT without plugin publication
+Dedicated owner ChatGPT route, opt-in WebMCP page tools, localized Work/JSON setup and analytics prompts, session-bound setup preview/apply with partial-result journal, optional test Resend daily aggregate reports for Gmail-triggered/scheduled Work tasks. See docs/CHATGPT_BROWSER_AND_AUTOMATIONS.md. Native/browser/real Gmail verification pending. No plugin registration or deployment performed.
+
+## Isolated integration deployment — 2026-12-10
+- `feature/integration-platform` deployed as the separate `beautyintegration` Compose project. Stable beta project, volumes and tunnel retained; private pre-deployment backup exists. New CRM/gateway/MySQL services use independent volumes and loopback ports 8480/8481/8482.
+- Node 22 gateway tests: 78/78 pass with Europe/Rome timezone. React frontend and Docker builds passed. Five application roles logged in, external browser opened all visible navigation sections and the owner's ChatGPT/integration pages. Service, professional, schedule, booking, fictional visit checkout, journal and ChatGPT plan operations passed against the isolated CRM; state survived a gateway restart.
+- External Quick Tunnel is protected by a separate strong staff Basic gate; weak application credentials alone cannot access owner routes. No live third-party connections or permanent OAuth callback hostname are configured. See docs/INTEGRATION_DEPLOYMENT_STATUS.md for results, limits and commands.
+
+## Daily operations and integration UX refinement
+Dedicated prioritized waitlist, single-professional mode, categorized provider-specific integration forms with OAuth readiness/return flow, live visit attention panel and explicit quick checkout, anonymized attention MCP tool/digest. See docs/DAILY_OPERATIONS_AND_CONNECTIONS.md. Native tests added; browser/runtime and real provider tests pending. No changes to running deployment.
+
+## Public studio website and customer booking journey
+Added a premium responsive public studio website and guided customer booking flow. Public calendar now distinguishes available/full/closed/unverified days and displays slot counts. Booking times include calculated end time and are backed by the authoritative CRM availability calculation; the final booking rechecks duration, buffers, working plan, breaks, blocks, and connected calendar busy intervals. See `docs/PUBLIC_STUDIO_SITE_AND_BOOKING.md`. Added three regression tests; runtime/browser validation and deployment remain pending.

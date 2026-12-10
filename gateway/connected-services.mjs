@@ -33,17 +33,20 @@ export function connectedServices({store,env,ea,fetcher=fetch}){
    if(p==='external-slots')return {slots:await a.availability({serviceId:safeId(b.serviceId),providerId:safeId(b.providerId),date})};
    if(b.confirmDemo!==true)fail(400,'Confirm isolated test account and fictional data');
    if(p==='external-test-cancel'){const row=store.get('vendor-booking',safeId(b.id));if(!row||row.provider!==id||row.accountId!==c.accountId||row.status!=='confirmed')fail(409,'Test booking not available');await a.cancel(row.remoteId);store.put('vendor-booking',b.id,{...row,status:'cancelled'});return {ok:true};}
+   const requestId=b.requestId===undefined?randomUUID():safeId(b.requestId);const requestKey=id+':'+requestId;const fingerprint=JSON.stringify([p,b.id||null,b.serviceId||null,b.providerId||null,date,b.start]);const request=store.get('vendor-request',requestKey);if(request){if(request.fingerprint!==fingerprint)fail(409,'Request already used');if(request.status==='done')return request.result;fail(409,'Previous operation outcome uncertain; reconcile with provider');}
    const previous=p==='external-test-move'?store.get('vendor-booking',safeId(b.id)):null;
    if(p==='external-test-move'&&(!previous||previous.provider!==id||previous.accountId!==c.accountId||previous.status!=='confirmed'))fail(409,'Test booking not available');
    const serviceId=previous?.serviceId||safeId(b.serviceId),providerId=previous?.providerId||safeId(b.providerId),cat=await a.catalog();if(cat.accountId!==c.accountId)fail(409,'External account changed');
    const svc=cat.services.find(s=>String(s.id)===serviceId);if(!svc||!Number.isFinite(svc.duration)||svc.duration<1)fail(400,'Service not available');
    const slots=await a.availability({serviceId,providerId,date});const start=String(b.start||''),slot=slots.find(t=>t.start===start);if(!slot)fail(409,'Slot not available');
    const d=new Date(start);if(!Number.isFinite(+d))fail(400,'Invalid start');const end=slot.end||wallString(new Date(+d+svc.duration*60000)).replace(' ','T');
+   
    let bookingId=previous?b.id:randomUUID(),customerId=previous?.customerId;
+   store.put('vendor-request',requestKey,{fingerprint,status:'pending',bookingId,created:new Date().toISOString()});
    if(!previous){const customer=await a.createCustomer({firstName:'Beauty',lastName:'Integration Test',phone:'+390000000000',email:'beauty-test-'+bookingId+'@example.invalid'});customerId=String(customer?.id||'');if(!customerId)fail(502,'Customer creation uncertain');}
    const record={provider:id,accountId:c.accountId,serviceId,providerId,customerId,start,end,status:'pending',remoteId:previous?.remoteId||null};store.put('vendor-booking',bookingId,record);
    const payload={serviceId,providerId,customerId,start,end,reference:bookingId};const r=previous?await a.reschedule(previous.remoteId,payload):await a.createBooking(payload);
-   const remoteId=String(r?.id??r?.booking?.id??r?.booking_id??previous?.remoteId??'');if(!remoteId||r?.require_confirm===true)fail(502,'External booking outcome requires reconciliation');const verified=await a.getBooking(remoteId);if(!verified||typeof verified!=='object')fail(502,'External booking could not be verified');store.put('vendor-booking',bookingId,{...record,status:'confirmed',remoteId});return {id:bookingId,status:'confirmed',start};
+   const remoteId=String(r?.id??r?.booking?.id??r?.booking_id??previous?.remoteId??'');if(!remoteId||r?.require_confirm===true)fail(502,'External booking outcome requires reconciliation');const verified=await a.getBooking(remoteId);if(!verified||typeof verified!=='object')fail(502,'External booking could not be verified');const readId=verified.id??verified.booking_id??verified.booking?.id;if(readId===undefined||String(readId)!==remoteId)fail(502,'External booking identity could not be verified');const result={id:bookingId,status:'confirmed',start};store.transaction(()=>{store.put('vendor-booking',bookingId,{...record,status:'confirmed',remoteId});store.put('vendor-request',requestKey,{fingerprint,status:'done',bookingId,result});});return result;
   }
   if(p==='stripe-checkout'){
    const c=config('stripe');if(!c)fail(409,'Connect Stripe test account first');const n=Number(b.appointmentId),a=await ea('appointments/'+n);if(!a?.id)fail(404,'Appointment not found');
