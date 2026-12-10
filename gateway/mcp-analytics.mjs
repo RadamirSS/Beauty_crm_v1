@@ -1,3 +1,4 @@
+import {summarizeAttention} from './visit-attention.mjs';
 import {createPublicKey,verify} from 'node:crypto';
 import {fail,localDay} from './core.mjs';
 import {remoteJson} from './integration-platform.mjs';
@@ -14,7 +15,8 @@ const schemas=[
  ['get_daily_schedule','List anonymized appointments by start, end, professional, service and status for one day. No names or contacts of clients.',single],
  ['get_working_hours','Get configured weekly working hours, breaks and date exceptions for professionals. No account credentials.',empty],
  ['get_availability','Get available booking times for one service and professional on a date. Does not create appointments.',{type:'object',properties:{date:single.properties.date,serviceId:{type:'integer'},providerId:{type:'integer'}},required:['date','serviceId','providerId'],additionalProperties:false}],
- ['get_services','List bookable services, duration, current price and eligible professional identifiers.',empty]
+ ['get_services','List bookable services, duration, current price and eligible professional identifiers.',empty],
+ ['get_visit_attention','Report unconfirmed arrivals, checkout tasks, outstanding balances and priority waitlist for the last 30 days through today; no client names or contacts.',empty]
 ];
 export const toolDescriptors=schemas.map(([name,description,inputSchema])=>({name,title:name.replaceAll('_',' '),description,inputSchema,annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},securitySchemes:[{type:'oauth2',scopes:[scope]}],_meta:{securitySchemes:[{type:'oauth2',scopes:[scope]}]}}));
 function validateArgs(name,args){const tool=toolDescriptors.find(x=>x.name===name);if(!tool)fail(404,'Unknown tool');if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!Object.hasOwn(tool.inputSchema.properties,k))||(tool.inputSchema.required||[]).some(k=>!Object.hasOwn(args,k)))fail(400,'Invalid tool arguments');}
@@ -22,6 +24,7 @@ export function createAnalytics({store,snapshot,catalog,slots,all,lock}){
  const get=async(a)=>{const r=range(a);return {r,s:await snapshot(new URLSearchParams(r))};};
  async function call(name,args={}){
   validateArgs(name,args);return lock(async()=>{
+   if(name==='get_visit_attention'){const to=localDay(),d=new Date(to+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-30);const from=d.toISOString().slice(0,10),s=await snapshot(new URLSearchParams({from,to}));return {from,to,currency:'EUR',...summarizeAttention(s.appointments,s.waitlist||[])};}
    if(name==='get_financial_summary'){const r=range(args),inside=x=>x.date>=r.from&&x.date<=r.to;const ledger=store.list('ledger').filter(inside),expenses=store.list('expense').filter(inside).reduce((n,x)=>n+x.amount,0);const sum=t=>ledger.filter(x=>x.type===t).reduce((n,x)=>n+x.amount,0),payment=sum('payment'),refund=sum('refund'),tip=sum('tip');return {...r,currency:'EUR',units:'integer cents',servicePayments:payment,refunds:refund,tips:tip,netReceipts:payment-refund+tip,expenses,netCashFlow:payment-refund+tip-expenses,entryCount:ledger.length,note:'Recorded money, not expected revenue or fiscal accounts'};}
    if(name==='get_services')return {currency:'EUR',services:(await catalog()).map(s=>({id:s.id,name:s.name,duration:s.duration,priceCents:Math.round(s.price*100),professionals:s.providers.map(p=>({id:p.id,name:p.name,priceCents:Math.round(p.price*100)}))}))};
    if(name==='get_working_hours')return {timezone:'Europe/Rome',professionals:(await all('providers')).map(p=>({id:p.id,name:[p.firstName,p.lastName].filter(Boolean).join(' '),workingPlan:p.settings?.workingPlan||{},exceptions:p.settings?.workingPlanExceptions||{}}))};

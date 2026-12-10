@@ -1,4 +1,11 @@
 const rows={
+visitArrivalDue:["Arrivo da confermare","Arrival to confirm","Подтвердите приход","Підтвердьте прихід"],
+visitCheckoutDue:["Incasso da registrare","Checkout pending","Завершите расчёт","Завершіть розрахунок"],
+visitConfirmPayment:["Confermi denaro realmente ricevuto?","Confirm money actually received?","Подтверждаете фактическое получение денег?","Підтверджуєте фактичне отримання коштів?"],
+visitChanged:["Dati modificati: riapri la visita.","Details changed: reopen visit.","Данные изменились: откройте визит заново.","Дані змінилися: відкрийте візит знову."],
+visitLastCheck:["Ultimo controllo","Last checked","Последняя проверка","Остання перевірка"],
+visitRefreshError:["Aggiornamento non riuscito; i dati possono essere obsoleti.","Refresh failed; data may be stale.","Не удалось обновить; данные могут быть устаревшими.","Не вдалося оновити; дані можуть бути застарілими."],
+
 ipCenter:["Connessioni","Connections","Подключения","Підключення"],
 ipIntro:["Collega i tuoi canali e strumenti in un unico posto.","Connect your channels and tools in one place.","Подключайте каналы общения, календари и сервисы в одном месте.","Підключайте канали зв’язку, календарі та сервіси в одному місці."],
 ipMessaging:["Messaggi","Messaging","Соцсети и сообщения","Соцмережі та повідомлення"],
