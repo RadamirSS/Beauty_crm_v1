@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "installCommand": "echo 'Dependencies installed by showroom build'",
+  "buildCommand": "node --check showroom/demo-adapter.js && node showroom/build.mjs",
+  "outputDirectory": "showroom-dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ]
+}
