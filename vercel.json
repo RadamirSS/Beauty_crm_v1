@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "echo 'Dependencies installed by showroom build'",
-  "buildCommand": "node --check showroom/demo-adapter.js && node showroom/build.mjs",
+  "buildCommand": "TZ=Europe/Rome node --test showroom/demo-adapter.test.mjs gateway/public-booking-calendar.test.mjs && node showroom/build.mjs",
   "outputDirectory": "showroom-dist",
   "headers": [
     {
