@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 const output='showroom-dist';
 await rm(output,{recursive:true,force:true});
 await mkdir(output+'/studio/workspace',{recursive:true});
-const files=['index.html','prenota.html','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','messages.json','portfolio.svg','images'];
+const files=['index.html','prenota.html','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','messages.json','images'];
 for(const name of files)await cp('site/'+name,output+'/studio/'+name,{recursive:true});
 for(const name of ['index.html','workspace.css'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
