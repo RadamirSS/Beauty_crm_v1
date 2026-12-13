@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
-const source=readFileSync(new URL('./growth-model.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./demo-adapter.js',import.meta.url),'utf8');
+const source=readFileSync(new URL('./growth-model.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./cms-model.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./demo-adapter.js',import.meta.url),'utf8');
 const messages=JSON.parse(readFileSync(new URL('../site/messages.json',import.meta.url),'utf8'));
 function harness(language='it',pathname='/studio/',state=new Map(),search=''){state.set('beauty-language',language);const window={async fetch(url){if(url==='/studio/messages.json')return new Response(JSON.stringify(messages));throw Error('Unexpected network request: '+url)}};const context={window,document:{addEventListener(){}},location:{origin:'https://demo.invalid',pathname,search},localStorage:{getItem:k=>state.get(k),setItem:(k,v)=>state.set(k,v)},crypto:webcrypto,Response,URL,URLSearchParams,Intl,Date};vm.runInNewContext(source,context);return async(path,body)=>{const response=await window.fetch('/studio/api/'+path,body===undefined?{}:{body:JSON.stringify(body)});return {status:response.status,data:await response.json()}}}
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
