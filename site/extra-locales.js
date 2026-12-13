@@ -500,9 +500,9 @@ export const extraLocales = {
     "es": "¿Cancelar esta cita?"
   },
   "Hours": {
-    "fr": "Horaire",
-    "de": "Uhrzeit",
-    "es": "Horario"
+    "fr": "Horaires",
+    "de": "Öffnungszeiten",
+    "es": "Horarios"
   },
   "One professional": {
     "fr": "Un professionnel",
@@ -9003,5 +9003,1871 @@ export const extraLocales = {
     "fr": "Présentez les avantages et les points aux clients ; les règles réelles nécessitent un backend validé.",
     "de": "Zeigen Sie Kunden Vorteile und Punkte; echte Regeln benötigen ein validiertes Backend.",
     "es": "Muestra ventajas y puntos a los clientes; las reglas reales requieren un backend validado."
+  },
+  "Service details": {
+    "fr": "Détails du service",
+    "de": "Leistungsdetails",
+    "es": "Detalles del servicio"
+  },
+  "Who provides this service?": {
+    "fr": "Qui réalise ce service ?",
+    "de": "Wer erbringt diese Leistung?",
+    "es": "¿Quién presta este servicio?"
+  },
+  "Which services do they provide?": {
+    "fr": "Quels services réalisent-ils ?",
+    "de": "Welche Leistungen erbringen sie?",
+    "es": "¿Qué servicios presta?"
+  },
+  "Service saved; some assignments failed. Retry.": {
+    "fr": "Service enregistré ; certaines affectations ont échoué. Réessayez.",
+    "de": "Leistung gespeichert; einige Zuordnungen fehlgeschlagen. Erneut versuchen.",
+    "es": "Servicio guardado; algunas asignaciones fallaron. Reintenta."
+  },
+  "Turn on working days, set hours and add breaks. Bookings respect this schedule.": {
+    "fr": "Activez les jours travaillés, définissez les horaires et les pauses. Les réservations respectent ce planning.",
+    "de": "Arbeitstage aktivieren, Zeiten und Pausen festlegen. Buchungen beachten diesen Plan.",
+    "es": "Activa los días laborables, define horarios y pausas. Las reservas respetan este horario."
+  },
+  "Working": {
+    "fr": "En service",
+    "de": "Im Dienst",
+    "es": "Trabajando"
+  },
+  "Copy Monday to active days": {
+    "fr": "Copier lundi vers les jours actifs",
+    "de": "Montag auf aktive Tage kopieren",
+    "es": "Copiar lunes a los días activos"
+  },
+  "Mon–Fri, 09:00–18:00": {
+    "fr": "Lun–ven, 09:00–18:00",
+    "de": "Mo–Fr, 09:00–18:00",
+    "es": "Lun–vie, 09:00–18:00"
+  },
+  "Check hours and breaks: they must not overlap.": {
+    "fr": "Vérifiez les horaires et pauses : aucun chevauchement.",
+    "de": "Zeiten und Pausen prüfen: keine Überschneidungen.",
+    "es": "Comprueba horarios y pausas: no deben solaparse."
+  },
+  "Choose an available day": {
+    "fr": "Choisir un jour disponible",
+    "de": "Verfügbaren Tag wählen",
+    "es": "Elegir un día disponible"
+  },
+  "Search or create a client": {
+    "fr": "Rechercher ou créer un client",
+    "de": "Kunden suchen oder anlegen",
+    "es": "Buscar o crear un cliente"
+  },
+  "Service and professional": {
+    "fr": "Service et professionnel",
+    "de": "Leistung und Fachkraft",
+    "es": "Servicio y profesional"
+  },
+  "Existing client": {
+    "fr": "Client existant",
+    "de": "Bestehender Kunde",
+    "es": "Cliente existente"
+  },
+  "New client": {
+    "fr": "Nouveau client",
+    "de": "Neuer Kunde",
+    "es": "Nuevo cliente"
+  },
+  "Next 7 days": {
+    "fr": "7 prochains jours",
+    "de": "Nächste 7 Tage",
+    "es": "Próximos 7 días"
+  },
+  "Previous 7 days": {
+    "fr": "7 jours précédents",
+    "de": "Vorherige 7 Tage",
+    "es": "7 días anteriores"
+  },
+  "No availability on these days": {
+    "fr": "Aucune disponibilité ces jours-là",
+    "de": "An diesen Tagen nicht verfügbar",
+    "es": "Sin disponibilidad estos días"
+  },
+  "Availability could not be verified. Retry.": {
+    "fr": "Impossible de vérifier la disponibilité. Réessayez.",
+    "de": "Verfügbarkeit konnte nicht geprüft werden. Erneut versuchen.",
+    "es": "No se pudo verificar la disponibilidad. Reintenta."
+  },
+  "Add a professional and assign services.": {
+    "fr": "Ajoutez un professionnel et affectez les services.",
+    "de": "Fachkraft hinzufügen und Leistungen zuordnen.",
+    "es": "Añade un profesional y asigna servicios."
+  },
+  "Client agreed to reminders": {
+    "fr": "Le client accepte les rappels",
+    "de": "Kunde stimmt Erinnerungen zu",
+    "es": "El cliente aceptó recordatorios"
+  },
+  "Edit working hours": {
+    "fr": "Modifier les horaires",
+    "de": "Arbeitszeiten bearbeiten",
+    "es": "Editar horario laboral"
+  },
+  "No slots": {
+    "fr": "Aucun créneau",
+    "de": "Keine Termine",
+    "es": "Sin horarios"
+  },
+  "Available": {
+    "fr": "Disponible",
+    "de": "Verfügbar",
+    "es": "Disponible"
+  },
+  "More actions": {
+    "fr": "Plus d'actions",
+    "de": "Weitere Aktionen",
+    "es": "Más acciones"
+  },
+  "Refresh availability": {
+    "fr": "Actualiser les disponibilités",
+    "de": "Verfügbarkeit aktualisieren",
+    "es": "Actualizar disponibilidad"
+  },
+  "Outstanding": {
+    "fr": "Restant dû",
+    "de": "Offen",
+    "es": "Pendiente"
+  },
+  "Owner": {
+    "fr": "Propriétaire",
+    "de": "Inhaber",
+    "es": "Propietario"
+  },
+  "Booking series": {
+    "fr": "Série de réservations",
+    "de": "Terminserie",
+    "es": "Serie de reservas"
+  },
+  "Each appointment is saved separately; an error stops the series.": {
+    "fr": "Chaque rendez-vous est enregistré séparément ; une erreur arrête la série.",
+    "de": "Jeder Termin wird einzeln gespeichert; ein Fehler stoppt die Serie.",
+    "es": "Cada cita se guarda por separado; un error detiene la serie."
+  },
+  "Partial series: check report": {
+    "fr": "Série partielle : consulter le rapport",
+    "de": "Teilserie: Bericht prüfen",
+    "es": "Serie parcial: revisar informe"
+  },
+  "Change duration": {
+    "fr": "Modifier la durée",
+    "de": "Dauer ändern",
+    "es": "Cambiar duración"
+  },
+  "Preparation (min)": {
+    "fr": "Préparation (min)",
+    "de": "Vorbereitung (Min.)",
+    "es": "Preparación (min)"
+  },
+  "Cleanup (min)": {
+    "fr": "Nettoyage (min)",
+    "de": "Nachbereitung (Min.)",
+    "es": "Limpieza (min)"
+  },
+  "Professional-specific prices": {
+    "fr": "Tarifs par professionnel",
+    "de": "Fachkraftspezifische Preise",
+    "es": "Precios por profesional"
+  },
+  "Cash reconciliation": {
+    "fr": "Rapprochement de caisse",
+    "de": "Kassenabgleich",
+    "es": "Conciliación de caja"
+  },
+  "Counted cash": {
+    "fr": "Espèces comptées",
+    "de": "Gezähltes Bargeld",
+    "es": "Efectivo contado"
+  },
+  "Difference": {
+    "fr": "Écart",
+    "de": "Differenz",
+    "es": "Diferencia"
+  },
+  "External services": {
+    "fr": "Services externes",
+    "de": "Externe Dienste",
+    "es": "Servicios externos"
+  },
+  "External CRMs: isolated tests, not the primary calendar. Stripe test only.": {
+    "fr": "CRM externes : tests isolés, pas le calendrier principal. Stripe en test uniquement.",
+    "de": "Externe CRM: isolierte Tests, nicht der Hauptkalender. Stripe nur im Testmodus.",
+    "es": "CRM externos: pruebas aisladas, no calendario principal. Stripe solo en pruebas."
+  },
+  "Calendar ID": {
+    "fr": "ID du calendrier",
+    "de": "Kalender-ID",
+    "es": "ID del calendario"
+  },
+  "Block busy intervals": {
+    "fr": "Bloquer les périodes occupées",
+    "de": "Belegte Zeiträume sperren",
+    "es": "Bloquear intervalos ocupados"
+  },
+  "API key / token": {
+    "fr": "Clé API / jeton",
+    "de": "API-Schlüssel / Token",
+    "es": "Clave API / token"
+  },
+  "Review": {
+    "fr": "Vérifier",
+    "de": "Prüfen",
+    "es": "Revisar"
+  },
+  "Repeat booking": {
+    "fr": "Répéter la réservation",
+    "de": "Buchung wiederholen",
+    "es": "Repetir reserva"
+  },
+  "Reactivation": {
+    "fr": "Réactivation",
+    "de": "Reaktivierung",
+    "es": "Reactivación"
+  },
+  "Full preview of saved draft": {
+    "fr": "Aperçu complet du brouillon enregistré",
+    "de": "Vollständige Vorschau des gespeicherten Entwurfs",
+    "es": "Vista previa completa del borrador guardado"
+  },
+  "Layout": {
+    "fr": "Mise en page",
+    "de": "Layout",
+    "es": "Diseño"
+  },
+  "Font": {
+    "fr": "Police",
+    "de": "Schriftart",
+    "es": "Fuente"
+  },
+  "Notification queue": {
+    "fr": "File de notifications",
+    "de": "Benachrichtigungswarteschlange",
+    "es": "Cola de notificaciones"
+  },
+  "Run now": {
+    "fr": "Exécuter maintenant",
+    "de": "Jetzt ausführen",
+    "es": "Ejecutar ahora"
+  },
+  "Privacy requests": {
+    "fr": "Demandes de confidentialité",
+    "de": "Datenschutzanfragen",
+    "es": "Solicitudes de privacidad"
+  },
+  "Correction": {
+    "fr": "Rectification",
+    "de": "Berichtigung",
+    "es": "Rectificación"
+  },
+  "Erasure": {
+    "fr": "Effacement",
+    "de": "Löschung",
+    "es": "Supresión"
+  },
+  "Restriction": {
+    "fr": "Restriction",
+    "de": "Einschränkung",
+    "es": "Restricción"
+  },
+  "Withdrawal": {
+    "fr": "Retrait du consentement",
+    "de": "Widerruf",
+    "es": "Retirada"
+  },
+  "API key": {
+    "fr": "Clé API",
+    "de": "API-Schlüssel",
+    "es": "Clave API"
+  },
+  "Isolated test account": {
+    "fr": "Compte de test isolé",
+    "de": "Isoliertes Testkonto",
+    "es": "Cuenta de prueba aislada"
+  },
+  "Activate": {
+    "fr": "Activer",
+    "de": "Aktivieren",
+    "es": "Activar"
+  },
+  "Manager": {
+    "fr": "Responsable",
+    "de": "Manager",
+    "es": "Gerente"
+  },
+  "Receptionist": {
+    "fr": "Réceptionniste",
+    "de": "Empfangskraft",
+    "es": "Recepcionista"
+  },
+  "Accountant": {
+    "fr": "Comptable",
+    "de": "Buchhalter",
+    "es": "Contable"
+  },
+  "Disabled": {
+    "fr": "Désactivé",
+    "de": "Deaktiviert",
+    "es": "Desactivado"
+  },
+  "Inventory": {
+    "fr": "Stock",
+    "de": "Inventar",
+    "es": "Inventario"
+  },
+  "Packages": {
+    "fr": "Forfaits",
+    "de": "Pakete",
+    "es": "Bonos"
+  },
+  "Export": {
+    "fr": "Exporter",
+    "de": "Exportieren",
+    "es": "Exportar"
+  },
+  "New professional": {
+    "fr": "Nouveau professionnel",
+    "de": "Neue Fachkraft",
+    "es": "Nuevo profesional"
+  },
+  "Profile": {
+    "fr": "Profil",
+    "de": "Profil",
+    "es": "Perfil"
+  },
+  "Block time": {
+    "fr": "Bloquer un créneau",
+    "de": "Zeit blockieren",
+    "es": "Bloquear horario"
+  },
+  "Blocked time": {
+    "fr": "Créneau bloqué",
+    "de": "Gesperrte Zeit",
+    "es": "Horario bloqueado"
+  },
+  "Refund": {
+    "fr": "Remboursement",
+    "de": "Erstattung",
+    "es": "Reembolso"
+  },
+  "New conversation": {
+    "fr": "Nouvelle conversation",
+    "de": "Neue Unterhaltung",
+    "es": "Nueva conversación"
+  },
+  "Channel": {
+    "fr": "Canal",
+    "de": "Kanal",
+    "es": "Canal"
+  },
+  "Templates": {
+    "fr": "Modèles",
+    "de": "Vorlagen",
+    "es": "Plantillas"
+  },
+  "New template": {
+    "fr": "Nouveau modèle",
+    "de": "Neue Vorlage",
+    "es": "Nueva plantilla"
+  },
+  "Payment ledger": {
+    "fr": "Registre des paiements",
+    "de": "Zahlungsjournal",
+    "es": "Registro de pagos"
+  },
+  "Method": {
+    "fr": "Mode",
+    "de": "Methode",
+    "es": "Método"
+  },
+  "Cash": {
+    "fr": "Espèces",
+    "de": "Bargeld",
+    "es": "Efectivo"
+  },
+  "Card": {
+    "fr": "Carte",
+    "de": "Karte",
+    "es": "Tarjeta"
+  },
+  "Bank transfer": {
+    "fr": "Virement bancaire",
+    "de": "Banküberweisung",
+    "es": "Transferencia bancaria"
+  },
+  "Other": {
+    "fr": "Autre",
+    "de": "Sonstiges",
+    "es": "Otro"
+  },
+  "Commissions": {
+    "fr": "Commissions",
+    "de": "Provisionen",
+    "es": "Comisiones"
+  },
+  "Rate (%)": {
+    "fr": "Taux (%)",
+    "de": "Satz (%)",
+    "es": "Tasa (%)"
+  },
+  "Estimate": {
+    "fr": "Estimation",
+    "de": "Schätzung",
+    "es": "Estimación"
+  },
+  "Locations": {
+    "fr": "Sites",
+    "de": "Standorte",
+    "es": "Ubicaciones"
+  },
+  "Resources": {
+    "fr": "Ressources",
+    "de": "Ressourcen",
+    "es": "Recursos"
+  },
+  "Capacity": {
+    "fr": "Capacité",
+    "de": "Kapazität",
+    "es": "Capacidad"
+  },
+  "Unit": {
+    "fr": "Unité",
+    "de": "Einheit",
+    "es": "Unidad"
+  },
+  "Minimum": {
+    "fr": "Minimum",
+    "de": "Minimum",
+    "es": "Mínimo"
+  },
+  "Quantity": {
+    "fr": "Quantité",
+    "de": "Menge",
+    "es": "Cantidad"
+  },
+  "Stock movement": {
+    "fr": "Mouvement de stock",
+    "de": "Bestandsbewegung",
+    "es": "Movimiento de stock"
+  },
+  "Issue": {
+    "fr": "Émettre",
+    "de": "Ausstellen",
+    "es": "Emitir"
+  },
+  "Issued packages": {
+    "fr": "Forfaits émis",
+    "de": "Ausgestellte Pakete",
+    "es": "Bonos emitidos"
+  },
+  "Remaining": {
+    "fr": "Restant",
+    "de": "Verbleibend",
+    "es": "Restante"
+  },
+  "Redeem visit": {
+    "fr": "Déduire une visite",
+    "de": "Besuch einlösen",
+    "es": "Canjear visita"
+  },
+  "Tags": {
+    "fr": "Étiquettes",
+    "de": "Tags",
+    "es": "Etiquetas"
+  },
+  "Marketing consent": {
+    "fr": "Consentement marketing",
+    "de": "Marketingeinwilligung",
+    "es": "Consentimiento de marketing"
+  },
+  "Photo consent": {
+    "fr": "Consentement photo",
+    "de": "Fotoeinwilligung",
+    "es": "Consentimiento de fotos"
+  },
+  "Save details": {
+    "fr": "Enregistrer les détails",
+    "de": "Details speichern",
+    "es": "Guardar detalles"
+  },
+  "Photos": {
+    "fr": "Photos",
+    "de": "Fotos",
+    "es": "Fotos"
+  },
+  "Full history": {
+    "fr": "Historique complet",
+    "de": "Vollständiger Verlauf",
+    "es": "Historial completo"
+  },
+  "Upload": {
+    "fr": "Téléverser",
+    "de": "Hochladen",
+    "es": "Subir"
+  },
+  "Image too large": {
+    "fr": "Image trop volumineuse",
+    "de": "Bild zu groß",
+    "es": "Imagen demasiado grande"
+  },
+  "Archive (hide from booking)": {
+    "fr": "Archiver (masquer des réservations)",
+    "de": "Archivieren (bei Buchungen ausblenden)",
+    "es": "Archivar (ocultar de reservas)"
+  },
+  "Deposit amount": {
+    "fr": "Montant de l'acompte",
+    "de": "Anzahlungsbetrag",
+    "es": "Importe del depósito"
+  },
+  "Logo": {
+    "fr": "Logo",
+    "de": "Logo",
+    "es": "Logo"
+  },
+  "Versions": {
+    "fr": "Versions",
+    "de": "Versionen",
+    "es": "Versiones"
+  },
+  "Restore draft": {
+    "fr": "Restaurer le brouillon",
+    "de": "Entwurf wiederherstellen",
+    "es": "Restaurar borrador"
+  },
+  "Booking horizon (days)": {
+    "fr": "Horizon de réservation (jours)",
+    "de": "Buchungshorizont (Tage)",
+    "es": "Horizonte de reserva (días)"
+  },
+  "Audit log": {
+    "fr": "Journal d'audit",
+    "de": "Prüfprotokoll",
+    "es": "Registro de auditoría"
+  },
+  "Action": {
+    "fr": "Action",
+    "de": "Aktion",
+    "es": "Acción"
+  },
+  "Actor": {
+    "fr": "Auteur",
+    "de": "Ausführender",
+    "es": "Actor"
+  },
+  "Breaks (HH:MM-HH:MM)": {
+    "fr": "Pauses (HH:MM-HH:MM)",
+    "de": "Pausen (HH:MM-HH:MM)",
+    "es": "Pausas (HH:MM-HH:MM)"
+  },
+  "Overview": {
+    "fr": "Vue d'ensemble",
+    "de": "Übersicht",
+    "es": "Vista general"
+  },
+  "My website": {
+    "fr": "Mon site",
+    "de": "Meine Website",
+    "es": "Mi sitio web"
+  },
+  "Messages": {
+    "fr": "Messages",
+    "de": "Nachrichten",
+    "es": "Mensajes"
+  },
+  "Finance": {
+    "fr": "Finances",
+    "de": "Finanzen",
+    "es": "Finanzas"
+  },
+  "Salon": {
+    "fr": "Salon",
+    "de": "Salon",
+    "es": "Salón"
+  },
+  "New service": {
+    "fr": "Nouveau service",
+    "de": "Neue Leistung",
+    "es": "Nuevo servicio"
+  },
+  "Amount": {
+    "fr": "Montant",
+    "de": "Betrag",
+    "es": "Importe"
+  },
+  "Duration (min)": {
+    "fr": "Durée (min)",
+    "de": "Dauer (Min.)",
+    "es": "Duración (min)"
+  },
+  "Arrived": {
+    "fr": "Arrivé",
+    "de": "Angekommen",
+    "es": "Ha llegado"
+  },
+  "Completed": {
+    "fr": "Terminé",
+    "de": "Abgeschlossen",
+    "es": "Completado"
+  },
+  "No-show": {
+    "fr": "Absent",
+    "de": "Nicht erschienen",
+    "es": "No presentado"
+  },
+  "Source": {
+    "fr": "Source",
+    "de": "Quelle",
+    "es": "Origen"
+  },
+  "Not recorded": {
+    "fr": "Non enregistré",
+    "de": "Nicht erfasst",
+    "es": "No registrado"
+  },
+  "Chat": {
+    "fr": "Chat",
+    "de": "Chat",
+    "es": "Chat"
+  },
+  "Manual": {
+    "fr": "Manuel",
+    "de": "Manuell",
+    "es": "Manual"
+  },
+  "No records": {
+    "fr": "Aucun enregistrement",
+    "de": "Keine Einträge",
+    "es": "Sin registros"
+  },
+  "Saved": {
+    "fr": "Enregistré",
+    "de": "Gespeichert",
+    "es": "Guardado"
+  },
+  "Operation failed": {
+    "fr": "Échec de l'opération",
+    "de": "Vorgang fehlgeschlagen",
+    "es": "Operación fallida"
+  },
+  "Period": {
+    "fr": "Période",
+    "de": "Zeitraum",
+    "es": "Período"
+  },
+  "Known booked value": {
+    "fr": "Valeur connue des réservations",
+    "de": "Bekannter Buchungswert",
+    "es": "Valor conocido de reservas"
+  },
+  "Recorded payments": {
+    "fr": "Paiements enregistrés",
+    "de": "Erfasste Zahlungen",
+    "es": "Pagos registrados"
+  },
+  "Recorded expenses": {
+    "fr": "Dépenses enregistrées",
+    "de": "Erfasste Ausgaben",
+    "es": "Gastos registrados"
+  },
+  "Recorded balance": {
+    "fr": "Solde enregistré",
+    "de": "Erfasster Saldo",
+    "es": "Saldo registrado"
+  },
+  "Record payment": {
+    "fr": "Enregistrer un paiement",
+    "de": "Zahlung erfassen",
+    "es": "Registrar pago"
+  },
+  "Add expense": {
+    "fr": "Ajouter une dépense",
+    "de": "Ausgabe hinzufügen",
+    "es": "Añadir gasto"
+  },
+  "Visits in period": {
+    "fr": "Visites sur la période",
+    "de": "Besuche im Zeitraum",
+    "es": "Visitas en el período"
+  },
+  "Draft": {
+    "fr": "Brouillon",
+    "de": "Entwurf",
+    "es": "Borrador"
+  },
+  "Publish": {
+    "fr": "Publier",
+    "de": "Veröffentlichen",
+    "es": "Publicar"
+  },
+  "Preview": {
+    "fr": "Aperçu",
+    "de": "Vorschau",
+    "es": "Vista previa"
+  },
+  "Headline": {
+    "fr": "Titre principal",
+    "de": "Überschrift",
+    "es": "Titular"
+  },
+  "Introduction": {
+    "fr": "Introduction",
+    "de": "Einleitung",
+    "es": "Introducción"
+  },
+  "Question": {
+    "fr": "Question",
+    "de": "Frage",
+    "es": "Pregunta"
+  },
+  "Answer": {
+    "fr": "Réponse",
+    "de": "Antwort",
+    "es": "Respuesta"
+  },
+  "Add question": {
+    "fr": "Ajouter une question",
+    "de": "Frage hinzufügen",
+    "es": "Añadir pregunta"
+  },
+  "Published": {
+    "fr": "Publié",
+    "de": "Veröffentlicht",
+    "es": "Publicado"
+  },
+  "Not published": {
+    "fr": "Non publié",
+    "de": "Nicht veröffentlicht",
+    "es": "No publicado"
+  },
+  "Service assignment": {
+    "fr": "Affectation des services",
+    "de": "Leistungszuordnung",
+    "es": "Asignación de servicios"
+  },
+  "Notification log": {
+    "fr": "Journal des notifications",
+    "de": "Benachrichtigungsprotokoll",
+    "es": "Registro de notificaciones"
+  },
+  "Offer recorded": {
+    "fr": "Offre enregistrée",
+    "de": "Angebot erfasst",
+    "es": "Oferta registrada"
+  },
+  "Manage connections": {
+    "fr": "Gérer les connexions",
+    "de": "Verbindungen verwalten",
+    "es": "Gestionar conexiones"
+  },
+  "Read-only / probe": {
+    "fr": "Lecture seule / vérification",
+    "de": "Nur Lesen / Prüfung",
+    "es": "Solo lectura / prueba"
+  },
+  "Business mode": {
+    "fr": "Mode d'activité",
+    "de": "Geschäftsmodus",
+    "es": "Modo de negocio"
+  },
+  "Management ledger, not fiscal accounting. Unrecorded historical values remain unknown.": {
+    "fr": "Registre de gestion, pas une comptabilité fiscale. Les valeurs historiques non enregistrées restent inconnues.",
+    "de": "Verwaltungsjournal, keine Steuerbuchhaltung. Nicht erfasste historische Werte bleiben unbekannt.",
+    "es": "Registro de gestión, no contabilidad fiscal. Los valores históricos no registrados siguen siendo desconocidos."
+  },
+  "Single studio; owner access. Advanced roles and multiple locations are not yet available.": {
+    "fr": "Studio unique ; accès propriétaire. Rôles avancés et sites multiples pas encore disponibles.",
+    "de": "Einzelstudio; Inhaberzugang. Erweiterte Rollen und mehrere Standorte noch nicht verfügbar.",
+    "es": "Un solo estudio; acceso del propietario. Los roles avanzados y múltiples ubicaciones aún no están disponibles."
+  },
+  "Messages are recorded in the system; external delivery is in test mode.": {
+    "fr": "Les messages sont enregistrés dans le système ; l'envoi externe est en mode test.",
+    "de": "Nachrichten werden im System gespeichert; externer Versand im Testmodus.",
+    "es": "Los mensajes se registran en el sistema; el envío externo está en modo de prueba."
+  },
+  "Event and notification log. External delivery in test mode.": {
+    "fr": "Journal des événements et notifications. Envoi externe en mode test.",
+    "de": "Ereignis- und Benachrichtigungsprotokoll. Externer Versand im Testmodus.",
+    "es": "Registro de eventos y notificaciones. Envío externo en modo de prueba."
+  },
+  "Select an available time": {
+    "fr": "Choisir un créneau disponible",
+    "de": "Verfügbaren Termin wählen",
+    "es": "Elegir un horario disponible"
+  },
+  "No available time": {
+    "fr": "Aucun créneau disponible",
+    "de": "Keine freie Zeit",
+    "es": "Sin horario disponible"
+  },
+  "All services": {
+    "fr": "Tous les services",
+    "de": "Alle Leistungen",
+    "es": "Todos los servicios"
+  },
+  "Visits": {
+    "fr": "Visites",
+    "de": "Besuche",
+    "es": "Visitas"
+  },
+  "Open website": {
+    "fr": "Ouvrir le site",
+    "de": "Website öffnen",
+    "es": "Abrir sitio web"
+  },
+  "Business name": {
+    "fr": "Nom de l'activité",
+    "de": "Geschäftsname",
+    "es": "Nombre del negocio"
+  },
+  "Paid": {
+    "fr": "Payé",
+    "de": "Bezahlt",
+    "es": "Pagado"
+  },
+  "Unassigned": {
+    "fr": "Non affecté",
+    "de": "Nicht zugeordnet",
+    "es": "Sin asignar"
+  },
+  "Mon,Tue,Wed,Thu,Fri,Sat,Sun": {
+    "fr": "Lun,Mar,Mer,Jeu,Ven,Sam,Dim",
+    "de": "Mo,Di,Mi,Do,Fr,Sa,So",
+    "es": "Lun,Mar,Mié,Jue,Vie,Sáb,Dom"
+  },
+  "Publishing languages": {
+    "fr": "Langues de publication",
+    "de": "Veröffentlichungssprachen",
+    "es": "Idiomas de publicación"
+  },
+  "Select languages, then fill in one tab at a time. Other site languages show the original text.": {
+    "fr": "Choisissez les langues, puis remplissez un onglet à la fois. Les autres langues du site affichent le texte original.",
+    "de": "Sprachen wählen, dann jeweils einen Tab ausfüllen. Andere Website-Sprachen zeigen den Originaltext.",
+    "es": "Selecciona los idiomas y rellena una pestaña cada vez. Los demás idiomas muestran el texto original."
+  },
+  "Combination scheduling": {
+    "fr": "Planification des combinaisons",
+    "de": "Kombinationsterminplanung",
+    "es": "Programación de combinaciones"
+  },
+  "Parallel · multiple professionals": {
+    "fr": "Parallèle · plusieurs professionnels",
+    "de": "Parallel · mehrere Fachkräfte",
+    "es": "Paralelo · varios profesionales"
+  },
+  "Sequential · multiple professionals": {
+    "fr": "Séquentiel · plusieurs professionnels",
+    "de": "Nacheinander · mehrere Fachkräfte",
+    "es": "Secuencial · varios profesionales"
+  },
+  "The system finds matching availability for all treatments.": {
+    "fr": "Le système trouve des disponibilités compatibles pour tous les soins.",
+    "de": "Das System findet passende Verfügbarkeiten für alle Leistungen.",
+    "es": "El sistema encuentra disponibilidad compatible para todos los tratamientos."
+  },
+  "Percentage (%)": {
+    "fr": "Pourcentage (%)",
+    "de": "Prozentsatz (%)",
+    "es": "Porcentaje (%)"
+  },
+  "Fixed amount (€)": {
+    "fr": "Montant fixe (€)",
+    "de": "Festbetrag (€)",
+    "es": "Importe fijo (€)"
+  },
+  "Discount type": {
+    "fr": "Type de réduction",
+    "de": "Rabattart",
+    "es": "Tipo de descuento"
+  },
+  "Discount value": {
+    "fr": "Valeur de la réduction",
+    "de": "Rabattwert",
+    "es": "Valor del descuento"
+  },
+  "Discounts apply during the selected dates. The lowest price wins; discounts do not stack.": {
+    "fr": "Les réductions s'appliquent aux dates choisies. Le prix le plus bas l'emporte ; les réductions ne se cumulent pas.",
+    "de": "Rabatte gelten im gewählten Zeitraum. Der niedrigste Preis zählt; Rabatte sind nicht kombinierbar.",
+    "es": "Los descuentos se aplican en las fechas elegidas. Prevalece el precio más bajo; los descuentos no se acumulan."
+  },
+  "Choose at least two services performed by the same professional. One booking includes preparation and cleanup time.": {
+    "fr": "Choisissez au moins deux services réalisés par le même professionnel. Une réservation inclut la préparation et le nettoyage.",
+    "de": "Mindestens zwei Leistungen derselben Fachkraft wählen. Eine Buchung enthält Vor- und Nachbereitung.",
+    "es": "Elige al menos dos servicios del mismo profesional. Una reserva incluye preparación y limpieza."
+  },
+  "Included services": {
+    "fr": "Services inclus",
+    "de": "Enthaltene Leistungen",
+    "es": "Servicios incluidos"
+  },
+  "Total duration (min)": {
+    "fr": "Durée totale (min)",
+    "de": "Gesamtdauer (Min.)",
+    "es": "Duración total (min)"
+  },
+  "Compatible professionals": {
+    "fr": "Professionnels compatibles",
+    "de": "Passende Fachkräfte",
+    "es": "Profesionales compatibles"
+  },
+  "Separate service total": {
+    "fr": "Total des services séparés",
+    "de": "Summe der Einzelleistungen",
+    "es": "Total de servicios por separado"
+  },
+  "Use example": {
+    "fr": "Utiliser l'exemple",
+    "de": "Beispiel verwenden",
+    "es": "Usar ejemplo"
+  },
+  "Unavailable for booking": {
+    "fr": "Indisponible à la réservation",
+    "de": "Nicht buchbar",
+    "es": "No disponible para reservar"
+  },
+  "No professional can perform every selected service.": {
+    "fr": "Aucun professionnel ne peut réaliser tous les services choisis.",
+    "de": "Keine Fachkraft kann alle gewählten Leistungen erbringen.",
+    "es": "Ningún profesional puede realizar todos los servicios seleccionados."
+  },
+  "Open website offers": {
+    "fr": "Ouvrir les offres du site",
+    "de": "Website-Angebote öffnen",
+    "es": "Abrir ofertas del sitio"
+  },
+  "Webinars": {
+    "fr": "Webinaires",
+    "de": "Webinare",
+    "es": "Webinarios"
+  },
+  "Virtual assistant": {
+    "fr": "Assistant virtuel",
+    "de": "Virtueller Assistent",
+    "es": "Asistente virtual"
+  },
+  "Published changes appear on the website.": {
+    "fr": "Les modifications publiées apparaissent sur le site.",
+    "de": "Veröffentlichte Änderungen erscheinen auf der Website.",
+    "es": "Los cambios publicados aparecen en el sitio."
+  },
+  "Homepage": {
+    "fr": "Page d'accueil",
+    "de": "Startseite",
+    "es": "Página de inicio"
+  },
+  "Pages & navigation": {
+    "fr": "Pages et navigation",
+    "de": "Seiten und Navigation",
+    "es": "Páginas y navegación"
+  },
+  "Consultation": {
+    "fr": "Consultation",
+    "de": "Beratung",
+    "es": "Consulta"
+  },
+  "Loyalty": {
+    "fr": "Fidélité",
+    "de": "Treueprogramm",
+    "es": "Fidelización"
+  },
+  "Assistant": {
+    "fr": "Assistant",
+    "de": "Assistent",
+    "es": "Asistente"
+  },
+  "Title": {
+    "fr": "Titre",
+    "de": "Titel",
+    "es": "Título"
+  },
+  "Image": {
+    "fr": "Image",
+    "de": "Bild",
+    "es": "Imagen"
+  },
+  "Upload image": {
+    "fr": "Téléverser une image",
+    "de": "Bild hochladen",
+    "es": "Subir imagen"
+  },
+  "Remove image": {
+    "fr": "Supprimer l'image",
+    "de": "Bild entfernen",
+    "es": "Eliminar imagen"
+  },
+  "Default image": {
+    "fr": "Image par défaut",
+    "de": "Standardbild",
+    "es": "Imagen predeterminada"
+  },
+  "Button text": {
+    "fr": "Texte du bouton",
+    "de": "Schaltflächentext",
+    "es": "Texto del botón"
+  },
+  "Visible on site": {
+    "fr": "Visible sur le site",
+    "de": "Auf Website sichtbar",
+    "es": "Visible en el sitio"
+  },
+  "Save changes": {
+    "fr": "Enregistrer les modifications",
+    "de": "Änderungen speichern",
+    "es": "Guardar cambios"
+  },
+  "Create": {
+    "fr": "Créer",
+    "de": "Erstellen",
+    "es": "Crear"
+  },
+  "Price (€)": {
+    "fr": "Prix (€)",
+    "de": "Preis (€)",
+    "es": "Precio (€)"
+  },
+  "Lessons, one per line": {
+    "fr": "Leçons, une par ligne",
+    "de": "Lektionen, eine pro Zeile",
+    "es": "Lecciones, una por línea"
+  },
+  "Linked service": {
+    "fr": "Service associé",
+    "de": "Verknüpfte Leistung",
+    "es": "Servicio vinculado"
+  },
+  "Euro amounts, comma separated": {
+    "fr": "Montants en euros, séparés par des virgules",
+    "de": "Eurobeträge, durch Kommas getrennt",
+    "es": "Importes en euros, separados por comas"
+  },
+  "Invalid data or demo storage is full.": {
+    "fr": "Données invalides ou stockage de démonstration plein.",
+    "de": "Ungültige Daten oder Demo-Speicher voll.",
+    "es": "Datos no válidos o almacenamiento de demostración lleno."
+  },
+  "Empty text keeps the default page content.": {
+    "fr": "Un texte vide conserve le contenu par défaut.",
+    "de": "Leerer Text behält den Standardinhalt bei.",
+    "es": "El texto vacío conserva el contenido predeterminado."
+  },
+  "The promotional price applies to the linked service during active dates; it never raises a lower price.": {
+    "fr": "Le prix promotionnel s'applique au service associé pendant les dates actives ; il n'augmente jamais un prix inférieur.",
+    "de": "Der Aktionspreis gilt für die verknüpfte Leistung im aktiven Zeitraum; ein niedrigerer Preis wird nie erhöht.",
+    "es": "El precio promocional se aplica al servicio vinculado en las fechas activas; nunca aumenta un precio inferior."
+  },
+  "Website editor": {
+    "fr": "Éditeur du site",
+    "de": "Website-Editor",
+    "es": "Editor del sitio"
+  },
+  "Menu order": {
+    "fr": "Ordre du menu",
+    "de": "Menüreihenfolge",
+    "es": "Orden del menú"
+  },
+  "Move up": {
+    "fr": "Monter",
+    "de": "Nach oben",
+    "es": "Subir"
+  },
+  "Move down": {
+    "fr": "Descendre",
+    "de": "Nach unten",
+    "es": "Bajar"
+  },
+  "Custom content": {
+    "fr": "Contenu personnalisé",
+    "de": "Individueller Inhalt",
+    "es": "Contenido personalizado"
+  },
+  "Inactive": {
+    "fr": "Inactif",
+    "de": "Inaktiv",
+    "es": "Inactivo"
+  },
+  "€": {
+    "fr": "€",
+    "de": "€",
+    "es": "€"
+  },
+  "Explore the salon": {
+    "fr": "Découvrir le salon",
+    "de": "Salon entdecken",
+    "es": "Explorar el salón"
+  },
+  "No published content yet.": {
+    "fr": "Aucun contenu publié pour le moment.",
+    "de": "Noch keine Inhalte veröffentlicht.",
+    "es": "Aún no hay contenido publicado."
+  },
+  "Sessions": {
+    "fr": "Séances",
+    "de": "Sitzungen",
+    "es": "Sesiones"
+  },
+  "Treatment plans": {
+    "fr": "Parcours de soins",
+    "de": "Behandlungspläne",
+    "es": "Planes de tratamiento"
+  },
+  "Points": {
+    "fr": "Points",
+    "de": "Punkte",
+    "es": "Puntos"
+  },
+  "Points per reward": {
+    "fr": "Points par récompense",
+    "de": "Punkte pro Prämie",
+    "es": "Puntos por recompensa"
+  },
+  "Points per euro": {
+    "fr": "Points par euro",
+    "de": "Punkte pro Euro",
+    "es": "Puntos por euro"
+  },
+  "Test data only": {
+    "fr": "Données de test uniquement",
+    "de": "Nur Testdaten",
+    "es": "Solo datos de prueba"
+  },
+  "Effective booking price": {
+    "fr": "Prix réel de réservation",
+    "de": "Effektiver Buchungspreis",
+    "es": "Precio efectivo de reserva"
+  },
+  "Validity period": {
+    "fr": "Période de validité",
+    "de": "Gültigkeitszeitraum",
+    "es": "Período de validez"
+  },
+  "External services are in test mode.": {
+    "fr": "Les services externes sont en mode test.",
+    "de": "Externe Dienste befinden sich im Testmodus.",
+    "es": "Los servicios externos están en modo de prueba."
+  },
+  "Pay in test mode": {
+    "fr": "Payer en mode test",
+    "de": "Im Testmodus bezahlen",
+    "es": "Pagar en modo de prueba"
+  },
+  "Test declined payment": {
+    "fr": "Tester un paiement refusé",
+    "de": "Abgelehnte Zahlung testen",
+    "es": "Probar pago rechazado"
+  },
+  "Paid · test": {
+    "fr": "Payé · test",
+    "de": "Bezahlt · Test",
+    "es": "Pagado · prueba"
+  },
+  "Declined": {
+    "fr": "Refusé",
+    "de": "Abgelehnt",
+    "es": "Rechazado"
+  },
+  "Treatment plan": {
+    "fr": "Parcours de soins",
+    "de": "Behandlungsplan",
+    "es": "Plan de tratamiento"
+  },
+  "Event": {
+    "fr": "Événement",
+    "de": "Veranstaltung",
+    "es": "Evento"
+  },
+  "Record delivery": {
+    "fr": "Enregistrer l'envoi",
+    "de": "Versand erfassen",
+    "es": "Registrar entrega"
+  },
+  "Delivery log": {
+    "fr": "Journal des envois",
+    "de": "Versandprotokoll",
+    "es": "Registro de entregas"
+  },
+  "Agenda (one item per line)": {
+    "fr": "Ordre du jour (un élément par ligne)",
+    "de": "Agenda (ein Punkt pro Zeile)",
+    "es": "Agenda (un elemento por línea)"
+  },
+  "Join room": {
+    "fr": "Rejoindre la salle",
+    "de": "Raum betreten",
+    "es": "Entrar en la sala"
+  },
+  "Webinar room": {
+    "fr": "Salle de webinaire",
+    "de": "Webinarraum",
+    "es": "Sala del webinario"
+  },
+  "Knowledge base": {
+    "fr": "Base de connaissances",
+    "de": "Wissensdatenbank",
+    "es": "Base de conocimientos"
+  },
+  "Topic": {
+    "fr": "Sujet",
+    "de": "Thema",
+    "es": "Tema"
+  },
+  "Prices": {
+    "fr": "Prix",
+    "de": "Preise",
+    "es": "Precios"
+  },
+  "Aftercare": {
+    "fr": "Après-soin",
+    "de": "Nachsorge",
+    "es": "Cuidados posteriores"
+  },
+  "Ask": {
+    "fr": "Demander",
+    "de": "Fragen",
+    "es": "Preguntar"
+  },
+  "Contact reception": {
+    "fr": "Contacter la réception",
+    "de": "Empfang kontaktieren",
+    "es": "Contactar recepción"
+  },
+  "Answered": {
+    "fr": "Répondu",
+    "de": "Beantwortet",
+    "es": "Respondido"
+  },
+  "Content studio": {
+    "fr": "Studio de contenu",
+    "de": "Content-Studio",
+    "es": "Estudio de contenido"
+  },
+  "Script (one scene per line)": {
+    "fr": "Script (une scène par ligne)",
+    "de": "Skript (eine Szene pro Zeile)",
+    "es": "Guion (una escena por línea)"
+  },
+  "Storyboard and captions": {
+    "fr": "Storyboard et sous-titres",
+    "de": "Storyboard und Untertitel",
+    "es": "Guion gráfico y subtítulos"
+  },
+  "Save translated version": {
+    "fr": "Enregistrer la traduction",
+    "de": "Übersetzte Version speichern",
+    "es": "Guardar versión traducida"
+  },
+  "Publish preview": {
+    "fr": "Publier l'aperçu",
+    "de": "Vorschau veröffentlichen",
+    "es": "Publicar vista previa"
+  },
+  "Preview published": {
+    "fr": "Aperçu publié",
+    "de": "Vorschau veröffentlicht",
+    "es": "Vista previa publicada"
+  },
+  "Channels and integrations": {
+    "fr": "Canaux et intégrations",
+    "de": "Kanäle und Integrationen",
+    "es": "Canales e integraciones"
+  },
+  "Connect in test mode": {
+    "fr": "Connecter en mode test",
+    "de": "Im Testmodus verbinden",
+    "es": "Conectar en modo de prueba"
+  },
+  "Disconnect": {
+    "fr": "Déconnecter",
+    "de": "Trennen",
+    "es": "Desconectar"
+  },
+  "Connected · test": {
+    "fr": "Connecté · test",
+    "de": "Verbunden · Test",
+    "es": "Conectado · prueba"
+  },
+  "Campaigns & attribution": {
+    "fr": "Campagnes et attribution",
+    "de": "Kampagnen und Zuordnung",
+    "es": "Campañas y atribución"
+  },
+  "Spend (€)": {
+    "fr": "Dépenses (€)",
+    "de": "Ausgaben (€)",
+    "es": "Gasto (€)"
+  },
+  "Impressions": {
+    "fr": "Impressions",
+    "de": "Impressionen",
+    "es": "Impresiones"
+  },
+  "Clicks": {
+    "fr": "Clics",
+    "de": "Klicks",
+    "es": "Clics"
+  },
+  "Bookings": {
+    "fr": "Réservations",
+    "de": "Buchungen",
+    "es": "Reservas"
+  },
+  "Revenue (€)": {
+    "fr": "Chiffre d'affaires (€)",
+    "de": "Umsatz (€)",
+    "es": "Ingresos (€)"
+  },
+  "Backup": {
+    "fr": "Sauvegarde",
+    "de": "Sicherung",
+    "es": "Copia de seguridad"
+  },
+  "Simulate restore verification": {
+    "fr": "Simuler la vérification de restauration",
+    "de": "Wiederherstellungsprüfung simulieren",
+    "es": "Simular verificación de restauración"
+  },
+  "Verified (simulation)": {
+    "fr": "Vérifié (simulation)",
+    "de": "Geprüft (Simulation)",
+    "es": "Verificado (simulación)"
+  },
+  "Record-count preview, not a production backup.": {
+    "fr": "Aperçu du nombre d'enregistrements, pas une sauvegarde de production.",
+    "de": "Vorschau der Datensatzanzahl, keine Produktionssicherung.",
+    "es": "Vista previa del número de registros, no copia de producción."
+  },
+  "See current opening hours on the website.": {
+    "fr": "Consultez les horaires actuels sur le site.",
+    "de": "Aktuelle Öffnungszeiten auf der Website ansehen.",
+    "es": "Consulta los horarios actuales en el sitio."
+  },
+  "Ask your specialist for individual aftercare guidance.": {
+    "fr": "Demandez à votre spécialiste des conseils personnalisés après le soin.",
+    "de": "Fragen Sie Ihre Fachkraft nach individueller Nachsorge.",
+    "es": "Pide a tu especialista orientación individual sobre cuidados posteriores."
+  },
+  "Choose a service, professional and time in the booking calendar.": {
+    "fr": "Choisissez un service, un professionnel et un créneau dans le calendrier de réservation.",
+    "de": "Leistung, Fachkraft und Termin im Buchungskalender wählen.",
+    "es": "Elige un servicio, profesional y horario en el calendario de reservas."
+  },
+  "See published offers on the website.": {
+    "fr": "Consultez les offres publiées sur le site.",
+    "de": "Veröffentlichte Angebote auf der Website ansehen.",
+    "es": "Consulta las ofertas publicadas en el sitio."
+  },
+  "The catalog shows current prices.": {
+    "fr": "Le catalogue affiche les prix actuels.",
+    "de": "Der Katalog zeigt aktuelle Preise.",
+    "es": "El catálogo muestra los precios actuales."
+  },
+  "Prepare a script-based draft with scenes and captions. No external video generation.": {
+    "fr": "Préparez un brouillon avec scènes et sous-titres. Aucune génération vidéo externe.",
+    "de": "Entwurf mit Szenen und Untertiteln vorbereiten. Keine externe Videogenerierung.",
+    "es": "Prepara un borrador con escenas y subtítulos. Sin generación externa de vídeo."
+  },
+  "Use template": {
+    "fr": "Utiliser le modèle",
+    "de": "Vorlage verwenden",
+    "es": "Usar plantilla"
+  },
+  "Discover our studio.\nChoose your treatment.\nBook online.": {
+    "fr": "Découvrez notre studio.\nChoisissez votre soin.\nRéservez en ligne.",
+    "de": "Entdecken Sie unser Studio.\nWählen Sie Ihre Behandlung.\nOnline buchen.",
+    "es": "Descubre nuestro estudio.\nElige tu tratamiento.\nReserva en línea."
+  },
+  "Before & after": {
+    "fr": "Avant et après",
+    "de": "Vorher und nachher",
+    "es": "Antes y después"
+  },
+  "Before": {
+    "fr": "Avant",
+    "de": "Vorher",
+    "es": "Antes"
+  },
+  "After": {
+    "fr": "Après",
+    "de": "Nachher",
+    "es": "Después"
+  },
+  "Phase": {
+    "fr": "Phase",
+    "de": "Phase",
+    "es": "Fase"
+  },
+  "Fictional image": {
+    "fr": "Image fictive",
+    "de": "Fiktives Bild",
+    "es": "Imagen ficticia"
+  },
+  "Illustrations only, and clients with photo consent. Do not upload real photos.": {
+    "fr": "Illustrations uniquement, clients avec consentement photo. Ne téléversez pas de photos réelles.",
+    "de": "Nur Illustrationen und Kunden mit Fotoeinwilligung. Keine echten Fotos hochladen.",
+    "es": "Solo ilustraciones y clientes con consentimiento de fotos. No subas fotos reales."
+  },
+  "Approved care notes": {
+    "fr": "Conseils de soin approuvés",
+    "de": "Genehmigte Pflegehinweise",
+    "es": "Notas de cuidado aprobadas"
+  },
+  "Refer a friend": {
+    "fr": "Parrainer un ami",
+    "de": "Freund empfehlen",
+    "es": "Recomendar a un amigo"
+  },
+  "Family groups": {
+    "fr": "Groupes familiaux",
+    "de": "Familiengruppen",
+    "es": "Grupos familiares"
+  },
+  "Second member": {
+    "fr": "Deuxième membre",
+    "de": "Zweites Mitglied",
+    "es": "Segundo miembro"
+  },
+  "Tier": {
+    "fr": "Niveau",
+    "de": "Stufe",
+    "es": "Nivel"
+  },
+  "Lesson material": {
+    "fr": "Support de cours",
+    "de": "Lernmaterial",
+    "es": "Material de lección"
+  },
+  "Lesson (index from 0)": {
+    "fr": "Leçon (index à partir de 0)",
+    "de": "Lektion (Index ab 0)",
+    "es": "Lección (índice desde 0)"
+  },
+  "HTTPS video link": {
+    "fr": "Lien vidéo HTTPS",
+    "de": "HTTPS-Videolink",
+    "es": "Enlace de vídeo HTTPS"
+  },
+  "Knowledge check": {
+    "fr": "Test de connaissances",
+    "de": "Wissenstest",
+    "es": "Prueba de conocimientos"
+  },
+  "Answer 1": {
+    "fr": "Réponse 1",
+    "de": "Antwort 1",
+    "es": "Respuesta 1"
+  },
+  "Answer 2": {
+    "fr": "Réponse 2",
+    "de": "Antwort 2",
+    "es": "Respuesta 2"
+  },
+  "Answer 3": {
+    "fr": "Réponse 3",
+    "de": "Antwort 3",
+    "es": "Respuesta 3"
+  },
+  "Correct answer (1–3)": {
+    "fr": "Bonne réponse (1–3)",
+    "de": "Richtige Antwort (1–3)",
+    "es": "Respuesta correcta (1–3)"
+  },
+  "Quiz passed": {
+    "fr": "Quiz réussi",
+    "de": "Quiz bestanden",
+    "es": "Prueba superada"
+  },
+  "Try the quiz again": {
+    "fr": "Réessayer le quiz",
+    "de": "Quiz wiederholen",
+    "es": "Reintentar prueba"
+  },
+  "Training certificate": {
+    "fr": "Certificat de formation",
+    "de": "Schulungszertifikat",
+    "es": "Certificado de formación"
+  },
+  "Print": {
+    "fr": "Imprimer",
+    "de": "Drucken",
+    "es": "Imprimir"
+  },
+  "Verify code": {
+    "fr": "Vérifier le code",
+    "de": "Code prüfen",
+    "es": "Verificar código"
+  },
+  "Event feedback": {
+    "fr": "Avis sur l'événement",
+    "de": "Veranstaltungsfeedback",
+    "es": "Opinión del evento"
+  },
+  "Rating (1–5)": {
+    "fr": "Note (1–5)",
+    "de": "Bewertung (1–5)",
+    "es": "Valoración (1–5)"
+  },
+  "Process queue": {
+    "fr": "Traiter la file",
+    "de": "Warteschlange verarbeiten",
+    "es": "Procesar cola"
+  },
+  "Recorded in log": {
+    "fr": "Enregistré dans le journal",
+    "de": "Im Protokoll erfasst",
+    "es": "Registrado en el registro"
+  },
+  "Measurement trend": {
+    "fr": "Évolution des mesures",
+    "de": "Messwertentwicklung",
+    "es": "Tendencia de mediciones"
+  },
+  "Course": {
+    "fr": "Cours",
+    "de": "Kurs",
+    "es": "Curso"
+  },
+  "Consent required": {
+    "fr": "Consentement requis",
+    "de": "Einwilligung erforderlich",
+    "es": "Consentimiento requerido"
+  },
+  "Download preview": {
+    "fr": "Télécharger l'aperçu",
+    "de": "Vorschau herunterladen",
+    "es": "Descargar vista previa"
+  },
+  "Client invitation": {
+    "fr": "Invitation client",
+    "de": "Kundeneinladung",
+    "es": "Invitación de cliente"
+  },
+  "One-time code valid for 15 minutes. Share it only with the tester.": {
+    "fr": "Code à usage unique valable 15 minutes. Partagez-le uniquement avec le testeur.",
+    "de": "Einmalcode 15 Minuten gültig. Nur mit dem Tester teilen.",
+    "es": "Código de un solo uso válido durante 15 minutos. Compártelo solo con quien realiza la prueba."
+  },
+  "Invitation code": {
+    "fr": "Code d'invitation",
+    "de": "Einladungscode",
+    "es": "Código de invitación"
+  },
+  "Invitation-protected client area.": {
+    "fr": "Espace client protégé par invitation.",
+    "de": "Einladungsgeschützter Kundenbereich.",
+    "es": "Área de cliente protegida por invitación."
+  },
+  "Fictional data only. This demo does not authenticate clients, collect payments or send messages.": {
+    "fr": "Données fictives uniquement. Cette démo n'authentifie pas les clients, n'encaisse pas et n'envoie pas de messages.",
+    "de": "Nur fiktive Daten. Diese Demo authentifiziert keine Kunden, zieht keine Zahlungen ein und versendet keine Nachrichten.",
+    "es": "Solo datos ficticios. Esta demostración no autentica clientes, cobra pagos ni envía mensajes."
+  },
+  "Leads": {
+    "fr": "Prospects",
+    "de": "Interessenten",
+    "es": "Clientes potenciales"
+  },
+  "Content planner": {
+    "fr": "Planificateur de contenu",
+    "de": "Content-Planer",
+    "es": "Planificador de contenido"
+  },
+  "Follow-up": {
+    "fr": "Suivi",
+    "de": "Nachfassen",
+    "es": "Seguimiento"
+  },
+  "Privacy": {
+    "fr": "Confidentialité",
+    "de": "Datenschutz",
+    "es": "Privacidad"
+  },
+  "Choose": {
+    "fr": "Choisir",
+    "de": "Auswählen",
+    "es": "Elegir"
+  },
+  "Sessions remaining": {
+    "fr": "Séances restantes",
+    "de": "Verbleibende Sitzungen",
+    "es": "Sesiones restantes"
+  },
+  "Assign": {
+    "fr": "Affecter",
+    "de": "Zuordnen",
+    "es": "Asignar"
+  },
+  "Redeem": {
+    "fr": "Utiliser",
+    "de": "Einlösen",
+    "es": "Canjear"
+  },
+  "Measurement": {
+    "fr": "Mesure",
+    "de": "Messwert",
+    "es": "Medición"
+  },
+  "Note": {
+    "fr": "Note",
+    "de": "Notiz",
+    "es": "Nota"
+  },
+  "Record": {
+    "fr": "Enregistrer",
+    "de": "Erfassen",
+    "es": "Registrar"
+  },
+  "Action unavailable. Check the fields and requirements.": {
+    "fr": "Action indisponible. Vérifiez les champs et conditions.",
+    "de": "Aktion nicht verfügbar. Felder und Voraussetzungen prüfen.",
+    "es": "Acción no disponible. Comprueba los campos y requisitos."
+  },
+  "Award points": {
+    "fr": "Attribuer des points",
+    "de": "Punkte vergeben",
+    "es": "Otorgar puntos"
+  },
+  "Redeem reward": {
+    "fr": "Utiliser une récompense",
+    "de": "Prämie einlösen",
+    "es": "Canjear recompensa"
+  },
+  "Expiry": {
+    "fr": "Expiration",
+    "de": "Ablauf",
+    "es": "Vencimiento"
+  },
+  "Amount (€)": {
+    "fr": "Montant (€)",
+    "de": "Betrag (€)",
+    "es": "Importe (€)"
+  },
+  "Balance": {
+    "fr": "Solde",
+    "de": "Saldo",
+    "es": "Saldo"
+  },
+  "Preferences and goal (non-medical)": {
+    "fr": "Préférences et objectif (non médical)",
+    "de": "Vorlieben und Ziel (nicht medizinisch)",
+    "es": "Preferencias y objetivo (no médico)"
+  },
+  "Facial care": {
+    "fr": "Soin du visage",
+    "de": "Gesichtspflege",
+    "es": "Cuidado facial"
+  },
+  "Service guidance, not a medical assessment. A specialist determines suitability.": {
+    "fr": "Conseil sur les services, pas d'évaluation médicale. Un spécialiste détermine la pertinence.",
+    "de": "Leistungsberatung, keine medizinische Beurteilung. Eine Fachkraft entscheidet über die Eignung.",
+    "es": "Orientación sobre servicios, no evaluación médica. Un especialista determina la idoneidad."
+  },
+  "Request a consultation": {
+    "fr": "Demander une consultation",
+    "de": "Beratung anfragen",
+    "es": "Solicitar consulta"
+  },
+  "Contacted": {
+    "fr": "Contacté",
+    "de": "Kontaktiert",
+    "es": "Contactado"
+  },
+  "Seats": {
+    "fr": "Places",
+    "de": "Plätze",
+    "es": "Plazas"
+  },
+  "Register": {
+    "fr": "Inscrire",
+    "de": "Registrieren",
+    "es": "Registrar"
+  },
+  "Code": {
+    "fr": "Code",
+    "de": "Code",
+    "es": "Código"
+  },
+  "Check-in": {
+    "fr": "Enregistrement à l'arrivée",
+    "de": "Check-in",
+    "es": "Registro de llegada"
+  },
+  "Attended": {
+    "fr": "Présent",
+    "de": "Teilgenommen",
+    "es": "Asistió"
+  },
+  "Lessons (one per line)": {
+    "fr": "Leçons (une par ligne)",
+    "de": "Lektionen (eine pro Zeile)",
+    "es": "Lecciones (una por línea)"
+  },
+  "Enroll": {
+    "fr": "S'inscrire",
+    "de": "Einschreiben",
+    "es": "Inscribirse"
+  },
+  "Complete": {
+    "fr": "Terminer",
+    "de": "Abschließen",
+    "es": "Completar"
+  },
+  "Progress": {
+    "fr": "Progression",
+    "de": "Fortschritt",
+    "es": "Progreso"
+  },
+  "Text": {
+    "fr": "Texte",
+    "de": "Text",
+    "es": "Texto"
+  },
+  "Approved": {
+    "fr": "Approuvé",
+    "de": "Genehmigt",
+    "es": "Aprobado"
+  },
+  "Approve": {
+    "fr": "Approuver",
+    "de": "Genehmigen",
+    "es": "Aprobar"
+  },
+  "Queue": {
+    "fr": "File d'attente",
+    "de": "Warteschlange",
+    "es": "Cola"
+  },
+  "Rebooking": {
+    "fr": "Nouvelle réservation",
+    "de": "Erneute Buchung",
+    "es": "Nueva reserva"
+  },
+  "Birthday": {
+    "fr": "Anniversaire",
+    "de": "Geburtstag",
+    "es": "Cumpleaños"
+  },
+  "Promotion": {
+    "fr": "Promotion",
+    "de": "Aktion",
+    "es": "Promoción"
+  },
+  "Only clients with recorded marketing consent. No real delivery.": {
+    "fr": "Uniquement les clients ayant donné leur consentement marketing. Aucun envoi réel.",
+    "de": "Nur Kunden mit erfasster Marketingeinwilligung. Kein tatsächlicher Versand.",
+    "es": "Solo clientes con consentimiento de marketing registrado. Sin envío real."
+  },
+  "Internal task": {
+    "fr": "Tâche interne",
+    "de": "Interne Aufgabe",
+    "es": "Tarea interna"
+  },
+  "Done": {
+    "fr": "Terminé",
+    "de": "Erledigt",
+    "es": "Hecho"
+  },
+  "Reviewed": {
+    "fr": "Examiné",
+    "de": "Geprüft",
+    "es": "Revisado"
+  },
+  "Request register. Erasure requires manual review.": {
+    "fr": "Registre des demandes. L'effacement nécessite un examen manuel.",
+    "de": "Anfrageregister. Löschung erfordert manuelle Prüfung.",
+    "es": "Registro de solicitudes. La supresión requiere revisión manual."
+  },
+  "Requested": {
+    "fr": "Demandé",
+    "de": "Angefragt",
+    "es": "Solicitado"
+  },
+  "Issued": {
+    "fr": "Émis",
+    "de": "Ausgestellt",
+    "es": "Emitido"
+  },
+  "Redeemed": {
+    "fr": "Utilisé",
+    "de": "Eingelöst",
+    "es": "Canjeado"
+  },
+  "Select a fictional profile to explore the client experience.": {
+    "fr": "Choisissez un profil fictif pour découvrir l'expérience client.",
+    "de": "Fiktives Profil wählen, um das Kundenerlebnis zu erkunden.",
+    "es": "Selecciona un perfil ficticio para explorar la experiencia del cliente."
+  },
+  "Leads marked booked": {
+    "fr": "Prospects marqués comme réservés",
+    "de": "Als gebucht markierte Interessenten",
+    "es": "Clientes potenciales marcados como reservados"
+  },
+  "Registrations": {
+    "fr": "Inscriptions",
+    "de": "Registrierungen",
+    "es": "Inscripciones"
+  },
+  "History": {
+    "fr": "Historique",
+    "de": "Verlauf",
+    "es": "Historial"
+  },
+  "Upcoming appointments": {
+    "fr": "Rendez-vous à venir",
+    "de": "Bevorstehende Termine",
+    "es": "Próximas citas"
+  },
+  "No show": {
+    "fr": "Absent",
+    "de": "Nicht erschienen",
+    "es": "No presentado"
+  },
+  "Open CRM": {
+    "fr": "Ouvrir le CRM",
+    "de": "CRM öffnen",
+    "es": "Abrir CRM"
+  },
+  "Back to salon": {
+    "fr": "Retour au salon",
+    "de": "Zurück zum Salon",
+    "es": "Volver al salón"
+  },
+  "No real payment": {
+    "fr": "Aucun paiement réel",
+    "de": "Keine echte Zahlung",
+    "es": "Sin pago real"
+  },
+  "Completed and paid visits": {
+    "fr": "Visites terminées et payées",
+    "de": "Abgeschlossene und bezahlte Besuche",
+    "es": "Visitas completadas y pagadas"
+  },
+  "All periods · not a fiscal report": {
+    "fr": "Toutes les périodes · pas un rapport fiscal",
+    "de": "Alle Zeiträume · kein Steuerbericht",
+    "es": "Todos los períodos · no es un informe fiscal"
+  },
+  "Result": {
+    "fr": "Résultat",
+    "de": "Ergebnis",
+    "es": "Resultado"
+  },
+  "Manual approval; no external publishing.": {
+    "fr": "Approbation manuelle ; aucune publication externe.",
+    "de": "Manuelle Freigabe; keine externe Veröffentlichung.",
+    "es": "Aprobación manual; sin publicación externa."
+  },
+  "Lessons": {
+    "fr": "Leçons",
+    "de": "Lektionen",
+    "es": "Lecciones"
+  },
+  "Use fictional values only, no real health data.": {
+    "fr": "Utilisez uniquement des valeurs fictives, aucune donnée de santé réelle.",
+    "de": "Nur fiktive Werte, keine echten Gesundheitsdaten verwenden.",
+    "es": "Usa solo valores ficticios, sin datos de salud reales."
   }
 };
+export function localizedRow(row,lang,fallback=''){if(!row)return fallback;const i=['it','en','ru','uk'].indexOf(lang);return i>=0?row[i]??row[1]??fallback:extraLocales[row[1]]?.[lang]??row[1]??fallback;}
