@@ -133,3 +133,47 @@ test('CMS page, hero, gift denominations, event and course publishing share one 
  assert.equal((await act('event-save',{id:event.data.id,title:{it:'Evento'},date:add(today,5),capacity:2,price:0,published:false})).status,200);
  p=(await web('cms-public')).data;assert.ok(!p.events.some(x=>x.id===event.data.id));
 });
+
+test('consent-gated client photos, care notes and measurements are scoped to one fictional profile',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b});
+ const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0uQAAAAASUVORK5CYII=';
+ const photo={customerId:1,phase:'before',image,date:today,caption:'Illustration only'};
+ assert.equal((await act('photo-add',photo)).status,409);
+ await api('workspace/customer-details',{id:1,photoConsent:true});
+ assert.equal((await act('photo-add',photo)).status,200);
+ assert.equal((await act('advice-add',{customerId:1,title:'Example care',body:'Approved sample instruction'})).status,200);
+ assert.equal((await act('measurement-add',{customerId:1,label:'Demo parameter',value:10,date:today,note:'Fictional'})).status,200);
+ let p=(await api('experience?customerId=1')).data;assert.equal(p.photos.length,1);assert.equal(p.advice.length,1);assert.equal(p.measurements.length,1);
+ assert.equal((await api('experience?customerId=2')).data.photos.length,0);
+ await api('workspace/customer-details',{id:1,photoConsent:false});assert.equal((await api('experience?customerId=1')).data.photos.length,0);
+});
+test('academy material, quiz, certificate and event verification lifecycle',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b}),pub=(op,b)=>api('experience-action',{op,customerId:1,...b});
+ const s=(await api('workspace/growth')).data,c=s.courses[0],e=s.events[0];
+ assert.equal((await act('lesson-material',{courseId:c.id,lesson:0,text:'Sample course lesson',video:'https://example.invalid/video'})).status,200);
+ assert.equal((await act('quiz-save',{courseId:c.id,question:'Question?',option1:'A',option2:'B',option3:'C',correct:1})).status,200);
+ assert.equal((await pub('course-enroll',{id:c.id})).status,200);let p=(await api('experience?customerId=1')).data;
+ assert.equal(p.materials[0].text,'Sample course lesson');assert.equal(p.quizzes[0].correct,undefined);
+ assert.equal((await pub('course-certificate',{courseId:c.id})).status,409);
+ for(let i=0;i<c.lessons.length;i++)assert.equal((await pub('lesson-complete',{id:p.enrollments[0].id,lesson:i})).status,200);
+ assert.equal((await pub('quiz-answer',{courseId:c.id,answer:0})).data.passed,false);
+ assert.equal((await pub('course-certificate',{courseId:c.id})).status,409);
+ assert.equal((await pub('quiz-answer',{courseId:c.id,answer:1})).data.passed,true);
+ const cert=await pub('course-certificate',{courseId:c.id});assert.equal(cert.status,200);assert.equal((await pub('course-certificate',{courseId:c.id})).data.id,cert.data.id);
+ const reg=await pub('event-register',{id:e.id});assert.equal(reg.status,200);
+ const verify=await api('verify-code?type=event&code='+reg.data.verifyToken);assert.equal(verify.data.status,'registered');assert.equal(verify.data.customerId,undefined);
+ assert.equal((await act('event-checkin',{code:reg.data.verifyToken})).status,200);assert.equal((await pub('event-feedback',{eventId:e.id,rating:5,note:'Sample'})).status,200);
+ assert.equal((await pub('event-feedback',{eventId:e.id,rating:5,note:'Duplicate'})).status,409);
+ assert.equal((await api('verify-code?type=event&code='+reg.data.verifyToken)).data.status,'attended');
+});
+test('scheduled demo followup rechecks withdrawn consent and gift QR verification has no personal fields',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b});
+ await api('workspace/customer-details',{id:1,marketingConsent:true});
+ assert.equal((await act('followup-queue',{customerId:1,kind:'review',date:today})).status,200);
+ await api('workspace/customer-details',{id:1,marketingConsent:false});
+ assert.equal((await act('followup-run',{})).data.sent,0);
+ assert.equal((await api('workspace/growth')).data.jobs[0].status,'cancelled');
+ const gift=(await api('gift-request',{amount:100,recipient:'Fictional',email:'demo@example.invalid'})).data;
+ await act('gift-issue',{id:gift.id,expiry:add(today,30)});const g=(await api('workspace/growth')).data.gifts[0];
+ const v=(await api('verify-code?type=gift&code='+g.verifyToken)).data;assert.equal(v.status,'issued');assert.equal(v.balanceCents,10000);assert.equal(v.recipient,undefined);assert.equal(v.email,undefined);
+});
