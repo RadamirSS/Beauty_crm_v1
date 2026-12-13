@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {translator} from '../site/i18n-core.js';
+import {translator,resolveLanguage,supportedLanguages} from '../site/i18n-core.js';
 import {publicSiteTemplates} from './public-sites.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const dict=JSON.parse(read('site/messages.json'));
-const languages=['it','en','ru','uk'];
-test('each public message has complete EN/RU/UA translations and Italian source or override',()=>{for(const [key,row] of Object.entries(dict)){assert.ok(key.trim());for(const lang of languages){const value=lang==='it'?row.it??key:row[lang];assert.equal(typeof value,'string',key+' '+lang);assert.ok(value.trim(),key+' '+lang)}}});
+const languages=supportedLanguages;
+test('each public message has complete seven-language translations and Italian source or override',()=>{for(const [key,row] of Object.entries(dict)){assert.ok(key.trim());for(const lang of languages){const value=lang==='it'?row.it??key:row[lang];assert.equal(typeof value,'string',key+' '+lang);assert.ok(value.trim(),key+' '+lang)}}});
 test('translation is exact and preserves customer names and surrounding whitespace',()=>{for(const lang of languages){const t=translator(dict,lang);assert.equal(t('  Professionista  '),'  '+(dict.Professionista[lang]??'Professionista')+'  ');assert.equal(t('Sofia Rossi — Customer name 123'),'Sofia Rossi — Customer name 123');assert.equal(t('Code 123'), 'Code 123')}});
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&nbsp;',' ');
 const allow=new Set(['Studio Sofia','studio@example.invalid','LIVE','+39…','Beauty CRM','Beauty.','Business.','Beauty Individual','Beauty Business','Beauty CRM · Demo Center','S.']);
@@ -21,4 +21,6 @@ test('all CRM locale rows contain four nonempty strings',()=>{const src=read('si
 
 test('booking time selection uses a value-bearing hidden input',()=>{assert.match(read('site/prenota.html'),/<input id="time" type="hidden">/);assert.doesNotMatch(read('site/prenota.html'),/<select id="time"/)});
 
-test('all new premium website and booking template strings have four-language coverage',()=>{const exceptions=new Set([...allow,'SOFIA','MAISON AURA','01 / MAISON AURA','Nail Atelier','Beauty House','S','A']);const missing=[...new Set(publicSiteTemplates(read('site/prenota.html')).flatMap(textNodes).filter(x=>!Object.hasOwn(dict,x)&&!exceptions.has(x)))];assert.deepEqual(missing,[])});
+test('all new premium website and booking template strings have seven-language coverage',()=>{const exceptions=new Set([...allow,'SOFIA','MAISON AURA','01 / MAISON AURA','Nail Atelier','Beauty House','S','A']);const missing=[...new Set(publicSiteTemplates(read('site/prenota.html')).flatMap(textNodes).filter(x=>!Object.hasOwn(dict,x)&&!exceptions.has(x)))];assert.deepEqual(missing,[])});
+
+test('locale preference: explicit, saved, primary browser, English fallback',()=>{for(const [browser,expected] of [['ru-RU','ru'],['it-IT','it'],['fr-FR','fr'],['de-DE','de'],['es-MX','es'],['uk-UA','uk'],['pl-PL','en'],['en-US','en'],[undefined,'en']])assert.equal(resolveLanguage({browser}),expected);assert.equal(resolveLanguage({requested:'de-AT',saved:'ru',browser:'it'}),'de');assert.equal(resolveLanguage({saved:'es',browser:'ru'}),'es');});

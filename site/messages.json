@@ -11142,12 +11142,13 @@
     "es": "Edita el sitio sin volver a desplegarlo."
   },
   "Homepage, menu, sezioni, foto, contatti e quattro lingue.": {
-    "en": "Homepage, menu, sections, photos, contacts and four languages.",
-    "ru": "Главная, меню, разделы, фото, контакты и четыре языка.",
-    "uk": "Головна, меню, розділи, фото, контакти й чотири мови.",
-    "fr": "Page d'accueil, menu, sections, photos, contacts et quatre langues de contenu.",
-    "de": "Startseite, Menü, Abschnitte, Fotos, Kontakte und vier Inhaltssprachen.",
-    "es": "Página de inicio, menú, secciones, fotos, contactos y cuatro idiomas de contenido."
+    "en": "Homepage, menu, sections, photos, contacts and seven languages.",
+    "ru": "Главная, меню, разделы, фотографии, контакты и семь языков.",
+    "uk": "Головна, меню, розділи, фото, контакти й сім мов.",
+    "fr": "Accueil, menu, sections, photos, contacts et sept langues.",
+    "de": "Startseite, Menü, Abschnitte, Fotos, Kontakte und sieben Sprachen.",
+    "es": "Inicio, menú, secciones, fotos, contactos y siete idiomas.",
+    "it": "Homepage, menu, sezioni, foto, contatti e sette lingue."
   },
   "Pubblica offerte, eventi, Academy e configura i buoni regalo.": {
     "en": "Publish promotions, events, Academy and configure gift cards.",
