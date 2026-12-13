@@ -3,7 +3,7 @@ import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
 // Source pages: https://www.pexels.com/photo/<id>/ (see manifest below).
 export const photos=[
  ['nail-hero.jpg',6941115,1500,'beauty.jpg'],['nail-detail.jpg',16041437,900,'beauty.jpg'],['nail-polish.jpg',6135695,900,'beauty.jpg'],['pedicure.jpg',34930117,900,'beauty.jpg'],
- ['salon-hero.jpg',31323301,1900,'studio.jpg'],['hair.jpg',17784000,900,'portrait.jpg'],['facial.jpg',6663574,900,'beauty.jpg'],['salon-interior.jpg',7750125,1200,'studio.jpg']
+ ['salon-hero.jpg',7750125,1900,'studio.jpg'],['hair.jpg',17784000,900,'portrait.jpg'],['facial.jpg',6663574,900,'beauty.jpg'],['salon-interior.jpg',7750125,1200,'studio.jpg']
 ];
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const asset=name=>'/studio/images/'+name;
@@ -31,6 +31,7 @@ function page(c){return '<!doctype html><html lang="it"><head><meta charset="utf
 function bookingPage(c,source){
  return source.replace('<title>Prenota · Studio Sofia</title>','<title>'+c.bookingTitle+'</title>').replace('href="style.css"','href="/studio/style.css"><link rel="stylesheet" href="/studio/public-sites.css"').replace('<body class="booking-site">','<body class="booking-site atelier-booking '+c.id+'-site" data-business="'+c.id+'">').replace(/<header[\s\S]*?<\/header>/,header(c,true)).replace(/<footer[\s\S]*?<\/footer>/,footer(c)).replace('PRENOTAZIONE ONLINE · STUDIO SOFIA','Prenotazione online').replace('STUDIO SOFIA','I tuoi appuntamenti').replaceAll('href="/studio/#contatti"','href="/'+c.id+'/#contatti"').replace('>LIVE<','>DEMO<').replace('src="booking.js"','src="/studio/booking.js"').replace('src="i18n.js"','src="/studio/i18n.js"').replace('</head>','<script src="/studio/demo-adapter.js"></script></head>').replace('<div id="service-options"','<div class="booking-filter-bar"><select id="booking-category" class="field-control" aria-label="Filtra i trattamenti"></select><input id="booking-search" class="field-control" type="search" placeholder="Cerca un servizio" aria-label="Cerca un servizio"></div><div id="service-options"').replace('<nav class="booking-progress"','<p class="booking-demo-notice">Solo dati di prova. Non inserire dati personali reali.</p><nav class="booking-progress"');
 }
+export const publicSiteTemplates=booking=>[page(nail),bookingPage(nail,booking),page(salon),bookingPage(salon,booking)];
 export async function buildPublicSites(output){
  await Promise.all(photos.map(async([name,id,width,fallback])=>{const dest=output+'/studio/images/'+name;try{const url='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+width;const r=await fetch(url,{signal:AbortSignal.timeout(16000)});if(!r.ok||!r.headers.get('content-type')?.includes('image/'))throw Error('HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());if(data.length<5000)throw Error('image too small');await writeFile(dest,data);console.log('Public asset '+name+' '+data.length+' bytes');}catch(e){console.warn('PUBLIC ASSET FALLBACK '+name+': '+e.message);await copyFile(output+'/studio/images/'+fallback,dest);}}));
  for(const c of [nail,salon]){
