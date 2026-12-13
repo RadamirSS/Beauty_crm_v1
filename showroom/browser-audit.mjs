@@ -14,7 +14,7 @@ const messages=JSON.parse(await readFile('site/messages.json','utf8')),localeSou
 const t=(lang,key)=>messages[key]?.[lang]??key,tr=(lang,key)=>locale[key]?.[languages.indexOf(lang)]??key;
 const require=createRequire(new URL('../scripts/qa/package.json',import.meta.url));
 let launch={headless:true,args:['--no-sandbox','--disable-dev-shm-usage']};
-if(process.env.SHOWROOM_SERVERLESS_CHROMIUM==='1'){const pkg=require('@sparticuz/chromium'),chrome=pkg.default??pkg;launch={headless:true,executablePath:await chrome.executablePath(),args:chrome.args};}
+if(process.env.SHOWROOM_SERVERLESS_CHROMIUM==='1'){const pkg=require('@sparticuz/chromium'),chrome=pkg.default??pkg;launch={headless:true,executablePath:await chrome.executablePath(),args:[...chrome.args.filter(x=>!['--single-process','--no-zygote'].includes(x)),'--no-sandbox','--disable-dev-shm-usage']};}
 const browser=await chromium.launch(launch);
 const errors=[];let pages=0,flows=0;
 try{
