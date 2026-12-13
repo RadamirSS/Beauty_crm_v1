@@ -6,7 +6,7 @@ export const cmsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.pars
 const cmsToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
 const cmsImage=v=>{v=String(v||'');if(!v)return '';if(/^\/studio\/images\/[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(v)||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<420000)return v;throw Error('Invalid image');};
 const cmsCopy=(v,limit)=>Object.fromEntries(cmsLanguages.map(l=>[l,cmsText(v?.[l],limit)]));
-const cmsSections=['services','offers','team','gallery','about','faq','contact','portal','events','academy','consultation','loyalty','gifts','chat','packages'];
+const cmsSections=['services','offers','team','gallery','about','faq','contact','portal','events','academy','consultation','loyalty','gifts','chat','packages','checkout','webinars','assistant'];
 export function cmsInit(s,business){
  if(!s.cms){s.cms={version:1,revision:0,offers:[],pages:{},assets:[],giftDesigns:['classic','gold','rose'],giftAmounts:[50,100,150,200],audit:[]};}
  const c=s.cms;for(const k of cmsSections){if(c.pages[k]===undefined)c.pages[k]={visible:business==='salon'||['services','offers','gallery','about','faq','contact','chat'].includes(k),title:{},body:{},image:''};}
