@@ -4,7 +4,7 @@ import {buildPublicSites} from './public-sites.mjs';
 const output='showroom-dist';
 await rm(output,{recursive:true,force:true});
 await mkdir(output+'/studio/workspace',{recursive:true});
-const files=['index.html','prenota.html','chat.html','chat.js','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','messages.json','images','public-sites.css','public-sites.js','growth.css','growth-ui.js','growth-public.js','cms-ui.js','cms-public.js','verify-public.js'];
+const files=['index.html','prenota.html','chat.html','chat.js','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','extra-locales.js','messages.json','images','public-sites.css','public-sites.js','growth.css','growth-ui.js','growth-public.js','cms-ui.js','cms-public.js','verify-public.js'];
 for(const name of files)await cp('site/'+name,output+'/studio/'+name,{recursive:true});
 for(const name of ['index.html','workspace.css'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
@@ -31,7 +31,7 @@ await cp('showroom/demo-center.html',output+'/index.html');
 await mkdir(output+'/presentation',{recursive:true});
 for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
 await mkdir(output+'/presentation/media',{recursive:true});
-for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
+for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
 await access(output+'/studio/workspace/workspace.bundle.js');
 // Verify no generated customer page links point to missing local static files.

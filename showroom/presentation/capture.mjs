@@ -37,7 +37,7 @@ export async function capturePresentation(browser,origin,root){
  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/salon/');await page.locator('#atelier-catalog .atelier-service').first().waitFor();await settle(page);await page.screenshot({path:folder+'/mobile-site.jpg',type:'jpeg',quality:86,animations:'disabled'});
  if((await stat(folder+'/mobile-site.jpg')).size<10000)throw Error('Mobile screenshot too small');
  await page.setViewportSize({width:1200,height:630});
- for(const lang of ['it','en','ru','uk']){await page.goto(origin+'/?lang='+lang);await page.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await settle(page);await page.screenshot({path:folder+'/og-'+lang+'.jpg',type:'jpeg',quality:84,animations:'disabled'});if((await stat(folder+'/og-'+lang+'.jpg')).size<10000)throw Error('Share image too small '+lang);console.log('PRESENTATION SHARE IMAGE '+lang)}
- await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk']}));
+ for(const lang of ['it','en','ru','uk','fr','de','es']){await page.goto(origin+'/?lang='+lang);await page.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await settle(page);await page.screenshot({path:folder+'/og-'+lang+'.jpg',type:'jpeg',quality:84,animations:'disabled'});if((await stat(folder+'/og-'+lang+'.jpg')).size<10000)throw Error('Share image too small '+lang);console.log('PRESENTATION SHARE IMAGE '+lang)}
+ await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk','fr','de','es']}));
  }finally{await context.close()}
 }

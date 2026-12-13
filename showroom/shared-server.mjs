@@ -43,12 +43,12 @@ function invoke({business,language,pathname,path,method,body,raw}){
  return {run:async()=>{const response=await runtime.fetch('/studio/api/'+path,{method,body:method==='POST'?JSON.stringify(body):undefined});return {status:response.status,body:await response.json(),state:map.get(key)}}};
 }
 export function createSharedHandler({store,auth}){
- return async function dispatch({business,path,method='GET',body={},language='it',session='',clientSession='',ip='unknown',sameOrigin=true}){
+ return async function dispatch({business,path,method='GET',body={},language='en',session='',clientSession='',ip='unknown',sameOrigin=true}){
   if(!validBusiness.has(business)||typeof path!=='string'||path.length>500||! /^[a-z0-9/-]+(?:\?.*)?$/i.test(path))return fail(400,'Invalid request');
   if(!['GET','POST'].includes(method))return fail(405,'Method not allowed');
   const route=path.split('?')[0],staff=route.startsWith('workspace/'),logged=auth.read(session)?.role==='owner',clientAuth=auth.read(clientSession);
   if(method==='POST'&&(!sameOrigin||!body||typeof body!=='object'||Array.isArray(body)||bytes(JSON.stringify(body))>480000))return fail(400,'Invalid request');
-  if(!['it','en','ru','uk'].includes(language))language='it';
+  if(!['it','en','ru','uk','fr','de','es'].includes(language))language='en';
   try{
    const count=await store.rate(hash(ip).toString('hex').slice(0,32)+':'+(['workspace/login','experience-login'].includes(route)?'login':method));
    if(count>(['workspace/login','experience-login'].includes(route)?8:method==='POST'?40:300))return fail(429,'Too many requests');

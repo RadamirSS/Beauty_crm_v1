@@ -5,7 +5,7 @@ import {singleFlight} from './read-flight.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {translator} from './i18n-core.js';
 const messages=JSON.parse(await fs.readFile(new URL('./messages.json',import.meta.url)));
-const translators=new Map(['it','en','ru','uk'].map(lang=>[lang,translator(messages,lang)]));
+const translators=new Map(['it','en','ru','uk','fr','de','es'].map(lang=>[lang,translator(messages,lang)]));
 const localeContext=new AsyncLocalStorage();
 const requestCache=new AsyncLocalStorage();
 // Booking-only native metadata cache; availability and customer data are never shared/cached.
@@ -215,7 +215,7 @@ async function chat(id,message,number,source){
   }else reply=menu();
   c.number=number;if(c.last===undefined&&last)c.last=last;state.chats[id]=c;await save();return {reply,step:c.step,choices:c.step==='service'?c.choices.map((s,i)=>({value:String(i+1),label:s.name})):c.step==='provider'?c.providers.map((p,i)=>({value:String(i+1),label:p.name})):c.step==='time'||c.step==='move-time'?c.times.map(t=>({value:t,label:t})):[]};
 }
-function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const lang=localeContext.getStore()||'it';if(lang==='raw'){res.end(JSON.stringify(data));return;}const t=translators.get(lang)||translators.get('it');
+function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});const lang=localeContext.getStore()||'it';if(lang==='raw'){res.end(JSON.stringify(data));return;}const t=translators.get(lang)||translators.get('en');
 const localize=(v,key)=>typeof v==='string'&&['reply','text','error','service','name','description','label','kind'].includes(key)?t(v):Array.isArray(v)?v.map(x=>localize(x,key)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,localize(x,k)])):v;res.end(JSON.stringify(localize(data,'')));}
 async function rawBody(req){let chunks=[],size=0;const max=req.url.startsWith('/api/workspace/')?524288:65536;for await(const chunk of req){size+=chunk.length;if(size>max)fail(413,'Richiesta troppo grande.');chunks.push(chunk);}return Buffer.concat(chunks);}
 function parse(raw){try{return JSON.parse(raw.toString());}catch{fail(400,'JSON non valido.');}}

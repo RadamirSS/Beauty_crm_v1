@@ -1,6 +1,6 @@
 import {growthInit} from './growth-model.js';
 /* Shared business content model for the isolated showroom. Public read models exclude private records. */
-const cmsLanguages=['it','en','ru','uk'];
+const cmsLanguages=['it','en','ru','uk','fr','de','es'];
 const cmsText=(v,n=240)=>String(v??'').trim().slice(0,n);
 export const cmsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const cmsToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
@@ -12,7 +12,7 @@ export function cmsInit(s,business){
  if(!s.cms){s.cms={version:1,revision:0,offers:[],pages:{},assets:[],giftDesigns:['classic','gold','rose'],giftAmounts:[50,100,150,200],audit:[]};}
  const c=s.cms;for(const k of cmsSections){if(c.pages[k]===undefined)c.pages[k]={visible:business==='salon'||['services','offers','bundles','gallery','about','faq','contact','chat'].includes(k),title:{},body:{},image:''};}
  c.bundles??=[];
- if(!c.bundleMigration){const old=business==='salon'&&s.services.find(x=>x.id===8&&x.name==='Rituale mani e piedi');if(old)c.bundles.push({id:'bundle-ritual',serviceId:8,componentIds:[3,4],title:{it:old.name,en:'Hand & foot ritual',ru:'Ритуал для рук и ног',uk:'Ритуал для рук і ніг'},body:{it:old.description,en:'Semi-permanent manicure and aesthetic pedicure.',ru:'Маникюр с покрытием и эстетический педикюр.',uk:'Манікюр з покриттям та естетичний педикюр.'},image:old.photo,priceCents:7900,published:true});c.bundleMigration=true;}
+ if(!c.bundleMigration){const old=business==='salon'&&s.services.find(x=>x.id===8&&x.name==='Rituale mani e piedi');if(old)c.bundles.push({id:'bundle-ritual',serviceId:8,componentIds:[3,4],title:{it:old.name,en:'Hand & foot ritual',ru:'Ритуал для рук и ног',uk:'Ритуал для рук і ніг',fr:'Rituel mains et pieds',de:'Hand- und Fußritual',es:'Ritual de manos y pies'},body:{it:old.description,en:'Semi-permanent manicure and aesthetic pedicure.',ru:'Маникюр с покрытием и эстетический педикюр.',uk:'Манікюр з покриттям та естетичний педикюр.',fr:'Manucure semi-permanente et pédicure esthétique.',de:'Maniküre mit Gel-Lack und kosmetische Pediküre.',es:'Manicura semipermanente y pedicura estética.'},image:old.photo,priceCents:7900,published:true});c.bundleMigration=true;}
  syncBundles(s);
  c.order??=cmsSections.slice();for(const k of cmsSections)if(!c.order.includes(k))c.order.push(k);
  c.hero??={image:'',title:{},body:{},button:{}};
@@ -41,7 +41,7 @@ export function cmsAction(s,business,op,b){
  const c=cmsInit(s,business),g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),num=(v,lo,hi)=>{const n=Number(v);if(!Number.isFinite(n)||n<lo||n>hi)err();return n},get=(list,id)=>{const x=list.find(x=>String(x.id)===String(id));if(!x)err();return x},titles=b=>{const x=cmsCopy(b.title,120);if(!Object.values(x).some(Boolean))err();x.it||=Object.values(x).find(Boolean);return x},newRecord=(old,v)=>({...old,...v,id:old?.id||id()});
  let result={ok:true};
  switch(op){
- case 'hero-save':c.hero={languages:chosenLanguages(b),title:cmsCopy(b.title,180),body:cmsCopy(b.body,800),button:cmsCopy(b.button,80),image:cmsImage(b.image)};for(const target of [s.site,s.draftSite].filter(Boolean))for(const l of cmsLanguages){target.content[l].headline=c.hero.title[l];target.content[l].intro=c.hero.body[l];}break;
+ case 'hero-save':c.hero={languages:chosenLanguages(b),title:cmsCopy(b.title,180),body:cmsCopy(b.body,800),button:cmsCopy(b.button,80),image:cmsImage(b.image)};for(const target of [s.site,s.draftSite].filter(Boolean))for(const l of cmsLanguages){(target.content[l]??={headline:'',intro:'',about:'',faq:[]}).headline=c.hero.title[l];(target.content[l]??={headline:'',intro:'',about:'',faq:[]}).intro=c.hero.body[l];}break;
  case 'page-save':{const k=b.key;if(!cmsSections.includes(k))err();c.pages[k]={visible:b.visible===true,languages:chosenLanguages(b),title:cmsCopy(b.title,120),body:cmsCopy(b.body,1000),image:cmsImage(b.image)};const legacy={about:'about',gallery:'portfolio',faq:'faq'}[k];if(legacy)for(const target of [s.site,s.draftSite].filter(Boolean))target.sections[legacy]=c.pages[k].visible;break;}
  case 'page-order':{if(!Array.isArray(b.order)||b.order.length!==cmsSections.length||new Set(b.order).size!==cmsSections.length||b.order.some(k=>!cmsSections.includes(k)))err();c.order=b.order;break;}
  case 'contact-save':c.contact={address:cmsText(b.address,200),email:cmsText(b.email,150),phone:cmsText(b.phone,40),show:b.show===true};for(const target of [s.site,s.draftSite].filter(Boolean))target.contact={...target.contact,address:c.contact.address,email:c.contact.email,phone:c.contact.phone};break;
