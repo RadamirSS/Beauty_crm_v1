@@ -15,5 +15,11 @@ if [[ "${VERCEL_ENV:-}" == preview || "${VERCEL_ENV:-}" == production || "${SHOW
     scripts/qa/node_modules/.bin/playwright install chromium --only-shell
     node showroom/browser-audit.mjs
   fi
-  if [[ "${BEAUTY_SHARED_DEMO:-0}" == 1 ]]; then node showroom/build.mjs; fi
+  if [[ "${BEAUTY_SHARED_DEMO:-0}" == 1 ]]; then
+    media="$(mktemp -d)"
+    cp -R showroom-dist/presentation/media/. "$media/"
+    node showroom/build.mjs
+    cp -R "$media/." showroom-dist/presentation/media/
+    rm -rf "$media"
+  fi
 fi

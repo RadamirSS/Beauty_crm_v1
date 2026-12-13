@@ -28,9 +28,13 @@ await cp('showroom/client-portal.html',output+'/salon/portal.html');
 await cp('showroom/verify-code.html',output+'/salon/verify.html');
 await writeFile(output+'/salon/manifest.webmanifest',JSON.stringify({name:'Maison Aura Client Area',short_name:'Maison Aura',id:'/salon/portal.html',start_url:'/salon/portal.html',scope:'/salon/',display:'standalone',background_color:'#f8f7f1',theme_color:'#33574a',icons:[{src:'/studio/images/salon-icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}));
 await cp('showroom/demo-center.html',output+'/index.html');
+await cp('showroom/presentation',output+'/presentation',{recursive:true});
+await mkdir(output+'/presentation/media',{recursive:true});
+for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","og-it","og-en","og-ru","og-uk"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
+
 await access(output+'/studio/workspace/workspace.bundle.js');
 // Verify no generated customer page links point to missing local static files.
-for(const name of ['index.html','studio/index.html','studio/prenota.html','studio/chat.html','studio/workspace/index.html','nails/index.html','nails/prenota.html','salon/index.html','salon/prenota.html','salon/portal.html','salon/explore.html','salon/offers.html','salon/bundles.html','salon/events.html','salon/academy.html','salon/consultation.html','salon/loyalty.html','salon/packages.html','nails/explore.html','nails/offers.html','nails/bundles.html','salon/verify.html']){
+for(const name of [...["presentation/platform.html","presentation/individual.html","presentation/business.html","presentation/booking.html","presentation/operations.html","presentation/sales.html","presentation/automation.html","presentation/client.html","presentation/demos.html","presentation/custom.html","presentation/contact.html"],'index.html','studio/index.html','studio/prenota.html','studio/chat.html','studio/workspace/index.html','nails/index.html','nails/prenota.html','salon/index.html','salon/prenota.html','salon/portal.html','salon/explore.html','salon/offers.html','salon/bundles.html','salon/events.html','salon/academy.html','salon/consultation.html','salon/loyalty.html','salon/packages.html','nails/explore.html','nails/offers.html','nails/bundles.html','salon/verify.html']){
  const html=await readFile(output+'/'+name,'utf8');for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
  const value=m[1];if(/^(?:https?:|data:|mailto:|tel:|#)/.test(value))continue;const url=new URL(value,'https://showroom.invalid/'+name);let path=url.pathname;if(path.endsWith('/'))path+='index.html';await access(output+path);
  }
