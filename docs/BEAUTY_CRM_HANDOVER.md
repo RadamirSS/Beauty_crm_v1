@@ -1,5 +1,5 @@
 # Beauty CRM — developer handover / master index
-Updated 2026-12-13. Branch `feature/vercel-showroom`. Commercial landing baseline `bea5b9a`, with subsequent localization-readiness fix; deployment acceptance must be tied to the exact Vercel commit. Previous accepted deployment was `d67b6fc`. This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
+Updated 2026-12-13. Branch `feature/vercel-showroom`. Commercial landing redesign is on this branch; deployment acceptance must be tied to the exact Vercel commit. Previous accepted deployment was `e7d2b20`. This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
 
 ## Read in this order
 
@@ -13,7 +13,7 @@ Existing engineering evidence: [CODE_AUDIT_HANDOVER.md](CODE_AUDIT_HANDOVER.md),
 
 The premium commercial presentation is a separate static module; see [presentation documentation](../showroom/presentation/README.md). Home and 11 independent product/information pages are localized. Existing 11 operational links are unchanged. Screenshot assets are captured during browser QA. Presentation interactions do not write to the backend. The existing technical matrix and API contract remain authoritative for production gaps.
 
-The public root is generated from `showroom/demo-center.html` by `showroom/build.mjs`. It presents 11 existing routes, a sticky header, language dropdown, five-section burger navigation with individually addressable views (?section=web, crm, modules, how, custom), expanded descriptions and a complete booking-to-CRM walkthrough. Italian is default; EN/RU/UK share `beauty-language` and the existing dictionary. These are presentation changes, not additional production backend capabilities.
+The public root is generated from `showroom/demo-center.html` by `showroom/build.mjs`. It presents 11 existing routes, a sticky header, language dropdown, eleven dedicated presentation pages, including product gallery and FAQ, expanded descriptions and a complete booking-to-CRM walkthrough. Italian is default; EN/RU/UK share `beauty-language` and the existing dictionary. These are presentation changes, not additional production backend capabilities.
 
 | Demo route | Backend developer responsibility |
 |---|---|

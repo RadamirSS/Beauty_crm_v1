@@ -20,7 +20,11 @@ const shots=[
  ['academy','/salon/academy.html','.cms-page-head h1'],
  ['events','/salon/events.html','.cms-page-head h1'],
  ['clients',salon+'clients','#main h1'],
- ['bundles',salon+'bundles','[data-cms-tab="bundles"][aria-pressed=true]']
+ ['bundles',salon+'bundles','[data-cms-tab="bundles"][aria-pressed=true]'],
+ ["services","/studio/workspace/?business=salon&mode=salon#services",".catalog-grid .service-card"],
+ ["team-schedule","/studio/workspace/?business=salon&mode=salon#team",".team-card"],
+ ["discounts","/studio/workspace/?business=salon&mode=salon#discounts","[data-cms-tab=\"discounts\"][aria-pressed=true]"],
+ ["loyalty","/salon/loyalty.html",".cms-page-head h1"]
 ];
 const settle=async page=>{await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(im=>im.getBoundingClientRect().top<innerHeight&&im.getBoundingClientRect().bottom>0).map(im=>im.decode().catch(()=>{})))});await page.waitForTimeout(100)};
 export async function capturePresentation(browser,origin,root){
@@ -29,10 +33,11 @@ export async function capturePresentation(browser,origin,root){
  try{
  await context.route('**/*',route=>route.request().url().startsWith(origin)||route.request().url().startsWith('data:')?route.continue():route.abort());
  const page=await context.newPage();page.setDefaultTimeout(12000);
- for(const [id,path,selector] of shots){await page.goto(origin+path);await page.locator(selector).first().waitFor();await settle(page);await page.screenshot({path:folder+'/'+id+'.jpg',type:'jpeg',quality:82,animations:'disabled'});if((await stat(folder+'/'+id+'.jpg')).size<10000)throw Error('Screenshot too small: '+id);console.log('PRESENTATION SCREENSHOT '+id);}
+ for(const [id,path,selector] of shots){const target=new URL(path,origin);target.searchParams.set('capture',id);await page.goto(target.href);await page.locator(selector).first().waitFor();await settle(page);await page.screenshot({path:folder+'/'+id+'.jpg',type:'jpeg',quality:82,animations:'disabled'});if((await stat(folder+'/'+id+'.jpg')).size<10000)throw Error('Screenshot too small: '+id);console.log('PRESENTATION SCREENSHOT '+id);}
  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/salon/');await page.locator('#atelier-catalog .atelier-service').first().waitFor();await settle(page);await page.screenshot({path:folder+'/mobile-site.jpg',type:'jpeg',quality:86,animations:'disabled'});
+ if((await stat(folder+'/mobile-site.jpg')).size<10000)throw Error('Mobile screenshot too small');
  await page.setViewportSize({width:1200,height:630});
- for(const lang of ['it','en','ru','uk']){await page.goto(origin+'/?lang='+lang);await page.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await settle(page);await page.screenshot({path:folder+'/og-'+lang+'.jpg',type:'jpeg',quality:84,animations:'disabled'});console.log('PRESENTATION SHARE IMAGE '+lang)}
+ for(const lang of ['it','en','ru','uk']){await page.goto(origin+'/?lang='+lang);await page.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await settle(page);await page.screenshot({path:folder+'/og-'+lang+'.jpg',type:'jpeg',quality:84,animations:'disabled'});if((await stat(folder+'/og-'+lang+'.jpg')).size<10000)throw Error('Share image too small '+lang);console.log('PRESENTATION SHARE IMAGE '+lang)}
  await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk']}));
  }finally{await context.close()}
 }

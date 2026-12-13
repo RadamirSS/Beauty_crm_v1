@@ -8229,5 +8229,45 @@
     "en": "Beauty CRM · Un'esperienza che continua dopo la visita",
     "ru": "Beauty CRM · Un'esperienza che continua dopo la visita",
     "uk": "Beauty CRM · Un'esperienza che continua dopo la visita"
+  },
+  "Catalogo e assegnazioni": {
+    "en": "Catalog and assignments",
+    "ru": "Каталог услуг и назначение мастеров",
+    "uk": "Каталог послуг і призначення майстрів"
+  },
+  "Organizza il catalogo con prezzi, durate e professionisti associati; le modifiche sono visibili nel sito di prova.": {
+    "en": "Organize catalog prices, durations and staff assignments; changes appear on the test website.",
+    "ru": "Настройте цены, длительность и мастеров для каждой услуги; изменения отображаются на тестовом сайте.",
+    "uk": "Налаштуйте ціни, тривалість і майстрів для кожної послуги; зміни відображаються на тестовому сайті."
+  },
+  "Orari del team": {
+    "en": "Team working hours",
+    "ru": "Рабочие графики команды",
+    "uk": "Робочі графіки команди"
+  },
+  "Imposta gli orari dei professionisti e le assegnazioni per organizzare il lavoro.": {
+    "en": "Set working hours and assignments for each professional.",
+    "ru": "Настраивайте рабочее время и назначения каждого специалиста.",
+    "uk": "Налаштовуйте робочий час і призначення кожного спеціаліста."
+  },
+  "Regole di sconto": {
+    "en": "Discount rules",
+    "ru": "Правила скидок",
+    "uk": "Правила знижок"
+  },
+  "Definisci riduzioni percentuali o fisse e periodo di validità; controlla i prezzi pubblicati.": {
+    "en": "Define percentage or fixed discounts and validity; check published prices.",
+    "ru": "Настраивайте процентные и фиксированные скидки, сроки действия и проверяйте опубликованные цены.",
+    "uk": "Налаштовуйте відсоткові й фіксовані знижки, строки дії та перевіряйте опубліковані ціни."
+  },
+  "Un programma di fedeltà": {
+    "en": "A loyalty program",
+    "ru": "Программа лояльности",
+    "uk": "Програма лояльності"
+  },
+  "Presenta vantaggi e punti ai clienti; le regole reali richiedono un backend validato.": {
+    "en": "Show customers rewards and points; live rules require a validated backend.",
+    "ru": "Показывайте клиентам преимущества и баллы; рабочие правила требуют проверенного бэкенда.",
+    "uk": "Показуйте клієнтам переваги й бали; робочі правила потребують перевіреного бекенду."
   }
 }

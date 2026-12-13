@@ -28,9 +28,10 @@ await cp('showroom/client-portal.html',output+'/salon/portal.html');
 await cp('showroom/verify-code.html',output+'/salon/verify.html');
 await writeFile(output+'/salon/manifest.webmanifest',JSON.stringify({name:'Maison Aura Client Area',short_name:'Maison Aura',id:'/salon/portal.html',start_url:'/salon/portal.html',scope:'/salon/',display:'standalone',background_color:'#f8f7f1',theme_color:'#33574a',icons:[{src:'/studio/images/salon-icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}));
 await cp('showroom/demo-center.html',output+'/index.html');
-await cp('showroom/presentation',output+'/presentation',{recursive:true});
+await mkdir(output+'/presentation',{recursive:true});
+for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
 await mkdir(output+'/presentation/media',{recursive:true});
-for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","og-it","og-en","og-ru","og-uk"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
+for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
 await access(output+'/studio/workspace/workspace.bundle.js');
 // Verify no generated customer page links point to missing local static files.
