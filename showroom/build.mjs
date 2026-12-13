@@ -53,7 +53,9 @@ for(const name of ['index.html',...['platform','individual','business','booking'
   .replace(/(<button[^>]*data-journey-next[^>]*>[\s\S]*?)\s*→<\/button>/g,'$1'+arrow+'</button>')
   .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
-  .replace('<body data-presentation-page=','<body data-design-revision="editorial-v3" data-presentation-page=');
+  .replace('<body data-presentation-page=','<body data-design-revision="editorial-v3" data-presentation-page=')
+  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=editorial-v3"')
+  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=editorial-v3"');
  html=html.replace(/(<button[^>]*data-integration="(\d+)"[^>]*>)<span class="node-dot"><\/span>/g,(_,tag,i)=>tag+channelIcon(Number(i)));
  // Present real feature previews as accessible zoom controls rather than tiny static thumbnails.
  html=html.replace(/(<article class="feature feature-\d+">[\s\S]*?<\/div>)(<img class="product-image"[^>]+>)(<\/article>)/g,
