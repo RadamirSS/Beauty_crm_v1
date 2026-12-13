@@ -117,7 +117,7 @@ const append=(e,...xs)=>{e.append(...xs.filter(Boolean));return e;};
 const money=(lang,c)=>new Intl.NumberFormat(lang,{style:'currency',currency:'EUR'}).format(Number(c||0)/100);
 const dateNow=()=>new Date().toISOString().slice(0,10);
 const name=c=>[c?.firstName,c?.lastName].filter(Boolean).join(' ')||'—';
-function ui(root,lang,request,publicMode=false){
+function ui(root,lang,request,publicMode=false,initialTab=null){
  const L=k=>growthLabel(lang,k),S=(k)=>make('span','',L(k)),status=make('p','growth-status');status.setAttribute('role','status');
  const button=(k,fn)=>{const b=make('button','growth-button',L(k));b.type='button';b.onclick=fn;return b;};
  const anchor=(k,href)=>{const a=make('a','growth-button',L(k));a.href=href;return a;};
@@ -129,7 +129,7 @@ function ui(root,lang,request,publicMode=false){
  const qrBlock=(type,token)=>{if(!token)return null;const url=location.origin+'/salon/verify.html?type='+encodeURIComponent(type)+'&code='+encodeURIComponent(token);return append(make('div','growth-qr'),createQr(url),anchor('verify',url));};
  const options=(xs)=>xs.map(x=>Array.isArray(x)?x:[x,L(x)]);
  const form=(fields,k,submit)=>{const f=make('form','growth-form');for(const spec of fields){const [key,label,type='text',value='',opts]=spec;let c;if(type==='select'){c=make('select');for(const [v,l] of options(opts||[])){const o=make('option','',l);o.value=v;c.append(o);}if(value!=='')c.value=String(value);}else if(type==='textarea'){c=make('textarea');c.rows=3;c.value=value;}else{c=make('input');c.type=type;c.value=value;if(type==='number'){c.min=0;c.step='any';}}c.name=key;c.required=true;const lab=append(make('label'),S(label),c);f.append(lab);}const b=make('button','growth-button',L(k));b.type='submit';f.append(b);f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;try{await submit(Object.fromEntries(new FormData(f)));}finally{b.disabled=false;}};return f;};
- let inviteText='',state=null,tab=(publicMode?['overview','journeys','loyalty','leads','events','academy','checkout','webinars','assistant']:['demoLab']).includes(new URL(location.href).searchParams.get('tab'))?new URL(location.href).searchParams.get('tab'):'overview',cid=1;let reply='',scene=0;
+ let inviteText='',state=null,tab=(publicMode?['overview','journeys','loyalty','leads','events','academy','checkout','webinars','assistant']:['demoLab']).includes(new URL(location.href).searchParams.get('tab'))?new URL(location.href).searchParams.get('tab'):'overview',cid=1;if(initialTab)tab=initialTab;let reply='',scene=0;
  const action=async(op,b={})=>{try{const result=await request(publicMode?'experience-action':'growth-action',{op,...b,...(publicMode?{customerId:cid}:{})});status.textContent=L('success')+(result.code?' · '+result.code:'');await load();return result;}catch(e){status.textContent=L('error');return null;}};
  const customerOptions=()=>state.customers.map(c=>[c.id,name(c)]),serviceOptions=()=>state.services.map(s=>[s.id,s.translations?.[lang]?.name||s.name]),clientName=id=>name(state.customers.find(c=>c.id===Number(id))),serviceName=id=>{const s=state.services.find(s=>s.id===Number(id));return s?.translations?.[lang]?.name||s?.name||'—';};
  const cf=['customerId','client','select','',null],sf=['serviceId','service','select','',null],clientField=()=>[...cf.slice(0,4),customerOptions()],serviceField=()=>[...sf.slice(0,4),serviceOptions()];
@@ -209,5 +209,5 @@ function ui(root,lang,request,publicMode=false){
  if(publicMode){window.addEventListener('storage',e=>{if(e.key?.startsWith('beauty-showroom-')||e.key===null)load()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
  load();
 }
-export function renderGrowth(root,language,api){ui(root,language,api,false);}
+export function renderGrowth(root,language,api,initialTab){ui(root,language,api,false,initialTab);}
 export function renderClientPortal(root,language,api){ui(root,language,api,true);}
