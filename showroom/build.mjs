@@ -30,6 +30,24 @@ await writeFile(output+'/salon/manifest.webmanifest',JSON.stringify({name:'Maiso
 await cp('showroom/demo-center.html',output+'/index.html');
 await mkdir(output+'/presentation',{recursive:true});
 for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
+// Render the same vector controls on every commercial page, without relying on
+// platform emoji fonts. Keep the source labels intact for the seven-language dictionary.
+const arrow='<svg class="ui-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>';
+const chevron='<svg class="ui-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+for(const name of ['index.html',...['platform','individual','business','booking','operations','sales','automation','client','demos','custom','contact'].map(k=>'presentation/'+k+'.html')]){
+ const path=output+'/'+name;
+ let html=await readFile(path,'utf8');
+ html=html.replace(/<span aria-hidden="true">\s*↗\s*<\/span>/g,arrow)
+  .replace(/<span aria-hidden="true">\s*⌄\s*<\/span>/g,chevron)
+  .replace(/(<button[^>]*data-journey-next[^>]*>[\s\S]*?)\s*→<\/button>/g,'$1'+arrow+'</button>')
+  .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
+  .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
+  .replace('<body data-presentation-page=','<body data-design-revision="editorial-v3" data-presentation-page=');
+ // Present real feature previews as accessible zoom controls rather than tiny static thumbnails.
+ html=html.replace(/(<article class="feature feature-\d+">[\s\S]*?<\/div>)(<img class="product-image"[^>]+>)(<\/article>)/g,
+  '$1<button type="button" class="feature-preview zoom-image" aria-label="Ingrandisci anteprima">$2</button>$3');
+ await writeFile(path,html);
+}
 // Pin open-font packages and serve their CSS, WOFF2 assets and license locally.
 execFileSync('npm',['install','--prefix','workspace-ui','--no-save','--package-lock=false','--ignore-scripts','--no-audit','--no-fund','@fontsource-variable/manrope@5.2.4','@fontsource-variable/eb-garamond@5.2.4'],{stdio:'inherit'});
 for(const font of ['manrope','eb-garamond']){
