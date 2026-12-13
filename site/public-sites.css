@@ -317,3 +317,5 @@
 @media(min-width:901px) and (max-width:1200px){.atelier-header .atelier-nav{gap:10px}.atelier-nav a{font-size:11px}}
 @media(max-width:1000px){.cms-public-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cms-public-grid{grid-template-columns:1fr;gap:12px}.cms-public-card-body{padding:18px}.cms-public-card>img{height:190px}.cms-page .cms-page-head h1{font-size:clamp(35px,10vw,55px)}}
+
+.gift-dialog select{display:block;width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:3px;padding:10px;font-size:16px}.gift-print[data-design=gold]{background:#faf1d8;border:3px double #b59757;color:#493b24}.gift-print[data-design=rose]{background:#f8e6e9;border-color:#bc8b92;color:#783f46}
