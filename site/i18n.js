@@ -15,9 +15,16 @@ function translate(root){
  if(root.nodeType===1){for(const key of ['placeholder','title','aria-label','alt'])if(root.hasAttribute(key))root.setAttribute(key,t(root.getAttribute(key)));}
  for(const c of root.childNodes)translate(c);
 }
-const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label',t('Language'));
-for(const lang of ['it','en','ru','uk']){const b=document.createElement('button');b.type='button';b.textContent=lang==='uk'?'UA':lang.toUpperCase();b.title={it:'Italiano',en:'English',ru:'Русский',uk:'Українська'}[lang];b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};select.append(b);}
-if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else (document.querySelector('[data-language-host]')||document.querySelector('header')||document.body).append(select);
+const host=document.querySelector('[data-language-host]');
+const changeLanguage=lang=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};
+if(host?.hasAttribute('data-language-compact')){
+ const select=document.createElement('select');select.className='compact-language';select.setAttribute('aria-label',t('Language'));
+ for(const lang of languages){const o=document.createElement('option');o.value=lang;o.textContent=lang==='uk'?'UA':lang.toUpperCase();o.lang=lang;o.title={it:'Italiano',en:'English',ru:'Русский',uk:'Українська'}[lang];select.append(o);}select.value=language;select.onchange=()=>changeLanguage(select.value);host.append(select);
+}else{
+ const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label',t('Language'));
+ for(const lang of languages){const b=document.createElement('button');b.type='button';b.textContent=lang==='uk'?'UA':lang.toUpperCase();b.title={it:'Italiano',en:'English',ru:'Русский',uk:'Українська'}[lang];b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>changeLanguage(lang);select.append(b);}
+ if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else (host||document.querySelector('header')||document.body).append(select);
+}
 translate(document);
 new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 // Native validation feedback follows the selected language even when the browser locale differs.
