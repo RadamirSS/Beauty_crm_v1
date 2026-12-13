@@ -85,6 +85,13 @@ try{
     await p.locator('.language-menu summary').click();await p.locator('.language-menu[open] .lang-switch').waitFor();assert.equal(await p.locator('.lang-switch button').count(),7);
     await p.keyboard.press('Escape');await p.locator('.language-menu[open]').waitFor({state:'detached'});
    }
+   for(const biz of ['nails','salon']){
+    await p.goto(origin+'/'+biz+'/');await p.locator('#atelier-catalog .atelier-service').first().waitFor();await p.evaluate(()=>document.fonts.ready);await fit(biz+' editorial site');
+    assert.equal(await p.locator('.atelier-header').evaluate(el=>getComputedStyle(el).position),'relative');
+    assert.equal(await p.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--paper').trim().toLowerCase()),'#f6f3ed');
+    const head=await p.locator('.atelier-header-inner').evaluate(el=>({w:el.clientWidth,s:el.scrollWidth}));assert.ok(head.s<=head.w+3,'public header overflow '+biz+' '+JSON.stringify(head));
+    assert.ok(await p.locator('#atelier-catalog .atelier-btn svg.atelier-arrow').count()>0,'public service CTA icon');
+   }
    const styles=[];
    for(const [business,mode] of [['salon','salon'],['nails','solo']]){
     await p.goto(origin+'/studio/workspace/?business='+business+'&mode='+mode+'#overview');
