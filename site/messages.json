@@ -7404,5 +7404,830 @@
     "en": "Back to overview",
     "ru": "Вернуться к обзору",
     "uk": "Повернутися до огляду"
+  },
+  "Il tuo business beauty. Sotto controllo.": {
+    "en": "Your beauty business. Under control.",
+    "ru": "Ваш beauty-бизнес. Под полным контролем.",
+    "uk": "Ваш beauty-бізнес. Під повним контролем."
+  },
+  "Dal primo appuntamento alla gestione del team, dalle vendite alla relazione con il cliente. Un'unica piattaforma che si adatta al tuo modo di lavorare.": {
+    "en": "From the first appointment to team management, sales and customer relationships. One platform that adapts to the way you work.",
+    "ru": "От первой записи клиента до управления командой, продажами и развитием бизнеса. Единая цифровая платформа, которая адаптируется под вас.",
+    "uk": "Від першого запису клієнта до управління командою, продажами й розвитком бізнесу. Єдина цифрова платформа, що адаптується до вас."
+  },
+  "Prova la piattaforma": {
+    "en": "Explore the platform",
+    "ru": "Попробовать систему",
+    "uk": "Спробувати систему"
+  },
+  "Per professionisti": {
+    "en": "For independents",
+    "ru": "Частным мастерам",
+    "uk": "Приватним майстрам"
+  },
+  "Per saloni": {
+    "en": "For salons",
+    "ru": "Салонам красоты",
+    "uk": "Салонам краси"
+  },
+  "Fotografia illustrativa": {
+    "en": "Illustrative photography",
+    "ru": "Иллюстративная фотография",
+    "uk": "Ілюстративна фотографія"
+  },
+  "Interfaccia del prodotto": {
+    "en": "Product interface",
+    "ru": "Интерфейс продукта",
+    "uk": "Інтерфейс продукту"
+  },
+  "Dal sito al calendario": {
+    "en": "From website to calendar",
+    "ru": "С сайта в календарь",
+    "uk": "Із сайту в календар"
+  },
+  "Sito + CRM": {
+    "en": "Website + CRM",
+    "ru": "Сайт + CRM",
+    "uk": "Сайт + CRM"
+  },
+  "Due soluzioni. Un ecosistema.": {
+    "en": "Two solutions. One ecosystem.",
+    "ru": "Два решения. Одна экосистема.",
+    "uk": "Два рішення. Одна екосистема."
+  },
+  "Entra direttamente nel sito o nel gestionale.": {
+    "en": "Open the website or workspace directly.",
+    "ru": "Откройте сразу клиентский сайт или CRM.",
+    "uk": "Відкрийте клієнтський сайт або CRM."
+  },
+  "BEAUTY INDIVIDUAL": {
+    "en": "BEAUTY INDIVIDUAL",
+    "ru": "BEAUTY INDIVIDUAL",
+    "uk": "BEAUTY INDIVIDUAL"
+  },
+  "Un sito personale, un'agenda intelligente e tutti i clienti in un unico spazio. Meno lavoro amministrativo, più tempo per i trattamenti.": {
+    "en": "A personal website, intelligent calendar and all clients in one workspace. Less administration, more time for treatments.",
+    "ru": "Персональный сайт, умный календарь и все клиенты в одном пространстве. Меньше ручной работы — больше времени на процедуры.",
+    "uk": "Персональний сайт, розумний календар і всі клієнти в одному просторі. Менше ручної роботи — більше часу на процедури."
+  },
+  "Sito web": {
+    "en": "Website",
+    "ru": "Клиентский сайт",
+    "uk": "Клієнтський сайт"
+  },
+  "Area gestionale": {
+    "en": "Management workspace",
+    "ru": "Рабочая CRM",
+    "uk": "Робоча CRM"
+  },
+  "Scopri di più": {
+    "en": "Learn more",
+    "ru": "Подробнее",
+    "uk": "Докладніше"
+  },
+  "BEAUTY BUSINESS": {
+    "en": "BEAUTY BUSINESS",
+    "ru": "BEAUTY BUSINESS",
+    "uk": "BEAUTY BUSINESS"
+  },
+  "Un ambiente di lavoro per il titolare e il team: prenotazioni, specialisti, vendite, contenuti, fidelizzazione e crescita del salone.": {
+    "en": "One workspace for owners and teams: bookings, specialists, sales, content, loyalty and salon growth.",
+    "ru": "Единая среда для владельца и команды: запись, специалисты, продажи, контент, лояльность и развитие салона.",
+    "uk": "Єдине середовище для власника й команди: записи, спеціалісти, продажі, контент, лояльність і розвиток салону."
+  },
+  "Una giornata, dall'inizio alla fine": {
+    "en": "One day, from start to finish",
+    "ru": "Один клиент. Весь путь в одной системе.",
+    "uk": "Один клієнт. Увесь шлях в одній системі."
+  },
+  "Segui il percorso interattivo, senza modificare alcun dato.": {
+    "en": "Follow the interactive tour without changing any data.",
+    "ru": "Пройдите интерактивный сценарий без изменения данных.",
+    "uk": "Пройдіть інтерактивний сценарій без зміни даних."
+  },
+  "Visita": {
+    "en": "Visit",
+    "ru": "Визит",
+    "uk": "Візит"
+  },
+  "Vendite": {
+    "en": "Sales",
+    "ru": "Продажи",
+    "uk": "Продажі"
+  },
+  "Ritorno": {
+    "en": "Retention",
+    "ru": "Возврат",
+    "uk": "Повернення"
+  },
+  "Il cliente sceglie in autonomia": {
+    "en": "Customers book independently",
+    "ru": "Клиент самостоятельно записывается",
+    "uk": "Клієнт самостійно записується"
+  },
+  "Servizio, specialista, durata e disponibilità in un unico percorso.": {
+    "en": "Service, specialist, duration and availability in one flow.",
+    "ru": "Услуга, специалист, длительность и свободное время доступны в одном сценарии.",
+    "uk": "Послуга, спеціаліст, тривалість і вільний час доступні в одному сценарії."
+  },
+  "Apri il prodotto": {
+    "en": "Open product",
+    "ru": "Открыть продукт",
+    "uk": "Відкрити продукт"
+  },
+  "Ingrandisci anteprima": {
+    "en": "Enlarge preview",
+    "ru": "Увеличить превью",
+    "uk": "Збільшити прев’ю"
+  },
+  "Il team vede il nuovo appuntamento": {
+    "en": "The team sees the new appointment",
+    "ru": "Запись появляется в CRM",
+    "uk": "Запис з’являється в CRM"
+  },
+  "Il calendario riflette le prenotazioni e le disponibilità dei professionisti.": {
+    "en": "The calendar reflects bookings and staff availability.",
+    "ru": "Календарь отражает записи и доступность специалистов.",
+    "uk": "Календар відображає записи й доступність спеціалістів."
+  },
+  "Il lavoro diventa misurabile": {
+    "en": "Operations become measurable",
+    "ru": "Мастер завершает визит",
+    "uk": "Майстер завершує візит"
+  },
+  "Registra lo stato della visita e gli incassi nel sistema.": {
+    "en": "Record visit status and receipts in the system.",
+    "ru": "Фиксируйте статус визита и поступления в системе.",
+    "uk": "Фіксуйте статус візиту та надходження в системі."
+  },
+  "Una relazione oltre la singola visita": {
+    "en": "Beyond one appointment",
+    "ru": "Клиент приобретает абонемент",
+    "uk": "Клієнт купує абонемент"
+  },
+  "Crea offerte e abbonamenti, controlla validità e visite rimanenti.": {
+    "en": "Create offers and packages; track validity and remaining visits.",
+    "ru": "Создавайте предложения и абонементы, контролируйте срок действия и остаток посещений.",
+    "uk": "Створюйте пропозиції й абонементи, контролюйте термін дії та залишок відвідувань."
+  },
+  "Il cliente ha un motivo per tornare": {
+    "en": "Give clients a reason to return",
+    "ru": "Работайте с повторными визитами",
+    "uk": "Працюйте з повторними візитами"
+  },
+  "Programmi fedeltà, percorsi e scenari di follow-up supportano la relazione nel tempo.": {
+    "en": "Loyalty, treatment plans and follow-up scenarios support ongoing relationships.",
+    "ru": "Программы лояльности, курсы процедур и сценарии напоминаний поддерживают долгосрочные отношения.",
+    "uk": "Програми лояльності, курси процедур і сценарії нагадувань підтримують довгострокові відносини."
+  },
+  "Indietro": {
+    "en": "Back",
+    "ru": "Назад",
+    "uk": "Назад"
+  },
+  "Avanti": {
+    "en": "Next",
+    "ru": "Далее",
+    "uk": "Далі"
+  },
+  "Tutto ciò che serve al tuo business": {
+    "en": "Everything your business needs",
+    "ru": "Всё, что нужно вашему бизнесу",
+    "uk": "Усе, що потрібно вашому бізнесу"
+  },
+  "Strumenti collegati, non una raccolta di applicazioni separate.": {
+    "en": "Connected tools, not a collection of separate apps.",
+    "ru": "Взаимосвязанные инструменты, а не набор разрозненных приложений.",
+    "uk": "Взаємопов’язані інструменти, а не набір розрізнених застосунків."
+  },
+  "Agenda intelligente": {
+    "en": "Smart calendar",
+    "ru": "Умное расписание",
+    "uk": "Розумний розклад"
+  },
+  "Durate, disponibilità, turni e combinazioni tra specialisti.": {
+    "en": "Durations, availability, shifts and multi-specialist combinations.",
+    "ru": "Длительность, свободные окна, смены и комплексы с несколькими специалистами.",
+    "uk": "Тривалість, вільні вікна, зміни й комплекси з кількома спеціалістами."
+  },
+  "Reception digitale": {
+    "en": "Digital reception",
+    "ru": "AI и цифровая рецепция",
+    "uk": "AI та цифрова рецепція"
+  },
+  "Conversazioni guidate e scenari di assistenza; AI reale da integrare.": {
+    "en": "Guided conversations and assistant workflows; live AI requires integration.",
+    "ru": "Диалоги и сценарии ассистентов; реальный AI требует подключения.",
+    "uk": "Діалоги й сценарії асистентів; реальний AI потребує підключення."
+  },
+  "Vendite e offerte": {
+    "en": "Sales and offers",
+    "ru": "Продажи и предложения",
+    "uk": "Продажі та пропозиції"
+  },
+  "Promozioni, sconti, pacchetti e buoni regalo.": {
+    "en": "Promotions, discounts, packages and gift cards.",
+    "ru": "Акции, скидки, абонементы и подарочные сертификаты.",
+    "uk": "Акції, знижки, абонементи й подарункові сертифікати."
+  },
+  "Clienti e fedeltà": {
+    "en": "Clients and loyalty",
+    "ru": "Клиенты и лояльность",
+    "uk": "Клієнти та лояльність"
+  },
+  "Storico, percorsi, punti e accesso personale.": {
+    "en": "History, treatment plans, points and personal access.",
+    "ru": "История, программы процедур, баллы и личный кабинет.",
+    "uk": "Історія, програми процедур, бали й особистий кабінет."
+  },
+  "Controllo economico": {
+    "en": "Financial oversight",
+    "ru": "Финансовый контроль",
+    "uk": "Фінансовий контроль"
+  },
+  "Incassi registrati, spese e indicatori operativi.": {
+    "en": "Recorded receipts, expenses and operational indicators.",
+    "ru": "Учёт поступлений, расходов и операционные показатели.",
+    "uk": "Облік надходжень, витрат та операційні показники."
+  },
+  "Il sito sotto il tuo controllo": {
+    "en": "Your website under your control",
+    "ru": "Управление собственным сайтом",
+    "uk": "Управління власним сайтом"
+  },
+  "Modifica servizi, prezzi, immagini e contenuti dal gestionale.": {
+    "en": "Edit services, prices, images and content from the workspace.",
+    "ru": "Редактируйте услуги, цены, фотографии и контент из CRM.",
+    "uk": "Редагуйте послуги, ціни, фотографії та контент із CRM."
+  },
+  "Academy": {
+    "en": "Academy",
+    "ru": "Academy",
+    "uk": "Academy"
+  },
+  "Corsi, lezioni e progressi.": {
+    "en": "Courses, lessons and progress.",
+    "ru": "Курсы, уроки и прогресс.",
+    "uk": "Курси, уроки та прогрес."
+  },
+  "Eventi": {
+    "en": "Events",
+    "ru": "Мероприятия",
+    "uk": "Заходи"
+  },
+  "Registrazioni, capienza e biglietti QR.": {
+    "en": "Registrations, capacity and QR tickets.",
+    "ru": "Регистрация, вместимость и QR-билеты.",
+    "uk": "Реєстрація, місткість і QR-квитки."
+  },
+  "WhatsApp": {
+    "en": "WhatsApp",
+    "ru": "WhatsApp",
+    "uk": "WhatsApp"
+  },
+  "Instagram": {
+    "en": "Instagram",
+    "ru": "Instagram",
+    "uk": "Instagram"
+  },
+  "Telegram": {
+    "en": "Telegram",
+    "ru": "Telegram",
+    "uk": "Telegram"
+  },
+  "ChatGPT": {
+    "en": "ChatGPT",
+    "ru": "ChatGPT",
+    "uk": "ChatGPT"
+  },
+  "Stripe": {
+    "en": "Stripe",
+    "ru": "Stripe",
+    "uk": "Stripe"
+  },
+  "SimplyBook.me / Setmore": {
+    "en": "SimplyBook.me / Setmore",
+    "ru": "SimplyBook.me / Setmore",
+    "uk": "SimplyBook.me / Setmore"
+  },
+  "Tutti i canali. Un centro di gestione.": {
+    "en": "All channels. One management hub.",
+    "ru": "Все каналы. Единый центр управления.",
+    "uk": "Усі канали. Єдиний центр управління."
+  },
+  "Esplora i collegamenti previsti; i servizi esterni sono in modalità di prova.": {
+    "en": "Explore planned connections; external services are in test mode.",
+    "ru": "Изучите предусмотренные подключения; внешние сервисы работают в тестовом режиме.",
+    "uk": "Вивчіть передбачені підключення; зовнішні сервіси працюють у тестовому режимі."
+  },
+  "Prenotazione e promemoria": {
+    "en": "Booking and reminders",
+    "ru": "Запись и напоминания",
+    "uk": "Запис і нагадування"
+  },
+  "Il percorso in chat usa il calendario di prova; l'invio reale richiede configurazione.": {
+    "en": "The chat uses the test calendar; live delivery requires configuration.",
+    "ru": "Чат использует тестовый календарь; реальная отправка требует подключения.",
+    "uk": "Чат використовує тестовий календар; реальне надсилання потребує підключення."
+  },
+  "Messaggi e richieste": {
+    "en": "Messages and inquiries",
+    "ru": "Сообщения и заявки",
+    "uk": "Повідомлення та заявки"
+  },
+  "Canale previsto per richieste e handoff; nessun invio esterno attivo.": {
+    "en": "Planned inquiry and handoff channel; no live external delivery.",
+    "ru": "Канал для заявок и передачи оператору; внешняя отправка не активна.",
+    "uk": "Канал для заявок і передачі оператору; зовнішнє надсилання не активне."
+  },
+  "Comunicazione": {
+    "en": "Communication",
+    "ru": "Коммуникации",
+    "uk": "Комунікації"
+  },
+  "Collegamento configurabile nella futura integrazione reale.": {
+    "en": "Configurable connection in the future live integration.",
+    "ru": "Подключение в рамках будущей рабочей интеграции.",
+    "uk": "Підключення в межах майбутньої робочої інтеграції."
+  },
+  "Calendari collegati": {
+    "en": "Connected calendars",
+    "ru": "Связанные календари",
+    "uk": "Пов’язані календарі"
+  },
+  "La sincronizzazione esterna richiede OAuth e verifica del backend.": {
+    "en": "External synchronization requires OAuth and backend verification.",
+    "ru": "Внешняя синхронизация требует OAuth и проверки бэкенда.",
+    "uk": "Зовнішня синхронізація потребує OAuth і перевірки бекенду."
+  },
+  "Assistente operativo": {
+    "en": "Operations assistant",
+    "ru": "Операционный ассистент",
+    "uk": "Операційний асистент"
+  },
+  "Interfaccia per richieste e base di conoscenza; l'esecuzione AI reale non è attiva.": {
+    "en": "Request and knowledge-base interface; live AI execution is not active.",
+    "ru": "Интерфейс запросов и база знаний; реальное исполнение AI не активно.",
+    "uk": "Інтерфейс запитів і база знань; реальне виконання AI не активне."
+  },
+  "Notifiche": {
+    "en": "Notifications",
+    "ru": "Уведомления",
+    "uk": "Сповіщення"
+  },
+  "Scenari di follow-up e approvazione; consegna reale da integrare.": {
+    "en": "Follow-up and approval scenarios; live delivery requires integration.",
+    "ru": "Сценарии напоминаний и согласования; реальная доставка требует интеграции.",
+    "uk": "Сценарії нагадувань і погодження; реальна доставка потребує інтеграції."
+  },
+  "Pagamenti": {
+    "en": "Payments",
+    "ru": "Платежи",
+    "uk": "Платежі"
+  },
+  "Acquisti simulati e registri; nessun addebito reale.": {
+    "en": "Simulated purchases and records; no real charges.",
+    "ru": "Тестовые покупки и записи; реальных списаний нет.",
+    "uk": "Тестові покупки й записи; реальних списань немає."
+  },
+  "CRM esterni": {
+    "en": "External CRMs",
+    "ru": "Внешние CRM",
+    "uk": "Зовнішні CRM"
+  },
+  "Verifica di compatibilità prevista; sincronizzazione reale da completare.": {
+    "en": "Compatibility checks planned; live synchronization remains to be completed.",
+    "ru": "Предусмотрена проверка совместимости; рабочая синхронизация требует доработки.",
+    "uk": "Передбачено перевірку сумісності; робоча синхронізація потребує доопрацювання."
+  },
+  "La configurazione giusta per te": {
+    "en": "The right configuration for you",
+    "ru": "Выберите конфигурацию под ваш бизнес",
+    "uk": "Оберіть конфігурацію під ваш бізнес"
+  },
+  "Configurazione e integrazioni reali da definire per ogni progetto.": {
+    "en": "Live configuration and integrations are defined per project.",
+    "ru": "Рабочая конфигурация и реальные интеграции определяются для каждого проекта.",
+    "uk": "Робоча конфігурація та реальні інтеграції визначаються для кожного проєкту."
+  },
+  "Sito personalizzato": {
+    "en": "Personal website",
+    "ru": "Персональный сайт",
+    "uk": "Персональний сайт"
+  },
+  "Personale": {
+    "en": "Personal",
+    "ru": "Личный",
+    "uk": "Особистий"
+  },
+  "Team": {
+    "en": "Team",
+    "ru": "Командный",
+    "uk": "Командний"
+  },
+  "Clienti, servizi e prezzi": {
+    "en": "Clients, services and prices",
+    "ru": "Клиенты, услуги и цены",
+    "uk": "Клієнти, послуги й ціни"
+  },
+  "Offerte e sconti": {
+    "en": "Offers and discounts",
+    "ru": "Акции и скидки",
+    "uk": "Акції та знижки"
+  },
+  "Combinazioni": {
+    "en": "Combinations",
+    "ru": "Комплексы процедур",
+    "uk": "Комплекси процедур"
+  },
+  "Un professionista": {
+    "en": "One professional",
+    "ru": "Один мастер",
+    "uk": "Один майстер"
+  },
+  "Più specialisti": {
+    "en": "Multiple specialists",
+    "ru": "Несколько мастеров",
+    "uk": "Кілька майстрів"
+  },
+  "Turni e assegnazioni del team": {
+    "en": "Team shifts and assignments",
+    "ru": "Смены и распределение команды",
+    "uk": "Зміни й розподіл команди"
+  },
+  "Abbonamenti e fedeltà": {
+    "en": "Packages and loyalty",
+    "ru": "Абонементы и лояльность",
+    "uk": "Абонементи й лояльність"
+  },
+  "Su richiesta": {
+    "en": "On request",
+    "ru": "По конфигурации",
+    "uk": "За конфігурацією"
+  },
+  "Area cliente, Academy, eventi": {
+    "en": "Client portal, Academy, events",
+    "ru": "Личный кабинет, Academy, мероприятия",
+    "uk": "Особистий кабінет, Academy, заходи"
+  },
+  "AI e integrazioni": {
+    "en": "AI and integrations",
+    "ru": "AI и интеграции",
+    "uk": "AI та інтеграції"
+  },
+  "Opzionali": {
+    "en": "Optional",
+    "ru": "Опционально",
+    "uk": "Опційно"
+  },
+  "Esplora i prodotti": {
+    "en": "Explore products",
+    "ru": "Демонстрационный центр",
+    "uk": "Демонстраційний центр"
+  },
+  "Apri un prodotto, prova le funzioni o espandi la descrizione per scoprire come si collega al resto.": {
+    "en": "Open a product, try its features or expand the description to see how it connects to the rest.",
+    "ru": "Откройте продукт, попробуйте функции или раскройте описание, чтобы узнать, как он связан с остальной системой.",
+    "uk": "Відкрийте продукт, спробуйте функції або розгорніть опис, щоб дізнатися, як він пов’язаний з іншими частинами системи."
+  },
+  "Filtra prodotti": {
+    "en": "Filter products",
+    "ru": "Фильтр продуктов",
+    "uk": "Фільтр продуктів"
+  },
+  "Siti": {
+    "en": "Websites",
+    "ru": "Сайты",
+    "uk": "Сайти"
+  },
+  "Automazione": {
+    "en": "Automation",
+    "ru": "Автоматизация",
+    "uk": "Автоматизація"
+  },
+  "Interfacce reali con dati fittizi; anteprime in italiano.": {
+    "en": "Actual interfaces with fictional data; previews in Italian.",
+    "ru": "Реальные интерфейсы с вымышленными данными; превью на итальянском.",
+    "uk": "Реальні інтерфейси з вигаданими даними; прев’ю італійською."
+  },
+  "BEYOND BEAUTY": {
+    "en": "BEYOND BEAUTY",
+    "ru": "BEYOND BEAUTY",
+    "uk": "BEYOND BEAUTY"
+  },
+  "Il tuo business è unico. Anche il tuo software può esserlo.": {
+    "en": "Your business is unique. Your software can be too.",
+    "ru": "Ваш бизнес уникален. Ваше программное обеспечение тоже может быть таким.",
+    "uk": "Ваш бізнес унікальний. Ваше програмне забезпечення теж може бути таким."
+  },
+  "Beauty CRM è un esempio di piattaforma su misura: siti, CRM, portali, API e automazioni progettati come un sistema unico, anche per altri settori.": {
+    "en": "Beauty CRM is an example of a custom platform: websites, CRM, portals, APIs and automation designed as one system, including for other industries.",
+    "ru": "Beauty CRM — пример индивидуальной платформы: сайты, CRM, личные кабинеты, API и автоматизация, спроектированные как единая система, в том числе для других отраслей.",
+    "uk": "Beauty CRM — приклад індивідуальної платформи: сайти, CRM, особисті кабінети, API й автоматизація, спроєктовані як єдина система, зокрема для інших галузей."
+  },
+  "Sviluppo su misura": {
+    "en": "Custom development",
+    "ru": "Индивидуальная разработка",
+    "uk": "Індивідуальна розробка"
+  },
+  "Web platform": {
+    "en": "Web platform",
+    "ru": "Веб-платформы",
+    "uk": "Веб-платформи"
+  },
+  "CRM / ERP": {
+    "en": "CRM / ERP",
+    "ru": "CRM / ERP",
+    "uk": "CRM / ERP"
+  },
+  "AI systems": {
+    "en": "AI systems",
+    "ru": "AI-системы",
+    "uk": "AI-системи"
+  },
+  "Portali clienti": {
+    "en": "Client portals",
+    "ru": "Личные кабинеты",
+    "uk": "Особисті кабінети"
+  },
+  "Automazioni": {
+    "en": "Automation",
+    "ru": "Автоматизация",
+    "uk": "Автоматизація"
+  },
+  "Parliamo del tuo progetto": {
+    "en": "Let's discuss your project",
+    "ru": "Обсудим ваш проект",
+    "uk": "Обговорімо ваш проєкт"
+  },
+  "FAQ e contatti": {
+    "en": "FAQ and contact",
+    "ru": "FAQ и контакты",
+    "uk": "FAQ та контакти"
+  },
+  "La piattaforma": {
+    "en": "Platform",
+    "ru": "Платформа",
+    "uk": "Платформа"
+  },
+  "Agenda e prenotazioni": {
+    "en": "Calendar and booking",
+    "ru": "Календарь и запись",
+    "uk": "Календар і запис"
+  },
+  "Gestione operativa": {
+    "en": "Business operations",
+    "ru": "Управление бизнесом",
+    "uk": "Управління бізнесом"
+  },
+  "Vendite e fedeltà": {
+    "en": "Sales and loyalty",
+    "ru": "Продажи и лояльность",
+    "uk": "Продажі та лояльність"
+  },
+  "AI e automazione": {
+    "en": "AI and automation",
+    "ru": "AI и автоматизация",
+    "uk": "AI та автоматизація"
+  },
+  "Esperienza cliente": {
+    "en": "Customer experience",
+    "ru": "Клиентская экосистема",
+    "uk": "Клієнтська екосистема"
+  },
+  "Ambiente interattivo con dati fittizi. Pagamenti, invii, AI e collegamenti esterni sono simulati; non inserire dati personali.": {
+    "en": "Interactive environment with fictional data. Payments, delivery, AI and external connections are simulated; do not enter personal data.",
+    "ru": "Интерактивная среда с вымышленными данными. Платежи, отправка сообщений, AI и внешние подключения симулируются; не вводите личные данные.",
+    "uk": "Інтерактивне середовище з вигаданими даними. Платежі, надсилання повідомлень, AI та зовнішні підключення симулюються; не вводьте особисті дані."
+  },
+  "Anteprima immagine": {
+    "en": "Image preview",
+    "ru": "Просмотр изображения",
+    "uk": "Перегляд зображення"
+  },
+  "Come si personalizza la piattaforma?": {
+    "en": "How is the platform customized?",
+    "ru": "Как адаптируется платформа?",
+    "uk": "Як адаптується платформа?"
+  },
+  "Si definiscono servizi, ruoli, orari, contenuti, lingua e collegamenti necessari prima dell'implementazione.": {
+    "en": "Services, roles, schedules, content, languages and connections are defined before implementation.",
+    "ru": "До внедрения определяются услуги, роли, график, контент, языки и необходимые подключения.",
+    "uk": "До впровадження визначаються послуги, ролі, графік, контент, мови й необхідні підключення."
+  },
+  "I pagamenti e i messaggi sono reali?": {
+    "en": "Are payments and messages real?",
+    "ru": "Платежи и сообщения настоящие?",
+    "uk": "Платежі й повідомлення справжні?"
+  },
+  "Posso mantenere il mio sito o CRM?": {
+    "en": "Can I keep my website or CRM?",
+    "ru": "Можно сохранить мой сайт или CRM?",
+    "uk": "Чи можна зберегти мій сайт або CRM?"
+  },
+  "La fattibilità dipende dall'accesso alle API, dalla qualità dei dati e dalle regole del fornitore.": {
+    "en": "Feasibility depends on API access, data quality and provider rules.",
+    "ru": "Возможность зависит от доступа к API, качества данных и правил поставщика.",
+    "uk": "Можливість залежить від доступу до API, якості даних і правил постачальника."
+  },
+  "Quanto costa?": {
+    "en": "How much does it cost?",
+    "ru": "Сколько это стоит?",
+    "uk": "Скільки це коштує?"
+  },
+  "Il preventivo dipende da moduli, integrazioni, configurazione e supporto.": {
+    "en": "A quote depends on modules, integrations, configuration and support.",
+    "ru": "Стоимость зависит от модулей, интеграций, настройки и поддержки.",
+    "uk": "Вартість залежить від модулів, інтеграцій, налаштування й підтримки."
+  },
+  "Prepara una richiesta": {
+    "en": "Prepare an inquiry",
+    "ru": "Подготовить запрос",
+    "uk": "Підготувати запит"
+  },
+  "Descrivi il tuo progetto e copia il testo da inviare al contatto che ti ha condiviso il sito. Il modulo non invia dati.": {
+    "en": "Describe your project and copy the text to send to the contact who shared the site. This form does not send data.",
+    "ru": "Опишите проект и скопируйте текст, чтобы отправить контакту, который поделился сайтом. Форма ничего не отправляет.",
+    "uk": "Опишіть проєкт і скопіюйте текст, щоб надіслати контакту, який поділився сайтом. Форма нічого не надсилає."
+  },
+  "Descrizione del progetto": {
+    "en": "Project description",
+    "ru": "Описание проекта",
+    "uk": "Опис проєкту"
+  },
+  "Copia richiesta": {
+    "en": "Copy inquiry",
+    "ru": "Скопировать запрос",
+    "uk": "Скопіювати запит"
+  },
+  "Testo copiato": {
+    "en": "Text copied",
+    "ru": "Текст скопирован",
+    "uk": "Текст скопійовано"
+  },
+  "Un sistema, non applicazioni separate": {
+    "en": "One system, not separate apps",
+    "ru": "Одна система, а не разрозненные приложения",
+    "uk": "Одна система, а не розрізнені застосунки"
+  },
+  "Funzionalità": {
+    "en": "Capability",
+    "ru": "Возможность",
+    "uk": "Можливість"
+  },
+  "Il tuo studio, il tuo tempo": {
+    "en": "Your studio, your time",
+    "ru": "Ваше дело. Ваше время.",
+    "uk": "Ваша справа. Ваш час."
+  },
+  "Un salone che lavora come un sistema": {
+    "en": "A salon that works as one system",
+    "ru": "Салон, который работает как единая система",
+    "uk": "Салон, що працює як єдина система"
+  },
+  "Ogni appuntamento, al posto giusto": {
+    "en": "Every appointment in the right place",
+    "ru": "Каждая запись — на своём месте",
+    "uk": "Кожен запис — на своєму місці"
+  },
+  "Più procedure, un appuntamento": {
+    "en": "Multiple treatments, one booking",
+    "ru": "Несколько процедур — одна запись",
+    "uk": "Кілька процедур — один запис"
+  },
+  "Il salone organizza combinazioni in sequenza o in parallelo.": {
+    "en": "The salon arranges sequential or parallel combinations.",
+    "ru": "Салон организует комплексы последовательно или параллельно.",
+    "uk": "Салон організовує комплекси послідовно або паралельно."
+  },
+  "Il controllo quotidiano, senza complicazioni": {
+    "en": "Daily control, without complexity",
+    "ru": "Ежедневное управление без лишних сложностей",
+    "uk": "Щоденне управління без зайвих складнощів"
+  },
+  "Team e turni": {
+    "en": "Team and shifts",
+    "ru": "Команда и смены",
+    "uk": "Команда й зміни"
+  },
+  "Clienti e storico": {
+    "en": "Clients and history",
+    "ru": "Клиенты и история",
+    "uk": "Клієнти та історія"
+  },
+  "Dalla visita al valore nel tempo": {
+    "en": "From a visit to lasting value",
+    "ru": "От разового визита к долгосрочной ценности",
+    "uk": "Від разового візиту до довгострокової цінності"
+  },
+  "Meno lavoro ripetitivo. Più attenzione ai clienti.": {
+    "en": "Less repetitive work. More attention to clients.",
+    "ru": "Меньше рутины. Больше внимания клиентам.",
+    "uk": "Менше рутини. Більше уваги клієнтам."
+  },
+  "Strumenti avanzati": {
+    "en": "Advanced tools",
+    "ru": "Расширенные инструменты",
+    "uk": "Розширені інструменти"
+  },
+  "Prova i flussi di pagamento, contenuto, conoscenza e test dei canali senza connettere account reali.": {
+    "en": "Explore payment, content, knowledge and channel test workflows without connecting real accounts.",
+    "ru": "Изучите сценарии оплаты, контента, базы знаний и тестирования каналов без подключения реальных аккаунтов.",
+    "uk": "Вивчіть сценарії оплати, контенту, бази знань і тестування каналів без підключення реальних акаунтів."
+  },
+  "Un'esperienza che continua dopo la visita": {
+    "en": "An experience that continues after the visit",
+    "ru": "Клиентский сервис продолжается после визита",
+    "uk": "Клієнтський сервіс триває після візиту"
+  },
+  "Acquisti e certificati": {
+    "en": "Purchases and certificates",
+    "ru": "Покупки и сертификаты",
+    "uk": "Покупки й сертифікати"
+  },
+  "Prova acquisti simulati e buoni regalo senza addebiti.": {
+    "en": "Try simulated purchases and gift cards without charges.",
+    "ru": "Попробуйте тестовые покупки и сертификаты без списаний.",
+    "uk": "Спробуйте тестові покупки й сертифікати без списань."
+  },
+  "Dal problema al prodotto": {
+    "en": "From problem to product",
+    "ru": "От бизнес-задачи до продукта",
+    "uk": "Від бізнес-завдання до продукту"
+  },
+  "Analisi": {
+    "en": "Discovery",
+    "ru": "Анализ",
+    "uk": "Аналіз"
+  },
+  "Definiamo il processo, gli utenti e i requisiti.": {
+    "en": "Define the workflow, users and requirements.",
+    "ru": "Определяем процесс, пользователей и требования.",
+    "uk": "Визначаємо процес, користувачів і вимоги."
+  },
+  "Progettazione": {
+    "en": "Design",
+    "ru": "Проектирование",
+    "uk": "Проєктування"
+  },
+  "Progettiamo interfacce, dati e collegamenti.": {
+    "en": "Design interfaces, data and connections.",
+    "ru": "Проектируем интерфейсы, данные и интеграции.",
+    "uk": "Проєктуємо інтерфейси, дані й інтеграції."
+  },
+  "Implementazione e verifica": {
+    "en": "Implementation and verification",
+    "ru": "Разработка и проверка",
+    "uk": "Розробка й перевірка"
+  },
+  "Sviluppiamo e validiamo i flussi concordati prima del rilascio.": {
+    "en": "Develop and validate agreed workflows before release.",
+    "ru": "Разрабатываем и проверяем согласованные сценарии до релиза.",
+    "uk": "Розробляємо й перевіряємо погоджені сценарії до релізу."
+  },
+  "Beauty CRM · Digital business platform": {
+    "en": "Beauty CRM · Digital business platform",
+    "ru": "Beauty CRM · Digital business platform",
+    "uk": "Beauty CRM · Digital business platform"
+  },
+  "Beauty CRM · Un sistema, non applicazioni separate": {
+    "en": "Beauty CRM · Un sistema, non applicazioni separate",
+    "ru": "Beauty CRM · Un sistema, non applicazioni separate",
+    "uk": "Beauty CRM · Un sistema, non applicazioni separate"
+  },
+  "Beauty CRM · Il tuo studio, il tuo tempo": {
+    "en": "Beauty CRM · Il tuo studio, il tuo tempo",
+    "ru": "Beauty CRM · Il tuo studio, il tuo tempo",
+    "uk": "Beauty CRM · Il tuo studio, il tuo tempo"
+  },
+  "Beauty CRM · Un salone che lavora come un sistema": {
+    "en": "Beauty CRM · Un salone che lavora come un sistema",
+    "ru": "Beauty CRM · Un salone che lavora come un sistema",
+    "uk": "Beauty CRM · Un salone che lavora come un sistema"
+  },
+  "Beauty CRM · Ogni appuntamento, al posto giusto": {
+    "en": "Beauty CRM · Ogni appuntamento, al posto giusto",
+    "ru": "Beauty CRM · Ogni appuntamento, al posto giusto",
+    "uk": "Beauty CRM · Ogni appuntamento, al posto giusto"
+  },
+  "Beauty CRM · Il controllo quotidiano, senza complicazioni": {
+    "en": "Beauty CRM · Il controllo quotidiano, senza complicazioni",
+    "ru": "Beauty CRM · Il controllo quotidiano, senza complicazioni",
+    "uk": "Beauty CRM · Il controllo quotidiano, senza complicazioni"
+  },
+  "Beauty CRM · Dalla visita al valore nel tempo": {
+    "en": "Beauty CRM · Dalla visita al valore nel tempo",
+    "ru": "Beauty CRM · Dalla visita al valore nel tempo",
+    "uk": "Beauty CRM · Dalla visita al valore nel tempo"
+  },
+  "Beauty CRM · Meno lavoro ripetitivo. Più attenzione ai clienti.": {
+    "en": "Beauty CRM · Meno lavoro ripetitivo. Più attenzione ai clienti.",
+    "ru": "Beauty CRM · Meno lavoro ripetitivo. Più attenzione ai clienti.",
+    "uk": "Beauty CRM · Meno lavoro ripetitivo. Più attenzione ai clienti."
+  },
+  "Beauty CRM · Un'esperienza che continua dopo la visita": {
+    "en": "Beauty CRM · Un'esperienza che continua dopo la visita",
+    "ru": "Beauty CRM · Un'esperienza che continua dopo la visita",
+    "uk": "Beauty CRM · Un'esperienza che continua dopo la visita"
   }
 }
