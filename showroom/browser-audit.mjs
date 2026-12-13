@@ -20,6 +20,60 @@ const browser=await chromium.launch(launch);
 const errors=[];let pages=0,flows=0;
 try{
  await capturePresentation(browser,origin,root);
+
+ // Cross-device regression: presentation header must leave the viewport,
+ // dropdowns must not cover the page after scrolling, and workspace modes
+ // must use exactly the same design tokens and hero colors.
+ const devices=[
+  {name:'small phone',width:320,height:568},
+  {name:'iPhone SE',width:375,height:667},
+  {name:'iPhone 12 Pro',width:390,height:844},
+  {name:'recent iPhone Pro',width:402,height:874},
+  {name:'large iPhone',width:428,height:926},
+  {name:'recent iPhone Pro Max',width:440,height:956},
+  {name:'Android phone',width:360,height:800},
+  {name:'Android large',width:412,height:915},
+  {name:'phone landscape',width:844,height:390},
+  {name:'tablet portrait',width:768,height:1024},
+  {name:'tablet landscape',width:1024,height:768},
+  {name:'desktop',width:1440,height:900},
+  {name:'large desktop',width:1920,height:1080}
+ ];
+ for(const [i,d] of devices.entries()){
+  const viewport={width:d.width,height:d.height},mobile=d.width<600||d.height<500;
+  const lang=['en','de','fr','ru','it','uk','es'][i%7];
+  const ctx=await browser.newContext({viewport,locale:lang,timezoneId:'Europe/Rome',isMobile:mobile,hasTouch:mobile||d.width<=1024,reducedMotion:'reduce'});
+  try{
+   const p=await ctx.newPage();p.setDefaultTimeout(15000);
+   const failures=[];p.on('pageerror',e=>failures.push(e.message));
+   await ctx.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('data:')?r.continue():r.abort());
+   const fit=async name=>{const dim=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)}));assert.ok(dim.s<=dim.w+3,name+' overflow '+dim.s+'/'+dim.w);pages++;};
+   for(const route of ['/','/presentation/business.html']){
+    await p.goto(origin+route);await p.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await p.evaluate(()=>document.fonts.ready);
+    await fit(route);
+    const header=p.locator('.topbar');
+    assert.equal(await header.evaluate(el=>getComputedStyle(el).position),'relative','header must be in normal flow');
+    await p.locator('.nav-menu summary').click();await p.locator('.nav-menu[open] nav').waitFor();
+    const menu=await p.locator('.nav-menu nav').evaluate(el=>({bottom:el.getBoundingClientRect().bottom,right:el.getBoundingClientRect().right,left:el.getBoundingClientRect().left,w:innerWidth,h:innerHeight}));
+    assert.ok(menu.left>=-2&&menu.right<=menu.w+2&&menu.bottom<=menu.h+2,'dropdown outside viewport '+JSON.stringify(menu));
+    await p.evaluate(()=>window.scrollTo(0,600));
+    await p.waitForFunction(()=>document.querySelector('.topbar').getBoundingClientRect().bottom<=0&&document.querySelectorAll('.header-menu[open]').length===0);
+    await p.evaluate(()=>window.scrollTo(0,0));await p.waitForFunction(()=>scrollY===0);
+    await p.locator('.language-menu summary').click();await p.locator('.language-menu[open] .lang-switch').waitFor();assert.equal(await p.locator('.lang-switch button').count(),7);
+    await p.keyboard.press('Escape');await p.locator('.language-menu[open]').waitFor({state:'detached'});
+   }
+   const styles=[];
+   for(const [business,mode] of [['salon','salon'],['nails','solo']]){
+    await p.goto(origin+'/studio/workspace/?business='+business+'&mode='+mode+'#overview');
+    await p.locator('[data-mode-dashboard="'+mode+'"]').waitFor();await fit(mode+' workspace');
+    styles.push(await p.evaluate(()=>{const s=getComputedStyle(document.body),hero=getComputedStyle(document.querySelector('.mode-hero'));return {tokens:['--bg','--surface','--ink','--muted','--line','--accent','--accent-hover','--accent-soft','--radius','--success','--shadow'].map(k=>s.getPropertyValue(k).trim()),hero:hero.backgroundImage,sidebar:getComputedStyle(document.querySelector('#sidebar')).backgroundColor}}));
+   }
+   assert.deepEqual(styles[0],styles[1],'solo and salon visual theme must match');
+   assert.equal(await p.locator('.team-day-panel').count(),0,'solo must not expose team management');
+   assert.deepEqual(failures,[]);console.log('DEVICE PASS '+d.name+' '+d.width+'x'+d.height+' '+lang+'; scrolling header, menus and unified CRM');
+  }catch(e){errors.push('device '+d.name+' '+lang+': '+e.message)}finally{await ctx.close();}
+ }
+
  for(const [browserLocale,expected] of [['fr-FR','fr'],['de-DE','de'],['es-ES','es'],['pl-PL','en'],['ru-RU','ru'],['it-IT','it'],['uk-UA','uk'],['en-US','en']]){
   const context=await browser.newContext({locale:browserLocale,viewport:{width:390,height:844},timezoneId:'Europe/Rome'});
   try{const p=await context.newPage();p.setDefaultTimeout(15000);const failures=[];p.on('pageerror',e=>failures.push(e.message));await context.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('data:')?r.continue():r.abort());await p.goto(origin+'/');await p.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,expected);assert.equal(await p.locator('.hero h1').innerText(),t(expected,'Il tuo business beauty. Sotto controllo.'));await p.locator('.language-menu summary').click();assert.equal(await p.locator('.lang-switch button').count(),7);await p.locator('.language-menu summary').click();
