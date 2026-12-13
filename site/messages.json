@@ -6672,5 +6672,55 @@
     "en": "Filter treatments",
     "ru": "Фильтр процедур",
     "uk": "Фільтр процедур"
+  },
+  "06 / PORTAL": {
+    "en": "06 / PORTAL",
+    "ru": "06 / КАБИНЕТ",
+    "uk": "06 / КАБІНЕТ"
+  },
+  "07 / CRM": {
+    "en": "07 / CRM",
+    "ru": "07 / CRM",
+    "uk": "07 / CRM"
+  },
+  "Area personale": {
+    "en": "Client area",
+    "ru": "Личный кабинет",
+    "uk": "Особистий кабінет"
+  },
+  "Percorsi, fedeltà, eventi e Academy.": {
+    "en": "Treatment plans, loyalty, events and Academy.",
+    "ru": "Курсы процедур, лояльность, мероприятия и Academy.",
+    "uk": "Курси процедур, лояльність, події та Academy."
+  },
+  "Apri area personale →": {
+    "en": "Open client area →",
+    "ru": "Открыть личный кабинет →",
+    "uk": "Відкрити особистий кабінет →"
+  },
+  "Sviluppo clienti": {
+    "en": "Client growth",
+    "ru": "Развитие клиентов",
+    "uk": "Розвиток клієнтів"
+  },
+  "Gestione di percorsi, regali, richieste e marketing.": {
+    "en": "Manage treatment plans, gifts, leads and marketing.",
+    "ru": "Управление курсами, сертификатами, заявками и маркетингом.",
+    "uk": "Керування курсами, сертифікатами, заявками та маркетингом."
+  },
+  "Il tuo percorso": {
+    "en": "Your treatment journey",
+    "ru": "Ваш курс процедур",
+    "uk": "Ваш курс процедур"
+  },
+  "Maison Aura · Area personale": {
+    "en": "Maison Aura · Client area",
+    "ru": "Maison Aura · Личный кабинет",
+    "uk": "Maison Aura · Особистий кабінет"
+  },
+  "Invalid demo action": {
+    "en": "Invalid demo action",
+    "ru": "Недопустимое демо-действие",
+    "uk": "Неприпустима демо-дія"
   }
 }
