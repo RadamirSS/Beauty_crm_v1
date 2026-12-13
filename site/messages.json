@@ -7204,5 +7204,145 @@
     "en": "Sequential",
     "ru": "По очереди",
     "uk": "Послідовно"
+  },
+  "Un ecosistema digitale. Non solo un sito.": {
+    "en": "One digital ecosystem. More than a website.",
+    "ru": "Единая цифровая экосистема. Не просто сайт.",
+    "uk": "Єдина цифрова екосистема. Не просто сайт."
+  },
+  "Dal primo contatto alla prenotazione, dalla gestione del team alla fidelizzazione: scopri come un software su misura può collegare ogni fase del tuo business.": {
+    "en": "From first contact to booking, team management and retention: discover how custom software can connect every stage of your business.",
+    "ru": "От первого обращения и записи до управления командой и удержания клиентов: посмотрите, как индивидуальная разработка объединяет все процессы бизнеса.",
+    "uk": "Від першого звернення й запису до управління командою та утримання клієнтів: подивіться, як індивідуальна розробка об’єднує всі процеси бізнесу."
+  },
+  "Siti per i clienti": {
+    "en": "Customer websites",
+    "ru": "Сайты для клиентов",
+    "uk": "Сайти для клієнтів"
+  },
+  "Gestione del business": {
+    "en": "Business management",
+    "ru": "Управление бизнесом",
+    "uk": "Управління бізнесом"
+  },
+  "Moduli avanzati": {
+    "en": "Advanced modules",
+    "ru": "Расширенные модули",
+    "uk": "Розширені модулі"
+  },
+  "Come funziona": {
+    "en": "How it works",
+    "ru": "Как это работает",
+    "uk": "Як це працює"
+  },
+  "Software su misura": {
+    "en": "Custom software",
+    "ru": "Индивидуальная разработка",
+    "uk": "Індивідуальна розробка"
+  },
+  "Il cliente esplora il catalogo, confronta prezzi e durate e sceglie un orario compatibile con il calendario del professionista. Il titolare può aggiornare i contenuti dal CRM, senza modificare il codice.": {
+    "en": "Clients browse services, compare prices and durations, and select a compatible calendar slot. The owner can update content from the CRM without editing code.",
+    "ru": "Клиент изучает услуги, сравнивает цены и длительность, выбирает подходящее свободное время. Мастер обновляет содержимое сайта из CRM без изменения кода.",
+    "uk": "Клієнт вивчає послуги, порівнює ціни й тривалість, обирає вільний час. Майстер оновлює вміст сайту з CRM без зміни коду."
+  },
+  "Un sito multilingue per una struttura con più specialisti: il cliente può conoscere il team, scegliere il trattamento, consultare le offerte e accedere ai servizi aggiuntivi. Le prenotazioni alimentano il CRM del salone.": {
+    "en": "A multilingual website for a multi-specialist business: clients discover the team, choose treatments, browse offers and access additional services. Bookings feed into the salon CRM.",
+    "ru": "Многоязычный сайт салона с несколькими специалистами: знакомство с командой, выбор процедур, акции и дополнительные сервисы. Записи поступают в CRM салона.",
+    "uk": "Багатомовний сайт салону з кількома спеціалістами: знайомство з командою, вибір процедур, акції та додаткові сервіси. Записи надходять до CRM салону."
+  },
+  "Una postazione pensata per chi lavora da solo: controlla appuntamenti, disponibilità e storico dei clienti, modifica servizi e prezzi e registra le visite. Riduce il passaggio continuo tra calendario, messaggi e sito.": {
+    "en": "A workspace for solo professionals: manage appointments, availability and client history, edit services and prices and record visits. Reduce switching between calendar, messages and website.",
+    "ru": "Рабочее пространство частного мастера: расписание, доступность, история клиентов, редактирование услуг и цен, регистрация визитов. Меньше переключений между календарём, сообщениями и сайтом.",
+    "uk": "Робочий простір приватного майстра: розклад, доступність, історія клієнтів, редагування послуг і цін, реєстрація візитів. Менше перемикань між календарем, повідомленнями та сайтом."
+  },
+  "Una console per il titolare e il team: organizza le agende dei professionisti, i servizi, le visite e le attività commerciali. I moduli di crescita e gestione del sito collegano il lavoro interno all'esperienza del cliente.": {
+    "en": "A console for owners and teams: organize staff calendars, services, visits and commercial activities. Growth and website management modules connect internal operations with the customer experience.",
+    "ru": "Панель владельца и команды: расписания сотрудников, услуги, визиты и коммерческие процессы. Модули развития и управления сайтом связывают внутреннюю работу с клиентским сервисом.",
+    "uk": "Панель власника й команди: розклади працівників, послуги, візити та комерційні процеси. Модулі розвитку й управління сайтом поєднують внутрішню роботу з клієнтським сервісом."
+  },
+  "Configura condizioni e periodo di validità, associa un servizio prenotabile e pubblica la promozione. Il cliente può vedere l'offerta sul sito; il prezzo effettivo viene utilizzato nelle nuove prenotazioni.": {
+    "en": "Configure conditions and validity, attach a bookable service and publish the promotion. Customers see the offer on the website; new bookings use the effective price.",
+    "ru": "Настройте условия и срок действия, привяжите услугу и опубликуйте акцию. Клиент увидит предложение на сайте, а новая запись будет учитывать действующую цену.",
+    "uk": "Налаштуйте умови й термін дії, прив’яжіть послугу та опублікуйте акцію. Клієнт побачить пропозицію на сайті, а новий запис врахує чинну ціну."
+  },
+  "Il CMS permette di aggiornare la presentazione del business, le sezioni, le immagini e i contenuti multilingue. Prova a pubblicare una modifica e riaprire il sito nello stesso ambiente demo.": {
+    "en": "The CMS lets you update business presentation, sections, images and multilingual content. Publish a change and reopen the website in the same demo environment.",
+    "ru": "CMS позволяет менять презентацию бизнеса, разделы, фотографии и многоязычный контент. Опубликуйте изменение и откройте сайт в той же демосреде.",
+    "uk": "CMS дає змогу змінювати презентацію бізнесу, розділи, фотографії та багатомовний контент. Опублікуйте зміну й відкрийте сайт у тому самому демосередовищі."
+  },
+  "Un punto di accesso per consultare lo storico, le visite residue, i vantaggi e le attività del salone. I dati e le immagini sono illustrativi; gli acquisti non comportano addebiti.": {
+    "en": "One place to review history, remaining visits, benefits and salon activities. Data and images are illustrative; purchases do not incur charges.",
+    "ru": "Единый личный кабинет с историей, оставшимися посещениями, бонусами и мероприятиями салона. Данные и фотографии демонстрационные, покупки не списывают деньги.",
+    "uk": "Єдиний особистий кабінет з історією, залишком відвідувань, бонусами й заходами салону. Дані та фото демонстраційні, покупки не списують кошти."
+  },
+  "Strumenti per costruire relazioni oltre il singolo appuntamento: segui i percorsi, gestisci benefici e inviti, organizza eventi e contenuti formativi. Verifica le funzioni attraverso profili fittizi.": {
+    "en": "Tools for relationships beyond a single appointment: track treatment plans, manage benefits and invitations, organize events and learning content. Explore the features using fictional profiles.",
+    "ru": "Инструменты для долгосрочной работы с клиентом: программы процедур, привилегии, приглашения, мероприятия и обучение. Возможности можно проверить на вымышленных профилях.",
+    "uk": "Інструменти для довгострокової роботи з клієнтом: програми процедур, привілеї, запрошення, заходи й навчання. Можливості можна перевірити на вигаданих профілях."
+  },
+  "Esplora flussi di pagamento, campagne, contenuti e risposte assistite da una base di conoscenza. Le integrazioni esterne e le funzioni AI sono simulate: nessun provider reale viene contattato.": {
+    "en": "Explore payment workflows, campaigns, content and knowledge-base-assisted replies. External integrations and AI functions are simulated: no real provider is contacted.",
+    "ru": "Изучите сценарии оплаты, кампаний, контента и ответов на основе базы знаний. Внешние интеграции и AI-функции симулируются: обращения к реальным провайдерам отсутствуют.",
+    "uk": "Вивчіть сценарії оплати, кампаній, контенту й відповідей на основі бази знань. Зовнішні інтеграції та AI-функції симулюються: звернень до реальних провайдерів немає."
+  },
+  "Completa un acquisto fittizio, verifica l'esito e consulta il relativo ordine nel CRM. Il flusso mostra come collegare vendita ed erogazione del servizio senza utilizzare denaro reale.": {
+    "en": "Complete a fictional purchase, verify the result and find its order in the CRM. The workflow demonstrates connecting sales and service delivery without real money.",
+    "ru": "Выполните тестовую покупку, проверьте результат и найдите заказ в CRM. Сценарий показывает связь продажи и оказания услуги без реальных платежей.",
+    "uk": "Здійсніть тестову покупку, перевірте результат і знайдіть замовлення в CRM. Сценарій показує зв’язок продажу й надання послуги без реальних платежів."
+  },
+  "Segui una conversazione guidata dalla scelta del servizio alla conferma. La disponibilità proviene dal calendario demo; puoi verificare la nuova prenotazione nel CRM. Non è un collegamento WhatsApp attivo.": {
+    "en": "Follow a guided conversation from service selection to confirmation. Availability comes from the demo calendar; verify the new booking in the CRM. This is not a live WhatsApp connection.",
+    "ru": "Пройдите диалог от выбора услуги до подтверждения. Свободные окна берутся из демокалендаря, а новую запись можно проверить в CRM. Это не подключённый WhatsApp.",
+    "uk": "Пройдіть діалог від вибору послуги до підтвердження. Вільні вікна беруться з демокалендаря, а новий запис можна перевірити в CRM. Це не підключений WhatsApp."
+  },
+  "Menu di navigazione": {
+    "en": "Navigation menu",
+    "ru": "Меню навигации",
+    "uk": "Меню навігації"
+  },
+  "Prova il percorso completo": {
+    "en": "Try the complete workflow",
+    "ru": "Попробуйте полный сценарий",
+    "uk": "Спробуйте повний сценарій"
+  },
+  "Apri il sito del salone e prenota un servizio con dati fittizi.": {
+    "en": "Open the salon website and book a service with fictional data.",
+    "ru": "Откройте сайт салона и запишитесь на услугу с вымышленными данными.",
+    "uk": "Відкрийте сайт салону та запишіться на послугу з вигаданими даними."
+  },
+  "Apri il CRM del salone nello stesso browser e verifica l'appuntamento.": {
+    "en": "Open the salon CRM in the same browser and verify the appointment.",
+    "ru": "Откройте CRM салона в том же браузере и проверьте запись.",
+    "uk": "Відкрийте CRM салону в тому самому браузері та перевірте запис."
+  },
+  "Modifica un'offerta nel CRM e controlla la pubblicazione sul sito.": {
+    "en": "Edit an offer in the CRM and check its publication on the website.",
+    "ru": "Измените акцию в CRM и проверьте публикацию на сайте.",
+    "uk": "Змініть акцію в CRM та перевірте публікацію на сайті."
+  },
+  "Inizia dal sito": {
+    "en": "Start with the website",
+    "ru": "Начать с сайта",
+    "uk": "Почати із сайту"
+  },
+  "Una piattaforma progettata intorno al tuo business": {
+    "en": "A platform designed around your business",
+    "ru": "Платформа, спроектированная под ваш бизнес",
+    "uk": "Платформа, спроєктована під ваш бізнес"
+  },
+  "Beauty CRM dimostra un approccio modulare alla progettazione software: siti, applicazioni gestionali, portali, automazioni e integrazioni possono essere sviluppati come un unico sistema, anche per settori diversi dal beauty.": {
+    "en": "Beauty CRM demonstrates a modular approach to software development: websites, management applications, portals, automation and integrations can be developed as one system, including for industries beyond beauty.",
+    "ru": "Beauty CRM демонстрирует модульный подход к разработке: сайты, управленческие приложения, личные кабинеты, автоматизацию и интеграции можно объединить в одну систему, в том числе для отраслей за пределами beauty.",
+    "uk": "Beauty CRM демонструє модульний підхід до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty."
+  },
+  "La configurazione finale, i collegamenti reali e i requisiti di sicurezza vengono definiti per ogni progetto. Le demo utilizzano esclusivamente dati fittizi.": {
+    "en": "Final configuration, live connections and security requirements are defined for each project. Demos use fictional data only.",
+    "ru": "Итоговая конфигурация, реальные подключения и требования безопасности определяются для каждого проекта. Демонстрации используют только вымышленные данные.",
+    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Демонстрації використовують лише вигадані дані."
+  },
+  "BEAUTY CRM / DIGITAL BUSINESS PLATFORM": {
+    "en": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM",
+    "ru": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM",
+    "uk": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM"
   }
 }
