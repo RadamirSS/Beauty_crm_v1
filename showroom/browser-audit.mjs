@@ -85,7 +85,13 @@ try{
    await publicPage.close();await page.locator('.cms-record').first().locator('button').click();await page.locator('input[name=published]').uncheck();await page.locator('.cms-form button[type=submit]').click();await page.waitForFunction(async()=>!(await(await fetch('/studio/api/workspace/cms')).json()).offers.some(x=>x.published));
    await page.goto(origin+'/salon/explore.html');await page.locator('.cms-public-card').first().waitFor();await layout('salon directory');
    for(const k of ['offers','events','academy','consultation','loyalty','packages']){await page.goto(origin+'/salon/'+k+'.html');await page.locator('.cms-page-head h1').waitFor();await layout('public '+k);}
-   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth, CMS and live cross-tab publishing)');
+   label=lang+'/'+viewport.width+'/demo operations';await page.goto(origin+'/salon/portal.html?tab=checkout');await page.locator('[data-growth-tab="checkout"][aria-pressed=true]').waitFor();await layout('checkout');
+   await page.locator('.growth-card').first().locator('button').first().click();await page.waitForFunction(async()=>{const p=await(await fetch('/studio/api/experience?customerId=1')).json();return p.demo.payments.some(x=>x.status==='paid_demo')});
+   await tab('webinars');await page.locator('.growth-card .growth-list button').first().click();await page.waitForFunction(async()=>{const p=await(await fetch('/studio/api/experience?customerId=1')).json();return p.demo.seats.length===1});await page.locator('.growth-card .growth-list button').first().click();await page.locator('.growth-certificate').waitFor();
+   await tab('assistant');await page.locator('textarea[name=question]').fill('Demo handoff question');await page.locator('textarea[name=question]').locator('xpath=ancestor::form').locator('button[type=submit]').click();await page.getByText('Demo handoff question',{exact:true}).waitFor();
+   await page.goto(origin+'/studio/workspace/?business=salon&mode=salon&tab=demoLab#experience');await page.locator('[data-growth-tab="demoLab"][aria-pressed=true]').waitFor();await layout('demo operations');await page.getByText('Demo handoff question',{exact:false}).first().waitFor();
+   check(await page.evaluate(async()=>{const s=await(await fetch('/studio/api/workspace/growth')).json();return s.demo.payments.some(x=>x.status==='paid_demo')&&s.demo.webinarSeats.some(x=>x.joined)&&s.demo.handoffs.some(x=>x.question==='Demo handoff question')}),'demo workflow records missing');
+   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth, CMS, live publication and demo operations)');
   }catch(e){errors.push(lang+'/'+viewport.width+': '+e.message)}finally{await context.close()}
  }
  console.log('BROWSER AUDIT: '+pages+' page/viewport checks, '+flows+' completed bookings, '+errors.length+' errors');
