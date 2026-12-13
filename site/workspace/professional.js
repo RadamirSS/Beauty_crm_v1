@@ -8,6 +8,17 @@ import messages from '../messages.json';
 const h=React.createElement, F=React.Fragment;
 const publicSite=window.__BEAUTY_PUBLIC_URL__||'../index.html';
 const icons={
+ waitlist:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2 M20 4l2 2',
+ chatgpt:'M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z M19 2v4 M17 4h4',
+ assistant:'M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z M19 2v4 M17 4h4',
+ cms:'M3 4h18v16H3z M3 9h18 M8 9v11 M11 13h7 M11 16h5',
+ promotions:'M3 10v4h4l10 5V5L7 10H3z M7 14l2 6h3l-2-5 M20 9l2-1 M20 15l2 1',
+ discounts:'M20 4 4 20 M6 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+ bundles:'M12 2 3 7l9 5 9-5-9-5z M3 12l9 5 9-5 M3 17l9 5 9-5',
+ experience:'M12 20l-7-7C0 8 7 3 12 9c5-6 12-1 7 4l-7 7z',
+ 'demo-tools':'M9 3h6 M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3 M7 15h10',
+ mic:'M9 4a3 3 0 0 1 6 0v8a3 3 0 0 1-6 0V4z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M9 22h6',
+
  overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',calendar:'M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 15h2 M14 15h2',clients:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',services:'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M8 8l13 13 M8 16l13-13',team:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M10 12v3h4v-3',website:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M2 12h20 M12 2c5 5 5 15 0 20 M12 2c-5 5-5 15 0 20',messages:'M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z',automation:'M13 2 3 14h8l-1 8L21 10h-8l1-8z',finance:'M20 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3 M3 7h17 M16 10h6v6h-6a3 3 0 0 1 0-6z M16 13h.1',inventory:'M12 22 3 17V7l9-5 9 5v10l-9 5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',packages:'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8H8a2.5 2.5 0 1 1 2.5-2.5L12 8z M12 8h4a2.5 2.5 0 1 0-2.5-2.5L12 8z',analytics:'M3 3v18h18 M8 17v-5 M13 17V8 M18 17V4',integrations:'M12 22v-5 M8 2v6 M16 2v6 M6 8h12v3a6 6 0 0 1-12 0z',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M10 2h4l.6 3 2 .9 2.6-1.6 2.8 2.8-1.6 2.6.9 2.3 2.7.5v4l-3 .6-.9 2-2.6-1.6-2 .9-.6 3h-4l-.6-3-2-.9-2.6 1.6L2 17l1.6-2.6-.9-2.3L0 11.6v-4l3-.6.9-2 2.6 1.6 2-.9L10 2z',plus:'M12 5v14 M5 12h14',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16 M17 17l4 4',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2',check:'M5 12l4 4L19 6',more:'M5 12h.1 M12 12h.1 M19 12h.1',menu:'M4 6h16 M4 12h16 M4 18h16',refresh:'M20 7v5h-5 M20 12a8 8 0 1 0-2 6',logout:'M10 17l5-5-5-5 M15 12H3 M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4',external:'M13 5h6v6 M19 5l-9 9 M17 13v6H5V7h6',close:'M6 6l12 12 M18 6 6 18',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',lock:'M5 10h14v11H5z M8 10V6a4 4 0 0 1 8 0v4'
 };
 const local=(it,en,ru,uk)=>localizedRow([it,en,ru,uk],language,en);
