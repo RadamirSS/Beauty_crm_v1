@@ -1,4 +1,5 @@
 const rows={
+active:['Attivo','Active','Активен','Активний'],
 salesGroup:['Vendite e promozioni','Sales & promotions','Продажи и акции','Продажі та акції'],
 promotions:['Promozioni','Promotions','Акции','Акції'],
 discounts:['Sconti','Discounts','Скидки','Знижки'],
