@@ -6800,5 +6800,35 @@
     "en": "Use a fictional phone such as +39000000000",
     "ru": "Укажите тестовый телефон, например +39000000000",
     "uk": "Вкажіть тестовий телефон, наприклад +39000000000"
+  },
+  "09 / DEMO LAB": {
+    "en": "09 / DEMO LAB",
+    "ru": "09 / ДЕМО",
+    "uk": "09 / ДЕМО"
+  },
+  "10 / CHECKOUT": {
+    "en": "10 / CHECKOUT",
+    "ru": "10 / ПОКУПКИ",
+    "uk": "10 / ПОКУПКИ"
+  },
+  "Laboratorio demo": {
+    "en": "Demo operations",
+    "ru": "Демо-операции",
+    "uk": "Демо-операції"
+  },
+  "Acquisti demo": {
+    "en": "Demo checkout",
+    "ru": "Демо-покупки",
+    "uk": "Демо-покупки"
+  },
+  "Pagamenti, webinar, assistente, contenuti e integrazioni.": {
+    "en": "Payments, webinars, assistant, content and integrations.",
+    "ru": "Платежи, вебинары, ассистент, контент и интеграции.",
+    "uk": "Платежі, вебінари, асистент, контент та інтеграції."
+  },
+  "Prova i pagamenti e verifica il risultato nel CRM.": {
+    "en": "Try payments and check the result in CRM.",
+    "ru": "Попробуйте оплату и проверьте результат в CRM.",
+    "uk": "Спробуйте оплату та перевірте результат у CRM."
   }
 }
