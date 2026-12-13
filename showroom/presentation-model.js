@@ -18,7 +18,7 @@ export function demoPublic(s,g,cid){
 export function demoAction(s,g,op,b,publicMode,act){
  const d=demoInit(g),publicOps=['demo-pay','demo-webinar-register','demo-webinar-join','demo-assistant','demo-handoff'];
  if(publicMode&&!publicOps.includes(op))fail();
- const customer=()=>{const c=find(s.customers,b.customerId);if(publicMode&&c.lastName!=='Demo')fail();return c};
+ const customer=()=>{const c=find(s.customers,b.customerId);if(publicMode&&c.sampleProfile!==true)fail();return c};
  switch(op){
  case 'demo-pay':{
   const c=customer(),kind=b.kind,ref=txt(b.ref,80),requestId=txt(b.requestId,80);if(!requestId||!['gift','package','course','event'].includes(kind))fail();
@@ -29,7 +29,7 @@ export function demoAction(s,g,op,b,publicMode,act){
   if(!Number.isSafeInteger(amount)||amount<0||amount>10000000)fail();
   const p={id:'PAY-'+id().slice(0,8).toUpperCase(),requestId,customerId:c.id,kind,ref,title,amountCents:amount,status:b.outcome==='decline'?'declined_demo':'paid_demo',date:day(0)};
   if(p.status==='paid_demo'){
-   if(kind==='gift'){const x={id:'AURA-'+id().slice(0,8).toUpperCase(),amount:amount/100,recipient:c.firstName+' Demo',email:'demo@example.invalid',message:'',status:'requested',design:'classic',deliveryDate:day(0),paymentId:p.id,createdAt:new Date().toISOString()};s.giftRequests??=[];s.giftRequests.push(x);p.entitlement=x.id}
+   if(kind==='gift'){const x={id:'AURA-'+id().slice(0,8).toUpperCase(),amount:amount/100,recipient:c.firstName+' '+c.lastName,email:'demo@example.invalid',message:'',status:'requested',design:'classic',deliveryDate:day(0),paymentId:p.id,createdAt:new Date().toISOString()};s.giftRequests??=[];s.giftRequests.push(x);p.entitlement=x.id}
    else{const result=act(kind==='package'?'package-issue':kind==='course'?'course-enroll':'event-register',{customerId:c.id,...(kind==='package'?{packageId:ref}:{id:ref})},false);p.entitlement=result.id||result.code||ref}
   }
   d.payments.push(p);return p;
