@@ -292,7 +292,8 @@
   "Brow styling": {
     "en": "Brow styling",
     "ru": "Оформление бровей",
-    "uk": "Оформлення брів"
+    "uk": "Оформлення брів",
+    "it": "Styling sopracciglia"
   },
   "Rimozione extension": {
     "en": "Lash extension removal",
@@ -485,14 +486,15 @@
     "uk": "Надіслати"
   },
   "Reset": {
-    "en": "Restart",
-    "ru": "Начать заново",
-    "uk": "Почати знову"
+    "en": "Reset",
+    "ru": "Сброс",
+    "uk": "Скинути",
+    "it": "Ripristina"
   },
   "Ciao! Scrivi PRENOTA per iniziare.": {
-    "en": "Hello! Choose Book to get started.",
-    "ru": "Здравствуйте! Нажмите «Записаться», чтобы начать.",
-    "uk": "Вітаємо! Натисніть «Записатися», щоб почати."
+    "en": "Hello! Type BOOK to start.",
+    "ru": "Здравствуйте! Напишите ЗАПИСЬ, чтобы начать.",
+    "uk": "Вітаємо! Напишіть ЗАПИС, щоб почати."
   },
   "Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.": {
     "en": "Hello! Choose Book to select a treatment, or Restart to start again.",
@@ -620,19 +622,19 @@
     "uk": "Процедури ще не налаштовано."
   },
   "PRENOTA": {
-    "en": "Book",
-    "ru": "Записаться",
-    "uk": "Записатися"
+    "en": "BOOK",
+    "ru": "ЗАПИСЬ",
+    "uk": "ЗАПИС"
   },
   "SPOSTA": {
-    "en": "Reschedule",
-    "ru": "Перенести",
-    "uk": "Перенести"
+    "en": "RESCHEDULE",
+    "ru": "ПЕРЕНЕСТИ",
+    "uk": "ПЕРЕНЕСТИ"
   },
   "ANNULLA": {
-    "en": "Cancel",
-    "ru": "Отменить",
-    "uk": "Скасувати"
+    "en": "CANCEL",
+    "ru": "ОТМЕНИТЬ",
+    "uk": "СКАСУВАТИ"
   },
   "LISTA": {
     "en": "Waitlist",
@@ -640,14 +642,15 @@
     "uk": "Список очікування"
   },
   "SI": {
-    "en": "Yes",
-    "ru": "Да",
-    "uk": "Так"
+    "en": "YES",
+    "ru": "ДА",
+    "uk": "ТАК",
+    "it": "SÌ"
   },
   "NO": {
-    "en": "No",
-    "ru": "Нет",
-    "uk": "Ні"
+    "en": "NO",
+    "ru": "НЕТ",
+    "uk": "НІ"
   },
   "UN SOLO STUDIO. TUTTI I TUOI CANALI.": {
     "en": "ONE STUDIO. ALL YOUR CHANNELS.",
@@ -697,7 +700,8 @@
   "WhatsApp simulator": {
     "en": "WhatsApp simulator",
     "ru": "Симулятор WhatsApp",
-    "uk": "Симулятор WhatsApp"
+    "uk": "Симулятор WhatsApp",
+    "it": "Simulatore WhatsApp"
   },
   "Una conversazione completa, con disponibilità reali.": {
     "en": "A complete conversation with live availability.",
@@ -4314,8 +4318,9 @@
   },
   "Demo Center": {
     "en": "Demo Center",
-    "ru": "Демонстрационный центр",
-    "uk": "Демонстраційний центр"
+    "ru": "Демо-центр",
+    "uk": "Демоцентр",
+    "it": "Centro demo"
   },
   "CRM Integration Center": {
     "en": "CRM Integration Center",
@@ -4375,7 +4380,8 @@
   "LASH & BROW STUDIO": {
     "en": "LASH & BROW STUDIO",
     "ru": "СТУДИЯ РЕСНИЦ И БРОВЕЙ",
-    "uk": "СТУДІЯ ВІЙ ТА БРІВ"
+    "uk": "СТУДІЯ ВІЙ І БРІВ",
+    "it": "STUDIO CIGLIA E SOPRACCIGLIA"
   },
   "Studio Sofia · L'arte dello sguardo": {
     "en": "Studio Sofia · The art of beauty",
@@ -4890,5 +4896,837 @@
     "en": "No availability",
     "ru": "Нет свободного времени",
     "uk": "Немає вільного часу"
+  },
+  "Studio Sofia · Beauty, con cura": {
+    "en": "Studio Sofia · Beauty with care",
+    "ru": "Студия Sofia · Красота с заботой",
+    "uk": "Студія Sofia · Краса з турботою"
+  },
+  "Menu": {
+    "en": "Menu",
+    "ru": "Меню",
+    "uk": "Меню",
+    "it": "Menu"
+  },
+  "Un piccolo rituale di bellezza, un grande momento per te. Trattamenti personalizzati, eseguiti con precisione, delicatezza e attenzione ai dettagli.": {
+    "en": "A small beauty ritual, a special moment for you. Personalized treatments with precision, care and attention to detail.",
+    "ru": "Небольшой ритуал красоты — особенное время для вас. Индивидуальные процедуры с точностью, заботой и вниманием к деталям.",
+    "uk": "Невеликий ритуал краси — особливий час для вас. Індивідуальні процедури з точністю, турботою й увагою до деталей."
+  },
+  "Trova il tuo momento": {
+    "en": "Find your moment",
+    "ru": "Найдите время для себя",
+    "uk": "Знайдіть час для себе"
+  },
+  "Tempo dedicato a te": {
+    "en": "Time just for you",
+    "ru": "Время для себя",
+    "uk": "Час для себе"
+  },
+  "THE BEAUTY EDIT": {
+    "en": "THE BEAUTY EDIT",
+    "ru": "ИСКУССТВО КРАСОТЫ",
+    "uk": "МИСТЕЦТВО КРАСИ",
+    "it": "L'ARTE DELLA BELLEZZA"
+  },
+  "Piccoli dettagli.": {
+    "en": "Small details.",
+    "ru": "Маленькие детали.",
+    "uk": "Маленькі деталі."
+  },
+  "Grande bellezza.": {
+    "en": "Beautiful results.",
+    "ru": "Большая красота.",
+    "uk": "Велика краса."
+  },
+  "MADE": {
+    "en": "MADE",
+    "ru": "СОЗДАНО",
+    "uk": "СТВОРЕНО",
+    "it": "FATTO"
+  },
+  "FOR YOU": {
+    "en": "FOR YOU",
+    "ru": "ДЛЯ ВАС",
+    "uk": "ДЛЯ ВАС",
+    "it": "PER TE"
+  },
+  "DISPONIBILITÀ DAL CALENDARIO": {
+    "en": "CALENDAR AVAILABILITY",
+    "ru": "СВОБОДНОЕ ВРЕМЯ В КАЛЕНДАРЕ",
+    "uk": "ВІЛЬНИЙ ЧАС У КАЛЕНДАРІ"
+  },
+  "Trattamenti, durate e prezzi sono aggiornati direttamente dal calendario dello studio. Scegli ciò che desideri e trova il momento giusto.": {
+    "en": "Treatments, durations and prices come from the studio calendar. Choose a treatment and find a time that suits you.",
+    "ru": "Услуги, длительность и цены загружаются из календаря студии. Выберите процедуру и удобное время.",
+    "uk": "Послуги, тривалість і ціни завантажуються з календаря студії. Оберіть процедуру та зручний час."
+  },
+  "Caricamento dei trattamenti…": {
+    "en": "Loading treatments…",
+    "ru": "Загрузка процедур…",
+    "uk": "Завантаження процедур…"
+  },
+  "Non sai quale trattamento scegliere?": {
+    "en": "Not sure which treatment to choose?",
+    "ru": "Не знаете, какую процедуру выбрать?",
+    "uk": "Не знаєте, яку процедуру обрати?"
+  },
+  "Parliamone in studio ↗": {
+    "en": "Let's discuss it at the studio ↗",
+    "ru": "Обсудим в студии ↗",
+    "uk": "Обговоримо в студії ↗"
+  },
+  "UN LUOGO, IL TUO TEMPO": {
+    "en": "A PLACE, YOUR TIME",
+    "ru": "МЕСТО ДЛЯ СЕБЯ",
+    "uk": "МІСЦЕ ДЛЯ СЕБЕ"
+  },
+  "Precisione artigianale, strumenti curati e un approccio sempre personale.": {
+    "en": "Craftsmanship, carefully maintained tools and a personal approach.",
+    "ru": "Точность работы, ухоженные инструменты и индивидуальный подход.",
+    "uk": "Точність роботи, доглянуті інструменти та індивідуальний підхід."
+  },
+  "ORARI DELLO STUDIO": {
+    "en": "STUDIO HOURS",
+    "ru": "ЧАСЫ РАБОТЫ",
+    "uk": "ГОДИНИ РОБОТИ"
+  },
+  "EUROPE / ROME": {
+    "en": "EUROPE / ROME",
+    "ru": "ЕВРОПА / РИМ",
+    "uk": "ЄВРОПА / РИМ",
+    "it": "EUROPA / ROMA"
+  },
+  "Caricamento degli orari…": {
+    "en": "Loading hours…",
+    "ru": "Загрузка графика…",
+    "uk": "Завантаження графіка…"
+  },
+  "Verifica le disponibilità ↗": {
+    "en": "Check availability ↗",
+    "ru": "Проверить свободное время ↗",
+    "uk": "Перевірити вільний час ↗"
+  },
+  "Ogni risultato è diverso, perché parte da te. Una selezione di stili e dettagli che raccontano il nostro approccio.": {
+    "en": "Every result is unique because it starts with you. A selection of styles and details reflecting our approach.",
+    "ru": "Каждый результат индивидуален. Подборка стилей и деталей, отражающих наш подход.",
+    "uk": "Кожен результат індивідуальний. Добірка стилів і деталей, що відображають наш підхід."
+  },
+  "01 / Extension classiche": {
+    "en": "01 / Classic lash extensions",
+    "ru": "01 / Классическое наращивание",
+    "uk": "01 / Класичне нарощування"
+  },
+  "02 / Volume e definizione": {
+    "en": "02 / Volume and definition",
+    "ru": "02 / Объём и выразительность",
+    "uk": "02 / Об’єм і виразність"
+  },
+  "Immagini illustrative per questa anteprima. Le fotografie dei lavori reali possono essere caricate dal pannello del sito.": {
+    "en": "Illustrative preview images. Real portfolio photos can be uploaded in the website editor.",
+    "ru": "Иллюстративные изображения для демонстрации. Реальные фотографии работ можно загрузить в редакторе сайта.",
+    "uk": "Ілюстративні зображення для демонстрації. Реальні фотографії робіт можна завантажити в редакторі сайту."
+  },
+  "IL TUO PROSSIMO APPUNTAMENTO": {
+    "en": "YOUR NEXT APPOINTMENT",
+    "ru": "ВАША СЛЕДУЮЩАЯ ЗАПИСЬ",
+    "uk": "ВАШ НАСТУПНИЙ ЗАПИС"
+  },
+  "Il momento giusto": {
+    "en": "The right moment",
+    "ru": "Подходящее время",
+    "uk": "Вдалий час"
+  },
+  "inizia da qui.": {
+    "en": "starts here.",
+    "ru": "начинается здесь.",
+    "uk": "починається тут."
+  },
+  "Consulta il calendario aggiornato e scegli il trattamento, il giorno e l'orario più comodi per te.": {
+    "en": "Check the updated calendar and choose your treatment, day and time.",
+    "ru": "Откройте актуальный календарь и выберите удобные процедуру, день и время.",
+    "uk": "Відкрийте актуальний календар та оберіть зручні процедуру, день і час."
+  },
+  "Se hai ancora dubbi, contattaci: saremo felici di aiutarti.": {
+    "en": "If you still have questions, contact us. We're happy to help.",
+    "ru": "Если остались вопросы, свяжитесь с нами — будем рады помочь.",
+    "uk": "Якщо залишилися питання, зв’яжіться з нами — будемо раді допомогти."
+  },
+  "Consulta il menu: ogni servizio mostra durata e prezzo. Se hai dubbi, puoi chiedere una consulenza prima dell'appuntamento.": {
+    "en": "Check the menu for each treatment's duration and price. You can ask for advice before booking.",
+    "ru": "В меню указаны длительность и цена каждой процедуры. При необходимости можно проконсультироваться перед записью.",
+    "uk": "У меню вказано тривалість і ціну кожної процедури. За потреби можна проконсультуватися перед записом."
+  },
+  "Come vengono mostrati gli orari?": {
+    "en": "How is availability calculated?",
+    "ru": "Как рассчитывается свободное время?",
+    "uk": "Як розраховується вільний час?"
+  },
+  "Il calendario considera gli orari di lavoro, le pause, la durata del trattamento e gli appuntamenti già presenti. Prima di confermare, la disponibilità viene verificata nuovamente.": {
+    "en": "The calendar considers working hours, breaks, treatment duration and existing appointments. Availability is checked again before confirmation.",
+    "ru": "Календарь учитывает рабочие часы, перерывы, длительность процедуры и существующие записи. Перед подтверждением доступность проверяется повторно.",
+    "uk": "Календар враховує робочі години, перерви, тривалість процедури й наявні записи. Перед підтвердженням доступність перевіряється повторно."
+  },
+  "Sì. Conserva il link personale mostrato alla conferma per gestire il tuo appuntamento.": {
+    "en": "Yes. Keep the personal link shown at confirmation to manage your appointment.",
+    "ru": "Да. Сохраните персональную ссылку, показанную при подтверждении, чтобы управлять записью.",
+    "uk": "Так. Збережіть персональне посилання, показане під час підтвердження, щоб керувати записом."
+  },
+  "Puoi lasciare una richiesta nella lista di attesa per la data che preferisci.": {
+    "en": "You can join the waitlist for your preferred date.",
+    "ru": "Можно оставить заявку в листе ожидания на нужную дату.",
+    "uk": "Можна залишити заявку в списку очікування на потрібну дату."
+  },
+  "STUDIO SOFIA · ROMA": {
+    "en": "STUDIO SOFIA · ROME",
+    "ru": "СТУДИЯ SOFIA · РИМ",
+    "uk": "СТУДІЯ SOFIA · РИМ"
+  },
+  "Ci trovi qui.": {
+    "en": "Find us here.",
+    "ru": "Как нас найти.",
+    "uk": "Як нас знайти."
+  },
+  "Via delle Rose 18 · Roma · Demo": {
+    "en": "Via delle Rose 18 · Rome · Demo",
+    "ru": "Via delle Rose 18 · Рим · Демо",
+    "uk": "Via delle Rose 18 · Рим · Демо"
+  },
+  "Indirizzo e contatti sono dati dimostrativi e vengono sostituiti dalle impostazioni dello studio.": {
+    "en": "Address and contact details are fictional and can be replaced in studio settings.",
+    "ru": "Адрес и контакты демонстрационные, их можно заменить в настройках студии.",
+    "uk": "Адреса й контакти демонстраційні, їх можна замінити в налаштуваннях студії."
+  },
+  "Un appuntamento,": {
+    "en": "An appointment,",
+    "ru": "Запись на процедуру",
+    "uk": "Запис на процедуру"
+  },
+  "senza attese.": {
+    "en": "without the wait.",
+    "ru": "без ожидания.",
+    "uk": "без очікування."
+  },
+  "Il calendario online è disponibile in qualsiasi momento. Scegli con calma il servizio e l'orario.": {
+    "en": "The online calendar is available anytime. Take your time choosing a service and appointment.",
+    "ru": "Онлайн-календарь доступен в любое время. Спокойно выберите услугу и время.",
+    "uk": "Онлайн-календар доступний у будь-який час. Спокійно оберіть послугу й час."
+  },
+  "Apri il calendario ↗": {
+    "en": "Open calendar ↗",
+    "ru": "Открыть календарь ↗",
+    "uk": "Відкрити календар ↗"
+  },
+  "Prova la chat dimostrativa": {
+    "en": "Try the demo chat",
+    "ru": "Попробовать демо-чат",
+    "uk": "Спробувати демочат"
+  },
+  "La chat di questa anteprima non invia messaggi reali.": {
+    "en": "This preview chat does not send real messages.",
+    "ru": "Этот демо-чат не отправляет реальные сообщения.",
+    "uk": "Цей демочат не надсилає реальних повідомлень."
+  },
+  "Anteprima dimostrativa · EUR · Europe/Rome": {
+    "en": "Demo preview · EUR · Europe/Rome",
+    "ru": "Демонстрация · EUR · Europe/Rome",
+    "uk": "Демонстрація · EUR · Europe/Rome"
+  },
+  "Beauty CRM Experience Center": {
+    "en": "Beauty CRM Demo Center",
+    "ru": "Демо-центр Beauty CRM",
+    "uk": "Демоцентр Beauty CRM",
+    "it": "Centro demo Beauty CRM"
+  },
+  "Torna su ↑": {
+    "en": "Back to top ↑",
+    "ru": "Наверх ↑",
+    "uk": "Вгору ↑"
+  },
+  "Studio Sofia, home": {
+    "en": "Studio Sofia, home",
+    "ru": "Студия Sofia, главная",
+    "uk": "Студія Sofia, головна",
+    "it": "Studio Sofia, pagina iniziale"
+  },
+  "Navigazione principale": {
+    "en": "Main navigation",
+    "ru": "Главная навигация",
+    "uk": "Головна навігація"
+  },
+  "Dettaglio di un trattamento beauty": {
+    "en": "Beauty treatment detail",
+    "ru": "Детали процедуры",
+    "uk": "Деталі процедури"
+  },
+  "Atmosfera rilassante dello studio": {
+    "en": "Relaxing studio atmosphere",
+    "ru": "Уютная атмосфера студии",
+    "uk": "Затишна атмосфера студії"
+  },
+  "Ispirazione per un look naturale": {
+    "en": "Natural look inspiration",
+    "ru": "Пример естественного образа",
+    "uk": "Приклад природного образу"
+  },
+  "Dettaglio di un trattamento": {
+    "en": "Treatment detail",
+    "ru": "Детали процедуры",
+    "uk": "Деталі процедури"
+  },
+  "Atmosfera dello studio": {
+    "en": "Studio atmosphere",
+    "ru": "Атмосфера студии",
+    "uk": "Атмосфера студії"
+  },
+  "Prenota · Studio Sofia": {
+    "en": "Book · Studio Sofia",
+    "ru": "Запись · Студия Sofia",
+    "uk": "Запис · Студія Sofia"
+  },
+  "← Torna al sito": {
+    "en": "← Back to website",
+    "ru": "← На сайт",
+    "uk": "← На сайт"
+  },
+  "PRENOTAZIONE ONLINE · STUDIO SOFIA": {
+    "en": "ONLINE BOOKING · STUDIO SOFIA",
+    "ru": "ОНЛАЙН-ЗАПИСЬ · СТУДИЯ SOFIA",
+    "uk": "ОНЛАЙН-ЗАПИС · СТУДІЯ SOFIA"
+  },
+  "Il tuo momento,": {
+    "en": "Your moment,",
+    "ru": "Ваше время,",
+    "uk": "Ваш час,"
+  },
+  "quando vuoi.": {
+    "en": "whenever you want.",
+    "ru": "когда вам удобно.",
+    "uk": "коли вам зручно."
+  },
+  "Scegli il trattamento e consulta gli orari realmente disponibili. Il calendario tiene conto della durata del servizio, delle pause e degli appuntamenti già confermati.": {
+    "en": "Choose a treatment and check available times. The calendar accounts for treatment duration, breaks and confirmed appointments.",
+    "ru": "Выберите процедуру и свободное время. Календарь учитывает длительность услуги, перерывы и подтверждённые записи.",
+    "uk": "Оберіть процедуру та вільний час. Календар враховує тривалість послуги, перерви й підтверджені записи."
+  },
+  "Giorno e ora": {
+    "en": "Day and time",
+    "ru": "День и время",
+    "uk": "День і час"
+  },
+  "Professionista": {
+    "en": "Professional",
+    "ru": "Мастер",
+    "uk": "Майстер"
+  },
+  "Prossimi giorni": {
+    "en": "Upcoming days",
+    "ru": "Ближайшие дни",
+    "uk": "Найближчі дні"
+  },
+  "Scegli un trattamento per vedere il calendario.": {
+    "en": "Choose a treatment to view the calendar.",
+    "ru": "Выберите процедуру, чтобы открыть календарь.",
+    "uk": "Оберіть процедуру, щоб відкрити календар."
+  },
+  "Disponibilità aggiornata dal calendario dello studio · Europe/Rome": {
+    "en": "Availability from studio calendar · Europe/Rome",
+    "ru": "Доступность по календарю студии · Europe/Rome",
+    "uk": "Доступність за календарем студії · Europe/Rome"
+  },
+  "Gli orari liberi appariranno qui.": {
+    "en": "Available times will appear here.",
+    "ru": "Здесь появится свободное время.",
+    "uk": "Тут з’явиться вільний час."
+  },
+  "Ci servono solo le informazioni necessarie per confermare l'appuntamento.": {
+    "en": "We only need the details necessary to confirm your appointment.",
+    "ru": "Нужны только данные, необходимые для подтверждения записи.",
+    "uk": "Потрібні лише дані, необхідні для підтвердження запису."
+  },
+  "(facoltativa)": {
+    "en": "(optional)",
+    "ru": "(необязательно)",
+    "uk": "(необов’язково)"
+  },
+  "La disponibilità viene verificata nuovamente prima della conferma. Orari in Europe/Rome.": {
+    "en": "Availability is checked again before confirmation. Times in Europe/Rome.",
+    "ru": "Перед подтверждением доступность проверяется повторно. Время Europe/Rome.",
+    "uk": "Перед підтвердженням доступність перевіряється повторно. Час Europe/Rome."
+  },
+  "IL TUO APPUNTAMENTO": {
+    "en": "YOUR APPOINTMENT",
+    "ru": "ВАША ЗАПИСЬ",
+    "uk": "ВАШ ЗАПИС"
+  },
+  "Data e ora": {
+    "en": "Date and time",
+    "ru": "Дата и время",
+    "uk": "Дата й час"
+  },
+  "Totale": {
+    "en": "Total",
+    "ru": "Итого",
+    "uk": "Разом"
+  },
+  "La prenotazione viene registrata direttamente nel calendario dello studio.": {
+    "en": "Your appointment is recorded in the studio calendar.",
+    "ru": "Запись сохраняется в календаре студии.",
+    "uk": "Запис зберігається в календарі студії."
+  },
+  "Hai bisogno di aiuto?": {
+    "en": "Need help?",
+    "ru": "Нужна помощь?",
+    "uk": "Потрібна допомога?"
+  },
+  "Se non sai quale trattamento scegliere, contatta lo studio prima di prenotare.": {
+    "en": "If you're unsure which treatment to choose, contact the studio before booking.",
+    "ru": "Если не знаете, какую процедуру выбрать, свяжитесь со студией до записи.",
+    "uk": "Якщо не знаєте, яку процедуру обрати, зв’яжіться зі студією до запису."
+  },
+  "Contatti dello studio ↗": {
+    "en": "Studio contacts ↗",
+    "ru": "Контакты студии ↗",
+    "uk": "Контакти студії ↗"
+  },
+  "LISTA DI ATTESA": {
+    "en": "WAITLIST",
+    "ru": "ЛИСТ ОЖИДАНИЯ",
+    "uk": "СПИСОК ОЧІКУВАННЯ"
+  },
+  "STUDIO SOFIA": {
+    "en": "STUDIO SOFIA",
+    "ru": "СТУДИЯ SOFIA",
+    "uk": "СТУДІЯ SOFIA"
+  },
+  "Sposta appuntamento": {
+    "en": "Reschedule appointment",
+    "ru": "Перенести запись",
+    "uk": "Перенести запис"
+  },
+  "Annulla appuntamento": {
+    "en": "Cancel appointment",
+    "ru": "Отменить запись",
+    "uk": "Скасувати запис"
+  },
+  "Conserva il link personale in questa sessione per gestire la prenotazione.": {
+    "en": "Keep this session to manage your booking.",
+    "ru": "Сохраните эту сессию для управления записью.",
+    "uk": "Збережіть цю сесію для керування записом."
+  },
+  "Torna al sito ↑": {
+    "en": "Back to website ↑",
+    "ru": "На сайт ↑",
+    "uk": "На сайт ↑"
+  },
+  "Fasi della prenotazione": {
+    "en": "Booking steps",
+    "ru": "Этапы записи",
+    "uk": "Етапи запису"
+  },
+  "Settimana precedente": {
+    "en": "Previous week",
+    "ru": "Предыдущая неделя",
+    "uk": "Попередній тиждень"
+  },
+  "Settimana successiva": {
+    "en": "Next week",
+    "ru": "Следующая неделя",
+    "uk": "Наступний тиждень"
+  },
+  "Il tuo nome": {
+    "en": "Your name",
+    "ru": "Ваше имя",
+    "uk": "Ваше ім’я"
+  },
+  "nome@email.com": {
+    "en": "name@email.com",
+    "ru": "name@email.com",
+    "uk": "name@email.com"
+  },
+  "BEAUTY CRM / INTERACTIVE SHOWROOM": {
+    "en": "BEAUTY CRM / INTERACTIVE SHOWROOM",
+    "ru": "BEAUTY CRM / ИНТЕРАКТИВНАЯ ДЕМОНСТРАЦИЯ",
+    "uk": "BEAUTY CRM / ІНТЕРАКТИВНА ДЕМОНСТРАЦІЯ",
+    "it": "BEAUTY CRM / DEMO INTERATTIVA"
+  },
+  "Un sito, un calendario e uno spazio di lavoro. Prova il percorso cliente e la gestione dello studio.": {
+    "en": "One website, one calendar and one workspace. Try the customer journey and studio management.",
+    "ru": "Один сайт, календарь и рабочий кабинет. Попробуйте запись клиента и управление студией.",
+    "uk": "Один сайт, календар і робочий кабінет. Спробуйте запис клієнта й керування студією."
+  },
+  "01 / WEBSITE": {
+    "en": "01 / WEBSITE",
+    "ru": "01 / САЙТ",
+    "uk": "01 / САЙТ",
+    "it": "01 / SITO"
+  },
+  "Trattamenti, prezzi, orari e sito cliente.": {
+    "en": "Treatments, prices, hours and customer website.",
+    "ru": "Услуги, цены, график и клиентский сайт.",
+    "uk": "Послуги, ціни, графік і клієнтський сайт."
+  },
+  "Apri il sito →": {
+    "en": "Open website →",
+    "ru": "Открыть сайт →",
+    "uk": "Відкрити сайт →"
+  },
+  "02 / BOOKING": {
+    "en": "02 / BOOKING",
+    "ru": "02 / ЗАПИСЬ",
+    "uk": "02 / ЗАПИС",
+    "it": "02 / PRENOTAZIONE"
+  },
+  "Scegli servizio, professionista, data e orario.": {
+    "en": "Choose a service, professional, date and time.",
+    "ru": "Выберите услугу, мастера, дату и время.",
+    "uk": "Оберіть послугу, майстра, дату й час."
+  },
+  "Prova la prenotazione →": {
+    "en": "Try booking →",
+    "ru": "Попробовать запись →",
+    "uk": "Спробувати запис →"
+  },
+  "03 / SOLO": {
+    "en": "03 / SOLO",
+    "ru": "03 / МАСТЕР",
+    "uk": "03 / МАЙСТЕР",
+    "it": "03 / PROFESSIONISTA"
+  },
+  "Agenda, clienti, servizi e orari del singolo professionista.": {
+    "en": "Calendar, clients, services and hours for an individual professional.",
+    "ru": "Календарь, клиенты, услуги и график частного мастера.",
+    "uk": "Календар, клієнти, послуги й графік приватного майстра."
+  },
+  "Apri la dashboard →": {
+    "en": "Open workspace →",
+    "ru": "Открыть кабинет →",
+    "uk": "Відкрити кабінет →"
+  },
+  "04 / SALON": {
+    "en": "04 / SALON",
+    "ru": "04 / САЛОН",
+    "uk": "04 / САЛОН",
+    "it": "04 / SALONE"
+  },
+  "Gestione del team, calendario, clienti e servizi.": {
+    "en": "Team management, calendar, clients and services.",
+    "ru": "Управление командой, календарём, клиентами и услугами.",
+    "uk": "Керування командою, календарем, клієнтами та послугами."
+  },
+  "05 / CHAT": {
+    "en": "05 / CHAT",
+    "ru": "05 / ЧАТ",
+    "uk": "05 / ЧАТ",
+    "it": "05 / CHAT"
+  },
+  "Conversazione e prenotazione sullo stesso calendario demo.": {
+    "en": "Chat and booking using the same demo calendar.",
+    "ru": "Диалог и запись в общий демонстрационный календарь.",
+    "uk": "Діалог і запис до спільного демонстраційного календаря."
+  },
+  "Prova la chat →": {
+    "en": "Try chat →",
+    "ru": "Попробовать чат →",
+    "uk": "Спробувати чат →"
+  },
+  "DEMO · Solo dati fittizi.": {
+    "en": "DEMO · Fictional data only.",
+    "ru": "ДЕМО · Только вымышленные данные.",
+    "uk": "ДЕМО · Лише вигадані дані."
+  },
+  "Lo stato viene conservato nel browser; non è un CRM di produzione. Non inserire dati personali, password o chiavi API. Nessun messaggio o pagamento reale.": {
+    "en": "State is stored in this browser; this is not a production CRM. Do not enter personal data, passwords or API keys. No real messages or payments.",
+    "ru": "Данные хранятся в этом браузере; это не рабочая CRM. Не вводите личные данные, пароли или ключи API. Реальные сообщения и платежи не выполняются.",
+    "uk": "Дані зберігаються в цьому браузері; це не робоча CRM. Не вводьте особисті дані, паролі або ключі API. Реальні повідомлення й платежі не виконуються."
+  },
+  "Reset demo": {
+    "en": "Reset demo",
+    "ru": "Сбросить демо",
+    "uk": "Скинути демо",
+    "it": "Ripristina demo"
+  },
+  "Engine console": {
+    "en": "Engine console",
+    "ru": "Техническая консоль",
+    "uk": "Технічна консоль",
+    "it": "Console tecnica"
+  },
+  "BUSINESS WORKSPACE": {
+    "en": "BUSINESS WORKSPACE",
+    "ru": "РАБОЧИЙ КАБИНЕТ",
+    "uk": "РОБОЧИЙ КАБІНЕТ",
+    "it": "SPAZIO DI LAVORO"
+  },
+  "Mobile workspace": {
+    "en": "Mobile workspace",
+    "ru": "Мобильная навигация",
+    "uk": "Мобільна навігація",
+    "it": "Navigazione mobile"
+  },
+  "Workspace": {
+    "en": "Workspace",
+    "ru": "Рабочий кабинет",
+    "uk": "Робочий кабінет",
+    "it": "Spazio di lavoro"
+  },
+  "Beauty Business · Workspace": {
+    "en": "Beauty Business · Workspace",
+    "ru": "Beauty Business · Рабочий кабинет",
+    "uk": "Beauty Business · Робочий кабінет",
+    "it": "Beauty Business · Spazio di lavoro"
+  },
+  "Close": {
+    "en": "Close",
+    "ru": "Закрыть",
+    "uk": "Закрити",
+    "it": "Chiudi"
+  },
+  "Refresh": {
+    "en": "Refresh",
+    "ru": "Обновить",
+    "uk": "Оновити",
+    "it": "Aggiorna"
+  },
+  "Sign out": {
+    "en": "Sign out",
+    "ru": "Выйти",
+    "uk": "Вийти",
+    "it": "Esci"
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "ru": "Отмена",
+    "uk": "Скасувати",
+    "it": "Annulla"
+  },
+  "Save": {
+    "en": "Save",
+    "ru": "Сохранить",
+    "uk": "Зберегти",
+    "it": "Salva"
+  },
+  "Extension ciglia classiche": {
+    "en": "Classic lash extensions",
+    "ru": "Классическое наращивание ресниц",
+    "uk": "Класичне нарощування вій"
+  },
+  "Volume lashes": {
+    "en": "Volume lash extensions",
+    "ru": "Объёмное наращивание ресниц",
+    "uk": "Об’ємне нарощування вій",
+    "it": "Extension ciglia volume"
+  },
+  "Look naturale e definito.": {
+    "en": "Natural, defined look.",
+    "ru": "Естественный выразительный образ.",
+    "uk": "Природний виразний образ."
+  },
+  "Curvatura e luminosità.": {
+    "en": "Lift and shine.",
+    "ru": "Изгиб и сияние.",
+    "uk": "Вигин і сяйво."
+  },
+  "Volume personalizzato.": {
+    "en": "Customized volume.",
+    "ru": "Индивидуальный объём.",
+    "uk": "Індивідуальний об’єм."
+  },
+  "Forma e definizione sopracciglia.": {
+    "en": "Brow shaping and definition.",
+    "ru": "Форма и выразительность бровей.",
+    "uk": "Форма й виразність брів."
+  },
+  "Lash & Brow": {
+    "en": "Lash & Brow",
+    "ru": "Ресницы и брови",
+    "uk": "Вії та брови",
+    "it": "Ciglia e sopracciglia"
+  },
+  "Cliente Demo": {
+    "en": "Demo client",
+    "ru": "Демо-клиент",
+    "uk": "Демоклієнт"
+  },
+  "Extra demo": {
+    "en": "Demo extra",
+    "ru": "Демо-дополнение",
+    "uk": "Демодоповнення",
+    "it": "Extra dimostrativo"
+  },
+  "Master": {
+    "en": "Professional",
+    "ru": "Мастер",
+    "uk": "Майстер",
+    "it": "Professionista"
+  },
+  "Beauty": {
+    "en": "Beauty",
+    "ru": "Красота",
+    "uk": "Краса",
+    "it": "Bellezza"
+  },
+  "Scegli il trattamento (DEMO).": {
+    "en": "Choose a treatment (demo).",
+    "ru": "Выберите процедуру (демо).",
+    "uk": "Оберіть процедуру (демо)."
+  },
+  "Scegli un trattamento.": {
+    "en": "Choose a treatment.",
+    "ru": "Выберите процедуру.",
+    "uk": "Оберіть процедуру."
+  },
+  "Scegli la data.": {
+    "en": "Choose a date.",
+    "ru": "Выберите дату.",
+    "uk": "Оберіть дату."
+  },
+  "Scegli il professionista.": {
+    "en": "Choose a professional.",
+    "ru": "Выберите мастера.",
+    "uk": "Оберіть майстра."
+  },
+  "Scegli un professionista.": {
+    "en": "Choose a professional.",
+    "ru": "Выберите мастера.",
+    "uk": "Оберіть майстра."
+  },
+  "Scegli un orario.": {
+    "en": "Choose a time.",
+    "ru": "Выберите время.",
+    "uk": "Оберіть час."
+  },
+  "Nessun orario disponibile. Vuoi scegliere un altro giorno?": {
+    "en": "No times available. Choose another day?",
+    "ru": "Нет свободного времени. Выбрать другой день?",
+    "uk": "Немає вільного часу. Обрати інший день?"
+  },
+  "Confermi la prenotazione demo per": {
+    "en": "Confirm demo booking for",
+    "ru": "Подтвердить демо-запись на",
+    "uk": "Підтвердити демозапис на"
+  },
+  "Prenotazione demo confermata! Visibile nella dashboard di questo browser.": {
+    "en": "Demo booking confirmed! It appears in this browser's workspace.",
+    "ru": "Демо-запись подтверждена! Она видна в кабинете этого браузера.",
+    "uk": "Демозапис підтверджено! Він доступний у кабінеті цього браузера."
+  },
+  "Orario non più disponibile. Scegli un nuovo giorno.": {
+    "en": "Time no longer available. Choose a new day.",
+    "ru": "Время больше недоступно. Выберите другой день.",
+    "uk": "Час більше недоступний. Оберіть інший день."
+  },
+  "Prenotazione non confermata.": {
+    "en": "Booking not confirmed.",
+    "ru": "Запись не подтверждена.",
+    "uk": "Запис не підтверджено."
+  },
+  "Scrivi PRENOTA per iniziare.": {
+    "en": "Type BOOK to start.",
+    "ru": "Напишите ЗАПИСЬ, чтобы начать.",
+    "uk": "Напишіть ЗАПИС, щоб почати."
+  },
+  "Per gestire una prenotazione usa il centro di prenotazione del sito. Nessun messaggio reale.": {
+    "en": "Manage your booking in the website booking center. No real messages.",
+    "ru": "Управлять записью можно в центре онлайн-записи сайта. Реальные сообщения не отправляются.",
+    "uk": "Керувати записом можна в центрі онлайн-запису сайту. Реальні повідомлення не надсилаються."
+  },
+  "RESET": {
+    "en": "RESET",
+    "ru": "СБРОС",
+    "uk": "СКИДАННЯ",
+    "it": "RIPRISTINA"
+  },
+  "Orario non più disponibile · Demo": {
+    "en": "Time no longer available · Demo",
+    "ru": "Время больше недоступно · Демо",
+    "uk": "Час більше недоступний · Демо"
+  },
+  "Funzione non collegata · Demo only / visual preview": {
+    "en": "This feature is not connected in the demo.",
+    "ru": "Эта функция не подключена в демо-режиме.",
+    "uk": "Ця функція не підключена в деморежимі.",
+    "it": "Funzione non collegata in questa demo."
+  },
+  "Not found": {
+    "en": "Not found",
+    "ru": "Не найдено",
+    "uk": "Не знайдено",
+    "it": "Non trovato"
+  },
+  "Demo appointment not found": {
+    "en": "Demo appointment not found",
+    "ru": "Демо-запись не найдена",
+    "uk": "Демозапис не знайдено",
+    "it": "Appuntamento demo non trovato"
+  },
+  "Invalid service": {
+    "en": "Invalid service",
+    "ru": "Некорректная услуга",
+    "uk": "Некоректна послуга",
+    "it": "Servizio non valido"
+  },
+  "Invalid time": {
+    "en": "Invalid time",
+    "ru": "Некорректное время",
+    "uk": "Некоректний час",
+    "it": "Orario non valido"
+  },
+  "Invalid payment": {
+    "en": "Invalid payment",
+    "ru": "Некорректная оплата",
+    "uk": "Некоректна оплата",
+    "it": "Pagamento non valido"
+  },
+  "Visit unavailable": {
+    "en": "Visit unavailable",
+    "ru": "Визит недоступен",
+    "uk": "Візит недоступний",
+    "it": "Visita non disponibile"
+  },
+  "No demo receipt": {
+    "en": "No demo receipt",
+    "ru": "Демо-чек отсутствует",
+    "uk": "Демочек відсутній",
+    "it": "Ricevuta demo non disponibile"
+  },
+  "Switch to salon mode": {
+    "en": "Switch to salon mode",
+    "ru": "Переключитесь в режим салона",
+    "uk": "Перейдіть у режим салону",
+    "it": "Passa alla modalità salone"
+  },
+  "Price changed": {
+    "en": "Price changed",
+    "ru": "Цена изменилась",
+    "uk": "Ціна змінилася",
+    "it": "Prezzo modificato"
+  },
+  "Conferma demo": {
+    "en": "Demo confirmation",
+    "ru": "Демо-подтверждение",
+    "uk": "Демопідтвердження"
+  },
+  "Torino · Demo": {
+    "en": "Turin · Demo",
+    "ru": "Турин · Демо",
+    "uk": "Турин · Демо"
+  },
+  "Studio Sofia · Roma": {
+    "en": "Studio Sofia · Rome",
+    "ru": "Студия Sofia · Рим",
+    "uk": "Студія Sofia · Рим"
+  },
+  "Demo only": {
+    "en": "Demo only",
+    "ru": "Только демо",
+    "uk": "Лише демо",
+    "it": "Solo demo"
+  },
+  "Test booking": {
+    "en": "Test booking",
+    "ru": "Тестовая запись",
+    "uk": "Тестовий запис",
+    "it": "Prenotazione di prova"
   }
 }
