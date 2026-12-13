@@ -1,5 +1,10 @@
 /* Interactive sandbox workflows. Never calls a payment, AI, messaging or publishing provider. */
-const day=n=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+// Business dates use the same Europe/Rome civil day as booking and CMS.
+export function businessDay(offset=0,now=new Date()){
+ const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(now);
+ const d=new Date(local+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10);
+}
+const day=businessDay;
 const txt=(x,n=300)=>String(x??'').trim().slice(0,n);
 const id=()=>crypto.randomUUID();
 const fail=()=>{throw Error('Invalid demo action')};
