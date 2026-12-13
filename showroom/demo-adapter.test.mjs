@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import vm from 'node:vm';
+import {installDemoRuntime} from './demo-adapter.js';
 import {webcrypto} from 'node:crypto';
-const source=readFileSync(new URL('./growth-model.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./cms-model.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./demo-adapter.js',import.meta.url),'utf8');
 const messages=JSON.parse(readFileSync(new URL('../site/messages.json',import.meta.url),'utf8'));
-function harness(language='it',pathname='/studio/',state=new Map(),search=''){state.set('beauty-language',language);const window={async fetch(url){if(url==='/studio/messages.json')return new Response(JSON.stringify(messages));throw Error('Unexpected network request: '+url)}};const context={window,document:{addEventListener(){}},location:{origin:'https://demo.invalid',pathname,search},localStorage:{getItem:k=>state.get(k),setItem:(k,v)=>state.set(k,v)},crypto:webcrypto,Response,URL,URLSearchParams,Intl,Date};vm.runInNewContext(source,context);return async(path,body)=>{const response=await window.fetch('/studio/api/'+path,body===undefined?{}:{body:JSON.stringify(body)});return {status:response.status,data:await response.json()}}}
+function harness(language='it',pathname='/studio/',state=new Map(),search=''){state.set('beauty-language',language);const window={async fetch(url){if(url==='/studio/messages.json')return new Response(JSON.stringify(messages));throw Error('Unexpected network request: '+url)}};const context={window,document:{addEventListener(){}},location:{origin:'https://demo.invalid',pathname,search},localStorage:{getItem:k=>state.get(k),setItem:(k,v)=>state.set(k,v)},crypto:webcrypto,Response,URL,URLSearchParams,Intl,Date};installDemoRuntime(context);return async(path,body)=>{const response=await window.fetch('/studio/api/'+path,body===undefined?{}:{body:JSON.stringify(body)});return {status:response.status,data:await response.json()}}}
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
 function add(d,n){const a=new Date(d+'T12:00:00Z');a.setUTCDate(a.getUTCDate()+n);return a.toISOString().slice(0,10)}
 const date=Array.from({length:7},(_,i)=>add(today,i+7)).find(d=>new Date(d+'T12:00:00Z').getUTCDay()===1);
