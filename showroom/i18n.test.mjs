@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {translator} from '../site/i18n-core.js';
+import {publicSiteTemplates} from './public-sites.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const dict=JSON.parse(read('site/messages.json'));
 const languages=['it','en','ru','uk'];
@@ -18,3 +19,5 @@ test('demo center itself has translations and a shared language selector entry p
 test('all CRM locale rows contain four nonempty strings',()=>{const src=read('site/workspace/locale.js');const rows=vm.runInNewContext(src.split('export const languages=')[0]+'\nrows;');for(const [k,row] of Object.entries(rows)){assert.ok(Array.isArray(row)&&row.length===4,k);assert.ok(row.every(v=>typeof v==='string'&&v.trim()),k)}});
 
 test('booking time selection uses a value-bearing hidden input',()=>{assert.match(read('site/prenota.html'),/<input id="time" type="hidden">/);assert.doesNotMatch(read('site/prenota.html'),/<select id="time"/)});
+
+test('all new premium website and booking template strings have four-language coverage',()=>{const exceptions=new Set([...allow,'SOFIA','MAISON AURA','01 / MAISON AURA','Nail Atelier','Beauty House','S','A']);const missing=[...new Set(publicSiteTemplates(read('site/prenota.html')).flatMap(textNodes).filter(x=>!Object.hasOwn(dict,x)&&!exceptions.has(x)))];assert.deepEqual(missing,[])});
