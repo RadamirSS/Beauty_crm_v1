@@ -99,7 +99,20 @@ try{
    await page.goto(origin+'/salon/bundles.html');await page.getByRole('heading',{name:'Celebration-'+lang+'-'+viewport.width,exact:true}).waitFor();await layout('public combinations');check(await page.locator('.showroom-banner').count()===0,'public banner remains');
    const combo=await page.evaluate(async()=>{const cat=await(await fetch('/studio/api/catalog')).json();return cat.find(x=>x.name.startsWith('Celebration-'))});check(combo.duration===130&&combo.providers.every(p=>p.price===70),'public combination wrong duration or price');
    await page.goto(origin+'/studio/workspace/?business=nails&mode=solo#promotions');await page.locator('[data-cms-tab="offers"][aria-pressed=true]').waitFor();for(const k of ['promotions','discounts','bundles'])check(await page.locator('#nav a[href="#'+k+'"]').count()===1,'solo sales navigation missing '+k);await layout('solo sales');
-   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth, CMS, sales and demo center)');
+   label=lang+'/'+viewport.width+'/live business operations';
+   // Verify the exact customer workflow in separate, already open tabs.
+   await page.goto(origin+'/studio/workspace/?business=nails&mode=solo#services');await page.locator('.catalog-grid .service-card').first().waitFor();
+   const site=await context.newPage();await site.goto(origin+'/nails/');await site.locator('#atelier-catalog .atelier-service').first().waitFor();
+   const name='New service '+lang+' '+viewport.width;
+   await page.evaluate(async name=>{const r=await fetch('/studio/api/workspace/service-save',{method:'POST',body:JSON.stringify({name,category:'Mani',description:'Care and color',duration:45,price:39,providerIds:[1]})});if(!r.ok)throw Error('service creation failed');},name);
+   await site.getByRole('heading',{name,exact:true}).waitFor();await site.getByRole('heading',{name,exact:true}).locator('xpath=ancestor::article').locator('a').first().click();await site.locator('#slot-picker .slot-button').first().waitFor();
+   await page.goto(origin+'/studio/workspace/?business=nails&mode=solo#calendar');await page.locator('#main').waitFor();
+   await site.locator('#slot-picker .slot-button').first().click();await site.locator('#name').fill('Nina Rossi');await site.locator('#phone').fill('+39000000007');await site.locator('#email').fill('nina@example.invalid');await site.locator('#submit').click();await site.locator('#result').waitFor({state:'visible'});
+   const booked=await site.evaluate(()=>JSON.parse(sessionStorage.getItem('beauty-booking-nails')));
+   check(await page.evaluate(async id=>(await(await fetch('/studio/api/workspace/snapshot')).json()).appointments.some(a=>a.id===id),booked.id),'new service booking missing in CRM');await site.close();
+   await page.goto(origin+'/studio/workspace/?business=nails&mode=solo#integrations');await page.getByText('WhatsApp',{exact:true}).waitFor();await layout('sandbox integrations');
+   await page.goto(origin+'/');await page.locator('.demo-card').first().waitFor();check(!/\b(?:demo|demonstration)\b|демо|демонстрац/i.test(await page.locator('main').innerText()),'presentation terminology remains on root');await layout('clean platform overview');
+   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth, CMS, sales and persistent operations)');
   }catch(e){errors.push(lang+'/'+viewport.width+': '+e.message)}finally{await context.close()}
  }
  console.log('BROWSER AUDIT: '+pages+' page/viewport checks, '+flows+' completed bookings, '+errors.length+' errors');
