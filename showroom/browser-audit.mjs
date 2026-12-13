@@ -147,7 +147,11 @@ try{
     check((await page.locator('#atelier-catalog h3').first().innerText())===t(lang,first),'new catalog first service untranslated');check(await page.locator('#atelier-catalog .atelier-service').count()===(biz==='nails'?6:8),'wrong catalog size');
     check(await page.locator('.atelier-header .atelier-logo').count()===1,'header branding missing');
     const header=await page.locator('.atelier-header-inner').evaluate(n=>({width:n.clientWidth,scroll:n.scrollWidth}));check(header.scroll<=header.width+2,'header overflow');
-    const hero=page.locator(biz==='nails'?'.nail-hero-visual>img':'.salon-hero>img');await hero.evaluate(img=>img.decode());check(await hero.evaluate(img=>img.naturalWidth>100),'hero photo failed');
+    const heroSelector=biz==='nails'?'.nail-hero-visual>img':'.salon-hero>img';const hero=page.locator(heroSelector);
+    // CMS and catalog initialize independently. Require a fully decoded, nontrivial image after refresh.
+    await page.waitForFunction(selector=>{const im=document.querySelector(selector);return im?.complete&&im.naturalWidth>100&&im.naturalHeight>100},heroSelector);
+    const decoded=await hero.evaluate(async img=>{await img.decode();return {w:img.naturalWidth,h:img.naturalHeight,complete:img.complete,src:img.currentSrc}});
+    check(decoded.complete&&decoded.w>100&&decoded.h>100,'hero photo failed '+JSON.stringify(decoded));
     await layout(biz+' site');
     if(viewport.width<500){await page.locator('#atelier-menu').click();check(await page.locator('#atelier-nav').isVisible(),'mobile menu did not open');await page.locator('#atelier-nav a[href^="#"]:visible').first().click();check(await page.locator('#atelier-menu').getAttribute('aria-expanded')==='false','mobile menu not closed');}
     await page.locator('#catalog-filters button').nth(1).click();check(await page.locator('#atelier-catalog .atelier-service').count()<(biz==='nails'?6:8),'category filter ineffective');await page.locator('#catalog-filters button').first().click();await page.locator('#catalog-search').fill('zzzz123');check(await page.locator('#atelier-catalog .atelier-service').count()===0,'search did not filter');await page.locator('#catalog-search').fill('');
