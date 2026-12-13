@@ -39,3 +39,16 @@
 .growth-public-main .growth-card{background:var(--surface)}
 @media(max-width:850px){.growth-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.growth-shell{gap:12px}.growth-card{padding:14px}.growth-form{grid-template-columns:1fr}.growth-form input,.growth-form select,.growth-form textarea,.growth-top>select{font-size:16px}.growth-tabs{gap:5px}.growth-tabs .growth-button{font-size:12px;padding:8px 10px}.growth-public-main{padding:20px 14px 40px}}
+
+.cms-form .cms-languages,.cms-form .cms-image{grid-column:1/-1}
+.cms-languages{border:1px solid var(--line,#ddd);border-radius:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;min-width:0;margin:0}
+.cms-languages legend{font-weight:600;padding:0 6px}
+.cms-image{display:grid;gap:8px;min-width:0}
+.cms-image img{max-width:100%;max-height:200px;object-fit:contain;object-position:left;border-radius:8px}
+.cms-image img[hidden]{display:none}
+.cms-records{display:grid;gap:8px}
+.cms-record{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line,#ddd);padding:10px 0;min-width:0;flex-wrap:wrap}
+.cms-record>img,.cms-thumb{width:72px;height:60px;object-fit:cover;border-radius:6px}
+.cms-record-copy{display:grid;flex:1;min-width:0;gap:4px;overflow-wrap:anywhere}
+.cms-record-copy small{color:var(--muted,#666)}
+@media(max-width:600px){.cms-languages{grid-template-columns:1fr}}
