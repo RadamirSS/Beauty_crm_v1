@@ -19,15 +19,19 @@ export function cmsInit(s,business){
  c.loyalty??={enabled:true,tiers:[{name:'Silver',points:0},{name:'Gold',points:250},{name:'Platinum',points:750}],referralBonus:50};
  return c;
 }
-// A bundle occupies one continuous appointment with one qualified professional.
+// Bundle modes: solo/single provider, sequential team, or concurrent team.
 function bundleComponents(s,ids){return ids.map(id=>s.services.find(x=>x.id===id&&!x.bundleId&&!x.archived)).filter(Boolean)}
 function bundleDuration(xs){return xs.reduce((sum,x)=>sum+Number(x.duration)+Number(x.before||0)+Number(x.after||0),0)}
 function bundleProviders(xs){return xs.length?xs[0].providers.filter(p=>xs.every(x=>x.providers.includes(p))):[]}
+export function bundleMode(b){return ['parallel','sequential'].includes(b?.mode)?b.mode:'single'}
+export function bundleLength(xs,mode){return mode==='parallel'?Math.max(0,...xs.map(x=>bundleDuration([x]))):bundleDuration(xs)}
+export function bundleCandidates(xs,mode){return mode==='single'?bundleProviders(xs):xs[0]?.providers||[]}
+export function possibleTeam(xs,mode){if(!xs.length)return false;if(mode==='single')return !!bundleProviders(xs).length;if(mode==='sequential')return xs.every(x=>x.providers.length);const walk=(i,used)=>i===xs.length||xs[i].providers.some(p=>!used.includes(p)&&walk(i+1,[...used,p]));return walk(0,[])}
 export function syncBundles(s){
  for(const b of s.cms?.bundles||[]){
-  const xs=bundleComponents(s,b.componentIds),duration=bundleDuration(xs),providers=bundleProviders(xs),available=xs.length===b.componentIds.length&&xs.length>=2&&duration<=720&&providers.length>0;
+  const xs=bundleComponents(s,b.componentIds),mode=s.mode==='solo'?'single':bundleMode(b),duration=bundleLength(xs,mode),providers=bundleCandidates(xs,mode),available=xs.length===b.componentIds.length&&xs.length>=2&&duration<=720&&possibleTeam(xs,mode);
   let v=s.services.find(x=>x.id===b.serviceId);
-  const fields={id:b.serviceId,bundleId:b.id,componentIds:b.componentIds,name:b.title.it,description:b.body.it||'',category:'Complessi di servizi',duration:available?duration:(v?.duration||Math.max(5,duration)),price:b.priceCents/100,currency:'EUR',photo:b.image||xs[0]?.photo||'',translations:Object.fromEntries(cmsLanguages.map(l=>[l,{name:b.title[l]||b.title.it,description:b.body[l]||b.body.it||''}])),providers:available?providers:[],prices:{},before:0,after:0,archived:!b.published||!available};
+  const fields={id:b.serviceId,bundleId:b.id,bundleMode:mode,componentIds:b.componentIds,name:b.title.it,description:b.body.it||'',category:'Complessi di servizi',duration:available?duration:(v?.duration||Math.max(5,duration)),price:b.priceCents/100,currency:'EUR',photo:b.image||xs[0]?.photo||'',translations:Object.fromEntries(cmsLanguages.map(l=>[l,{name:b.title[l]||b.title.it,description:b.body[l]||b.body.it||''}])),providers:available?providers:[],prices:{},before:0,after:0,archived:!b.published||!available};
   if(v)Object.assign(v,fields);else s.services.push(fields);
  }
  for(const p of s.providers)p.services=s.services.filter(x=>x.providers.includes(p.id)&&!x.archived).map(x=>x.id);
@@ -44,8 +48,8 @@ export function cmsAction(s,business,op,b){
  case 'offer-publish':{const x=get(c.offers,b.id);if(b.published===true&&c.offers.some(o=>o.id!==x.id&&o.published&&(o.kind||'offer')===(x.kind||'offer')&&o.serviceId===x.serviceId&&o.start<=x.end&&o.end>=x.start))err();x.published=b.published===true;break;}
  case 'bundle-save':{
   const old=b.id?get(c.bundles,b.id):null,componentIds=Array.isArray(b.componentIds)?[...new Set(b.componentIds.map(Number))]:[],xs=bundleComponents(s,componentIds);
-  if(xs.length!==componentIds.length||xs.length<2||xs.length>8||bundleDuration(xs)>720||!bundleProviders(xs).length)err();
-  const x=newRecord(old,{serviceId:old?.serviceId||Math.max(Date.now(),...s.services.map(v=>v.id+1)),componentIds,title:titles(b),body:cmsCopy(b.body,1000),image:cmsImage(b.image),priceCents:Math.round(num(b.price,0,100000)*100),published:b.published===true});
+  const mode=business==='salon'&&s.mode==='salon'?bundleMode(b):'single';if(xs.length!==componentIds.length||xs.length<2||xs.length>8||bundleLength(xs,mode)>720||!possibleTeam(xs,mode))err();
+  const x=newRecord(old,{serviceId:old?.serviceId||Math.max(Date.now(),...s.services.map(v=>v.id+1)),componentIds,mode,title:titles(b),body:cmsCopy(b.body,1000),image:cmsImage(b.image),priceCents:Math.round(num(b.price,0,100000)*100),published:b.published===true});
   c.bundles=c.bundles.filter(v=>v.id!==x.id);c.bundles.push(x);syncBundles(s);result={id:x.id,serviceId:x.serviceId};break;
  }
  case 'bundle-publish':{const x=get(c.bundles,b.id);x.published=b.published===true;syncBundles(s);break;}
