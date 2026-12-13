@@ -6,7 +6,7 @@ const validBusiness=new Set(['legacy','nails','salon']);
 const publicReads=new Set(['catalog','profile','site-content','cms-public','slots','booking-days','experience','health','verify-code']);
 const publicWrites=new Set(['book','manage','waitlist','gift-request','chat','experience-action']);
 const publicFields={book:['serviceId','providerId','date','time','name','email','phone','expectedPriceCents','reminders','requestId'],manage:['token','action','date','time'],waitlist:['serviceId','providerId','date','phone','consent'],['gift-request']:['amount','recipient','email','message','design','deliveryDate'],chat:['session','message','phone']};
-const staffReads=new Set(['workspace/session','workspace/snapshot','workspace/cms','workspace/growth','workspace/site-preview','workspace/integration-list','workspace/mcp-status','workspace/integration-digest-status','workspace/visit-attention']);
+const staffReads=new Set(['workspace/session','workspace/snapshot','workspace/sandbox-channels','workspace/cms','workspace/growth','workspace/site-preview','workspace/integration-list','workspace/mcp-status','workspace/integration-digest-status','workspace/visit-attention']);
 const bytes=x=>Buffer.byteLength(x,'utf8');
 const maxState=2_500_000;
 const fail=(status,error)=>({status,body:{error}});
