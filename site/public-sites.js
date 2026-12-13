@@ -32,9 +32,10 @@ function renderTeam(){
 function renderHours(){
  const box=$('atelier-hours');box.replaceChildren();for(const p of profile?.providers||[]){const outer=node('div','hours-person');outer.dataset.noTranslate='';outer.append(node('strong','',p.name));const list=node('dl');for(const d of ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']){const w=p.workingPlan?.[d];list.append(node('dt','',t(d)),node('dd','',w?w.start+'–'+w.end+(w.breaks?.length?' · '+t('Pausa')+' '+w.breaks.map(x=>x.start+'–'+x.end).join(', '):''):t('Chiuso')));}outer.append(list);box.append(outer);}if(!box.childElementCount)box.textContent=t('Nessuna disponibilità configurata.');
 }
-async function load(){
+let loadEpoch=0;
+async function load(){const seq=++loadEpoch;
  $('catalog-retry').hidden=true;$('catalog-status').textContent=t('Caricamento…');
- try{[catalog,profile]=await Promise.all([api('catalog'),api('profile')]);renderFilters();renderCatalog();renderHours();renderTeam();const offers=$('atelier-offers');if(offers){offers.replaceChildren(...catalog.filter(s=>t(s.category)===t('Offerte')).map(serviceCard));$('offerte').hidden=!offers.childElementCount;}}
+ try{const [nextCatalog,nextProfile]=await Promise.all([api('catalog'),api('profile')]);if(seq!==loadEpoch)return;catalog=nextCatalog;profile=nextProfile;renderFilters();renderCatalog();renderHours();renderTeam();const offers=$('atelier-offers');if(offers){offers.replaceChildren(...catalog.filter(s=>t(s.category)===t('Offerte')).map(serviceCard));if(!$('cms-promotions'))$('offerte').hidden=!offers.childElementCount;}}
  catch(e){$('catalog-status').textContent=t('Catalogo non disponibile. Riprova.');$('catalog-retry').hidden=false;}
 }
 $('catalog-search').addEventListener('input',renderCatalog);$('catalog-retry').onclick=load;
@@ -63,4 +64,6 @@ async function applyPublished(){
  if(preview){const flag=node('p','preview-flag','PREVIEW · DRAFT');document.body.prepend(flag);}
  }catch(e){console.warn('Published site content unavailable');}
 }
+let reloadTimer;function reloadPublished(){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{load();applyPublished()},150)}
+window.addEventListener('storage',e=>{if(e.key?.startsWith('beauty-showroom-')||e.key===null)reloadPublished()});window.addEventListener('beauty-data-changed',reloadPublished);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadPublished()});window.addEventListener('pageshow',reloadPublished);
 load();applyPublished();
