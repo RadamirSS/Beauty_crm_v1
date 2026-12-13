@@ -33,7 +33,7 @@ export function syncBundles(s){
  for(const p of s.providers)p.services=s.services.filter(x=>x.providers.includes(p.id)&&!x.archived).map(x=>x.id);
 }
 export function cmsAction(s,business,op,b){
- const c=cmsInit(s,business),g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),num=(v,lo,hi)=>{const n=Number(v);if(!Number.isFinite(n)||n<lo||n>hi)err();return n},get=(list,id)=>{const x=list.find(x=>String(x.id)===String(id));if(!x)err();return x},titles=b=>{const x=cmsCopy(b.title,120);if(!x.it)err();return x},newRecord=(old,v)=>({...old,...v,id:old?.id||id()});
+ const c=cmsInit(s,business),g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),num=(v,lo,hi)=>{const n=Number(v);if(!Number.isFinite(n)||n<lo||n>hi)err();return n},get=(list,id)=>{const x=list.find(x=>String(x.id)===String(id));if(!x)err();return x},titles=b=>{const x=cmsCopy(b.title,120);if(!Object.values(x).some(Boolean))err();x.it||=Object.values(x).find(Boolean);return x},newRecord=(old,v)=>({...old,...v,id:old?.id||id()});
  let result={ok:true};
  switch(op){
  case 'hero-save':c.hero={title:cmsCopy(b.title,180),body:cmsCopy(b.body,800),button:cmsCopy(b.button,80),image:cmsImage(b.image)};for(const target of [s.site,s.draftSite].filter(Boolean))for(const l of cmsLanguages){target.content[l].headline=c.hero.title[l];target.content[l].intro=c.hero.body[l];}break;
