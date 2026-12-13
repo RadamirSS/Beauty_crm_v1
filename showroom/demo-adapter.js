@@ -1,3 +1,4 @@
+import {demoChannels,demoInit,demoAction} from './presentation-model.js';
 import {initOperations,localOperation} from './local-operations.js';
 import {growthInit,growthAction,growthPublic} from './growth-model.js';
 import {cmsInit,cmsAction,cmsPublic,cmsPrice,cmsDate,syncBundles} from './cms-model.js';
@@ -128,6 +129,8 @@ else if(p==='workspace/visit-details'){const a=s.appointments.find(x=>x.id===Num
 else if(p==='workspace/rules'){s.rules={...s.rules,...b};save(s);result={ok:true}}
 else if(p==='workspace/visit-attention'){const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());result={rows:s.appointments.filter(a=>a.start<=now&&!['cancelled','no_show'].includes(a.status)&&(s.mode==='salon'||a.providerId===s.soloProviderId)).map(a=>{const balance=Math.max(0,(a.agreedCents||0)-(a.paidCents||0)),issue=a.checkedOut?(balance?'outstanding':null):a.status==='confirmed'?'arrival':(a.status==='arrived'&&a.end<=now)||a.status==='completed'?'checkout':null;return issue?{...a,issue,balance}:null}).filter(Boolean).sort((a,b)=>a.start.localeCompare(b.start))}}
 else if(p==='workspace/visit-context'){result=s.appointments.find(a=>a.id===Number(b.id));if(!result)fail('Not found')}
+else if(p==='workspace/sandbox-channels')result={catalog:demoChannels,connections:demoInit(s.growth).connections};
+else if(p==='workspace/sandbox-channel'){if(!['connect','disconnect','test'].includes(b.op))fail('Invalid demo action');result=demoAction(s,s.growth,b.op==='test'?'demo-test-channel':'demo-connect',{channel:b.channel,connected:b.op==='connect'},false,()=>{});save(s)}
 else if(p==='workspace/integration-list')result={enabled:false,publicOrigin:null,catalog:platforms,connections:[],jobs:[],delivery:[],assistant:{configured:false},oauth:{google:false,outlook:false}};
 else if(p==='workspace/mcp-status')result={configured:false,enabled:false};
 else if(p==='workspace/integration-digest-status')result={enabled:false};
