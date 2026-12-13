@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {translator} from '../site/i18n-core.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const dict=JSON.parse(read('site/messages.json'));
+const languages=['it','en','ru','uk'];
+test('each public message has complete EN/RU/UA translations and Italian source or override',()=>{for(const [key,row] of Object.entries(dict)){assert.ok(key.trim());for(const lang of languages){const value=lang==='it'?row.it??key:row[lang];assert.equal(typeof value,'string',key+' '+lang);assert.ok(value.trim(),key+' '+lang)}}});
+test('translation is exact and preserves customer names and surrounding whitespace',()=>{for(const lang of languages){const t=translator(dict,lang);assert.equal(t('  Professionista  '),'  '+(dict.Professionista[lang]??'Professionista')+'  ');assert.equal(t('Sofia Rossi — Customer name 123'),'Sofia Rossi — Customer name 123');assert.equal(t('Code 123'), 'Code 123')}});
+const decode=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&nbsp;',' ');
+const allow=new Set(['Studio Sofia','studio@example.invalid','LIVE','+39…','Beauty CRM','Beauty.','Business.','Beauty Individual','Beauty Business','Beauty CRM · Demo Center','S.']);
+function textNodes(html){const source=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');return [...[...source.matchAll(/>([^<>]+)</g)].map(m=>m[1]),...[...source.matchAll(/(?:placeholder|title|aria-label|alt)="([^"]+)"/g)].map(m=>m[1])].map(s=>decode(s.trim())).filter(s=>/[A-Za-zÀ-ÿ]{3}/.test(s));}
+test('all static customer website, booking and chat messages are in the dictionary or intentional brand/technical exceptions',()=>{for(const file of ['site/index.html','site/prenota.html','site/chat.html']){const missing=[...new Set(textNodes(read(file)).filter(x=>!Object.hasOwn(dict,x)&&!allow.has(x)))];assert.deepEqual(missing,[],file)}});
+test('CRM literal UI keys are declared for every supported language',()=>{const locale=read('site/workspace/locale.js');const keys=new Set([...locale.matchAll(/(?:^|[,\n])\s*([A-Za-z_][\w]*)\s*:\s*\[/g)].map(m=>m[1]));for(const file of ['site/workspace/workspace.js','site/workspace/professional.js']){const required=[...read(file).matchAll(/\b(?:tr|field|head)\(['"]([^'"\n]+)['"]/g)].map(m=>m[1]);assert.deepEqual([...new Set(required.filter(k=>!keys.has(k)&&k!=='wl_'))],[],file)}});
