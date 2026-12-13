@@ -1,4 +1,9 @@
 const rows={
+salesGroup:['Vendite e promozioni','Sales & promotions','Продажи и акции','Продажі та акції'],
+promotions:['Promozioni','Promotions','Акции','Акції'],
+discounts:['Sconti','Discounts','Скидки','Знижки'],
+bundles:['Complessi di servizi','Service combinations','Комплексы услуг','Комплекси послуг'],
+demoTools:['Pagamenti, AI e marketing','Payments, AI & marketing','Платежи, ИИ и маркетинг','Платежі, ШІ та маркетинг'],
 individualWorkspace:["Spazio personale","Personal workspace","Личный кабинет","Особистий кабінет"],
 salonWorkspace:["Spazio del salone","Salon workspace","Кабинет салона","Кабінет салону"],
 myDay:["La mia giornata","My day","Мой день","Мій день"],
