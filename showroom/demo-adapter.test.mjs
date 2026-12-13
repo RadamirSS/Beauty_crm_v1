@@ -27,3 +27,78 @@ test('service assignment changes are reflected in staff configuration',async()=>
 
 test('nail and salon websites use separate customer records and matching CRM snapshots',async()=>{const store=new Map(),nails=harness('ru','/nails/',store),salon=harness('ru','/salon/',store),nailCRM=harness('ru','/studio/workspace/',store,'?business=nails'),salonCRM=harness('ru','/studio/workspace/',store,'?business=salon');const n=(await nails('catalog')).data,s=(await salon('catalog')).data;assert.equal(n.length,6);assert.equal(s.length,8);assert.ok(n.every(x=>x.providers.length===1));assert.equal(s.find(x=>x.id===3).providers.length,2);const slots=(await nails('slots?serviceId=2&providerId=1&date='+date)).data;const b=await nails('book',{serviceId:2,providerId:1,date,time:slots[0],name:'Nails test',phone:'+39000000000',requestId:'nails-test'});assert.equal(b.status,200);assert.ok((await nailCRM('workspace/snapshot')).data.appointments.some(a=>a.customer==='Nails test'));assert.ok(!(await salonCRM('workspace/snapshot')).data.appointments.some(a=>a.customer==='Nails test'));assert.equal((await salon('slots?serviceId=3&providerId=4&date='+date)).data.length,0);assert.ok((await salon('slots?serviceId=3&providerId=4&date='+add(date,1))).data.length>0)});
 test('salon gift preview creates a simulated request only, validates amount and excludes other business',async()=>{const store=new Map(),salon=harness('en','/salon/',store),nails=harness('en','/nails/',store);const data={amount:150,recipient:'Demo recipient',email:'demo@example.invalid',message:'Enjoy!'};assert.equal((await salon('gift-request',{...data,amount:1})).status,409);assert.equal((await nails('gift-request',data)).status,409);const gift=await salon('gift-request',data);assert.equal(gift.status,200);assert.match(gift.data.id,/^AURA-/);assert.equal(gift.data.status,'requested');assert.equal(gift.data.email,undefined);const snap=(await salon('workspace/snapshot')).data;assert.equal(snap.giftRequests.length,1);assert.equal(snap.giftRequests[0].amount,150);assert.ok(snap.outbox.some(x=>x.kind==='gift-request'));assert.equal((await nails('workspace/snapshot')).data.giftRequests.length,0)});
+
+test('client portal and CRM share plans, leads and fictional profiles; private staff actions are rejected on public API',async()=>{
+ const store=new Map(),web=harness('en','/salon/',store),crm=harness('en','/studio/workspace/',store,'?business=salon'),nails=harness('en','/nails/',store);
+ const a=await web('experience?customerId=1');assert.equal(a.status,200);assert.equal(a.data.profile.id,1);assert.equal(a.data.memberships[0].remaining,5);
+ assert.equal((await nails('experience?customerId=1')).status,409);
+ assert.equal((await web('experience-action',{op:'lead-add',customerId:1,category:'face',goal:'Learn about care options'})).status,200);
+ const s=(await crm('workspace/growth')).data;assert.equal(s.leads.length,1);assert.equal(s.leads[0].status,'new');
+ assert.equal((await crm('workspace/growth-action',{op:'lead-status',id:s.leads[0].id,status:'contacted'})).status,200);
+ assert.equal((await web('experience-action',{op:'gift-issue',customerId:1,id:'fake',expiry:date})).status,409);
+ assert.equal((await web('experience-action',{op:'lead-add',customerId:999,category:'face',goal:'test'})).status,409);
+ assert.equal((await web('experience?customerId=2')).data.memberships.length,0);
+});
+test('packages redeem only matching completed appointments once; loyalty awards paid visits once',async()=>{
+ const store=new Map(),api=harness('en','/salon/',store),act=(op,b)=>api('workspace/growth-action',{op,...b});
+ let s=(await api('workspace/growth')).data;
+ const a=s.appointments.find(x=>x.customerId===1),p=await act('package-save',{name:'Demo package',serviceId:a.serviceId,visits:2,price:100});assert.equal(p.status,200);
+ const m=await act('package-issue',{packageId:p.data.id,customerId:a.customerId});assert.equal(m.status,200);
+ assert.equal((await act('package-redeem',{id:m.data.id,appointmentId:a.id})).status,409);
+ await api('workspace/appointment-status',{id:a.id,status:'completed'});
+ assert.equal((await act('package-redeem',{id:m.data.id,appointmentId:a.id})).status,200);
+ assert.equal((await act('package-redeem',{id:m.data.id,appointmentId:a.id})).status,409);
+ assert.equal((await act('loyalty-award',{appointmentId:a.id})).status,409);
+ const key='beauty-showroom-v2-salon',state=JSON.parse(store.get(key));state.appointments.find(x=>x.id===a.id).paidCents=12000;store.set(key,JSON.stringify(state));
+ assert.equal((await act('loyalty-award',{appointmentId:a.id})).status,200);
+ assert.equal((await act('loyalty-award',{appointmentId:a.id})).status,409);
+ assert.equal((await api('experience?customerId=1')).data.points,120);
+ assert.equal((await act('loyalty-redeem',{customerId:1})).status,200);
+ assert.equal((await api('experience?customerId=1')).data.points,20);
+ assert.equal((await act('loyalty-redeem',{customerId:1})).status,409);
+ assert.equal((await api('workspace/snapshot')).data.advanced.memberships.find(x=>x.id===m.data.id).remaining,1);
+});
+test('gift issue and partial redemption preserve balance; expired and excess payments blocked',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b});
+ const gift=(await api('gift-request',{amount:100,recipient:'Demo',email:'demo@example.invalid'})).data;
+ assert.equal((await act('gift-redeem',{id:gift.id,amount:20})).status,409);
+ assert.equal((await act('gift-issue',{id:gift.id,expiry:add(today,-1)})).status,409);
+ assert.equal((await act('gift-issue',{id:gift.id,expiry:add(today,30)})).status,200);
+ assert.equal((await act('gift-redeem',{id:gift.id,amount:30})).status,200);
+ assert.equal((await act('gift-redeem',{id:gift.id,amount:71})).status,409);
+ assert.equal((await api('workspace/growth')).data.gifts[0].balanceCents,7000);
+ assert.equal((await act('gift-redeem',{id:gift.id,amount:70})).status,200);
+ assert.equal((await api('workspace/growth')).data.gifts[0].status,'redeemed');
+});
+test('event capacity and unique check-in; academy enrollment and lesson progress persist',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b}),pub=(op,b)=>api('experience-action',{op,...b});
+ await act('event-add',{title:'Small class',date:add(today,2),capacity:1,price:0});
+ let s=(await api('workspace/growth')).data,e=s.events.find(x=>x.title==='Small class');
+ const reg=await pub('event-register',{id:e.id,customerId:1});assert.equal(reg.status,200);
+ assert.equal((await pub('event-register',{id:e.id,customerId:2})).status,409);
+ assert.equal((await act('event-checkin',{code:reg.data.code})).status,200);
+ assert.equal((await act('event-checkin',{code:reg.data.code})).status,409);
+ const c=s.courses[0];assert.equal((await pub('course-enroll',{id:c.id,customerId:1})).status,200);
+ assert.equal((await pub('course-enroll',{id:c.id,customerId:1})).status,409);
+ const en=(await api('experience?customerId=1')).data.enrollments[0];
+ assert.equal((await pub('lesson-complete',{id:en.id,customerId:2,lesson:0})).status,409);
+ assert.equal((await pub('lesson-complete',{id:en.id,customerId:1,lesson:0})).status,200);
+ assert.equal((await pub('lesson-complete',{id:en.id,customerId:1,lesson:0})).status,200);
+ assert.deepEqual((await api('experience?customerId=1')).data.enrollments[0].completed,[0]);
+});
+test('content approval and marketing consent gate queues; privacy record is not erasure',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/growth-action',{op,...b});
+ assert.equal((await act('content-add',{channel:'Instagram',title:'Demo',body:'Draft text',date:today})).status,200);
+ let s=(await api('workspace/growth')).data,id=s.editorial[0].id;
+ assert.equal((await act('content-queue',{id})).status,409);
+ assert.equal((await act('content-approve',{id})).status,200);
+ assert.equal((await act('content-queue',{id})).status,200);
+ assert.equal((await act('followup-queue',{customerId:1,kind:'review',date:today})).status,409);
+ await api('workspace/customer-details',{id:1,marketingConsent:true});
+ assert.equal((await act('followup-queue',{customerId:1,kind:'review',date:today})).status,200);
+ assert.equal((await act('followup-queue',{customerId:1,kind:'review',date:today})).status,409);
+ assert.equal((await act('privacy-add',{customerId:1,type:'erasure'})).status,200);
+ s=(await api('workspace/growth')).data;assert.equal(s.jobs[0].status,'queued_demo');assert.equal(s.editorial[0].status,'queued_demo');
+ assert.equal((await act('privacy-review',{id:s.privacy[0].id})).status,200);
+ assert.ok((await api('workspace/growth')).data.customers.some(c=>c.id===1));
+});
