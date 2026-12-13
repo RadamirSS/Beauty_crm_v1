@@ -82,7 +82,7 @@ function booking(initial={}){
  function setProviders(){const v=serviceRows.find(x=>String(x.id)===s.value),previous=p.value;p.replaceChildren(...(v?.providers||[]).filter(id=>allowed.has(String(id))).map(id=>new Option(pname(id),id)));const desired=previous||String(initial.providerId||'');if([...p.options].some(o=>o.value===desired))p.value=desired;loadDays(initial.time||'');}
  s.onchange=setProviders;p.onchange=()=>loadDays();const nav=add(e('div','ux-date-nav'),btn('‹',()=>{week=addDays(week,-7)<today()?today():addDays(week,-7);loadDays();},'secondary'),weekLabel,btn('›',()=>{if(addDays(week,7)<=endDay){week=addDays(week,7);loadDays();}},'secondary'));nav.firstChild.setAttribute('aria-label',tr('prevWeek'));nav.lastChild.setAttribute('aria-label',tr('nextWeek'));
  const box=add(e('div','ux-stack'),uxSection('1',tr('chooseService'),formgrid(field('service',s),data.business.mode==='solo'?null:field('provider',p))),uxSection('2',tr('chooseDate'),nav,dateRail,d,tm,timeRail,note),uxSection('3',tr('chooseClient'),clientBox,add(e('label','checkline'),reminders,e('span','',tr('remindOpt')))),sum);
- openModal(tr('newBooking'),box,async()=>{if(loading||!tm.value)throw Error(tr('noSlots'));const service=serviceRows.find(x=>String(x.id)===s.value),price=service?.prices?.[p.value]??(service?Math.round(service.price*100):null);await api('book',{serviceId:Number(s.value),providerId:Number(p.value),date:d.value,time:tm.value,name:n.value,phone:ph.value,email:em.value,requestId,reminders:reminders.checked,...(session.role==='owner'&&Number.isSafeInteger(price)?{expectedPriceCents:price}:{})});},tr('bookingConfirm'));setProviders();
+ openModal(tr('newBooking'),box,async()=>{if(loading||!tm.value)throw Error(tr('noSlots'));const service=serviceRows.find(x=>String(x.id)===s.value),price=service?.effectivePrices?.[p.value]??service?.prices?.[p.value]??(service?Math.round(service.price*100):null);await api('book',{serviceId:Number(s.value),providerId:Number(p.value),date:d.value,time:tm.value,name:n.value,phone:ph.value,email:em.value,requestId,reminders:reminders.checked,...(session.role==='owner'&&Number.isSafeInteger(price)?{expectedPriceCents:price}:{})});},tr('bookingConfirm'));setProviders();
 }
 function uxSection(number,title,...children){return add(e('section','ux-section'),add(e('div','ux-section-head'),e('span','ux-step',number),e('h3','',title)),...children);}
 function choices(items,selected=[]){const box=e('div','ux-choice-list'),inputs=[];for(const [id,title,sub]of items){const c=input('checkbox');c.checked=selected.map(String).includes(String(id));inputs.push([id,c]);box.append(add(e('label','ux-choice'),c,add(e('span'),e('strong','',title),sub?e('small','muted block',sub):null)));}return {box,values:()=>inputs.filter(([,c])=>c.checked).map(([id])=>Number(id))};}
@@ -174,10 +174,20 @@ function render(){const actions={refresh:load,error:s=>toast(s,true),booking,new
  if(['cms','promotions','discounts','bundles'].includes(page)&&['nails','salon'].includes(window.__BEAUTY_BUSINESS__)){clearProfessional();main.replaceChildren();renderCMS(main,language,api,page==='cms'?{}:{sales:true,initialTab:page==='promotions'?'offers':page});return;}
  if(['experience','demo-tools'].includes(page)&&window.__BEAUTY_BUSINESS__==='salon'){clearProfessional();main.replaceChildren();renderGrowth(main,language,api,page==='demo-tools'?'demoLab':null);return;}
  if(page==='waitlist'){clearProfessional();main.replaceChildren(head('waitlist',tr('wlIntro'),btn(tr('wlAdd'),()=>waitlistForm())),waitlistPanel());return;}
+ if(window.__BEAUTY_SHOWROOM__&&page==='integrations'){clearProfessional();main.replaceChildren(head('integrations',''),sandboxChannels());return;}
  if(page==='chatgpt'&&session.role==='owner'){clearProfessional();main.replaceChildren(head('chatgpt',tr('cgSubtitle')),assistantWorkspace(),chatGPTPanel());return;}
  if(drawProfessional(main,{data,session,page,anchor,view,provider,service,locationFilter,actions,range,today,addDays}))return;
  clearProfessional();main.replaceChildren();if(session&&session.role!=='owner'){renderScoped();return;}({overview:renderOverview,calendar:renderCalendar,clients:renderClients,services:renderServices,team:renderTeam,website:renderWebsite,messages:renderMessages,automation:renderAutomation,finance:renderFinance,analytics:renderAnalytics,integrations:renderIntegrations,settings:renderSettings,inventory:renderInventory,packages:renderPackages}[page]||renderOverview)();}
 
+// Reload open operational views after a different tab commits a change.
+// Do not replace an in-progress editor or modal.
+if(window.__BEAUTY_SHOWROOM__){
+ const business=window.__BEAUTY_BUSINESS__,storageKey=business==='legacy'?'beauty-showroom-v1':'beauty-showroom-v2-'+business;
+ let refreshPending=false,refreshTimer;
+ const refresh=()=>{if(!refreshPending||!session||document.hidden||$('modal').open||!['overview','calendar','clients','services','team','waitlist','messages','finance','inventory','packages','analytics'].includes(page)||main.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'))return;refreshPending=false;load();};
+ window.addEventListener('storage',e=>{if(e.key!==storageKey&&e.key!==null)return;refreshPending=true;clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,120)});
+ document.addEventListener('visibilitychange',refresh);window.addEventListener('focus',refresh);$('modal').addEventListener('close',()=>setTimeout(refresh,0));main.addEventListener('focusout',()=>setTimeout(refresh,0));
+}
 startSession();
 
 function download(name,value){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=e('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -377,3 +387,11 @@ function quickVisitsPanel(){const shell=panel(tr('visitAttention'),e('p','muted'
   list.append(add(e('div','quick-visit-row'),add(e('div','ux-stack'),e('strong','',a.customer||'—'),e('small','muted',a.start.slice(0,16)+' · '+a.service+(data.business.mode==='salon'?' · '+pname(a.providerId):'')),e('span','chip',issue),Number.isSafeInteger(a.balance)?e('strong','',money(a.balance)):null),actions));}}
  async function refresh(){if(!shell.isConnected||busy||document.hidden||$('modal').open)return;busy=true;try{const r=await api('visit-attention');if(!shell.isConnected)return;draw(r.rows);statusLine.textContent=tr('visitLastCheck')+' '+new Intl.DateTimeFormat(language,{timeStyle:'short',timeZone:'Europe/Rome'}).format(new Date());}catch(err){statusLine.textContent=tr('visitRefreshError')+' · '+err.message;}finally{busy=false;}}
  statusLine.textContent=tr('loading');shell.append(btn(tr('refresh'),refresh,'secondary'));setTimeout(refresh,0);const timer=setInterval(()=>{if(!shell.isConnected){clearInterval(timer);return;}refresh();},60000);return shell;}
+
+function sandboxChannels(){
+ const box=e('div','ux-stack'),status=e('p','muted'),list=e('div','service-grid');
+ const labels={it:['Modalità test · nessun invio esterno','Collega','Scollega','Verifica','Collegato · test','Non collegato','Verifiche'],en:['Test mode · no external delivery','Connect','Disconnect','Test','Connected · test','Not connected','Tests'],ru:['Тестовый режим · без внешней отправки','Подключить','Отключить','Проверить','Подключено · тест','Не подключено','Проверки'],uk:['Тестовий режим · без зовнішнього надсилання','Підключити','Відключити','Перевірити','Підключено · тест','Не підключено','Перевірки']}[language];
+ box.append(e('p','muted',labels[0]),status,list);
+ const refresh=async()=>{try{const result=await api('sandbox-channels');if(!box.isConnected)return;list.replaceChildren(...result.catalog.map(name=>{const c=result.connections.find(x=>x.channel===name),connected=!!c?.connected;const action=async(op)=>{try{await api('sandbox-channel',{channel:name,op});status.textContent=tr('saved');await refresh()}catch(err){status.textContent=err.message}};return panel(name,e('p','muted',connected?labels[4]:labels[5]),e('p','',labels[6]+': '+(c?.tests||0)),add(e('div','actions'),btn(connected?labels[2]:labels[1],()=>action(connected?'disconnect':'connect'),'secondary'),connected?btn(labels[3],()=>action('test'),'secondary'):null))}))}catch(err){status.textContent=err.message}};
+ setTimeout(refresh,0);return box;
+}
