@@ -55,7 +55,7 @@ export const extraLocales = {
     "es": "Verificar"
   },
   "Connect": {
-    "fr": "Se Connecter",
+    "fr": "Connecter",
     "de": "Verbinden",
     "es": "Conectar"
   },
@@ -10868,6 +10868,332 @@ export const extraLocales = {
     "fr": "Utilisez uniquement des valeurs fictives, aucune donnée de santé réelle.",
     "de": "Nur fiktive Werte, keine echten Gesundheitsdaten verwenden.",
     "es": "Usa solo valores ficticios, sin datos de salud reales."
+  },
+  "Appointments today": {
+    "fr": "Rendez-vous aujourd'hui",
+    "de": "Termine heute",
+    "es": "Citas de hoy"
+  },
+  "No appointments today": {
+    "fr": "Aucun rendez-vous aujourd'hui",
+    "de": "Heute keine Termine",
+    "es": "No hay citas hoy"
+  },
+  "No matching results": {
+    "fr": "Aucun résultat correspondant",
+    "de": "Keine passenden Ergebnisse",
+    "es": "Sin resultados coincidentes"
+  },
+  "Operations": {
+    "fr": "Opérations",
+    "de": "Betrieb",
+    "es": "Operaciones"
+  },
+  "Growth & tools": {
+    "fr": "Développement et outils",
+    "de": "Wachstum und Werkzeuge",
+    "es": "Crecimiento y herramientas"
+  },
+  "Restricted access": {
+    "fr": "Accès restreint",
+    "de": "Eingeschränkter Zugriff",
+    "es": "Acceso restringido"
+  },
+  "My account": {
+    "fr": "Mon compte",
+    "de": "Mein Konto",
+    "es": "Mi cuenta"
+  },
+  "More": {
+    "fr": "Plus",
+    "de": "Mehr",
+    "es": "Más"
+  },
+  "Known booking value": {
+    "fr": "Valeur connue des réservations",
+    "de": "Bekannter Buchungswert",
+    "es": "Valor conocido de reservas"
+  },
+  "Price not recorded": {
+    "fr": "Prix non enregistré",
+    "de": "Preis nicht erfasst",
+    "es": "Precio no registrado"
+  },
+  "All professionals": {
+    "fr": "Tous les professionnels",
+    "de": "Alle Fachkräfte",
+    "es": "Todos los profesionales"
+  },
+  "All locations": {
+    "fr": "Tous les sites",
+    "de": "Alle Standorte",
+    "es": "Todas las ubicaciones"
+  },
+  "Time grid": {
+    "fr": "Grille horaire",
+    "de": "Zeitraster",
+    "es": "Cuadrícula horaria"
+  },
+  "Agenda": {
+    "fr": "Agenda",
+    "de": "Agenda",
+    "es": "Agenda"
+  },
+  "Unavailable": {
+    "fr": "Indisponible",
+    "de": "Nicht verfügbar",
+    "es": "No disponible"
+  },
+  "Select a client": {
+    "fr": "Choisir un client",
+    "de": "Kunden wählen",
+    "es": "Seleccionar cliente"
+  },
+  "Archived": {
+    "fr": "Archivé",
+    "de": "Archiviert",
+    "es": "Archivado"
+  },
+  "Assigned professionals": {
+    "fr": "Professionnels affectés",
+    "de": "Zugeordnete Fachkräfte",
+    "es": "Profesionales asignados"
+  },
+  "None": {
+    "fr": "Aucun",
+    "de": "Keine",
+    "es": "Ninguno"
+  },
+  "Select a conversation": {
+    "fr": "Choisir une conversation",
+    "de": "Unterhaltung wählen",
+    "es": "Seleccionar conversación"
+  },
+  "Activity log": {
+    "fr": "Journal d'activité",
+    "de": "Aktivitätsprotokoll",
+    "es": "Registro de actividad"
+  },
+  "Select date": {
+    "fr": "Choisir la date",
+    "de": "Datum wählen",
+    "es": "Seleccionar fecha"
+  },
+  "Booking channel": {
+    "fr": "Canal de réservation",
+    "de": "Buchungskanal",
+    "es": "Canal de reserva"
+  },
+  "Appointment count": {
+    "fr": "Nombre de rendez-vous",
+    "de": "Terminanzahl",
+    "es": "Número de citas"
+  },
+  "Selected": {
+    "fr": "Sélectionné",
+    "de": "Ausgewählt",
+    "es": "Seleccionado"
+  },
+  "Low stock": {
+    "fr": "Stock faible",
+    "de": "Niedriger Bestand",
+    "es": "Stock bajo"
+  },
+  "Send only to test recipient": {
+    "fr": "Envoyer uniquement au destinataire de test",
+    "de": "Nur an Testempfänger senden",
+    "es": "Enviar solo al destinatario de prueba"
+  },
+  "Connection center": {
+    "fr": "Centre de connexions",
+    "de": "Verbindungszentrale",
+    "es": "Centro de conexiones"
+  },
+  "Probe only; no automatic blocking": {
+    "fr": "Vérification uniquement, aucun blocage automatique",
+    "de": "Nur Prüfung, keine automatische Sperrung",
+    "es": "Solo comprobación, sin bloqueo automático"
+  },
+  "Approved template and opt-in": {
+    "fr": "Modèle approuvé et consentement",
+    "de": "Genehmigte Vorlage und Einwilligung",
+    "es": "Plantilla aprobada y consentimiento"
+  },
+  "Enable test notifications": {
+    "fr": "Activer les notifications de test",
+    "de": "Testbenachrichtigungen aktivieren",
+    "es": "Activar notificaciones de prueba"
+  },
+  "Mapping": {
+    "fr": "Correspondance",
+    "de": "Zuordnung",
+    "es": "Asignación"
+  },
+  "Private URL: copy now": {
+    "fr": "URL privée : copier maintenant",
+    "de": "Private URL: jetzt kopieren",
+    "es": "URL privada: copiar ahora"
+  },
+  "Block busy": {
+    "fr": "Bloquer les créneaux occupés",
+    "de": "Belegte Zeiten sperren",
+    "es": "Bloquear horarios ocupados"
+  },
+  "Disable blocking": {
+    "fr": "Désactiver le blocage",
+    "de": "Sperrung deaktivieren",
+    "es": "Desactivar bloqueo"
+  },
+  "Read-only analytics: no customer contact details, no appointment changes.": {
+    "fr": "Analyses en lecture seule : aucune coordonnée client, aucune modification des rendez-vous.",
+    "de": "Nur-Lese-Analysen: keine Kundenkontaktdaten, keine Terminänderungen.",
+    "es": "Analítica de solo lectura: sin datos de contacto ni cambios en las citas."
+  },
+  "Enabled (test)": {
+    "fr": "Activé (test)",
+    "de": "Aktiviert (Test)",
+    "es": "Activado (prueba)"
+  },
+  "OAuth configuration required": {
+    "fr": "Configuration OAuth requise",
+    "de": "OAuth-Konfiguration erforderlich",
+    "es": "Se requiere configuración OAuth"
+  },
+  "Copy URL": {
+    "fr": "Copier l'URL",
+    "de": "URL kopieren",
+    "es": "Copiar URL"
+  },
+  "Enable test": {
+    "fr": "Activer le test",
+    "de": "Test aktivieren",
+    "es": "Activar prueba"
+  },
+  "Fictional data only?": {
+    "fr": "Données fictives uniquement ?",
+    "de": "Nur fiktive Daten?",
+    "es": "¿Solo datos ficticios?"
+  },
+  "ChatGPT connection guide": {
+    "fr": "Guide de connexion ChatGPT",
+    "de": "Anleitung zur ChatGPT-Verbindung",
+    "es": "Guía de conexión con ChatGPT"
+  },
+  "Enter a name for each selected language": {
+    "fr": "Saisissez un nom pour chaque langue sélectionnée",
+    "de": "Für jede gewählte Sprache einen Namen eingeben",
+    "es": "Introduce un nombre para cada idioma seleccionado"
+  },
+  "New package": {
+    "fr": "Nouveau forfait",
+    "de": "Neues Paket",
+    "es": "Nuevo bono"
+  },
+  "Client memberships": {
+    "fr": "Abonnements clients",
+    "de": "Kundenmitgliedschaften",
+    "es": "Abonos de clientes"
+  },
+  "Validity (days, 0 = no expiry)": {
+    "fr": "Validité (jours, 0 = sans expiration)",
+    "de": "Gültigkeit (Tage, 0 = unbegrenzt)",
+    "es": "Validez (días, 0 = sin caducidad)"
+  },
+  "Pause": {
+    "fr": "Suspendre",
+    "de": "Pausieren",
+    "es": "Pausar"
+  },
+  "Resume": {
+    "fr": "Réactiver",
+    "de": "Fortsetzen",
+    "es": "Reanudar"
+  },
+  "Extend": {
+    "fr": "Prolonger",
+    "de": "Verlängern",
+    "es": "Ampliar"
+  },
+  "Archive": {
+    "fr": "Archiver",
+    "de": "Archivieren",
+    "es": "Archivar"
+  },
+  "Restore": {
+    "fr": "Restaurer",
+    "de": "Wiederherstellen",
+    "es": "Restaurar"
+  },
+  "Publish to website": {
+    "fr": "Publier sur le site",
+    "de": "Auf Website veröffentlichen",
+    "es": "Publicar en el sitio"
+  },
+  "Used up": {
+    "fr": "Épuisé",
+    "de": "Aufgebraucht",
+    "es": "Agotado"
+  },
+  "Paused": {
+    "fr": "Suspendu",
+    "de": "Pausiert",
+    "es": "Pausado"
+  },
+  "Renew": {
+    "fr": "Renouveler",
+    "de": "Erneuern",
+    "es": "Renovar"
+  },
+  "Search client or package": {
+    "fr": "Rechercher un client ou forfait",
+    "de": "Kunden oder Paket suchen",
+    "es": "Buscar cliente o bono"
+  },
+  "Test mode · no external delivery": {
+    "fr": "Mode test · aucun envoi externe",
+    "de": "Testmodus · kein externer Versand",
+    "es": "Modo de prueba · sin envío externo"
+  },
+  "Tests": {
+    "fr": "Tests",
+    "de": "Tests",
+    "es": "Pruebas"
+  },
+  "AI assistant": {
+    "fr": "Assistant IA",
+    "de": "KI-Assistent",
+    "es": "Asistente de IA"
+  },
+  "Coming soon": {
+    "fr": "Bientôt disponible",
+    "de": "Demnächst verfügbar",
+    "es": "Próximamente"
+  },
+  "The assistant cannot execute changes during beta testing.": {
+    "fr": "L'assistant ne peut pas appliquer de modifications pendant le test bêta.",
+    "de": "Der Assistent kann während des Betatests keine Änderungen ausführen.",
+    "es": "El asistente no puede aplicar cambios durante las pruebas beta."
+  },
+  "Describe your business or what you want to change. The assistant will propose a plan for services, prices, hours, staff, promotions and content, then apply and verify it after your approval.": {
+    "fr": "Décrivez votre activité ou les changements souhaités. L'assistant proposera un plan pour les services, tarifs, horaires, personnel, promotions et contenus, puis l'appliquera et le vérifiera après votre accord.",
+    "de": "Beschreiben Sie Ihr Unternehmen oder gewünschte Änderungen. Der Assistent schlägt einen Plan für Leistungen, Preise, Zeiten, Personal, Aktionen und Inhalte vor und setzt ihn nach Ihrer Zustimmung um und prüft ihn.",
+    "es": "Describe tu negocio o los cambios deseados. El asistente propondrá un plan para servicios, precios, horarios, personal, promociones y contenido, y lo aplicará y verificará tras tu aprobación."
+  },
+  "Example: I work Mon–Sat 9–18, manicure €45, break 13–14.": {
+    "fr": "Exemple : je travaille lun–sam 9–18, manucure 45 €, pause 13–14.",
+    "de": "Beispiel: Ich arbeite Mo–Sa 9–18 Uhr, Maniküre 45 €, Pause 13–14 Uhr.",
+    "es": "Ejemplo: trabajo lun–sáb 9–18, manicura 45 €, pausa 13–14."
+  },
+  "Save request": {
+    "fr": "Enregistrer la demande",
+    "de": "Anfrage speichern",
+    "es": "Guardar solicitud"
+  },
+  "Request saved in this browser. No changes applied.": {
+    "fr": "Demande enregistrée dans ce navigateur. Aucune modification appliquée.",
+    "de": "Anfrage in diesem Browser gespeichert. Keine Änderungen angewendet.",
+    "es": "Solicitud guardada en este navegador. No se aplicaron cambios."
   }
 };
 export function localizedRow(row,lang,fallback=''){if(!row)return fallback;const i=['it','en','ru','uk'].indexOf(lang);return i>=0?row[i]??row[1]??fallback:extraLocales[row[1]]?.[lang]??row[1]??fallback;}
+export function localizedLabels(labels,lang){return labels[lang]??labels.en.map(v=>extraLocales[v]?.[lang]??v);}
