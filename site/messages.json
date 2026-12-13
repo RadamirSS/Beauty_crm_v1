@@ -5698,8 +5698,7 @@
   "Price changed": {
     "en": "Price changed",
     "ru": "Цена изменилась",
-    "uk": "Ціна змінилася",
-    "it": "Prezzo modificato"
+    "uk": "Ціна змінилася"
   },
   "Conferma demo": {
     "en": "Demo confirmation",
@@ -6722,5 +6721,35 @@
     "en": "Invalid demo action",
     "ru": "Недопустимое демо-действие",
     "uk": "Неприпустима демо-дія"
+  },
+  "08 / CMS": {
+    "en": "08 / CMS",
+    "ru": "08 / CMS",
+    "uk": "08 / CMS"
+  },
+  "Gestione del sito": {
+    "en": "Website management",
+    "ru": "Управление сайтом",
+    "uk": "Керування сайтом"
+  },
+  "Contenuti, offerte, immagini e pagine.": {
+    "en": "Content, promotions, images and pages.",
+    "ru": "Контент, акции, изображения и страницы.",
+    "uk": "Контент, акції, зображення та сторінки."
+  },
+  "Esplora": {
+    "en": "Explore",
+    "ru": "Разделы",
+    "uk": "Розділи"
+  },
+  "Altri servizi": {
+    "en": "More services",
+    "ru": "Другие разделы",
+    "uk": "Інші розділи"
+  },
+  "Invalid image": {
+    "en": "Invalid image",
+    "ru": "Некорректное изображение",
+    "uk": "Некоректне зображення"
   }
 }
