@@ -63,3 +63,5 @@
 .growth-certificate{padding:22px;border:3px double #c2ac7a;text-align:center;background:#faf5e8;display:grid;gap:12px;color:#25382e}
 .growth-certificate h3{font:400 27px Georgia,serif}
 @media print{body.printing-demo-certificate *{visibility:hidden!important}body.printing-demo-certificate .growth-certificate,body.printing-demo-certificate .growth-certificate *{visibility:visible!important}body.printing-demo-certificate .growth-certificate{position:absolute;left:0;top:0;width:100%;padding:40px}body.printing-demo-certificate .growth-certificate button{display:none!important}}
+
+.cms-form .cms-choice{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;padding:7px;min-height:44px}.cms-form .cms-choice input[type=checkbox]{width:20px;min-height:20px;flex:none;accent-color:var(--accent,#33574a)}.cms-bundle-preview{grid-column:1/-1;padding:12px;border:1px solid var(--line,#ddd);border-radius:8px}.cms-record .growth-button{flex:none}.demo-home-link{display:block;color:inherit;font-size:12px;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
