@@ -4461,10 +4461,9 @@
     "uk": "Неправильні дані для входу"
   },
   "Login required": {
-    "it": "Accesso richiesto",
     "en": "Login required",
-    "ru": "Войдите в систему",
-    "uk": "Увійдіть у систему"
+    "ru": "Требуется вход",
+    "uk": "Потрібен вхід"
   },
   "Session expired": {
     "it": "Sessione scaduta",
@@ -6751,5 +6750,55 @@
     "en": "Invalid image",
     "ru": "Некорректное изображение",
     "uk": "Некоректне зображення"
+  },
+  "Design del buono": {
+    "en": "Gift design",
+    "ru": "Дизайн сертификата",
+    "uk": "Дизайн сертифіката"
+  },
+  "Data di consegna (demo)": {
+    "en": "Delivery date (demo)",
+    "ru": "Дата доставки (демо)",
+    "uk": "Дата доставки (демо)"
+  },
+  "Classico": {
+    "en": "Classic",
+    "ru": "Классический",
+    "uk": "Класичний"
+  },
+  "Oro": {
+    "en": "Gold",
+    "ru": "Золотой",
+    "uk": "Золотий"
+  },
+  "Rosa": {
+    "en": "Rose",
+    "ru": "Розовый",
+    "uk": "Рожевий"
+  },
+  "Shared demo": {
+    "en": "Shared demo",
+    "ru": "Общее демо",
+    "uk": "Спільне демо"
+  },
+  "Invalid login": {
+    "en": "Invalid login",
+    "ru": "Неверные данные входа",
+    "uk": "Невірні дані входу"
+  },
+  "Shared demo storage unavailable": {
+    "en": "Shared demo storage unavailable",
+    "ru": "Общее хранилище демо недоступно",
+    "uk": "Спільне сховище демо недоступне"
+  },
+  "Use a fictional .invalid email": {
+    "en": "Use a fictional .invalid email",
+    "ru": "Укажите вымышленный email с доменом .invalid",
+    "uk": "Вкажіть вигаданий email з доменом .invalid"
+  },
+  "Use a fictional phone such as +39000000000": {
+    "en": "Use a fictional phone such as +39000000000",
+    "ru": "Укажите тестовый телефон, например +39000000000",
+    "uk": "Вкажіть тестовий телефон, наприклад +39000000000"
   }
 }
