@@ -5728,5 +5728,92 @@
     "ru": "Тестовая запись",
     "uk": "Тестовий запис",
     "it": "Prenotazione di prova"
+  },
+  "STUDIO SOFIA · TORINO": {
+    "en": "STUDIO SOFIA · TURIN",
+    "ru": "СТУДИЯ SOFIA · ТУРИН",
+    "uk": "СТУДІЯ SOFIA · ТУРИН"
+  },
+  "Solo dati dimostrativi": {
+    "en": "Demo data only",
+    "ru": "Только демонстрационные данные",
+    "uk": "Лише демонстраційні дані"
+  },
+  "DEMO": {
+    "en": "DEMO",
+    "ru": "ДЕМО",
+    "uk": "ДЕМО"
+  },
+  "BEAUTY": {
+    "en": "BEAUTY",
+    "ru": "КРАСОТА",
+    "uk": "КРАСА",
+    "it": "BELLEZZA"
+  },
+  "STUDIO": {
+    "en": "STUDIO",
+    "ru": "СТУДИЯ",
+    "uk": "СТУДІЯ"
+  },
+  "Invalid site": {
+    "en": "Invalid website data",
+    "ru": "Некорректные данные сайта",
+    "uk": "Некоректні дані сайту",
+    "it": "Dati sito non validi"
+  },
+  "Booking request already used": {
+    "en": "Booking request already used",
+    "ru": "Запрос на запись уже использован",
+    "uk": "Запит на запис уже використано",
+    "it": "Richiesta di prenotazione già utilizzata"
+  },
+  "Seleziona lo stesso trattamento e professionista per spostare la prenotazione.": {
+    "en": "Select the same treatment and professional to reschedule.",
+    "ru": "Для переноса выберите ту же процедуру и того же мастера.",
+    "uk": "Для перенесення оберіть ту саму процедуру й того самого майстра."
+  },
+  "Inserisci nome e telefono di prova.": {
+    "en": "Enter a fictional name and phone number.",
+    "ru": "Укажите вымышленные имя и телефон.",
+    "uk": "Вкажіть вигадані ім’я й телефон."
+  },
+  "1 orario libero": {
+    "en": "1 available time",
+    "ru": "1 свободное окно",
+    "uk": "1 вільне вікно"
+  },
+  "orari liberi (few)": {
+    "en": "available times",
+    "ru": "свободных окна",
+    "uk": "вільні вікна",
+    "it": "orari liberi"
+  },
+  "orari liberi (one)": {
+    "en": "available time",
+    "ru": "свободное окно",
+    "uk": "вільне вікно",
+    "it": "orario libero"
+  },
+  "professionista disponibile": {
+    "en": "available professional",
+    "ru": "доступный мастер",
+    "uk": "доступний майстер"
+  },
+  "professionisti disponibili (few)": {
+    "en": "available professionals",
+    "ru": "доступных мастера",
+    "uk": "доступні майстри",
+    "it": "professionisti disponibili"
+  },
+  "professionisti disponibili (one)": {
+    "en": "available professional",
+    "ru": "доступный мастер",
+    "uk": "доступний майстер",
+    "it": "professionista disponibile"
+  },
+  "Impostazioni demo": {
+    "en": "Demo settings",
+    "ru": "Настройки демо",
+    "uk": "Налаштування демо"
   }
 }
