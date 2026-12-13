@@ -8,8 +8,10 @@ const files=['index.html','prenota.html','chat.html','chat.js','style.css','clie
 for(const name of files)await cp('site/'+name,output+'/studio/'+name,{recursive:true});
 for(const name of ['index.html','workspace.css'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
+execFileSync('npm',['install','--prefix','workspace-ui','--no-save','--package-lock=false','--ignore-scripts','qrcode-generator@1.4.4'],{stdio:'inherit'});
 execFileSync('npm',['run','build','--prefix','workspace-ui'],{stdio:'inherit'});
 await cp('workspace-ui/dist/workspace.bundle.js',output+'/studio/workspace/workspace.bundle.js');
+execFileSync('workspace-ui/node_modules/.bin/esbuild',['site/qr.js','--bundle','--format=esm','--target=es2020','--outfile='+output+'/studio/qr.js'],{stdio:'inherit',env:{...process.env,NODE_PATH:process.cwd()+'/workspace-ui/node_modules'}});
 execFileSync('workspace-ui/node_modules/.bin/esbuild',['showroom/browser-entry.mjs','--bundle','--format=iife','--target=es2020','--define:BEAUTY_SHARED='+JSON.stringify(process.env.BEAUTY_SHARED_DEMO==='1'),'--outfile='+output+'/studio/demo-adapter.js'],{stdio:'inherit'});
 for(const name of ['index.html','prenota.html','chat.html','workspace/index.html']){
  const path=output+'/studio/'+name;
