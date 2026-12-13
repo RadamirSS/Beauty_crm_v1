@@ -10,7 +10,7 @@ for(const name of ['index.html','workspace.css'])await cp('site/workspace/'+name
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
 execFileSync('npm',['run','build','--prefix','workspace-ui'],{stdio:'inherit'});
 await cp('workspace-ui/dist/workspace.bundle.js',output+'/studio/workspace/workspace.bundle.js');
-await writeFile(output+'/studio/demo-adapter.js',(await readFile('showroom/growth-model.js','utf8'))+'\n'+(await readFile('showroom/demo-adapter.js','utf8')));
+await writeFile(output+'/studio/demo-adapter.js',(await readFile('showroom/growth-model.js','utf8'))+'\n'+(await readFile('showroom/cms-model.js','utf8'))+'\n'+(await readFile('showroom/demo-adapter.js','utf8')));
 for(const name of ['index.html','prenota.html','chat.html','workspace/index.html']){
  const path=output+'/studio/'+name;
  let html=await readFile(path,'utf8');
