@@ -1,3 +1,4 @@
+import {assistantContext,assistantPreview,assistantApply} from './assistant-plan.js';
 import {supportedLanguages,normalizeLanguage,resolveLanguage} from '../site/i18n-core.js';
 import {demoChannels,demoInit,demoAction} from './presentation-model.js';
 import {initOperations,localOperation} from './local-operations.js';
@@ -156,7 +157,11 @@ else if(p==='workspace/visit-context'){result=s.appointments.find(a=>a.id===Numb
 else if(p==='workspace/sandbox-channels')result={catalog:demoChannels,connections:demoInit(s.growth).connections};
 else if(p==='workspace/sandbox-channel'){if(!['connect','disconnect','test'].includes(b.op))fail('Invalid demo action');result=demoAction(s,s.growth,b.op==='test'?'demo-test-channel':'demo-connect',{channel:b.channel,connected:b.op==='connect'},false,()=>{});save(s)}
 else if(p==='workspace/integration-list')result={enabled:false,publicOrigin:null,catalog:platforms,connections:[],jobs:[],delivery:[],assistant:{configured:false},oauth:{google:false,outlook:false}};
-else if(p==='workspace/mcp-status')result={configured:false,enabled:false};
+else if(p==='workspace/chatgpt-context')result=assistantContext(s);
+else if(p==='workspace/chatgpt-tools')result={tools:[]};
+else if(p==='workspace/chatgpt-preview'){result=assistantPreview(s,business,b.plan);save(s)}
+else if(p==='workspace/chatgpt-apply'){result=assistantApply(s,business,b);save(s)}
+else if(p==='workspace/mcp-status')result={configured:false,enabled:false,tools:[]};
 else if(p==='workspace/integration-digest-status')result={enabled:false};
 else if(p==='workspace/customer-history')result={appointments:s.appointments.filter(x=>x.customerId===Number(b.id)&&x.status!=='cancelled'),cancelled:s.appointments.filter(x=>x.customerId===Number(b.id)&&x.status==='cancelled'),photos:[]};
 else if(p==='workspace/customer-create'){const id=nextId(s.customers);s.customers.push({id,firstName:String(b.firstName||'Cliente').slice(0,80),lastName:String(b.lastName||'').slice(0,80),phone:String(b.phone||'').slice(0,40),email:String(b.email||'').slice(0,150),notes:'',tags:[],waitPriority:3});save(s);result={id}}
