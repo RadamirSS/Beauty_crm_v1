@@ -6438,8 +6438,8 @@
   },
   "Sito del salone": {
     "en": "Salon website",
-    "ru": "Сайт салона",
-    "uk": "Сайт салону"
+    "ru": "Сайт салона красоты",
+    "uk": "Сайт салону краси"
   },
   "Manicure, pedicure, listino e prenotazione personale.": {
     "en": "Manicure, pedicure, prices and personal booking.",
@@ -6830,5 +6830,300 @@
     "en": "Try payments and check the result in CRM.",
     "ru": "Попробуйте оплату и проверьте результат в CRM.",
     "uk": "Спробуйте оплату та перевірте результат у CRM."
+  },
+  "Cosa include": {
+    "en": "What is included",
+    "ru": "Что входит",
+    "uk": "Що входить"
+  },
+  "Apri la demo": {
+    "en": "Open demo",
+    "ru": "Открыть демо",
+    "uk": "Відкрити демо"
+  },
+  "Sito del professionista indipendente": {
+    "en": "Independent professional website",
+    "ru": "Сайт частного мастера",
+    "uk": "Сайт приватного майстра"
+  },
+  "SOFIA · Nail Atelier. Manicure e pedicure.": {
+    "en": "SOFIA · Nail Atelier. Manicure and pedicure.",
+    "ru": "SOFIA · Nail Atelier. Маникюр и педикюр.",
+    "uk": "SOFIA · Nail Atelier. Манікюр і педикюр."
+  },
+  "Catalogo, prezzi, fotografie e descrizioni dei servizi.": {
+    "en": "Service catalog, prices, photos and descriptions.",
+    "ru": "Каталог, цены, фотографии и описание услуг.",
+    "uk": "Каталог, ціни, фотографії та описи послуг."
+  },
+  "Prenotazione online, durata dei servizi e orari disponibili.": {
+    "en": "Online booking, service durations and available times.",
+    "ru": "Онлайн-запись с учетом длительности процедур и свободных окон.",
+    "uk": "Онлайн-запис з урахуванням тривалості процедур та вільних вікон."
+  },
+  "Offerte, sconti e complessi pubblicati dal CRM.": {
+    "en": "Promotions, discounts and combinations published from CRM.",
+    "ru": "Акции, скидки и комплексы услуг из CRM.",
+    "uk": "Акції, знижки та комплекси послуг із CRM."
+  },
+  "MAISON AURA · Beauty House. Più servizi e specialisti.": {
+    "en": "MAISON AURA · Beauty House. Multiple services and professionals.",
+    "ru": "MAISON AURA · Beauty House. Разные услуги и специалисты.",
+    "uk": "MAISON AURA · Beauty House. Різні послуги та фахівці."
+  },
+  "Catalogo, team, calendario per professionista e prenotazione.": {
+    "en": "Catalog, team, staff-specific availability and booking.",
+    "ru": "Каталог, команда, календарь специалистов и запись.",
+    "uk": "Каталог, команда, календар фахівців та запис."
+  },
+  "Offerte, complessi, buoni regalo, fedeltà e percorsi.": {
+    "en": "Promotions, combinations, gift cards, loyalty and treatment plans.",
+    "ru": "Акции, комплексы, сертификаты, лояльность и абонементы.",
+    "uk": "Акції, комплекси, сертифікати, лояльність та абонементи."
+  },
+  "Area cliente, consulenze, eventi, Academy e webinar.": {
+    "en": "Client portal, consultations, events, Academy and webinars.",
+    "ru": "Личный кабинет, консультации, мероприятия, Academy и вебинары.",
+    "uk": "Особистий кабінет, консультації, події, Academy та вебінари."
+  },
+  "CRM per il professionista indipendente": {
+    "en": "CRM for independent professionals",
+    "ru": "CRM для частного мастера",
+    "uk": "CRM для приватного майстра"
+  },
+  "Beauty Individual · Gestione quotidiana semplificata.": {
+    "en": "Beauty Individual · Simplified daily management.",
+    "ru": "Beauty Individual · Упрощенное управление своей практикой.",
+    "uk": "Beauty Individual · Спрощене керування власною практикою."
+  },
+  "Agenda, clienti, servizi, orari e lista d'attesa.": {
+    "en": "Calendar, clients, services, hours and waiting list.",
+    "ru": "Календарь, клиенты, услуги, рабочие часы и лист ожидания.",
+    "uk": "Календар, клієнти, послуги, робочі години та список очікування."
+  },
+  "Gestione prezzi, promozioni, sconti, complessi e sito.": {
+    "en": "Manage prices, promotions, discounts, combinations and website.",
+    "ru": "Управление ценами, акциями, скидками, комплексами и сайтом.",
+    "uk": "Керування цінами, акціями, знижками, комплексами та сайтом."
+  },
+  "Registrazione visite, incassi e strumenti di comunicazione.": {
+    "en": "Visit tracking, recorded payments and communication tools.",
+    "ru": "Учет визитов, оплат и инструменты коммуникации.",
+    "uk": "Облік візитів, оплат та інструменти комунікації."
+  },
+  "CRM per il salone di bellezza": {
+    "en": "CRM for beauty salons",
+    "ru": "CRM для салона красоты",
+    "uk": "CRM для салону краси"
+  },
+  "Beauty Business · Gestione del team e sviluppo dell'attività.": {
+    "en": "Beauty Business · Team and business management.",
+    "ru": "Beauty Business · Управление командой и развитием бизнеса.",
+    "uk": "Beauty Business · Керування командою та розвитком бізнесу."
+  },
+  "Agende del team, assegnazioni, turni, clienti e finanze.": {
+    "en": "Team calendars, assignments, shifts, clients and finances.",
+    "ru": "Календари команды, назначения, графики, клиенты и финансы.",
+    "uk": "Календарі команди, призначення, графіки, клієнти та фінанси."
+  },
+  "Vendite: offerte, sconti, complessi, abbonamenti e buoni regalo.": {
+    "en": "Sales: promotions, discounts, combinations, plans and gift cards.",
+    "ru": "Продажи: акции, скидки, комплексы, абонементы и сертификаты.",
+    "uk": "Продажі: акції, знижки, комплекси, абонементи та сертифікати."
+  },
+  "Sito, fedeltà, Academy, eventi, marketing, AI e integrazioni demo.": {
+    "en": "Website, loyalty, Academy, events, marketing, AI and demo integrations.",
+    "ru": "Сайт, лояльность, Academy, мероприятия, маркетинг, ИИ и демо-интеграции.",
+    "uk": "Сайт, лояльність, Academy, події, маркетинг, ШІ та демо-інтеграції."
+  },
+  "CRM · Vendite e promozioni": {
+    "en": "CRM · Sales and promotions",
+    "ru": "CRM · Акции, скидки и комплексы",
+    "uk": "CRM · Акції, знижки та комплекси"
+  },
+  "Crea un'offerta e pubblicala sul sito.": {
+    "en": "Create an offer and publish it to the website.",
+    "ru": "Создайте предложение и опубликуйте его на сайте.",
+    "uk": "Створіть пропозицію та опублікуйте її на сайті."
+  },
+  "Prezzo speciale, sconto percentuale o fisso e complessi prenotabili.": {
+    "en": "Special price, percentage or fixed discount, and bookable combinations.",
+    "ru": "Спеццена, процентная или фиксированная скидка, комплексы с записью.",
+    "uk": "Спецціна, відсоткова або фіксована знижка, комплекси із записом."
+  },
+  "Immagine, descrizione, validità, durata e pubblicazione.": {
+    "en": "Image, description, validity, duration and publishing.",
+    "ru": "Изображение, описание, срок действия, длительность и публикация.",
+    "uk": "Зображення, опис, термін дії, тривалість і публікація."
+  },
+  "CRM · Gestione del sito": {
+    "en": "CRM · Website management",
+    "ru": "CRM · Управление сайтом",
+    "uk": "CRM · Керування сайтом"
+  },
+  "Modifica il sito senza un nuovo deploy.": {
+    "en": "Edit the website without redeployment.",
+    "ru": "Меняйте содержимое сайта без повторного деплоя.",
+    "uk": "Змінюйте вміст сайту без повторного деплою."
+  },
+  "Homepage, menu, sezioni, foto, contatti e quattro lingue.": {
+    "en": "Homepage, menu, sections, photos, contacts and four languages.",
+    "ru": "Главная, меню, разделы, фото, контакты и четыре языка.",
+    "uk": "Головна, меню, розділи, фото, контакти й чотири мови."
+  },
+  "Pubblica offerte, eventi, Academy e configura i buoni regalo.": {
+    "en": "Publish promotions, events, Academy and configure gift cards.",
+    "ru": "Публикация акций, мероприятий, Academy и настройка сертификатов.",
+    "uk": "Публікація акцій, подій, Academy та налаштування сертифікатів."
+  },
+  "Area personale del cliente": {
+    "en": "Customer portal",
+    "ru": "Личный кабинет клиента",
+    "uk": "Особистий кабінет клієнта"
+  },
+  "Scopri l'esperienza del cliente del salone.": {
+    "en": "Explore the salon customer's experience.",
+    "ru": "Посмотрите, как клиент пользуется услугами салона.",
+    "uk": "Подивіться, як клієнт користується послугами салону."
+  },
+  "Visite, pacchetti, foto illustrative, progressi e punti fedeltà.": {
+    "en": "Visits, plans, illustrative photos, progress and loyalty points.",
+    "ru": "Визиты, абонементы, демонстрационные фото, прогресс и баллы.",
+    "uk": "Візити, абонементи, демонстраційні фото, прогрес та бали."
+  },
+  "Consulenze, acquisti simulati, corsi, eventi e webinar.": {
+    "en": "Consultations, simulated purchases, courses, events and webinars.",
+    "ru": "Консультации, имитация покупок, курсы, мероприятия и вебинары.",
+    "uk": "Консультації, імітація покупок, курси, події та вебінари."
+  },
+  "CRM · Sviluppo clienti": {
+    "en": "CRM · Client growth",
+    "ru": "CRM · Развитие клиентов",
+    "uk": "CRM · Розвиток клієнтів"
+  },
+  "Fidelizzazione, vendite ricorrenti e formazione.": {
+    "en": "Retention, recurring sales and education.",
+    "ru": "Удержание клиентов, повторные продажи и обучение.",
+    "uk": "Утримання клієнтів, повторні продажі та навчання."
+  },
+  "Percorsi, abbonamenti, misurazioni, fedeltà e referral.": {
+    "en": "Treatment plans, memberships, measurements, loyalty and referrals.",
+    "ru": "Курсы процедур, абонементы, измерения, лояльность и рекомендации.",
+    "uk": "Курси процедур, абонементи, вимірювання, лояльність та рекомендації."
+  },
+  "Certificati regalo, eventi con QR, corsi, test e follow-up.": {
+    "en": "Gift cards, QR events, courses, quizzes and follow-up.",
+    "ru": "Сертификаты, мероприятия с QR, курсы, тесты и повторные визиты.",
+    "uk": "Сертифікати, події з QR, курси, тести та повторні візити."
+  },
+  "CRM · Pagamenti, AI e marketing": {
+    "en": "CRM · Payments, AI and marketing",
+    "ru": "CRM · Платежи, ИИ и маркетинг",
+    "uk": "CRM · Платежі, ШІ та маркетинг"
+  },
+  "Simulazioni interattive dei servizi avanzati.": {
+    "en": "Interactive simulations of advanced services.",
+    "ru": "Интерактивная демонстрация расширенных сервисов.",
+    "uk": "Інтерактивна демонстрація розширених сервісів."
+  },
+  "Pagamenti, webinar, base di conoscenza e risposte della reception.": {
+    "en": "Payments, webinars, knowledge base and reception replies.",
+    "ru": "Платежи, вебинары, база знаний и ответы администратора.",
+    "uk": "Платежі, вебінари, база знань та відповіді адміністратора."
+  },
+  "Contenuti, sottotitoli, approvazione, campagne e test dei canali.": {
+    "en": "Content, captions, approvals, campaigns and channel tests.",
+    "ru": "Контент, субтитры, согласование, рекламные кампании и тесты каналов.",
+    "uk": "Контент, субтитри, погодження, рекламні кампанії та тести каналів."
+  },
+  "Acquisti demo del cliente": {
+    "en": "Customer demo checkout",
+    "ru": "Демо-покупки клиента",
+    "uk": "Демо-покупки клієнта"
+  },
+  "Prova il pagamento e ritrova l'ordine nel CRM.": {
+    "en": "Try payment and find the order in CRM.",
+    "ru": "Попробуйте оплату и найдите заказ в CRM.",
+    "uk": "Спробуйте оплату та знайдіть замовлення в CRM."
+  },
+  "Acquisto simulato di buoni, percorsi, corsi e biglietti.": {
+    "en": "Simulated purchase of gifts, plans, courses and tickets.",
+    "ru": "Имитация покупки сертификатов, абонементов, курсов и билетов.",
+    "uk": "Імітація купівлі сертифікатів, абонементів, курсів та квитків."
+  },
+  "Assistente di prenotazione": {
+    "en": "Booking assistant",
+    "ru": "Ассистент записи в мессенджере",
+    "uk": "Асистент запису в месенджері"
+  },
+  "Conversazione e prenotazione sul calendario demo.": {
+    "en": "Conversation and booking on the demo calendar.",
+    "ru": "Диалог и запись в общий демонстрационный календарь.",
+    "uk": "Діалог і запис у спільний демонстраційний календар."
+  },
+  "Simulazione WhatsApp: servizio, specialista, data e conferma.": {
+    "en": "WhatsApp simulation: service, professional, date and confirmation.",
+    "ru": "Симуляция WhatsApp: услуга, специалист, дата и подтверждение.",
+    "uk": "Симуляція WhatsApp: послуга, фахівець, дата та підтвердження."
+  },
+  "Soluzioni digitali per il settore beauty": {
+    "en": "Digital solutions for the beauty industry",
+    "ru": "Цифровые решения для индустрии красоты",
+    "uk": "Цифрові рішення для індустрії краси"
+  },
+  "Esplora i siti dei clienti e i sistemi CRM collegati. Ogni demo è interattiva.": {
+    "en": "Explore customer websites and connected CRM systems. Every demo is interactive.",
+    "ru": "Посмотрите клиентские сайты и связанные с ними CRM-системы. Все демо интерактивны.",
+    "uk": "Перегляньте клієнтські сайти та пов’язані CRM-системи. Усі демо інтерактивні."
+  },
+  "Apri una demo per provarla, oppure espandi la descrizione per vedere le funzioni.": {
+    "en": "Open a demo to try it, or expand its description to see the features.",
+    "ru": "Откройте демо, чтобы попробовать систему, или разверните описание функций.",
+    "uk": "Відкрийте демо, щоб спробувати систему, або розгорніть опис функцій."
+  },
+  "Siti web per i clienti": {
+    "en": "Customer websites",
+    "ru": "Клиентские сайты",
+    "uk": "Клієнтські сайти"
+  },
+  "Come vede e prenota un cliente.": {
+    "en": "How a customer browses and books.",
+    "ru": "Как клиент выбирает услуги и записывается.",
+    "uk": "Як клієнт обирає послуги та записується."
+  },
+  "Sistemi CRM per il business": {
+    "en": "Business CRM systems",
+    "ru": "CRM-системы для бизнеса",
+    "uk": "CRM-системи для бізнесу"
+  },
+  "Come lavora il titolare o il personale.": {
+    "en": "How the owner or staff work.",
+    "ru": "Как работает владелец или сотрудник.",
+    "uk": "Як працює власник або працівник."
+  },
+  "Altre demo funzionali": {
+    "en": "Additional functional demos",
+    "ru": "Отдельные функциональные демо",
+    "uk": "Окремі функціональні демо"
+  },
+  "Accesso diretto ai moduli principali del salone.": {
+    "en": "Direct access to key salon modules.",
+    "ru": "Прямой доступ к главным модулям салона.",
+    "uk": "Прямий доступ до головних модулів салону."
+  },
+  "Ambiente dimostrativo: dati fittizi salvati nello stesso browser. Nessun pagamento o messaggio reale. Non inserire dati personali.": {
+    "en": "Demo environment: fictional data stored in the same browser. No real payments or messages. Do not enter personal data.",
+    "ru": "Демонстрационная среда: вымышленные данные сохраняются в одном браузере. Без реальных платежей и сообщений. Не вводите персональные данные.",
+    "uk": "Демонстраційне середовище: вигадані дані зберігаються в одному браузері. Без реальних платежів і повідомлень. Не вводьте персональні дані."
+  },
+  "Complessi di servizi": {
+    "en": "Service combinations",
+    "ru": "Комплексы услуг",
+    "uk": "Комплекси послуг"
+  },
+  "Edit the service complex in Sales": {
+    "en": "Edit the service complex in Sales",
+    "ru": "Редактируйте комплекс в разделе «Продажи и акции»",
+    "uk": "Редагуйте комплекс у розділі «Продажі та акції»"
   }
 }
