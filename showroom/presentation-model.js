@@ -13,7 +13,7 @@ export function demoInit(g){
 const topicKeys=['prices','hours','booking','offers','aftercare'];
 export function demoPublic(s,g,cid){
  const d=demoInit(g);
- return {webinars:d.webinars.filter(w=>w.published).map(w=>({...w,available:w.capacity-d.webinarSeats.filter(x=>x.webinarId===w.id).length})),seats:d.webinarSeats.filter(x=>x.customerId===cid),payments:d.payments.filter(x=>x.customerId===cid),knowledge:d.knowledge.filter(x=>x.published),handoffs:d.handoffs.filter(x=>x.customerId===cid),packages:g.packages.filter(x=>s.services.some(v=>v.id===x.serviceId&&!v.archived)),giftAmounts:s.cms?.giftAmounts||[50,100,150,200]};
+ return {webinars:d.webinars.filter(w=>w.published).map(w=>({...w,available:w.capacity-d.webinarSeats.filter(x=>x.webinarId===w.id).length})),seats:d.webinarSeats.filter(x=>x.customerId===cid),payments:d.payments.filter(x=>x.customerId===cid),knowledge:d.knowledge.filter(x=>x.published),handoffs:d.handoffs.filter(x=>x.customerId===cid),packages:g.packages.filter(x=>!x.archived&&x.published!==false&&s.services.some(v=>v.id===x.serviceId&&!v.archived)),giftAmounts:s.cms?.giftAmounts||[50,100,150,200]};
 }
 export function demoAction(s,g,op,b,publicMode,act){
  const d=demoInit(g),publicOps=['demo-pay','demo-webinar-register','demo-webinar-join','demo-assistant','demo-handoff'];
@@ -25,7 +25,7 @@ export function demoAction(s,g,op,b,publicMode,act){
   const prior=d.payments.find(p=>p.requestId===requestId);if(prior){if(prior.customerId!==c.id||prior.kind!==kind||prior.ref!==ref)fail();return prior}
   let amount,title,source;
   if(kind==='gift'){amount=Number(ref)*100;if(!(s.cms?.giftAmounts||[50,100,150,200]).includes(Number(ref)))fail();title='Gift card'}
-  else{source=find(kind==='package'?g.packages:kind==='course'?g.courses:g.events,ref);if(kind!=='package'&&!source.published)fail();if(kind==='event'&&(source.date<day(0)||g.registrations.filter(x=>x.eventId===source.id).length>=source.capacity))fail();if(kind==='course'&&g.enrollments.some(x=>x.courseId===source.id&&x.customerId===c.id)||kind==='event'&&g.registrations.some(x=>x.eventId===source.id&&x.customerId===c.id))fail();amount=source.priceCents;title=source.title||source.name}
+  else{source=find(kind==='package'?g.packages:kind==='course'?g.courses:g.events,ref);if(kind==='package'?(source.archived||source.published===false):!source.published)fail();if(kind==='event'&&(source.date<day(0)||g.registrations.filter(x=>x.eventId===source.id).length>=source.capacity))fail();if(kind==='course'&&g.enrollments.some(x=>x.courseId===source.id&&x.customerId===c.id)||kind==='event'&&g.registrations.some(x=>x.eventId===source.id&&x.customerId===c.id))fail();amount=source.priceCents;title=source.title||source.name}
   if(!Number.isSafeInteger(amount)||amount<0||amount>10000000)fail();
   const p={id:'PAY-'+id().slice(0,8).toUpperCase(),requestId,customerId:c.id,kind,ref,title,amountCents:amount,status:b.outcome==='decline'?'declined_demo':'paid_demo',date:day(0)};
   if(p.status==='paid_demo'){
