@@ -38,6 +38,14 @@ export async function capturePresentation(browser,origin,root){
  if((await stat(folder+'/mobile-site.jpg')).size<10000)throw Error('Mobile screenshot too small');
  await page.setViewportSize({width:1200,height:630});
  for(const lang of ['it','en','ru','uk','fr','de','es']){await page.goto(origin+'/?lang='+lang);await page.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await settle(page);await page.screenshot({path:folder+'/og-'+lang+'.jpg',type:'jpeg',quality:84,animations:'disabled'});if((await stat(folder+'/og-'+lang+'.jpg')).size<10000)throw Error('Share image too small '+lang);console.log('PRESENTATION SHARE IMAGE '+lang)}
+ // Capture real presentation layouts for post-release visual inspection.
+ await page.setViewportSize({width:390,height:844});await page.goto(origin+'/?lang=ru');await page.waitForFunction(()=>document.documentElement.dataset.showroomReady==='ru');await settle(page);
+ await page.screenshot({path:folder+'/editorial-home-mobile-ru.jpg',type:'jpeg',quality:90,animations:'disabled'});
+ await page.locator('.product-feature').first().scrollIntoViewIfNeeded();await settle(page);await page.locator('.product-feature').first().screenshot({path:folder+'/editorial-product-mobile-ru.jpg',type:'jpeg',quality:90,animations:'disabled'});
+ await page.locator('.feature').first().scrollIntoViewIfNeeded();await settle(page);await page.locator('.feature').first().screenshot({path:folder+'/editorial-feature-mobile-ru.jpg',type:'jpeg',quality:90,animations:'disabled'});
+ await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/?lang=en');await page.waitForFunction(()=>document.documentElement.dataset.showroomReady==='en');await settle(page);
+ await page.screenshot({path:folder+'/editorial-home-desktop-en.jpg',type:'jpeg',quality:90,animations:'disabled'});
+ console.log('EDITORIAL VISUAL CAPTURES: mobile hero, product, feature; desktop hero');
  await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk','fr','de','es']}));
  }finally{await context.close()}
 }
