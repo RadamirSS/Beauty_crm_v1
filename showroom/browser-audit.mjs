@@ -51,6 +51,29 @@ try{
    for(const route of ['/','/presentation/business.html']){
     await p.goto(origin+route);await p.waitForFunction(l=>document.documentElement.dataset.showroomReady===l,lang);await p.evaluate(()=>document.fonts.ready);
     await fit(route);
+    // Inspect the actual rendered controls, not just stylesheet declarations.
+    const design=await p.evaluate(()=>{
+     const visible=e=>e.getClientRects().length>0&&!e.closest('[hidden]');
+     const ctas=[...document.querySelectorAll('.btn,.demo-open')].filter(visible);
+     const dimensions=ctas.map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {h:r.height,radius:s.borderRadius,min:s.minHeight,icon:e.querySelector('svg.ui-arrow')!==null,overflow:e.scrollWidth>e.clientWidth+2}});
+     const groups=[...document.querySelectorAll('.hero .actions,.product-body .actions')].filter(visible).map(g=>[...g.querySelectorAll(':scope > .btn')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}}));
+     const arrows=[...document.querySelectorAll('a span[aria-hidden="true"],button span[aria-hidden="true"]')].filter(e=>/[↗⌄]/.test(e.textContent)).length;
+     const featurePreviews=[...document.querySelectorAll('.feature-preview')].filter(visible).map(e=>({w:e.getBoundingClientRect().width,card:e.closest('.feature').getBoundingClientRect().width}));
+     return {revision:document.body.dataset.designRevision,dimensions,groups,arrows,featurePreviews,hyphens:getComputedStyle(document.querySelector('main h1')).hyphens,channels:document.querySelectorAll('.network-nodes .channel-icon').length};
+    });
+    assert.equal(design.revision,'editorial-v3');
+    assert.equal(design.arrows,0,'legacy emoji arrows');
+    assert.equal(design.hyphens,'none','heading hyphenation must be disabled');
+    assert.ok(design.dimensions.length>0&&design.dimensions.every(x=>x.h>=53&&x.radius==='10px'&&!x.overflow),'CTA geometry '+JSON.stringify(design.dimensions));
+    assert.ok(design.dimensions.every(x=>x.icon),'all navigation CTAs need a vector icon');
+    for(const group of design.groups)if(group.length===2){assert.ok(Math.abs(group[0].w-group[1].w)<=1&&Math.abs(group[0].h-group[1].h)<=1,'unequal paired CTAs '+JSON.stringify(group));}
+    if(route==='/'){
+     assert.equal(design.channels,8,'integration icons');
+     assert.equal(design.featurePreviews.length,8,'feature images must be zoomable');
+     if(d.width<=720)assert.ok(design.featurePreviews.every(x=>x.w>=x.card*.78),'mobile previews too small');
+     await p.locator('.feature-preview').first().click();await p.locator('#image-dialog[open]').waitFor();await p.keyboard.press('Escape');
+     await p.evaluate(()=>window.scrollTo(0,0));await p.waitForFunction(()=>scrollY===0);
+    }
     const header=p.locator('.topbar');
     assert.equal(await header.evaluate(el=>getComputedStyle(el).position),'relative','header must be in normal flow');
     await p.locator('.nav-menu summary').click();await p.locator('.nav-menu[open] nav').waitFor();
@@ -100,7 +123,7 @@ try{
    await page.locator('[data-journey="3"]').click();check(await page.locator('[data-journey-panel="3"]').isVisible()&&await page.locator('[data-journey-panel="0"]').isHidden(),'journey switch failed');await page.locator('[data-journey-prev]').click();check(await page.locator('[data-journey-panel="2"]').isVisible(),'journey previous failed');await page.locator('[data-integration="4"]').click();check(await page.locator('[data-integration-panel="4"]').isVisible(),'integration selector failed');
    await page.locator('[data-filter="web"]').click();check(await page.locator('.demo-card:visible').count()===2,'web filter failed');await page.locator('[data-filter="all"]').click();check(await page.locator('.demo-card:visible').count()===11,'all filter failed');check((await page.locator('.demo-card').nth(1).locator('h3').innerText())===t(lang,'Sito del salone'),'product name not localized');await page.locator('.demo-card summary').first().click();check(await page.locator('.demo-card details[open]').count()===1,'description did not expand');await layout('expanded product');await page.locator('.demo-card summary').first().click();
    await page.locator('.demo-card .zoom-image').first().click();await page.locator('#image-dialog[open]').waitFor();check(await page.locator('#dialog-image').evaluate(async im=>{await im.decode();return im.naturalWidth>=1000}),'actual preview unavailable');await page.keyboard.press('Escape');check(await page.locator('#image-dialog[open]').count()===0,'image dialog did not close');
-   for(const k of ['individual','business','booking','operations','sales','automation','client','demos','custom','contact']){await page.goto(origin+'/presentation/'+k+'.html');await rootReady();check(await page.locator('body').getAttribute('data-presentation-page')===k,'wrong presentation page '+k);check(await page.locator('main h1').count()===1,'missing page heading '+k);await layout('presentation '+k)}
+   for(const k of ['individual','business','booking','operations','sales','automation','client','demos','custom','contact']){await page.goto(origin+'/presentation/'+k+'.html');await rootReady();check(await page.locator('body').getAttribute('data-presentation-page')===k,'wrong presentation page '+k);check(await page.locator('main h1').count()===1,'missing page heading '+k);check(await page.locator('body').getAttribute('data-design-revision')==='editorial-v3','design revision missing '+k);check(await page.locator('a span[aria-hidden="true"]').evaluateAll(es=>es.every(e=>!/[↗⌄]/.test(e.textContent))),'legacy arrow '+k);await layout('presentation '+k)}
    await page.goto(origin+'/');await rootReady();check(await page.locator('.showcase-frame .device img').count()===2,'hero product composition missing');
    await page.goto(origin+'/studio/');await page.locator('#catalog .service-card').first().waitFor();check((await page.locator('#catalog h3').first().innerText())===t(lang,'Extension ciglia classiche'),'site catalog language');await layout('studio');
    await page.goto(origin+'/studio/prenota.html');await page.locator('#service-options .booking-service-card').first().waitFor();await page.locator('#slot-picker .slot-button').first().waitFor();check((await page.locator('#service-options .booking-service-card strong').first().innerText())===t(lang,'Extension ciglia classiche'),'booking catalog language');await layout('booking');
