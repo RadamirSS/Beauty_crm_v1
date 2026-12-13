@@ -75,7 +75,16 @@ try{
    await tab('leads');await page.getByText('Demo consultation request',{exact:false}).first().waitFor();await page.locator('select[name=status]').first().selectOption('booked');await page.locator('.growth-form button[type=submit]').first().click();await page.waitForFunction(async()=>{const s=await(await fetch('/studio/api/workspace/growth')).json();return s.leads.some(x=>x.status==='booked')});
    await tab('gifts');await page.locator('input[name=expiry]').first().fill('2099-12-31');await page.locator('.growth-form button[type=submit]').first().click();await page.locator('input[name=amount]').first().waitFor();await page.locator('input[name=amount]').first().fill('50');await page.locator('.growth-form button[type=submit]').first().click();await page.waitForFunction(async()=>{const s=await(await fetch('/studio/api/workspace/growth')).json();return s.gifts.some(x=>x.balanceCents===10000)});
    for(const k of ['journeys','loyalty','events','academy','content','followup','privacy'])await tab(k);
-   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth and client portal)');
+   label=lang+'/'+viewport.width+'/CMS';await page.goto(origin+'/studio/workspace/?business=salon&mode=salon#cms');await page.locator('[data-cms-tab="offers"]').waitFor();await layout('CMS homepage');await page.locator('[data-cms-tab="offers"]').click();await page.locator('.growth-card .growth-button').last().click();await page.locator('input[name=title_it]').waitFor();
+   const promoTitle='CMS-'+lang+'-'+viewport.width;for(const l of ['it','en','ru','uk'])await page.locator('input[name=title_'+l+']').fill(promoTitle);
+   await page.locator('select[name=serviceId]').selectOption('3');await page.locator('input[name=price]').fill('29');await page.locator('input[name=published]').check();await layout('CMS offer editor');
+   const publicPage=await context.newPage();publicPage.setDefaultTimeout(9000);await publicPage.goto(origin+'/salon/offers.html');await publicPage.locator('.cms-public-card').first().waitFor();
+   await page.locator('.cms-form button[type=submit]').click();await page.getByText(promoTitle,{exact:true}).waitFor();await publicPage.getByRole('heading',{name:promoTitle,exact:true}).waitFor();
+   check(await publicPage.evaluate(async()=>{const r=await(await fetch('/studio/api/catalog')).json();return r.find(s=>s.id===3).providers.every(p=>p.price===29)}),'public promo price not synchronized');
+   await publicPage.close();await page.locator('.cms-record').first().locator('button').click();await page.locator('input[name=published]').uncheck();await page.locator('.cms-form button[type=submit]').click();await page.waitForFunction(async()=>!(await(await fetch('/studio/api/workspace/cms')).json()).offers.some(x=>x.published));
+   await page.goto(origin+'/salon/explore.html');await page.locator('.cms-public-card').first().waitFor();await layout('salon directory');
+   for(const k of ['offers','events','academy','consultation','loyalty','packages']){await page.goto(origin+'/salon/'+k+'.html');await page.locator('.cms-page-head h1').waitFor();await layout('public '+k);}
+   console.log('BROWSER PASS '+lang+' '+viewport.width+'px (websites, booking, CRM, growth, CMS and live cross-tab publishing)');
   }catch(e){errors.push(lang+'/'+viewport.width+': '+e.message)}finally{await context.close()}
  }
  console.log('BROWSER AUDIT: '+pages+' page/viewport checks, '+flows+' completed bookings, '+errors.length+' errors');
