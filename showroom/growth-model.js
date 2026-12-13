@@ -1,0 +1,57 @@
+/* Deterministic showroom business modules. No production authorization or external delivery. */
+function growthInit(s){
+ const date=(n=0)=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ s.growth??={leads:[],packages:[],memberships:[],measurements:[],loyalty:[],events:[],registrations:[],courses:[],enrollments:[],editorial:[],tasks:[],jobs:[],privacy:[],settings:{pointsPerEuro:1,rewardPoints:100},audit:[]};
+ const g=s.growth;
+ if(!g.seeded&&s.site.name==='MAISON AURA'){
+  g.packages=[{id:'p1',name:'Rituale viso · 5',serviceId:5,visits:5,priceCents:35000}];
+  g.memberships=[{id:'m1',packageId:'p1',name:'Rituale viso · 5',customerId:1,serviceId:5,total:5,remaining:5,redeemed:[]}];
+  g.events=[{id:'e1',title:'Beauty Open Day',date:date(14),capacity:12,priceCents:0,published:true}];
+  g.courses=[{id:'c1',title:'Nail Art Essentials',description:'Demo · Nail Art',lessons:['Preparazione','Colore','Finitura'],priceCents:9000,published:true}];
+  g.tasks=[{id:'t1',customerId:1,title:'Follow-up',done:false}];
+ }
+ g.seeded=true;
+ return g;
+}
+function growthAction(s,op,b,publicMode=false){
+ const g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),date=()=>new Date().toISOString().slice(0,10),str=(v,n=160)=>String(v??'').trim().slice(0,n),required=(v,n)=>{const x=str(v,n);if(!x)err();return x},int=(v,min,max)=>{const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)err();return x},cents=v=>int(Math.round(Number(v)*100),0,10000000),find=(rows,id)=>{const x=rows.find(x=>String(x.id)===String(id));if(!x)err();return x},client=()=>find(s.customers,b.customerId),service=()=>find(s.services,b.serviceId),validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)err();return v};
+ const points=customerId=>g.loyalty.filter(x=>x.customerId===customerId).reduce((a,x)=>a+x.delta,0);
+ const audit=()=>g.audit.push({id:id(),op,at:new Date().toISOString()});
+ const allowed=['lead-add','event-register','course-enroll','lesson-complete'];
+ if(publicMode&&!allowed.includes(op))err();
+ let result={ok:true};
+ switch(op){
+ case 'lead-add':{const category=required(b.category,80);if(!['hair','nails','face','consultation'].includes(category))err();const x={id:id(),category,goal:required(b.goal,300),customerId:client().id,status:'new',source:'website',created:date()};g.leads.push(x);result={id:x.id};break;}
+ case 'lead-status':{const x=find(g.leads,b.id);if(!['new','contacted','booked','closed'].includes(b.status))err();x.status=b.status;break;}
+ case 'task-add':g.tasks.push({id:id(),customerId:client().id,title:required(b.title,160),done:false});break;
+ case 'task-done':find(g.tasks,b.id).done=true;break;
+ case 'package-save':{const svc=service(),v={id:b.id||id(),name:required(b.name,100),serviceId:svc.id,visits:int(b.visits,1,100),priceCents:cents(b.price)};if(b.id)find(g.packages,b.id);g.packages=g.packages.filter(x=>x.id!==v.id);g.packages.push(v);result={id:v.id};break;}
+ case 'package-issue':{const p=find(g.packages,b.packageId),c=client();const x={id:id(),packageId:p.id,name:p.name,customerId:c.id,serviceId:p.serviceId,total:p.visits,remaining:p.visits,redeemed:[]};g.memberships.push(x);result={id:x.id};break;}
+ case 'package-redeem':{const m=find(g.memberships,b.id),a=find(s.appointments,b.appointmentId);if(m.remaining<1||a.status!=='completed'||a.customerId!==m.customerId||a.serviceId!==m.serviceId||g.memberships.some(x=>x.redeemed.includes(a.id)))err();m.redeemed.push(a.id);m.remaining--;break;}
+ case 'measurement-add':{const c=client(),label=required(b.label,60),value=Number(b.value);if(!Number.isFinite(value)||value<0||value>10000)err();g.measurements.push({id:id(),customerId:c.id,label,value,date:validDate(b.date),note:str(b.note,300)});break;}
+ case 'loyalty-config':g.settings.pointsPerEuro=int(b.pointsPerEuro,1,10);g.settings.rewardPoints=int(b.rewardPoints,10,10000);break;
+ case 'loyalty-award':{const a=find(s.appointments,b.appointmentId);if(a.status!=='completed'||!Number.isSafeInteger(a.paidCents)||a.paidCents<=0||g.loyalty.some(x=>x.appointmentId===a.id))err();const delta=Math.floor(a.paidCents/100*g.settings.pointsPerEuro);if(delta<=0)err();g.loyalty.push({id:id(),customerId:a.customerId,appointmentId:a.id,delta,date:date(),kind:'visit'});break;}
+ case 'loyalty-redeem':{const c=client(),n=g.settings.rewardPoints;if(points(c.id)<n)err();g.loyalty.push({id:id(),customerId:c.id,delta:-n,date:date(),kind:'reward'});break;}
+ case 'gift-issue':{const x=find(s.giftRequests||[],b.id);if(x.status!=='requested')err();x.status='issued';x.balanceCents=int(Number(x.amount)*100,1,10000000);x.expiry=validDate(b.expiry);if(x.expiry<date())err();break;}
+ case 'gift-redeem':{const x=find(s.giftRequests||[],b.id),n=cents(b.amount);if(x.status!=='issued'||x.expiry<date()||n<1||n>x.balanceCents)err();x.balanceCents-=n;if(!x.balanceCents)x.status='redeemed';(x.redemptions??=[]).push({id:id(),amountCents:n,date:date()});break;}
+ case 'event-add':{g.events.push({id:id(),title:required(b.title,120),date:validDate(b.date),capacity:int(b.capacity,1,500),priceCents:cents(b.price),published:true});break;}
+ case 'event-register':{const e=find(g.events,b.id),c=client();if(!e.published||e.date<date()||g.registrations.filter(x=>x.eventId===e.id).length>=e.capacity||g.registrations.some(x=>x.eventId===e.id&&x.customerId===c.id))err();const x={id:id(),eventId:e.id,customerId:c.id,code:'EV-'+id().slice(0,8).toUpperCase(),checkedIn:false};g.registrations.push(x);result={code:x.code};break;}
+ case 'event-checkin':{const x=g.registrations.find(x=>x.code===str(b.code).toUpperCase());if(!x||x.checkedIn)err();x.checkedIn=true;break;}
+ case 'course-add':{const lessons=required(b.lessons,500).split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);if(!lessons.length)err();g.courses.push({id:id(),title:required(b.title,120),description:str(b.description,300),lessons,priceCents:cents(b.price),published:true});break;}
+ case 'course-enroll':{const c=find(g.courses,b.id),u=client();if(!c.published||g.enrollments.some(x=>x.courseId===c.id&&x.customerId===u.id))err();g.enrollments.push({id:id(),courseId:c.id,customerId:u.id,completed:[]});break;}
+ case 'lesson-complete':{const u=client(),e=find(g.enrollments,b.id);if(e.customerId!==u.id)err();const c=find(g.courses,e.courseId),n=int(b.lesson,0,c.lessons.length-1);if(!e.completed.includes(n))e.completed.push(n);break;}
+ case 'content-add':{const channel=required(b.channel,30);if(!['Instagram','Facebook','TikTok','YouTube','Newsletter','Blog'].includes(channel))err();g.editorial.push({id:id(),channel,title:required(b.title,120),body:required(b.body,1500),date:validDate(b.date),status:'draft'});break;}
+ case 'content-approve':{const x=find(g.editorial,b.id);if(x.status!=='draft')err();x.status='approved';break;}
+ case 'content-queue':{const x=find(g.editorial,b.id);if(x.status!=='approved')err();x.status='queued_demo';break;}
+ case 'followup-queue':{const c=client(),kind=required(b.kind,40);if(!['review','rebook','inactive','birthday','promotion','postcare'].includes(kind))err();if(c.marketingConsent!==true)err();if(g.jobs.some(x=>x.customerId===c.id&&x.kind===kind&&x.status==='queued_demo'))err();g.jobs.push({id:id(),customerId:c.id,kind,due:validDate(b.date),status:'queued_demo'});break;}
+ case 'privacy-add':g.privacy.push({id:id(),customerId:client().id,type:required(b.type,40),status:'open',date:date()});break;
+ case 'privacy-review':find(g.privacy,b.id).status='reviewed';break;
+ default:err();
+ }
+ audit();return result;
+}
+function growthPublic(s,customerId){
+ const g=growthInit(s),c=s.customers.find(x=>x.id===Number(customerId)),cid=c?.id;
+ // All users and records in this showroom are fictional. This selection is not authentication.
+ return {profiles:s.customers.filter(x=>x.lastName==='Demo').map(x=>({id:x.id,name:x.firstName+' '+x.lastName})),profile:c&&c.lastName==='Demo'?{id:cid,name:c.firstName+' '+c.lastName}:null,appointments:c&&c.lastName==='Demo'?s.appointments.filter(x=>x.customerId===cid).map(({id,serviceId,start,status})=>({id,serviceId,start,status})):[],services:s.services.map(({id,name,translations})=>({id,name,translations})),memberships:c&&c.lastName==='Demo'?g.memberships.filter(x=>x.customerId===cid):[],measurements:c&&c.lastName==='Demo'?g.measurements.filter(x=>x.customerId===cid):[],points:c&&c.lastName==='Demo'?g.loyalty.filter(x=>x.customerId===cid).reduce((a,x)=>a+x.delta,0):0,events:g.events.filter(e=>e.published).map(e=>({...e,available:e.capacity-g.registrations.filter(x=>x.eventId===e.id).length})),registrations:c&&c.lastName==='Demo'?g.registrations.filter(x=>x.customerId===cid):[],courses:g.courses.filter(x=>x.published),enrollments:c&&c.lastName==='Demo'?g.enrollments.filter(x=>x.customerId===cid):[]};
+}
