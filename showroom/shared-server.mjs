@@ -1,4 +1,4 @@
-import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
+import {createHash,createHmac,timingSafeEqual,randomBytes} from 'node:crypto';
 import {installDemoRuntime} from './demo-adapter.js';
 import {readFileSync} from 'node:fs';
 const dictionary=JSON.parse(readFileSync(new URL('../site/messages.json',import.meta.url),'utf8'));
@@ -16,8 +16,8 @@ export function makeDemoAuth(secret,password){
  const sign=value=>createHmac('sha256',secret).update(value).digest('base64url');
  return {
   login:(user,pwd)=>equals(user,'demo')&&equals(pwd,password),
-  issue:()=>{const value=Buffer.from(JSON.stringify({role:'owner',exp:Date.now()+8*3600_000,version:1})).toString('base64url');return value+'.'+sign(value)},
-  valid:cookie=>{try{const [v,s,extra]=String(cookie||'').split('.');if(!v||!s||extra||!equals(s,sign(v)))return false;const p=JSON.parse(Buffer.from(v,'base64url').toString('utf8'));return p.role==='owner'&&p.version===1&&p.exp>Date.now()}catch{return false}}
+  issue:(claims={role:'owner'})=>{const value=Buffer.from(JSON.stringify({...claims,exp:Date.now()+8*3600_000,version:1})).toString('base64url');return value+'.'+sign(value)},
+  read:cookie=>{try{const [v,s,extra]=String(cookie||'').split('.');if(!v||!s||extra||!equals(s,sign(v)))return null;const p=JSON.parse(Buffer.from(v,'base64url').toString('utf8'));return p.version===1&&p.exp>Date.now()?p:null}catch{return null}}
  };
 }
 export function memoryStore(){
@@ -42,18 +42,25 @@ function invoke({business,language,pathname,path,method,body,raw}){
  return {run:async()=>{const response=await runtime.fetch('/studio/api/'+path,{method,body:method==='POST'?JSON.stringify(body):undefined});return {status:response.status,body:await response.json(),state:map.get(key)}}};
 }
 export function createSharedHandler({store,auth}){
- return async function dispatch({business,path,method='GET',body={},language='it',session='',ip='unknown',sameOrigin=true}){
+ return async function dispatch({business,path,method='GET',body={},language='it',session='',clientSession='',ip='unknown',sameOrigin=true}){
   if(!validBusiness.has(business)||typeof path!=='string'||path.length>500||! /^[a-z0-9/-]+(?:\?.*)?$/i.test(path))return fail(400,'Invalid request');
   if(!['GET','POST'].includes(method))return fail(405,'Method not allowed');
-  const route=path.split('?')[0],staff=route.startsWith('workspace/'),logged=auth.valid(session);
+  const route=path.split('?')[0],staff=route.startsWith('workspace/'),logged=auth.read(session)?.role==='owner',clientAuth=auth.read(clientSession);
   if(method==='POST'&&(!sameOrigin||!body||typeof body!=='object'||Array.isArray(body)||bytes(JSON.stringify(body))>480000))return fail(400,'Invalid request');
   if(!['it','en','ru','uk'].includes(language))language='it';
   try{
-   const count=await store.rate(hash(ip).toString('hex').slice(0,32)+':'+(route==='workspace/login'?'login':method));
-   if(count>(route==='workspace/login'?8:method==='POST'?40:300))return fail(429,'Too many requests');
+   const count=await store.rate(hash(ip).toString('hex').slice(0,32)+':'+(['workspace/login','experience-login'].includes(route)?'login':method));
+   if(count>(['workspace/login','experience-login'].includes(route)?8:method==='POST'?40:300))return fail(429,'Too many requests');
    if(route==='workspace/login'){if(method!=='POST'||!auth.login(body.username,body.password))return fail(401,'Invalid login');return {status:200,body:{username:'demo',role:'owner',csrf:'showroom-only',checkoutEnabled:true,pages:['overview','calendar','waitlist','clients','services','team','website','messages','automation','finance','inventory','packages','analytics','integrations','chatgpt','settings',...(business==='salon'?['experience','cms']:business==='nails'?['cms']:[])]},cookie:auth.issue()}}
    if(route==='workspace/logout'){if(method!=='POST')return fail(405,'Method not allowed');return {status:200,body:{ok:true},clearCookie:true}}
    if(staff&&!logged)return fail(401,'Login required');
+   if(route==='workspace/portal-invite'){if(method!=='POST'||business!=='salon'||![1,2,3,4].includes(Number(body.customerId)))return fail(400,'Fictional demo profiles only');const code=randomBytes(18).toString('base64url'),k='invite:'+business+':'+hash(code).toString('hex'),value=JSON.stringify({customerId:Number(body.customerId),exp:Date.now()+15*60_000});if(!await store.cas(k,null,value))return fail(409,'Invite unavailable');return {status:200,body:{code,expiresIn:900}}}
+   if(route==='experience-login'){if(method!=='POST'||business!=='salon')return fail(405,'Method not allowed');const code=String(body.code||'');if(!/^[A-Za-z0-9_-]{24}$/.test(code))return fail(401,'Invalid login');const k='invite:'+business+':'+hash(code).toString('hex'),v=await store.get(k);if(!v)return fail(401,'Invalid login');const data=JSON.parse(v);if(data.exp<Date.now()||data.used||!await store.cas(k,v,JSON.stringify({...data,used:true})))return fail(401,'Invalid login');return {status:200,body:{customerId:data.customerId},clientCookie:auth.issue({role:'client',business,customerId:data.customerId})}}
+   if(route==='experience-logout'){if(method!=='POST')return fail(405,'Method not allowed');return {status:200,body:{ok:true},clearClientCookie:true}}
+   if(route==='experience'||route==='experience-action'){
+    if(clientAuth?.role!=='client'||clientAuth.business!==business||![1,2,3,4].includes(clientAuth.customerId))return fail(401,'Login required');
+    if(route==='experience')path='experience?customerId='+clientAuth.customerId;else body={...body,customerId:clientAuth.customerId};
+   }
    if(!staff&&!(method==='GET'?publicReads.has(route):publicWrites.has(route)))return fail(404,'Unknown route');
    if(staff&&method==='GET'&&!staffReads.has(route))return fail(405,'Method not allowed');
    if(staff&&method==='POST'&&['workspace/session','workspace/snapshot','workspace/cms','workspace/growth','workspace/site-preview'].includes(route))return fail(405,'Method not allowed');
@@ -68,6 +75,7 @@ export function createSharedHandler({store,auth}){
    for(let retry=0;retry<5;retry++){
     const raw=await store.get(business),runtime=invoke({business,language,pathname,path,method,body,raw}),out=await runtime.run();
     if(out.status>=400)return {status:out.status,body:out.body};
+    if(route==='experience'&&out.body.profiles)out.body.profiles=out.body.profiles.filter(x=>x.id===clientAuth.customerId);
     if(raw===out.state)return {status:out.status,body:out.body};
     if(bytes(out.state)>maxState)return fail(409,'Demo storage limit reached');
     if(await store.cas(business,raw,out.state))return {status:out.status,body:out.body};
