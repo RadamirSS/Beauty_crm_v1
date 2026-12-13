@@ -30,6 +30,13 @@ await writeFile(output+'/salon/manifest.webmanifest',JSON.stringify({name:'Maiso
 await cp('showroom/demo-center.html',output+'/index.html');
 await mkdir(output+'/presentation',{recursive:true});
 for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
+// Pin open-font packages and serve their CSS, WOFF2 assets and license locally.
+execFileSync('npm',['install','--prefix','workspace-ui','--no-save','--package-lock=false','--ignore-scripts','--no-audit','--no-fund','@fontsource-variable/manrope@5.2.4','@fontsource-variable/eb-garamond@5.2.4'],{stdio:'inherit'});
+for(const font of ['manrope','eb-garamond']){
+ const src='workspace-ui/node_modules/@fontsource-variable/'+font,dest=output+'/presentation/fonts/'+font;
+ await mkdir(dest,{recursive:true});
+ for(const name of ['index.css','files','LICENSE'])await cp(src+'/'+name,dest+'/'+name,{recursive:true});
+}
 await mkdir(output+'/presentation/media',{recursive:true});
 for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
