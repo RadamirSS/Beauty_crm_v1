@@ -1,5 +1,8 @@
 import {translator} from './i18n-core.js';
-export const language=['it','en','ru','uk'].includes(localStorage.getItem('beauty-language'))?localStorage.getItem('beauty-language'):'it';
+const languages=['it','en','ru','uk'];
+const requested=new URL(location.href).searchParams.get('lang');
+if(languages.includes(requested)){localStorage.setItem('beauty-language',requested);const url=new URL(location.href);url.searchParams.delete('lang');history.replaceState(null,'',url);}
+export const language=languages.includes(localStorage.getItem('beauty-language'))?localStorage.getItem('beauty-language'):'it';
 const messages=await (await fetch('/studio/messages.json')).json();
 export const t=translator(messages,language);
 export const dateLabel=value=>new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value.replace(' ','T')));
@@ -12,12 +15,12 @@ function translate(root){
  if(root.nodeType===1){for(const key of ['placeholder','title','aria-label','alt'])if(root.hasAttribute(key))root.setAttribute(key,t(root.getAttribute(key)));}
  for(const c of root.childNodes)translate(c);
 }
-const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label','Language');
+const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label',t('Language'));
 for(const lang of ['it','en','ru','uk']){const b=document.createElement('button');b.type='button';b.textContent=lang.toUpperCase();b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};select.append(b);}
-if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else document.querySelector('header')?.append(select);
+if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else (document.querySelector('[data-language-host]')||document.querySelector('header')||document.body).append(select);
 translate(document);
-let pending=false;new MutationObserver(records=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;for(const r of records){if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);}});}).observe(document.body,{subtree:true,childList:true,characterData:true});
+new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 // Native validation feedback follows the selected language even when the browser locale differs.
 const invalid={it:'Controlla questo campo.',en:'Please check this field.',ru:'Проверьте это поле.',uk:'Перевірте це поле.'};
 document.addEventListener('invalid',e=>e.target.setCustomValidity(invalid[language]),true);
-document.addEventListener('input',e=>e.target.setCustomValidity?.(''),true);
+for(const event of ['input','change'])document.addEventListener(event,e=>e.target.setCustomValidity?.(''),true);
