@@ -41,7 +41,7 @@ function nav(){
  n.replaceChildren();
  for(const [group,keys]of groups){
   const items=keys.filter(k=>visible.includes(k));if(!items.length)continue;
-  const advanced=solo&&group==='advancedTools',section=e(advanced?'details':'div','nav-group'+(advanced?' nav-advanced':''));if(advanced){section.open=advancedNavigationOpen||items.includes(page);const summary=e('summary','nav-label',tr('advancedTools'));section.append(summary);section.ontoggle=()=>{advancedNavigationOpen=section.open};}else section.append(e('p','nav-label',solo?tr(group):navLabel(group)));
+  const advanced=solo&&group==='advancedTools',section=e(advanced?'details':'div','nav-group'+(advanced?' nav-advanced':''));if(advanced){section.open=advancedNavigationOpen||items.includes(page);const summary=e('summary','nav-label',tr('advancedTools'));section.append(summary);section.ontoggle=()=>{advancedNavigationOpen=section.open};}else section.append(e('p','nav-label',solo&&group!=='manage'?tr(group):navLabel(group)));
   const links=e('div','nav-group-links');for(const k of items){const a=link('','#'+k);a.className=page===k?'active':'';if(page===k)a.setAttribute('aria-current','page');add(a,iconElement(k),e('span','',label(k)));a.onclick=closeMenu;links.append(a);}section.append(links);n.append(section);
  }
  
