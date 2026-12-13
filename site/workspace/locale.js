@@ -1,4 +1,18 @@
 const rows={
+subject:["Oggetto","Subject","Тема","Тема"],
+template:["Modello","Template","Шаблон","Шаблон"],
+language:["Lingua","Language","Язык","Мова"],
+reference:["Riferimento","Reference","Идентификатор","Ідентифікатор"],
+end:["Fine","End","Конец","Кінець"],
+parameters:["Parametri","Parameters","Параметры","Параметри"],
+location:["Sede","Location","Филиал","Філія"],
+partnerToken:["Token partner","Partner token","Токен партнёра","Токен партнера"],
+userToken:["Token utente","User token","Токен пользователя","Токен користувача"],
+themeElegant:["Elegante","Elegant","Элегантная","Елегантна"],
+themeMinimal:["Minimalista","Minimal","Минималистичная","Мінімалістична"],
+themeCreative:["Creativo","Creative","Креативная","Креативна"],
+minutesUnit:["min","min","мин","хв"],
+
 visitArrivalDue:["Arrivo da confermare","Arrival to confirm","Подтвердите приход","Підтвердьте прихід"],
 visitCheckoutDue:["Incasso da registrare","Checkout pending","Завершите расчёт","Завершіть розрахунок"],
 visitConfirmPayment:["Confermi denaro realmente ricevuto?","Confirm money actually received?","Подтверждаете фактическое получение денег?","Підтверджуєте фактичне отримання коштів?"],
