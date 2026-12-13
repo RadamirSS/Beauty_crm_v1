@@ -1,12 +1,13 @@
+import {growthInit} from './growth-model.js';
 /* Shared business content model for the isolated showroom. Public read models exclude private records. */
 const cmsLanguages=['it','en','ru','uk'];
 const cmsText=(v,n=240)=>String(v??'').trim().slice(0,n);
-const cmsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+export const cmsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const cmsToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
 const cmsImage=v=>{v=String(v||'');if(!v)return '';if(/^\/studio\/images\/[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(v)||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<420000)return v;throw Error('Invalid image');};
 const cmsCopy=(v,limit)=>Object.fromEntries(cmsLanguages.map(l=>[l,cmsText(v?.[l],limit)]));
 const cmsSections=['services','offers','team','gallery','about','faq','contact','portal','events','academy','consultation','loyalty','gifts','chat','packages'];
-function cmsInit(s,business){
+export function cmsInit(s,business){
  if(!s.cms){s.cms={version:1,revision:0,offers:[],pages:{},assets:[],giftDesigns:['classic','gold','rose'],giftAmounts:[50,100,150,200],audit:[]};}
  const c=s.cms;for(const k of cmsSections){if(c.pages[k]===undefined)c.pages[k]={visible:business==='salon'||['services','offers','gallery','about','faq','contact','chat'].includes(k),title:{},body:{},image:''};}
  c.order??=cmsSections.slice();for(const k of cmsSections)if(!c.order.includes(k))c.order.push(k);
@@ -15,7 +16,7 @@ function cmsInit(s,business){
  c.loyalty??={enabled:true,tiers:[{name:'Silver',points:0},{name:'Gold',points:250},{name:'Platinum',points:750}],referralBonus:50};
  return c;
 }
-function cmsAction(s,business,op,b){
+export function cmsAction(s,business,op,b){
  const c=cmsInit(s,business),g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),num=(v,lo,hi)=>{const n=Number(v);if(!Number.isFinite(n)||n<lo||n>hi)err();return n},get=(list,id)=>{const x=list.find(x=>String(x.id)===String(id));if(!x)err();return x},titles=b=>{const x=cmsCopy(b.title,120);if(!x.it)err();return x},newRecord=(old,v)=>({...old,...v,id:old?.id||id()});
  let result={ok:true};
  switch(op){
@@ -34,8 +35,8 @@ function cmsAction(s,business,op,b){
  }
  c.revision++;c.audit.push({at:new Date().toISOString(),op});c.audit=c.audit.slice(-100);return result;
 }
-function cmsPublic(s,business){
+export function cmsPublic(s,business){
  const c=cmsInit(s,business),g=growthInit(s),d=cmsToday();
  return {revision:c.revision,hero:c.hero,contact:c.contact,pages:c.pages,order:c.order,assets:c.assets,giftAmounts:c.giftAmounts,giftDesigns:c.giftDesigns,loyalty:{...c.loyalty,pointsPerEuro:g.settings.pointsPerEuro,rewardPoints:g.settings.rewardPoints},offers:c.offers.filter(x=>x.published&&x.start<=d&&x.end>=d&&s.services.some(v=>v.id===x.serviceId&&!v.archived)),events:g.events.filter(x=>x.published&&x.date>=d).map(x=>({...x,available:x.capacity-g.registrations.filter(r=>r.eventId===x.id).length})),courses:g.courses.filter(x=>x.published),packages:g.packages.filter(x=>s.services.some(v=>v.id===x.serviceId&&!v.archived)).map(({id,name,serviceId,visits,priceCents})=>({id,name,serviceId,visits,priceCents}))};
 }
-function cmsPrice(s,serviceId,base){const d=cmsToday(),offers=(s.cms?.offers||[]).filter(x=>x.published&&x.serviceId===serviceId&&x.start<=d&&x.end>=d);return Math.min(base,...offers.map(x=>x.priceCents));}
+export function cmsPrice(s,serviceId,base){const d=cmsToday(),offers=(s.cms?.offers||[]).filter(x=>x.published&&x.serviceId===serviceId&&x.start<=d&&x.end>=d);return Math.min(base,...offers.map(x=>x.priceCents));}
