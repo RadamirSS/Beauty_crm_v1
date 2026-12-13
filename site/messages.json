@@ -5815,5 +5815,53 @@
     "en": "Demo settings",
     "ru": "Настройки демо",
     "uk": "Налаштування демо"
+  },
+  "Beauty CRM · Demo Center": {
+    "it": "Beauty CRM · Centro demo",
+    "en": "Beauty CRM · Demo Center",
+    "ru": "Beauty CRM · Демо-центр",
+    "uk": "Beauty CRM · Демоцентр"
+  },
+  "queued": {
+    "it": "In coda",
+    "en": "Queued",
+    "ru": "В очереди",
+    "uk": "У черзі"
+  },
+  "sent": {
+    "it": "Inviato",
+    "en": "Sent",
+    "ru": "Отправлено",
+    "uk": "Надіслано"
+  },
+  "pending": {
+    "it": "In attesa",
+    "en": "Pending",
+    "ru": "Ожидает",
+    "uk": "Очікує"
+  },
+  "failed": {
+    "it": "Non riuscito",
+    "en": "Failed",
+    "ru": "Ошибка",
+    "uk": "Помилка"
+  },
+  "uncertain": {
+    "it": "Esito incerto",
+    "en": "Uncertain outcome",
+    "ru": "Результат не подтверждён",
+    "uk": "Результат не підтверджено"
+  },
+  "recorded": {
+    "it": "Registrato",
+    "en": "Recorded",
+    "ru": "Зарегистрировано",
+    "uk": "Зареєстровано"
+  },
+  "simulation": {
+    "it": "Simulazione",
+    "en": "Simulation",
+    "ru": "Симуляция",
+    "uk": "Симуляція"
   }
 }
