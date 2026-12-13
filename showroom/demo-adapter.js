@@ -50,17 +50,40 @@ const syncAssignments=s=>{for(const p of s.providers)p.services=s.services.filte
 const priceCents=(a,p,s)=>cmsPrice(s,a.id,a.prices?.[String(p)]??Math.round(Number(a.price)*100));
 const horizon=s=>Math.max(1,Math.min(60,Number(s.bookingDays)||60));
 const active=s=>s.providers.filter(p=>s.mode==='salon'||p.id===s.soloProviderId);
-const valid=(s,q,ignore)=>{const a=s.services.find(x=>x.id===Number(q.serviceId)),p=active(s).find(x=>x.id===Number(q.providerId));if(!a||a.archived||!p||!a.providers.includes(p.id)||!q.date||q.date<today()||q.date>add(today(),horizon(s)))return [];const weekday=days[new Date(q.date+'T12:00:00Z').getUTCDay()],w=Object.hasOwn(p.workingPlanExceptions||{},q.date)?p.workingPlanExceptions[q.date]:p.workingPlan[weekday];if(!w)return [];const busy=s.appointments.filter(x=>x.id!==ignore&&x.status!=='cancelled'&&x.providerId===p.id&&x.start.startsWith(q.date)).map(x=>[min(x.start.slice(11,16))-Number(x.before||0),min(x.end.slice(11,16))+Number(x.after||0)]);busy.push(...(w.breaks||[]).map(x=>[min(x.start),min(x.end)]));for(const b of s.blocks||[])if(Number(b.providerId)===p.id&&b.date===q.date)busy.push([min(b.start),min(b.end)]);let out=[];const now=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());const before=Number(a.before||0),after=Number(a.after||0);for(let n=min(w.start);n+a.duration+after<=min(w.end);n+=15)if(n-before>=min(w.start)&&(q.date!==today()||n-before>min(now))&&!busy.some(([f,t])=>n-before<t&&n+a.duration+after>f))out.push(time(n));return out};
+// An appointment is one commercial record; allocations are the actual reserved staff intervals.
+const intervals=a=>a.allocations?.length?a.allocations:[a];
+function free(s,p,date,from,to,ignore){
+ const w=Object.hasOwn(p.workingPlanExceptions||{},date)?p.workingPlanExceptions[date]:p.workingPlan[days[new Date(date+'T12:00:00Z').getUTCDay()]];
+ if(!w||from<min(w.start)||to>min(w.end))return false;
+ const now=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ if(date===today()&&from<=min(now))return false;
+ const busy=s.appointments.filter(x=>x.id!==ignore&&x.status!=='cancelled').flatMap(intervals).filter(x=>x.providerId===p.id&&x.start.startsWith(date)).map(x=>[min(x.start.slice(11,16))-Number(x.before||0),min(x.end.slice(11,16))+Number(x.after||0)]);
+ busy.push(...(w.breaks||[]).map(x=>[min(x.start),min(x.end)]),...(s.blocks||[]).filter(x=>Number(x.providerId)===p.id&&x.date===date).map(x=>[min(x.start),min(x.end)]));
+ return !busy.some(([f,t])=>from<t&&to>f);
+}
+function allocate(s,a,lead,date,n,ignore){
+ if(!a.bundleId||a.bundleMode==='single')return free(s,lead,date,n-Number(a.before||0),n+a.duration+Number(a.after||0),ignore)?[]:null;
+ const xs=a.componentIds.map(id=>s.services.find(v=>v.id===id&&!v.archived));if(xs.some(x=>!x))return null;
+ const rows=[],parallel=a.bundleMode==='parallel';
+ function walk(i,offset){if(i===xs.length)return true;const x=xs[i],before=Number(x.before||0),after=Number(x.after||0),from=n+(parallel?0:offset),start=from+before,end=start+x.duration,to=end+after;
+  for(const p of active(s).filter(p=>x.providers.includes(p.id)&&(i!==0||p.id===lead.id))){
+   if(rows.some(y=>y.providerId===p.id&&from<min(y.end.slice(11,16))+y.after&&to>min(y.start.slice(11,16))-y.before)||!free(s,p,date,from,to,ignore))continue;
+   rows.push({serviceId:x.id,service:x.name,providerId:p.id,start:date+' '+time(start)+':00',end:date+' '+time(end)+':00',before,after,duration:x.duration});
+   if(walk(i+1,offset+before+x.duration+after))return true;rows.pop();
+  }return false;
+ }return walk(0,0)?rows:null;
+}
+const valid=(s,q,ignore)=>{const a=s.services.find(x=>x.id===Number(q.serviceId)),p=active(s).find(x=>x.id===Number(q.providerId));if(!a||a.archived||!p||!a.providers.includes(p.id)||!cmsDate(q.date)||q.date<today()||q.date>add(today(),horizon(s)))return [];let out=[];for(let n=0;n+a.duration<=1440;n+=15)if(allocate(s,a,p,q.date,n,ignore)!==null)out.push(time(n));return out};
 const fail=m=>{throw Error(m)};
 function booking(s,b,old){
  if(!valid(s,b,old?.id).includes(b.time))fail('Orario non più disponibile · Demo');
- const a=s.services.find(x=>x.id===Number(b.serviceId)),amount=priceCents(a,b.providerId,s);
+ const a=s.services.find(x=>x.id===Number(b.serviceId)),amount=priceCents(a,b.providerId,s),allocations=allocate(s,a,active(s).find(p=>p.id===Number(b.providerId)),b.date,min(b.time),old?.id);if(allocations===null)fail('Orario non più disponibile · Demo');
  if(b.expectedPriceCents!=null&&Number(b.expectedPriceCents)!==amount)fail('Price changed');
  let c=s.customers.find(x=>x.id===Number(old?.customerId||b.customerId));
  const phone=String(b.phone||'').trim().slice(0,40),email=String(b.email||'').trim().slice(0,150);
  if(!c&&phone)c=s.customers.find(x=>x.phone===phone);
  if(!c){const full=String(b.name||'').trim().slice(0,80),[firstName,...last]=full.split(/\s+/);c={id:nextId(s.customers),firstName:firstName||'Cliente',lastName:last.join(' '),phone,email,notes:'',tags:[],waitPriority:3};s.customers.push(c);}
- const record={...old,id:old?.id||nextId(s.appointments),providerId:Number(b.providerId),serviceId:a.id,customerId:c.id,customer:[c.firstName,c.lastName].filter(Boolean).join(' '),service:a.name,start:b.date+' '+b.time+':00',end:b.date+' '+time(min(b.time)+a.duration)+':00',duration:a.duration,before:Number(a.before||0),after:Number(a.after||0),status:'confirmed',source:old?.source||b.source||'website',agreedCents:old?.agreedCents??amount,paidCents:old?.paidCents||0,locationId:'1',manageToken:old?.manageToken||crypto.randomUUID(),requestId:b.requestId||old?.requestId};s.appointments=s.appointments.filter(x=>x.id!==record.id);s.appointments.push(record);s.outbox.push({id:nextId(s.outbox),kind:'confirmation',at:new Date().toISOString(),text:'Conferma demo · '+record.start,channel:'simulation'});return record
+ const record={...old,id:old?.id||nextId(s.appointments),providerId:Number(b.providerId),serviceId:a.id,customerId:c.id,customer:[c.firstName,c.lastName].filter(Boolean).join(' '),service:a.name,start:b.date+' '+b.time+':00',end:b.date+' '+time(min(b.time)+a.duration)+':00',duration:a.duration,allocations,before:Number(a.before||0),after:Number(a.after||0),status:'confirmed',source:old?.source||b.source||'website',agreedCents:old?.agreedCents??amount,paidCents:old?.paidCents||0,locationId:'1',manageToken:old?.manageToken||crypto.randomUUID(),requestId:b.requestId||old?.requestId};s.appointments=s.appointments.filter(x=>x.id!==record.id);s.appointments.push(record);s.outbox.push({id:nextId(s.outbox),kind:'confirmation',at:new Date().toISOString(),text:'Conferma demo · '+record.start,channel:'simulation'});return record
 }
 const pages=['overview','calendar','waitlist','clients','services','team','website','messages','automation','finance','inventory','packages','analytics','integrations','chatgpt','settings'];
 const advanced=s=>({...Object.fromEntries('resources stock stockMoves packages memberships commissions templates inbox audit jobs privacy cmsAssets siteVersions integrations vendorBookings stripe cashClose'.split(' ').map(k=>[k,[]])),...initOperations(s),packages:s.growth.packages,memberships:s.growth.memberships,privacy:s.growth.privacy,ledger:s.ledger,blocks:s.blocks,settings:{bookingDays:horizon(s),currency:'EUR',timezone:'Europe/Rome'}});
@@ -90,7 +113,7 @@ if(p==='catalog')result=s.services.filter(x=>!x.archived).map(x=>({...x,provider
 else if(p==='cms-public'){result=cmsPublic(s,business)}
 else if(p==='verify-code'){const code=String(q.code||'');if(!/^[a-f0-9-]{36}$/i.test(code))fail('Invalid demo action');if(q.type==='gift'){const x=s.giftRequests.find(x=>x.verifyToken===code);result=x?{kind:'gift',status:x.expiry<today()?'expired':x.status,balanceCents:x.balanceCents||0,expiry:x.expiry,reference:x.id,demo:true}:{kind:'gift',status:'unknown',demo:true}}else if(q.type==='event'){const x=s.growth.registrations.find(x=>x.verifyToken===code),e=x&&s.growth.events.find(e=>e.id===x.eventId);result=x&&e?{kind:'event',status:x.checkedIn?'attended':'registered',reference:x.code,title:e.title,date:e.date,demo:true}:{kind:'event',status:'unknown',demo:true}}else fail('Invalid demo action')}
 
-else if(p==='workspace/cms'){if(business==='legacy')fail('Invalid demo action');result={...s.cms,services:s.services,events:s.growth.events,courses:s.growth.courses,packages:s.growth.packages}}
+else if(p==='workspace/cms'){if(business==='legacy')fail('Invalid demo action');result={...s.cms,services:s.services,providers:s.providers,events:s.growth.events,courses:s.growth.courses,packages:s.growth.packages}}
 else if(p==='workspace/cms-action'){if(business==='legacy')fail('Invalid demo action');result=cmsAction(s,business,b.op,b);save(s)}
 else if(p==='profile')result={name:s.site.name,mode:s.mode,timezone:'Europe/Rome',providers:active(s)};
 else if(p==='site-content'||p==='workspace/site-preview')result={site:p==='workspace/site-preview'?(s.draftSite||s.site):s.site};
