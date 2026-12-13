@@ -102,3 +102,35 @@ test('content approval and marketing consent gate queues; privacy record is not 
  assert.equal((await act('privacy-review',{id:s.privacy[0].id})).status,200);
  assert.ok((await api('workspace/growth')).data.customers.some(c=>c.id===1));
 });
+
+test('CMS promotion is reflected in public catalog and new appointment price, unpublish and archived service remove it',async()=>{
+ const store=new Map(),crm=harness('en','/studio/workspace/',store,'?business=salon'),web=harness('en','/salon/',store),nails=harness('en','/nails/',store),act=(op,b)=>crm('workspace/cms-action',{op,...b});
+ const title={it:'Promo demo',en:'Demo offer',ru:'Демо акция',uk:'Демо акція'};
+ const o=await act('offer-save',{title,body:{it:'Test',en:'Test description'},serviceId:3,price:29,start:today,end:add(today,30),published:true,image:'/studio/images/nail-detail.jpg'});assert.equal(o.status,200);
+ assert.equal((await web('cms-public')).data.offers[0].title.en,'Demo offer');
+ assert.equal((await web('catalog')).data.find(x=>x.id===3).providers[0].price,29);
+ assert.equal((await nails('cms-public')).data.offers.length,0);
+ const collision=await act('offer-save',{title,serviceId:3,price:20,start:today,end:add(today,7),published:true});assert.equal(collision.status,409);
+ const slots=(await web('slots?serviceId=3&providerId=1&date='+date)).data;
+ const b=await web('book',{serviceId:3,providerId:1,date,time:slots[0],name:'Promo Client',phone:'+39000000000',requestId:'promo-test',expectedPriceCents:2900});assert.equal(b.status,200);assert.equal(b.data.agreedCents,2900);
+ assert.equal((await act('offer-publish',{id:o.data.id,published:false})).status,200);
+ assert.equal((await web('cms-public')).data.offers.length,0);assert.equal((await web('catalog')).data.find(x=>x.id===3).providers[0].price,45);
+ assert.equal((await crm('workspace/snapshot')).data.appointments.find(x=>x.id===b.data.id).agreedCents,2900);
+ assert.equal((await act('offer-publish',{id:o.data.id,published:true})).status,200);
+ await crm('workspace/service-options',{id:3,archived:true});assert.equal((await web('cms-public')).data.offers.length,0);assert.ok(!(await web('catalog')).data.some(x=>x.id===3));
+});
+test('CMS page, hero, gift denominations, event and course publishing share one business state',async()=>{
+ const store=new Map(),crm=harness('en','/studio/workspace/',store,'?business=salon'),web=harness('en','/salon/',store),act=(op,b)=>crm('workspace/cms-action',{op,...b});
+ assert.equal((await act('hero-save',{title:{it:'Nuovo',en:'New homepage'},body:{it:'Test'},image:'/studio/images/salon-hero.jpg'})).status,200);
+ assert.equal((await act('hero-save',{title:{it:'Bad'},image:'javascript:alert(1)'})).status,409);
+ assert.equal((await act('page-save',{key:'events',visible:false,title:{it:'Eventi'},body:{en:'Private page'}})).status,200);
+ assert.equal((await act('gift-config',{amounts:'25,75,125'})).status,200);
+ const event=await act('event-save',{title:{it:'Evento',en:'Event'},date:add(today,5),capacity:2,price:0,published:true});assert.equal(event.status,200);
+ const course=await act('course-save',{title:{it:'Corso',en:'Course'},lessons:'First\nSecond',price:99,published:true});assert.equal(course.status,200);
+ let p=(await web('cms-public')).data;assert.equal(p.hero.title.en,'New homepage');assert.equal(p.pages.events.visible,false);assert.deepEqual(p.giftAmounts,[25,75,125]);assert.ok(p.events.some(x=>x.id===event.data.id));assert.ok(p.courses.some(x=>x.id===course.data.id));
+ assert.equal((await web('gift-request',{amount:50,recipient:'Demo',email:'demo@example.invalid'})).status,409);
+ assert.equal((await web('gift-request',{amount:25,recipient:'Demo',email:'demo@example.invalid'})).status,200);
+ assert.equal((await web('workspace/cms-action',{op:'gift-config',amounts:'1'})).status,409);
+ assert.equal((await act('event-save',{id:event.data.id,title:{it:'Evento'},date:add(today,5),capacity:2,price:0,published:false})).status,200);
+ p=(await web('cms-public')).data;assert.ok(!p.events.some(x=>x.id===event.data.id));
+});
