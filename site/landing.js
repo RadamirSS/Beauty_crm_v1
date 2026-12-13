@@ -8,14 +8,14 @@ async function load(){
   document.getElementById('catalog-status').textContent='';
   catalog.replaceChildren(...list.map((s,i)=>{
    const card=el('article','');card.className='service-card';
-   const image=document.createElement('img');image.src=s.photo||'images/'+(['beauty.jpg','portrait.jpg','studio.jpg'][i%3]);image.alt=t(s.name);image.loading='lazy';
-   const number=el('span',String(i+1).padStart(2,'0')+' / '+s.duration+' min');number.className='service-number';
+   const image=document.createElement('img');image.src=s.photo||'images/'+(['beauty.jpg','portrait.jpg','studio.jpg'][i%3]);image.alt=s.translations?.[document.documentElement.lang]?.name||t(s.name);image.loading='lazy';
+   const number=el('span',String(i+1).padStart(2,'0')+' / '+s.duration+' '+t('min'));number.className='service-number';
    const title=el('h3',s.translations?.[document.documentElement.lang]?.name||t(s.name));
    const description=el('p',s.translations?.[document.documentElement.lang]?.description||t(s.description));
    const prices=s.providers.map(p=>Number(p.price??s.price)).filter(Number.isFinite),min=prices.length?Math.min(...prices):Number(s.price);
    const from=prices.some(v=>v!==min)?t('Da')+' ':'';
    const price=el('strong',from+new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:s.currency}).format(min));price.className='service-price';
-   const provider=el('small',s.providers.length===1?s.providers[0].name:s.providers.length+' '+t('professionisti disponibili'));provider.className='service-provider';
+   const provider=el('small',s.providers.length===1?s.providers[0].name:s.providers.length+' '+t(new Intl.PluralRules(document.documentElement.lang).select(s.providers.length)==='few'?'professionisti disponibili (few)':'professionisti disponibili'));provider.className='service-provider';
    const link=el('a',t('Prenota questo trattamento →'));link.className='text-link';link.href='prenota.html?service='+s.id;
    const body=document.createElement('div');body.className='service-card-body';body.append(number,title,description,provider);
    const foot=document.createElement('div');foot.className='service-card-foot';foot.append(price,link);
