@@ -34,6 +34,17 @@ for(const f of ["platform.html","individual.html","business.html","booking.html"
 // platform emoji fonts. Keep the source labels intact for the seven-language dictionary.
 const arrow='<svg class="ui-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>';
 const chevron='<svg class="ui-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+const channelPaths=[
+ '<path d="M20 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3.5-.8L4 20l1.2-4A8 8 0 1 1 20 11.5Z"/><path d="M9 10h6m-6 3h4"/>',
+ '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/>',
+ '<path d="m3 11 18-7-5 16-5-6-4-1-4-2Zm8 3 6-6"/>',
+ '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v6m8-6v6M4 10h16m-11 5h2m3 0h2"/>',
+ '<path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Zm7 13v5m-2.5-2.5h5"/>',
+ '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+ '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',
+ '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'
+];
+const channelIcon=i=>'<svg class="channel-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+channelPaths[i]+'</svg>';
 for(const name of ['index.html',...['platform','individual','business','booking','operations','sales','automation','client','demos','custom','contact'].map(k=>'presentation/'+k+'.html')]){
  const path=output+'/'+name;
  let html=await readFile(path,'utf8');
@@ -43,6 +54,7 @@ for(const name of ['index.html',...['platform','individual','business','booking'
   .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
   .replace('<body data-presentation-page=','<body data-design-revision="editorial-v3" data-presentation-page=');
+ html=html.replace(/(<button[^>]*data-integration="(\d+)"[^>]*>)<span class="node-dot"><\/span>/g,(_,tag,i)=>tag+channelIcon(Number(i)));
  // Present real feature previews as accessible zoom controls rather than tiny static thumbnails.
  html=html.replace(/(<article class="feature feature-\d+">[\s\S]*?<\/div>)(<img class="product-image"[^>]+>)(<\/article>)/g,
   '$1<button type="button" class="feature-preview zoom-image" aria-label="Ingrandisci anteprima">$2</button>$3');
