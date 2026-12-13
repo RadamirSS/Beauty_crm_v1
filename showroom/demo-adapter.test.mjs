@@ -276,3 +276,37 @@ test('new service in CRM is immediately bookable on website and booking persists
  const result=await web('book',{serviceId:service.id,providerId:1,date,time:slots[0],name:'Test Client',phone:'+39000000000',requestId:'summer',expectedPriceCents:3900});assert.equal(result.status,200);
  assert.ok((await crm('workspace/snapshot')).data.appointments.some(a=>a.id===result.data.id&&a.serviceId===service.id&&a.agreedCents===3900));
 });
+
+test('team complexes reserve all distinct parallel staff, reject conflicts, and release every allocation on cancellation',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/cms-action',{op,...b}),q=(serviceId,providerId)=>'slots?serviceId='+serviceId+'&providerId='+providerId+'&date='+date;
+ const base={title:{en:'Hair and nails'},languages:['en'],componentIds:[1,3],price:90,published:true,mode:'parallel'};
+ const made=await act('bundle-save',base);assert.equal(made.status,200);const serviceId=made.data.serviceId;
+ const svc=(await api('catalog')).data.find(x=>x.id===serviceId);assert.equal(svc.duration,65);assert.equal(svc.bundleMode,'parallel');assert.deepEqual(svc.providers.map(x=>x.id),[2]);
+ const start=(await api(q(serviceId,2))).data[0];assert.ok(start);
+ const b={serviceId,providerId:2,date,time:start,name:'Team Client',phone:'+39000000000',requestId:'team-test',expectedPriceCents:9000};
+ const booked=await api('book',b);assert.equal(booked.status,200);assert.equal(booked.data.allocations.length,2);assert.equal(new Set(booked.data.allocations.map(x=>x.providerId)).size,2);assert.equal(booked.data.allocations[0].start,booked.data.allocations[1].start);assert.equal(booked.data.agreedCents,9000);
+ for(const x of booked.data.allocations)assert.ok(!(await api(q(x.serviceId,x.providerId))).data.includes(start));
+ assert.equal((await api('workspace/snapshot')).data.appointments.filter(x=>x.id===booked.data.id).length,1);
+ assert.equal((await api('book',{...b,requestId:'conflict'})).status,409);
+ assert.equal((await api('manage',{token:booked.data.manageToken,action:'cancel'})).status,200);
+ for(const x of booked.data.allocations)assert.ok((await api(q(x.serviceId,x.providerId))).data.includes(start));
+ const sequential=await act('bundle-save',{...base,mode:'sequential',title:{en:'Hair then nails'}});assert.equal(sequential.status,200);
+ const seq=(await api('catalog')).data.find(x=>x.id===sequential.data.serviceId);assert.equal(seq.duration,130);
+ const t=(await api(q(seq.id,2))).data[0];const booking=await api('book',{...b,serviceId:seq.id,time:t,requestId:'sequential'});assert.equal(booking.status,200);assert.ok(booking.data.allocations[0].end<booking.data.allocations[1].start);
+});
+test('individual master cannot create a multi-provider reservation and publication languages remain explicit',async()=>{
+ const api=harness('ru','/nails/');const x=await api('workspace/cms-action',{op:'bundle-save',title:{ru:'Маникюр и педикюр'},body:{ru:'Уход'},languages:['ru'],componentIds:[1,4],mode:'parallel',price:70,published:true});assert.equal(x.status,200);
+ const c=(await api('workspace/cms')).data.bundles.find(v=>v.id===x.data.id);assert.equal(c.mode,'single');assert.deepEqual(c.languages,['ru']);const v=(await api('catalog')).data.find(v=>v.id===x.data.serviceId);assert.equal(v.duration,115);assert.equal(v.bundleMode,'single');
+});
+test('membership lifecycle is complete and archival does not erase existing entitlements',async()=>{
+ const api=harness('en','/salon/'),save=await api('workspace/package-save',{name:'Five visits',serviceId:3,visits:5,price:180,validityDays:30,published:true});
+ assert.equal(save.status,200);const pid=save.data.id;assert.ok((await api('cms-public')).data.packages.some(p=>p.id===pid));
+ const issued=await api('workspace/package-issue',{packageId:pid,customerId:2});assert.equal(issued.status,200);const id=issued.data.id;
+ const membership=()=>api('workspace/snapshot').then(r=>r.data.advanced.memberships.find(m=>m.id===id));assert.equal((await membership()).remaining,5);assert.ok((await membership()).expiry);
+ assert.equal((await api('workspace/package-status',{id,status:'paused'})).status,200);assert.equal((await membership()).status,'paused');
+ assert.equal((await api('workspace/package-extend',{id,expiry:add(today,60)})).status,200);assert.equal((await membership()).expiry,add(today,60));
+ assert.equal((await api('workspace/package-status',{id,status:'active'})).status,200);
+ assert.equal((await api('workspace/package-archive',{id:pid,archived:true})).status,200);assert.ok(!(await api('cms-public')).data.packages.some(p=>p.id===pid));
+ assert.equal((await api('workspace/package-issue',{packageId:pid,customerId:2})).status,409);assert.equal((await membership()).remaining,5);
+ assert.equal((await api('workspace/package-status',{id,status:'cancelled'})).status,200);assert.equal((await api('workspace/package-status',{id,status:'active'})).status,409);assert.ok((await membership()).history.length>=4);
+});
