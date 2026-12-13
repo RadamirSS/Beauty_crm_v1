@@ -35,7 +35,7 @@ function renderHours(){
 let loadEpoch=0;
 async function load(){const seq=++loadEpoch;
  $('catalog-retry').hidden=true;$('catalog-status').textContent=t('Caricamento…');
- try{const [nextCatalog,nextProfile]=await Promise.all([api('catalog'),api('profile')]);if(seq!==loadEpoch)return;catalog=nextCatalog;profile=nextProfile;renderFilters();renderCatalog();renderHours();renderTeam();const offers=$('atelier-offers');if(offers){offers.replaceChildren(...catalog.filter(s=>t(s.category)===t('Offerte')).map(serviceCard));if(!$('cms-promotions'))$('offerte').hidden=!offers.childElementCount;}}
+ try{const [nextCatalog,nextProfile]=await Promise.all([api('catalog'),api('profile')]);if(seq!==loadEpoch)return;catalog=nextCatalog;profile=nextProfile;renderFilters();renderCatalog();renderHours();renderTeam();const offers=$('atelier-offers');if(offers){offers.replaceChildren(...catalog.filter(s=>s.bundleId||t(s.category)===t('Offerte')).map(serviceCard));if(!$('cms-promotions'))$('offerte').hidden=!offers.childElementCount;}}
  catch(e){$('catalog-status').textContent=t('Catalogo non disponibile. Riprova.');$('catalog-retry').hidden=false;}
 }
 $('catalog-search').addEventListener('input',renderCatalog);$('catalog-retry').onclick=load;
