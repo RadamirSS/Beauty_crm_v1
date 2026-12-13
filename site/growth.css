@@ -52,3 +52,5 @@
 .cms-record-copy{display:grid;flex:1;min-width:0;gap:4px;overflow-wrap:anywhere}
 .cms-record-copy small{color:var(--muted,#666)}
 @media(max-width:600px){.cms-languages{grid-template-columns:1fr}}
+
+.growth-invite-code{display:block;padding:15px;background:#edf5ee;border:1px solid #d5e5d7;border-radius:6px;overflow-wrap:anywhere;user-select:all;font-size:15px}
