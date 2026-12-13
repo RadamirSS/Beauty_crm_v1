@@ -69,6 +69,25 @@ for(const font of ['manrope','eb-garamond']){
  await mkdir(dest,{recursive:true});
  for(const name of ['index.css','files','LICENSE'])await cp(src+'/'+name,dest+'/'+name,{recursive:true});
 }
+// Use locally hosted editorial fonts for the client sites and CRM. Version the
+// changed assets to avoid a mixed cached design on returning mobile visitors.
+for(const name of ['studio/public-sites.css','studio/workspace/workspace.css']){
+ const path=output+'/'+name,original=await readFile(path,'utf8');
+ await writeFile(path,'@import url("/presentation/fonts/manrope/index.css");\n'+(name.includes('public-sites')?'@import url("/presentation/fonts/eb-garamond/index.css");\n':'')+original);
+}
+const atelierArrow=arrow.replace('class="ui-arrow"','class="atelier-arrow"');
+for(const [biz,keys] of [['nails',['index','prenota','explore','offers','bundles']],['salon',['index','prenota','explore','offers','bundles','events','academy','consultation','loyalty','packages']]]){
+ for(const page of keys){
+  const path=output+'/'+biz+'/'+page+'.html';let html=await readFile(path,'utf8');
+  html=html.replace(/<(span|b) aria-hidden="true">\s*↗\s*<\/\1>/g,atelierArrow)
+   .replace('href="/studio/public-sites.css"','href="/studio/public-sites.css?v=editorial-v4"')
+   .replace('src="/studio/public-sites.js"','src="/studio/public-sites.js?v=editorial-v4"')
+   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"');
+  await writeFile(path,html);
+ }
+}
+const workspacePath=output+'/studio/workspace/index.html';
+await writeFile(workspacePath,(await readFile(workspacePath,'utf8')).replace('href="workspace.css"','href="workspace.css?v=assistant-v4"').replace('src="workspace.bundle.js"','src="workspace.bundle.js?v=assistant-v4"'));
 await mkdir(output+'/presentation/media',{recursive:true});
 for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
