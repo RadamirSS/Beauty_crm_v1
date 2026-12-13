@@ -1048,37 +1048,58 @@
   "UN SOLO STUDIO. TUTTI I TUOI CANALI.": {
     "en": "ONE STUDIO. ALL YOUR CHANNELS.",
     "ru": "ОДНА СТУДИЯ. ВСЕ ВАШИ КАНАЛЫ.",
-    "uk": "ОДНА СТУДІЯ. УСІ ВАШІ КАНАЛИ."
+    "uk": "ОДНА СТУДІЯ. УСІ ВАШІ КАНАЛИ.",
+    "fr": "UN STUDIO. TOUS VOS CANAUX.",
+    "de": "EIN STUDIO. ALLE IHRE KANÄLE.",
+    "es": "UN ESTUDIO. TODOS TUS CANALES."
   },
   "Benvenuti nella": {
     "en": "Welcome to the",
     "ru": "Добро пожаловать в",
-    "uk": "Ласкаво просимо до"
+    "uk": "Ласкаво просимо до",
+    "fr": "Bienvenue dans",
+    "de": "Willkommen bei",
+    "es": "Bienvenido a"
   },
   "Beauty Experience.": {
     "en": "Beauty Experience.",
     "ru": "мир красоты.",
-    "uk": "світу краси."
+    "uk": "світу краси.",
+    "fr": "Beauty Experience.",
+    "de": "Beauty Experience.",
+    "es": "Beauty Experience."
   },
   "Esplora lo studio, prenota un trattamento e ritrovalo nel calendario. Sito, chat e dashboard condividono lo stesso CRM, in tempo reale.": {
     "en": "Explore the studio, book a treatment and find it in the calendar. The website, chat and dashboard share one live CRM.",
     "ru": "Изучите студию, запишитесь на процедуру и найдите запись в календаре. Сайт, чат и кабинет работают с единой CRM в реальном времени.",
-    "uk": "Огляньте студію, запишіться на процедуру й знайдіть запис у календарі. Сайт, чат і кабінет працюють з єдиною CRM у реальному часі."
+    "uk": "Огляньте студію, запишіться на процедуру й знайдіть запис у календарі. Сайт, чат і кабінет працюють з єдиною CRM у реальному часі.",
+    "fr": "Découvrez le studio, réservez un soin et retrouvez-le dans l'agenda. Site, chat et tableau de bord partagent le même CRM en temps réel.",
+    "de": "Entdecken Sie das Studio, buchen Sie eine Behandlung und finden Sie sie im Kalender. Website, Chat und Dashboard teilen sich dasselbe CRM in Echtzeit.",
+    "es": "Explora el estudio, reserva un tratamiento y encuéntralo en la agenda. El sitio, el chat y el panel comparten el mismo CRM en tiempo real."
   },
   "Il sito dello studio": {
     "en": "Studio website",
     "ru": "Сайт студии",
-    "uk": "Сайт студії"
+    "uk": "Сайт студії",
+    "fr": "Le site du studio",
+    "de": "Studio-Website",
+    "es": "Sitio web del estudio"
   },
   "Presentazione, trattamenti, prezzi e ispirazioni.": {
     "en": "The studio, treatments, prices and inspiration.",
     "ru": "Студия, процедуры, цены и вдохновение.",
-    "uk": "Студія, процедури, ціни та натхнення."
+    "uk": "Студія, процедури, ціни та натхнення.",
+    "fr": "Présentation, soins, tarifs et inspirations.",
+    "de": "Präsentation, Behandlungen, Preise und Inspiration.",
+    "es": "Presentación, tratamientos, precios e inspiración."
   },
   "Entra nello studio ↗": {
     "en": "Visit the studio ↗",
     "ru": "Посетить студию ↗",
-    "uk": "Відвідати студію ↗"
+    "uk": "Відвідати студію ↗",
+    "fr": "Visiter le studio ↗",
+    "de": "Studio besuchen ↗",
+    "es": "Visitar el estudio ↗"
   },
   "Prenotazione online": {
     "en": "Online booking",
@@ -1091,119 +1112,188 @@
   "Scegli un trattamento e un orario libero dal calendario.": {
     "en": "Choose a treatment and a free time in the calendar.",
     "ru": "Выберите процедуру и свободное время в календаре.",
-    "uk": "Оберіть процедуру та вільний час у календарі."
+    "uk": "Оберіть процедуру та вільний час у календарі.",
+    "fr": "Choisissez un soin et un créneau libre dans l'agenda.",
+    "de": "Wählen Sie eine Behandlung und einen freien Termin im Kalender.",
+    "es": "Elige un tratamiento y un horario libre en la agenda."
   },
   "WhatsApp simulator": {
     "en": "WhatsApp simulator",
     "ru": "Симулятор WhatsApp",
     "uk": "Симулятор WhatsApp",
-    "it": "Simulatore WhatsApp"
+    "it": "Simulatore WhatsApp",
+    "fr": "Simulateur WhatsApp",
+    "de": "WhatsApp-Simulator",
+    "es": "Simulador de WhatsApp"
   },
   "Una conversazione completa, con disponibilità reali.": {
     "en": "A complete conversation with live availability.",
     "ru": "Полный диалог с актуальным свободным временем.",
-    "uk": "Повний діалог з актуальним вільним часом."
+    "uk": "Повний діалог з актуальним вільним часом.",
+    "fr": "Une conversation complète avec disponibilités du calendrier.",
+    "de": "Ein vollständiges Gespräch mit Kalenderverfügbarkeit.",
+    "es": "Una conversación completa con disponibilidad de la agenda."
   },
   "Inizia la conversazione ↗": {
     "en": "Start a conversation ↗",
     "ru": "Начать разговор ↗",
-    "uk": "Почати розмову ↗"
+    "uk": "Почати розмову ↗",
+    "fr": "Commencer la conversation ↗",
+    "de": "Gespräch starten ↗",
+    "es": "Iniciar conversación ↗"
   },
   "Area professionista": {
     "en": "Specialist dashboard",
     "ru": "Кабинет мастера",
-    "uk": "Кабінет майстрині"
+    "uk": "Кабінет майстрині",
+    "fr": "Espace professionnel",
+    "de": "Fachkräfte-Dashboard",
+    "es": "Panel del profesional"
   },
   "Agenda, clienti, servizi e gestione degli appuntamenti.": {
     "en": "Schedule, clients, treatments and appointment management.",
     "ru": "Расписание, клиенты, услуги и управление записями.",
-    "uk": "Розклад, клієнти, послуги та керування записами."
+    "uk": "Розклад, клієнти, послуги та керування записами.",
+    "fr": "Agenda, clients, prestations et gestion des rendez-vous.",
+    "de": "Kalender, Kunden, Leistungen und Terminverwaltung.",
+    "es": "Agenda, clientes, servicios y gestión de citas."
   },
   "Apri la dashboard ↗": {
     "en": "Open dashboard ↗",
     "ru": "Открыть кабинет ↗",
-    "uk": "Відкрити кабінет ↗"
+    "uk": "Відкрити кабінет ↗",
+    "fr": "Ouvrir le tableau de bord ↗",
+    "de": "Dashboard öffnen ↗",
+    "es": "Abrir panel ↗"
   },
   "Calendario completo, orari di lavoro e configurazione.": {
     "en": "Full calendar, working hours and settings.",
     "ru": "Полный календарь, рабочие часы и настройки.",
-    "uk": "Повний календар, робочі години й налаштування."
+    "uk": "Повний календар, робочі години й налаштування.",
+    "fr": "Agenda complet, horaires de travail et configuration.",
+    "de": "Vollständiger Kalender, Arbeitszeiten und Einstellungen.",
+    "es": "Agenda completa, horarios laborales y configuración."
   },
   "Apri il CRM ↗": {
     "en": "Open CRM ↗",
     "ru": "Открыть CRM ↗",
-    "uk": "Відкрити CRM ↗"
+    "uk": "Відкрити CRM ↗",
+    "fr": "Ouvrir le CRM ↗",
+    "de": "CRM öffnen ↗",
+    "es": "Abrir CRM ↗"
   },
   "Conferme, promemoria, cancellazioni e lista di attesa.": {
     "en": "Confirmations, reminders, cancellations and waitlist.",
     "ru": "Подтверждения, напоминания, отмены и лист ожидания.",
-    "uk": "Підтвердження, нагадування, скасування та список очікування."
+    "uk": "Підтвердження, нагадування, скасування та список очікування.",
+    "fr": "Confirmations, rappels, annulations et liste d'attente.",
+    "de": "Bestätigungen, Erinnerungen, Stornierungen und Warteliste.",
+    "es": "Confirmaciones, recordatorios, cancelaciones y lista de espera."
   },
   "Prova le automazioni ↗": {
     "en": "Try automations ↗",
     "ru": "Проверить автоматизации ↗",
-    "uk": "Перевірити автоматизації ↗"
+    "uk": "Перевірити автоматизації ↗",
+    "fr": "Essayer les automatisations ↗",
+    "de": "Automatisierung ausprobieren ↗",
+    "es": "Probar automatizaciones ↗"
   },
   "Collegamenti verificabili e un unico calendario autorevole.": {
     "en": "Verified connections and one authoritative calendar.",
     "ru": "Проверяемые подключения и единый основной календарь.",
-    "uk": "Перевірювані підключення та єдиний основний календар."
+    "uk": "Перевірювані підключення та єдиний основний календар.",
+    "fr": "Connexions vérifiables et un agenda de référence unique.",
+    "de": "Überprüfbare Anbindungen und ein maßgeblicher Kalender.",
+    "es": "Conexiones verificables y una única agenda de referencia."
   },
   "Gestisci le integrazioni ↗": {
     "en": "Manage integrations ↗",
     "ru": "Управлять интеграциями ↗",
-    "uk": "Керувати інтеграціями ↗"
+    "uk": "Керувати інтеграціями ↗",
+    "fr": "Gérer les intégrations ↗",
+    "de": "Integrationen verwalten ↗",
+    "es": "Gestionar integraciones ↗"
   },
   "Il tuo percorso di prova": {
     "it": "Il tuo percorso",
     "en": "Your journey",
     "ru": "Ваш путь",
-    "uk": "Ваш шлях"
+    "uk": "Ваш шлях",
+    "fr": "Votre parcours de test",
+    "de": "Ihr Testrundgang",
+    "es": "Tu recorrido de prueba"
   },
   "1. Prenota sul sito con un nome e numero fittizi.": {
     "en": "1. Book on the website with a fictional name and number.",
     "ru": "1. Запишитесь на сайте с вымышленными именем и номером.",
-    "uk": "1. Запишіться на сайті з вигаданими ім’ям і номером."
+    "uk": "1. Запишіться на сайті з вигаданими ім’ям і номером.",
+    "fr": "1. Réservez sur le site avec un nom et un numéro fictifs.",
+    "de": "1. Buchen Sie auf der Website mit fiktivem Namen und Nummer.",
+    "es": "1. Reserva en el sitio con un nombre y número ficticios."
   },
   "2. Controlla in chat che l'orario non sia più disponibile.": {
     "en": "2. Check in chat that the time is no longer available.",
     "ru": "2. Проверьте в чате, что это время больше недоступно.",
-    "uk": "2. Перевірте в чаті, що цей час більше недоступний."
+    "uk": "2. Перевірте в чаті, що цей час більше недоступний.",
+    "fr": "2. Vérifiez dans le chat que le créneau n'est plus disponible.",
+    "de": "2. Prüfen Sie im Chat, dass der Termin nicht mehr frei ist.",
+    "es": "2. Comprueba en el chat que el horario ya no está disponible."
   },
   "3. Apri la dashboard per trovare l'appuntamento.": {
     "en": "3. Open the dashboard to find your appointment.",
     "ru": "3. Найдите запись в кабинете мастера.",
-    "uk": "3. Знайдіть запис у кабінеті майстрині."
+    "uk": "3. Знайдіть запис у кабінеті майстрині.",
+    "fr": "3. Ouvrez le tableau de bord pour retrouver le rendez-vous.",
+    "de": "3. Öffnen Sie das Dashboard, um den Termin zu finden.",
+    "es": "3. Abre el panel para encontrar la cita."
   },
   "4. Spostalo o annullalo e controlla il registro notifiche.": {
     "en": "4. Reschedule or cancel it and check the notification log.",
     "ru": "4. Перенесите или отмените запись и проверьте журнал уведомлений.",
-    "uk": "4. Перенесіть або скасуйте запис і перевірте журнал сповіщень."
+    "uk": "4. Перенесіть або скасуйте запис і перевірте журнал сповіщень.",
+    "fr": "4. Déplacez ou annulez le rendez-vous et consultez le journal de notifications.",
+    "de": "4. Verschieben oder stornieren Sie den Termin und prüfen Sie das Benachrichtigungsprotokoll.",
+    "es": "4. Cambia o cancela la cita y comprueba el registro de notificaciones."
   },
   "Solo dati fittizi. Nessun messaggio reale viene inviato. L'accesso staff richiede le credenziali del proprietario.": {
     "en": "Fictional data only. No real messages are sent. Staff areas require authorized credentials.",
     "ru": "Только вымышленные данные. Реальные сообщения не отправляются. Доступ для сотрудников защищён паролем.",
-    "uk": "Лише вигадані дані. Реальні повідомлення не надсилаються. Доступ для персоналу захищено паролем."
+    "uk": "Лише вигадані дані. Реальні повідомлення не надсилаються. Доступ для персоналу захищено паролем.",
+    "fr": "Données fictives uniquement. Aucun vrai message n'est envoyé. L'accès du personnel nécessite des identifiants autorisés.",
+    "de": "Nur fiktive Daten. Keine echten Nachrichten. Mitarbeiterzugriff erfordert autorisierte Zugangsdaten.",
+    "es": "Solo datos ficticios. No se envían mensajes reales. El acceso del personal requiere credenciales autorizadas."
   },
   "Verifica del sistema…": {
     "en": "Checking system…",
     "ru": "Проверяем систему…",
-    "uk": "Перевіряємо систему…"
+    "uk": "Перевіряємо систему…",
+    "fr": "Vérification du système…",
+    "de": "System wird geprüft…",
+    "es": "Comprobando sistema…"
   },
   "CRM momentaneamente non disponibile": {
     "en": "CRM temporarily unavailable",
     "ru": "CRM временно недоступна",
-    "uk": "CRM тимчасово недоступна"
+    "uk": "CRM тимчасово недоступна",
+    "fr": "CRM temporairement indisponible",
+    "de": "CRM vorübergehend nicht verfügbar",
+    "es": "CRM temporalmente no disponible"
   },
   "trattamenti · notifiche simulate": {
     "en": "treatments · simulated notifications",
     "ru": "процедур · тестовые уведомления",
-    "uk": "процедур · тестові сповіщення"
+    "uk": "процедур · тестові сповіщення",
+    "fr": "soins · notifications simulées",
+    "de": "Behandlungen · simulierte Benachrichtigungen",
+    "es": "tratamientos · notificaciones simuladas"
   },
   "Laboratorio locale": {
     "en": "Automation laboratory",
     "ru": "Лаборатория автоматизации",
-    "uk": "Лабораторія автоматизації"
+    "uk": "Лабораторія автоматизації",
+    "fr": "Laboratoire d'automatisation",
+    "de": "Automatisierungslabor",
+    "es": "Laboratorio de automatización"
   },
   "Laboratorio": {
     "en": "Laboratory",
@@ -1216,63 +1306,99 @@
   "Registro notifiche simulate. Nessun SMS, promemoria WhatsApp o marketing reale viene inviato.": {
     "en": "Simulated notification log. No real SMS, WhatsApp reminders or marketing messages are sent.",
     "ru": "Журнал тестовых уведомлений. Реальные SMS, напоминания WhatsApp и рекламные сообщения не отправляются.",
-    "uk": "Журнал тестових сповіщень. Реальні SMS, нагадування WhatsApp та рекламні повідомлення не надсилаються."
+    "uk": "Журнал тестових сповіщень. Реальні SMS, нагадування WhatsApp та рекламні повідомлення не надсилаються.",
+    "fr": "Journal de notifications simulées. Aucun SMS, rappel WhatsApp ou marketing réel n'est envoyé.",
+    "de": "Protokoll simulierter Benachrichtigungen. Keine echten SMS, WhatsApp-Erinnerungen oder Marketingnachrichten.",
+    "es": "Registro de notificaciones simuladas. No se envían SMS, recordatorios de WhatsApp ni marketing reales."
   },
   "Controlla CRM e lista di attesa": {
     "en": "Check CRM and waitlist",
     "ru": "Проверить CRM и лист ожидания",
-    "uk": "Перевірити CRM і список очікування"
+    "uk": "Перевірити CRM і список очікування",
+    "fr": "Vérifier le CRM et la liste d'attente",
+    "de": "CRM und Warteliste prüfen",
+    "es": "Comprobar CRM y lista de espera"
   },
   "Aggiorna registro": {
     "en": "Refresh log",
     "ru": "Обновить журнал",
-    "uk": "Оновити журнал"
+    "uk": "Оновити журнал",
+    "fr": "Actualiser le journal",
+    "de": "Protokoll aktualisieren",
+    "es": "Actualizar registro"
   },
   "Promemoria:": {
     "en": "Reminder:",
     "ru": "Напоминание:",
-    "uk": "Нагадування:"
+    "uk": "Нагадування:",
+    "fr": "Rappel :",
+    "de": "Erinnerung:",
+    "es": "Recordatorio:"
   },
   "Nuovo orario:": {
     "en": "New time:",
     "ru": "Новое время:",
-    "uk": "Новий час:"
+    "uk": "Новий час:",
+    "fr": "Nouvel horaire :",
+    "de": "Neue Uhrzeit:",
+    "es": "Nuevo horario:"
   },
   "Appuntamento spostato nel CRM:": {
     "en": "Rescheduled in CRM:",
     "ru": "Перенесено в CRM:",
-    "uk": "Перенесено в CRM:"
+    "uk": "Перенесено в CRM:",
+    "fr": "Rendez-vous déplacé dans le CRM :",
+    "de": "Termin im CRM verschoben:",
+    "es": "Cita cambiada en el CRM:"
   },
   "Appuntamento annullato nel CRM.": {
     "en": "Cancelled in the CRM.",
     "ru": "Отменено в CRM.",
-    "uk": "Скасовано в CRM."
+    "uk": "Скасовано в CRM.",
+    "fr": "Rendez-vous annulé dans le CRM.",
+    "de": "Termin im CRM storniert.",
+    "es": "Cita cancelada en el CRM."
   },
   "Disponibilità per richiesta": {
     "en": "Availability for request",
     "ru": "Свободное время по заявке",
-    "uk": "Вільний час за заявкою"
+    "uk": "Вільний час за заявкою",
+    "fr": "Disponibilité pour la demande",
+    "de": "Verfügbarkeit zur Anfrage",
+    "es": "Disponibilidad para la solicitud"
   },
   "(da riconfermare)": {
     "en": "(reconfirmation required)",
     "ru": "(нужно подтвердить)",
-    "uk": "(потрібно підтвердити)"
+    "uk": "(потрібно підтвердити)",
+    "fr": "(à reconfirmer)",
+    "de": "(erneut zu bestätigen)",
+    "es": "(por reconfirmar)"
   },
   "AREA TITOLARE · DEMO LOCALE": {
     "it": "AREA TITOLARE",
     "en": "OWNER WORKSPACE",
     "ru": "КАБИНЕТ ВЛАДЕЛЬЦА",
-    "uk": "КАБІНЕТ ВЛАСНИКА"
+    "uk": "КАБІНЕТ ВЛАСНИКА",
+    "fr": "ESPACE PROPRIÉTAIRE · TEST LOCAL",
+    "de": "INHABERBEREICH · LOKALER TEST",
+    "es": "ÁREA DEL PROPIETARIO · PRUEBA LOCAL"
   },
   "Integrazioni CRM": {
     "en": "CRM integrations",
     "ru": "Интеграции CRM",
-    "uk": "Інтеграції CRM"
+    "uk": "Інтеграції CRM",
+    "fr": "Intégrations CRM",
+    "de": "CRM-Integrationen",
+    "es": "Integraciones CRM"
   },
   "Un solo calendario principale. Collega un sistema compatibile senza cambiare il sito o il chatbot.": {
     "en": "One main calendar. Connect a compatible system without changing the website or chatbot.",
     "ru": "Единый основной календарь. Подключите совместимую систему без изменений сайта и чат-бота.",
-    "uk": "Єдиний основний календар. Підключіть сумісну систему без змін сайту та чат-бота."
+    "uk": "Єдиний основний календар. Підключіть сумісну систему без змін сайту та чат-бота.",
+    "fr": "Un seul agenda principal. Connectez un système compatible sans modifier le site ni le chatbot.",
+    "de": "Ein Hauptkalender. Verbinden Sie ein kompatibles System, ohne Website oder Chatbot zu ändern.",
+    "es": "Una agenda principal. Conecta un sistema compatible sin cambiar el sitio ni el chatbot."
   },
   "Accesso": {
     "en": "Sign in",
@@ -1285,7 +1411,10 @@
   "Token titolare (da .env)": {
     "en": "Owner token (from .env)",
     "ru": "Токен владельца (из .env)",
-    "uk": "Токен власника (із .env)"
+    "uk": "Токен власника (із .env)",
+    "fr": "Jeton propriétaire (depuis .env)",
+    "de": "Inhaber-Token (aus .env)",
+    "es": "Token del propietario (de .env)"
   },
   "Accedi": {
     "en": "Sign in",
@@ -1298,12 +1427,18 @@
   "CRM principale": {
     "en": "Primary CRM",
     "ru": "Основная CRM",
-    "uk": "Основна CRM"
+    "uk": "Основна CRM",
+    "fr": "CRM principal",
+    "de": "Haupt-CRM",
+    "es": "CRM principal"
   },
   "Collega o verifica": {
     "en": "Connect or verify",
     "ru": "Подключить или проверить",
-    "uk": "Підключити або перевірити"
+    "uk": "Підключити або перевірити",
+    "fr": "Connecter ou vérifier",
+    "de": "Verbinden oder prüfen",
+    "es": "Conectar o verificar"
   },
   "Gestionale": {
     "en": "CRM system",
@@ -1324,12 +1459,18 @@
   "Chiave API / refresh token": {
     "en": "API key / refresh token",
     "ru": "API-ключ / refresh token",
-    "uk": "API-ключ / refresh token"
+    "uk": "API-ключ / refresh token",
+    "fr": "Clé API / jeton d'actualisation",
+    "de": "API-Schlüssel / Refresh-Token",
+    "es": "Clave API / token de actualización"
   },
   "Confermo che si tratta di un ambiente di prova isolato.": {
     "en": "I confirm this is an isolated test environment.",
     "ru": "Подтверждаю, что это изолированная тестовая среда.",
-    "uk": "Підтверджую, що це ізольоване тестове середовище."
+    "uk": "Підтверджую, що це ізольоване тестове середовище.",
+    "fr": "Je confirme qu'il s'agit d'un environnement de test isolé.",
+    "de": "Ich bestätige, dass dies eine isolierte Testumgebung ist.",
+    "es": "Confirmo que se trata de un entorno de prueba aislado."
   },
   "Verifica collegamento": {
     "en": "Test connection",
@@ -1342,7 +1483,10 @@
   "Attiva come CRM principale": {
     "en": "Activate as primary CRM",
     "ru": "Сделать основной CRM",
-    "uk": "Зробити основною CRM"
+    "uk": "Зробити основною CRM",
+    "fr": "Activer comme CRM principal",
+    "de": "Als Haupt-CRM aktivieren",
+    "es": "Activar como CRM principal"
   },
   "Funzioni": {
     "en": "Capabilities",
@@ -1363,143 +1507,227 @@
   "Area titolare": {
     "en": "Owner area",
     "ru": "Кабинет владельца",
-    "uk": "Кабінет власника"
+    "uk": "Кабінет власника",
+    "fr": "Espace propriétaire",
+    "de": "Inhaberbereich",
+    "es": "Área del propietario"
   },
   "Calendario CRM": {
     "en": "CRM calendar",
     "ru": "Календарь CRM",
-    "uk": "Календар CRM"
+    "uk": "Календар CRM",
+    "fr": "Agenda CRM",
+    "de": "CRM-Kalender",
+    "es": "Agenda CRM"
   },
   "Easy!Appointments — locale": {
     "en": "Easy!Appointments — local",
     "ru": "Easy!Appointments — локальная",
-    "uk": "Easy!Appointments — локальна"
+    "uk": "Easy!Appointments — локальна",
+    "fr": "Easy!Appointments — local",
+    "de": "Easy!Appointments — lokal",
+    "es": "Easy!Appointments — local"
   },
   "Easy!Appointments — esterno": {
     "en": "Easy!Appointments — external",
     "ru": "Easy!Appointments — внешняя",
-    "uk": "Easy!Appointments — зовнішня"
+    "uk": "Easy!Appointments — зовнішня",
+    "fr": "Easy!Appointments — externe",
+    "de": "Easy!Appointments — extern",
+    "es": "Easy!Appointments — externo"
   },
   "Altra CRM / Bumpix": {
     "en": "Other CRM / Bumpix",
     "ru": "Другая CRM / Bumpix",
-    "uk": "Інша CRM / Bumpix"
+    "uk": "Інша CRM / Bumpix",
+    "fr": "Autre CRM / Bumpix",
+    "de": "Anderes CRM / Bumpix",
+    "es": "Otro CRM / Bumpix"
   },
   "Connettore non disponibile o endpoint esterno non abilitato.": {
     "en": "Connector unavailable or external endpoint not enabled.",
     "ru": "Коннектор недоступен или внешний адрес не включён.",
-    "uk": "Конектор недоступний або зовнішню адресу не ввімкнено."
+    "uk": "Конектор недоступний або зовнішню адресу не ввімкнено.",
+    "fr": "Connecteur indisponible ou point d'accès externe désactivé.",
+    "de": "Konnektor nicht verfügbar oder externer Endpunkt nicht aktiviert.",
+    "es": "Conector no disponible o endpoint externo deshabilitado."
   },
   "Verifica in sola lettura. Non può essere attivato per prenotazioni.": {
     "en": "Read-only connection check. Booking activation is unavailable.",
     "ru": "Проверка только для чтения. Запись недоступна.",
-    "uk": "Перевірка лише для читання. Запис недоступний."
+    "uk": "Перевірка лише для читання. Запис недоступний.",
+    "fr": "Vérification en lecture seule. La réservation ne peut pas être activée.",
+    "de": "Nur-Lese-Prüfung. Buchungen können nicht aktiviert werden.",
+    "es": "Comprobación de solo lectura. No se puede activar la reserva."
   },
   "Endpoint HTTPS di prova approvato dal gestore.": {
     "en": "Operator-approved HTTPS test endpoint.",
     "ru": "Тестовый HTTPS-адрес, одобренный оператором.",
-    "uk": "Тестова HTTPS-адреса, схвалена оператором."
+    "uk": "Тестова HTTPS-адреса, схвалена оператором.",
+    "fr": "Point d'accès HTTPS de test approuvé par l'opérateur.",
+    "de": "Vom Betreiber genehmigter HTTPS-Testendpunkt.",
+    "es": "Endpoint HTTPS de prueba aprobado por el operador."
   },
   "Chiave API da Settings in Easy!Appointments.": {
     "en": "API key from Easy!Appointments Settings.",
     "ru": "API-ключ из настроек Easy!Appointments.",
-    "uk": "API-ключ із налаштувань Easy!Appointments."
+    "uk": "API-ключ із налаштувань Easy!Appointments.",
+    "fr": "Clé API depuis les paramètres Easy!Appointments.",
+    "de": "API-Schlüssel aus den Easy!Appointments-Einstellungen.",
+    "es": "Clave API de los ajustes de Easy!Appointments."
   },
   "Autenticazione e catalogo: verifica disponibile": {
     "en": "Authentication and catalog: connection check available",
     "ru": "Авторизация и каталог: доступна проверка",
-    "uk": "Авторизація та каталог: доступна перевірка"
+    "uk": "Авторизація та каталог: доступна перевірка",
+    "fr": "Authentification et catalogue : vérification disponible",
+    "de": "Authentifizierung und Katalog: Prüfung verfügbar",
+    "es": "Autenticación y catálogo: verificación disponible"
   },
   "Prenotazioni, modifica, annullamento: adattatore esistente; test runtime richiesto": {
     "en": "Booking, changes and cancellation: adapter available; runtime testing required",
     "ru": "Запись, изменение и отмена: адаптер доступен; нужна проверка",
-    "uk": "Запис, зміни та скасування: адаптер доступний; потрібна перевірка"
+    "uk": "Запис, зміни та скасування: адаптер доступний; потрібна перевірка",
+    "fr": "Réservations, modifications et annulations : adaptateur disponible ; test d'exécution requis",
+    "de": "Buchungen, Änderungen und Stornierungen: Adapter verfügbar; Laufzeittest erforderlich",
+    "es": "Reservas, cambios y cancelaciones: adaptador disponible; requiere pruebas de ejecución"
   },
   "Prenotazioni, modifica, annullamento: non implementati": {
     "en": "Booking, changes and cancellation: unavailable",
     "ru": "Запись, изменение и отмена: недоступны",
-    "uk": "Запис, зміни та скасування: недоступні"
+    "uk": "Запис, зміни та скасування: недоступні",
+    "fr": "Réservations, modifications et annulations : non implémentées",
+    "de": "Buchungen, Änderungen und Stornierungen: nicht implementiert",
+    "es": "Reservas, cambios y cancelaciones: no implementados"
   },
   "Webhook, sincronizzazione bidirezionale e migrazione: da implementare": {
     "en": "Webhooks, two-way synchronization and migration: unavailable",
     "ru": "Вебхуки, двусторонняя синхронизация и миграция: недоступны",
-    "uk": "Вебхуки, двостороння синхронізація та міграція: недоступні"
+    "uk": "Вебхуки, двостороння синхронізація та міграція: недоступні",
+    "fr": "Webhooks, synchronisation bidirectionnelle et migration : à implémenter",
+    "de": "Webhooks, bidirektionale Synchronisierung und Migration: noch zu implementieren",
+    "es": "Webhooks, sincronización bidireccional y migración: por implementar"
   },
   "Una verifica in lettura non autorizza prenotazioni. Nessun dato viene trasferito automaticamente. Setmore e SimplyBook.me: verifica preliminare, non collegamento operativo.": {
     "en": "A read-only check does not enable bookings. No data is transferred automatically. Setmore and SimplyBook.me support connection checks only.",
     "ru": "Проверка чтения не включает запись. Данные не переносятся автоматически. Для Setmore и SimplyBook.me доступна только проверка подключения.",
-    "uk": "Перевірка читання не вмикає запис. Дані не переносяться автоматично. Для Setmore та SimplyBook.me доступна лише перевірка підключення."
+    "uk": "Перевірка читання не вмикає запис. Дані не переносяться автоматично. Для Setmore та SimplyBook.me доступна лише перевірка підключення.",
+    "fr": "Une vérification en lecture ne permet pas de réserver. Aucune donnée n'est transférée automatiquement. Setmore et SimplyBook.me : vérification préliminaire uniquement.",
+    "de": "Eine Leseprüfung erlaubt keine Buchungen. Keine Daten werden automatisch übertragen. Setmore und SimplyBook.me: nur Vorprüfung.",
+    "es": "Una comprobación de lectura no permite reservar. No se transfieren datos automáticamente. Setmore y SimplyBook.me: solo comprobación preliminar."
   },
   "Cambio consentito solo dopo controllo CRM vuoto.": {
     "en": "Switching allowed only after checking the CRM is empty.",
     "ru": "Переключение возможно только после проверки, что CRM пуста.",
-    "uk": "Перемикання можливе лише після перевірки, що CRM порожня."
+    "uk": "Перемикання можливе лише після перевірки, що CRM порожня.",
+    "fr": "Changement autorisé uniquement après vérification que le CRM est vide.",
+    "de": "Wechsel nur nach Prüfung, dass das CRM leer ist.",
+    "es": "Cambio permitido solo tras comprobar que el CRM está vacío."
   },
   "Cambio CRM bloccato: esistono dati di prenotazione.": {
     "en": "CRM switching blocked: booking data exists.",
     "ru": "Смена CRM заблокирована: есть данные записей.",
-    "uk": "Зміну CRM заблоковано: є дані записів."
+    "uk": "Зміну CRM заблоковано: є дані записів.",
+    "fr": "Changement bloqué : des données de réservation existent.",
+    "de": "CRM-Wechsel blockiert: Buchungsdaten vorhanden.",
+    "es": "Cambio de CRM bloqueado: existen datos de reservas."
   },
   "chiave configurata (non verificata ora)": {
     "en": "key configured (not checked now)",
     "ru": "ключ настроен (сейчас не проверялся)",
-    "uk": "ключ налаштовано (зараз не перевірявся)"
+    "uk": "ключ налаштовано (зараз не перевірявся)",
+    "fr": "clé configurée (non vérifiée maintenant)",
+    "de": "Schlüssel eingerichtet (derzeit nicht geprüft)",
+    "es": "clave configurada (no verificada ahora)"
   },
   "da configurare": {
     "en": "setup required",
     "ru": "нужна настройка",
-    "uk": "потрібне налаштування"
+    "uk": "потрібне налаштування",
+    "fr": "configuration requise",
+    "de": "Einrichtung erforderlich",
+    "es": "requiere configuración"
   },
   "Accesso autorizzato.": {
     "en": "Access granted.",
     "ru": "Доступ разрешён.",
-    "uk": "Доступ дозволено."
+    "uk": "Доступ дозволено.",
+    "fr": "Accès autorisé.",
+    "de": "Zugriff gewährt.",
+    "es": "Acceso autorizado."
   },
   "Disconnesso.": {
     "en": "Signed out.",
     "ru": "Вы вышли.",
-    "uk": "Ви вийшли."
+    "uk": "Ви вийшли.",
+    "fr": "Déconnecté.",
+    "de": "Abgemeldet.",
+    "es": "Sesión cerrada."
   },
   "Conferma ambiente demo isolato.": {
     "it": "Conferma ambiente di prova.",
     "en": "Confirm test environment.",
     "ru": "Подтвердите тестовую среду.",
-    "uk": "Підтвердьте тестове середовище."
+    "uk": "Підтвердьте тестове середовище.",
+    "fr": "Confirmez l'environnement de test isolé.",
+    "de": "Isolierte Testumgebung bestätigen.",
+    "es": "Confirma el entorno de prueba aislado."
   },
   "CRM configurato.": {
     "en": "CRM configured.",
     "ru": "CRM настроена.",
-    "uk": "CRM налаштовано."
+    "uk": "CRM налаштовано.",
+    "fr": "CRM configuré.",
+    "de": "CRM eingerichtet.",
+    "es": "CRM configurado."
   },
   "Connessione verificata in lettura.": {
     "en": "Read-only connection verified.",
     "ru": "Подключение для чтения проверено.",
-    "uk": "Підключення для читання перевірено."
+    "uk": "Підключення для читання перевірено.",
+    "fr": "Connexion vérifiée en lecture seule.",
+    "de": "Verbindung im Lesemodus geprüft.",
+    "es": "Conexión verificada en modo de lectura."
   },
   "Controlli:": {
     "en": "Checks:",
     "ru": "Проверки:",
-    "uk": "Перевірки:"
+    "uk": "Перевірки:",
+    "fr": "Vérifications :",
+    "de": "Prüfungen:",
+    "es": "Comprobaciones:"
   },
   "servizi letti:": {
     "en": "services read:",
     "ru": "прочитано услуг:",
-    "uk": "прочитано послуг:"
+    "uk": "прочитано послуг:",
+    "fr": "prestations lues :",
+    "de": "gelesene Leistungen:",
+    "es": "servicios leídos:"
   },
   ". Scrittura non verificata.": {
     "en": ". Write operations not verified.",
     "ru": ". Запись данных не проверялась.",
-    "uk": ". Запис даних не перевірявся."
+    "uk": ". Запис даних не перевірявся.",
+    "fr": ". Écriture non vérifiée.",
+    "de": ". Schreibzugriff nicht geprüft.",
+    "es": ". Escritura no verificada."
   },
   "chiave configurata": {
     "en": "key configured",
     "ru": "ключ настроен",
-    "uk": "ключ налаштовано"
+    "uk": "ключ налаштовано",
+    "fr": "clé configurée",
+    "de": "Schlüssel eingerichtet",
+    "es": "clave configurada"
   },
   "configurazione mancante": {
     "en": "configuration missing",
     "ru": "нет настроек",
-    "uk": "немає налаштувань"
+    "uk": "немає налаштувань",
+    "fr": "configuration manquante",
+    "de": "Konfiguration fehlt",
+    "es": "falta configuración"
   },
   "Pausa": {
     "en": "Break",
@@ -1800,153 +2028,243 @@
   "Configura il collegamento CRM nel pannello titolare.": {
     "en": "Configure the CRM connection in the owner area.",
     "ru": "Настройте подключение CRM в кабинете владельца.",
-    "uk": "Налаштуйте підключення CRM в кабінеті власника."
+    "uk": "Налаштуйте підключення CRM в кабінеті власника.",
+    "fr": "Configurez la connexion CRM dans l'espace propriétaire.",
+    "de": "Konfigurieren Sie die CRM-Verbindung im Inhaberbereich.",
+    "es": "Configura la conexión CRM en el área del propietario."
   },
   "CRM non raggiungibile.": {
     "en": "CRM unreachable.",
     "ru": "CRM недоступна.",
-    "uk": "CRM недоступна."
+    "uk": "CRM недоступна.",
+    "fr": "CRM inaccessible.",
+    "de": "CRM nicht erreichbar.",
+    "es": "CRM inaccesible."
   },
   "Elemento non trovato nel CRM.": {
     "en": "Item not found in the CRM.",
     "ru": "Объект не найден в CRM.",
-    "uk": "Об’єкт не знайдено в CRM."
+    "uk": "Об’єкт не знайдено в CRM.",
+    "fr": "Élément introuvable dans le CRM.",
+    "de": "Eintrag im CRM nicht gefunden.",
+    "es": "Elemento no encontrado en el CRM."
   },
   "Il CRM ha rifiutato la richiesta (": {
     "en": "CRM rejected the request (",
     "ru": "CRM отклонила запрос (",
-    "uk": "CRM відхилила запит ("
+    "uk": "CRM відхилила запит (",
+    "fr": "Le CRM a rejeté la demande (",
+    "de": "CRM hat die Anfrage abgelehnt (",
+    "es": "El CRM rechazó la solicitud ("
   },
   "Risposta CRM non valida.": {
     "en": "Invalid CRM response.",
     "ru": "Некорректный ответ CRM.",
-    "uk": "Некоректна відповідь CRM."
+    "uk": "Некоректна відповідь CRM.",
+    "fr": "Réponse CRM invalide.",
+    "de": "Ungültige CRM-Antwort.",
+    "es": "Respuesta CRM no válida."
   },
   "Risposta CRM non valida. Completa l’installazione.": {
     "en": "Invalid CRM response. Complete installation.",
     "ru": "Некорректный ответ CRM. Завершите установку.",
-    "uk": "Некоректна відповідь CRM. Завершіть установлення."
+    "uk": "Некоректна відповідь CRM. Завершіть установлення.",
+    "fr": "Réponse CRM invalide. Terminez l'installation.",
+    "de": "Ungültige CRM-Antwort. Installation abschließen.",
+    "es": "Respuesta CRM no válida. Completa la instalación."
   },
   "Orari CRM non validi.": {
     "en": "Invalid CRM availability.",
     "ru": "Некорректное расписание CRM.",
-    "uk": "Некоректний розклад CRM."
+    "uk": "Некоректний розклад CRM.",
+    "fr": "Disponibilités CRM invalides.",
+    "de": "Ungültige CRM-Verfügbarkeit.",
+    "es": "Disponibilidad CRM no válida."
   },
   "Limite di paginazione del prototipo.": {
     "it": "Limite di paginazione raggiunto.",
     "en": "Pagination limit reached.",
     "ru": "Достигнут лимит страниц.",
-    "uk": "Досягнуто ліміту сторінок."
+    "uk": "Досягнуто ліміту сторінок.",
+    "fr": "Limite de pagination atteinte.",
+    "de": "Paginierungslimit erreicht.",
+    "es": "Límite de paginación alcanzado."
   },
   "Richiesta troppo grande.": {
     "en": "Request too large.",
     "ru": "Запрос слишком большой.",
-    "uk": "Запит надто великий."
+    "uk": "Запит надто великий.",
+    "fr": "Demande trop volumineuse.",
+    "de": "Anfrage zu groß.",
+    "es": "Solicitud demasiado grande."
   },
   "JSON non valido.": {
     "en": "Invalid JSON.",
     "ru": "Некорректный JSON.",
-    "uk": "Некоректний JSON."
+    "uk": "Некоректний JSON.",
+    "fr": "JSON invalide.",
+    "de": "Ungültiges JSON.",
+    "es": "JSON no válido."
   },
   "JSON richiesto.": {
     "en": "JSON required.",
     "ru": "Требуется JSON.",
-    "uk": "Потрібен JSON."
+    "uk": "Потрібен JSON.",
+    "fr": "JSON requis.",
+    "de": "JSON erforderlich.",
+    "es": "JSON requerido."
   },
   "Origine non consentita.": {
     "en": "Origin not allowed.",
     "ru": "Источник не разрешён.",
-    "uk": "Джерело не дозволене."
+    "uk": "Джерело не дозволене.",
+    "fr": "Origine non autorisée.",
+    "de": "Herkunft nicht erlaubt.",
+    "es": "Origen no permitido."
   },
   "Accesso titolare richiesto.": {
     "en": "Owner authentication required.",
     "ru": "Требуется вход владельца.",
-    "uk": "Потрібен вхід власника."
+    "uk": "Потрібен вхід власника.",
+    "fr": "Authentification du propriétaire requise.",
+    "de": "Inhaber-Authentifizierung erforderlich.",
+    "es": "Autenticación del propietario requerida."
   },
   "Non trovato.": {
     "en": "Not found.",
     "ru": "Не найдено.",
-    "uk": "Не знайдено."
+    "uk": "Не знайдено.",
+    "fr": "Introuvable.",
+    "de": "Nicht gefunden.",
+    "es": "No encontrado."
   },
   "Errore interno. Controlla il CRM.": {
     "en": "Internal error. Please check the CRM.",
     "ru": "Внутренняя ошибка. Проверьте CRM.",
-    "uk": "Внутрішня помилка. Перевірте CRM."
+    "uk": "Внутрішня помилка. Перевірте CRM.",
+    "fr": "Erreur interne. Vérifiez le CRM.",
+    "de": "Interner Fehler. CRM prüfen.",
+    "es": "Error interno. Comprueba el CRM."
   },
   "Dati servizio non validi.": {
     "en": "Invalid treatment details.",
     "ru": "Некорректные данные услуги.",
-    "uk": "Некоректні дані послуги."
+    "uk": "Некоректні дані послуги.",
+    "fr": "Détails de prestation invalides.",
+    "de": "Ungültige Leistungsdaten.",
+    "es": "Datos del tratamiento no válidos."
   },
   "Connettore non disponibile.": {
     "en": "Connector unavailable.",
     "ru": "Коннектор недоступен.",
-    "uk": "Конектор недоступний."
+    "uk": "Конектор недоступний.",
+    "fr": "Connecteur indisponible.",
+    "de": "Konnektor nicht verfügbar.",
+    "es": "Conector no disponible."
   },
   "Chiave non valida.": {
     "en": "Invalid API key.",
     "ru": "Некорректный API-ключ.",
-    "uk": "Некоректний API-ключ."
+    "uk": "Некоректний API-ключ.",
+    "fr": "Clé API invalide.",
+    "de": "Ungültiger API-Schlüssel.",
+    "es": "Clave API no válida."
   },
   "Nome azienda non valido.": {
     "en": "Invalid company name.",
     "ru": "Некорректное название компании.",
-    "uk": "Некоректна назва компанії."
+    "uk": "Некоректна назва компанії.",
+    "fr": "Nom d'entreprise invalide.",
+    "de": "Ungültiger Firmenname.",
+    "es": "Nombre de empresa no válido."
   },
   "Credenziali o permessi non validi.": {
     "en": "Invalid credentials or permissions.",
     "ru": "Некорректные данные входа или права доступа.",
-    "uk": "Некоректні дані входу або права доступу."
+    "uk": "Некоректні дані входу або права доступу.",
+    "fr": "Identifiants ou permissions invalides.",
+    "de": "Ungültige Zugangsdaten oder Berechtigungen.",
+    "es": "Credenciales o permisos no válidos."
   },
   "CRM non raggiungibile o reindirizzamento non consentito.": {
     "en": "CRM unreachable or redirect not allowed.",
     "ru": "CRM недоступна или перенаправление запрещено.",
-    "uk": "CRM недоступна або перенаправлення заборонене."
+    "uk": "CRM недоступна або перенаправлення заборонене.",
+    "fr": "CRM inaccessible ou redirection non autorisée.",
+    "de": "CRM nicht erreichbar oder Weiterleitung nicht erlaubt.",
+    "es": "CRM inaccesible o redirección no permitida."
   },
   "Catalogo CRM non valido.": {
     "en": "Invalid CRM catalog.",
     "ru": "Некорректный каталог CRM.",
-    "uk": "Некоректний каталог CRM."
+    "uk": "Некоректний каталог CRM.",
+    "fr": "Catalogue CRM invalide.",
+    "de": "Ungültiger CRM-Katalog.",
+    "es": "Catálogo CRM no válido."
   },
   "API Easy!Appointments incompatibile.": {
     "en": "Incompatible Easy!Appointments API.",
     "ru": "Несовместимый API Easy!Appointments.",
-    "uk": "Несумісний API Easy!Appointments."
+    "uk": "Несумісний API Easy!Appointments.",
+    "fr": "API Easy!Appointments incompatible.",
+    "de": "Inkompatible Easy!Appointments-API.",
+    "es": "API de Easy!Appointments incompatible."
   },
   "Endpoint esterno non abilitato dall’amministratore.": {
     "en": "External endpoint not enabled by administrator.",
     "ru": "Внешний адрес не включён администратором.",
-    "uk": "Зовнішню адресу не ввімкнено адміністратором."
+    "uk": "Зовнішню адресу не ввімкнено адміністратором.",
+    "fr": "Point d'accès externe non activé par l'administrateur.",
+    "de": "Externer Endpunkt nicht vom Administrator aktiviert.",
+    "es": "Endpoint externo no habilitado por el administrador."
   },
   "Endpoint esterno non valido.": {
     "en": "Invalid external endpoint.",
     "ru": "Некорректный внешний адрес.",
-    "uk": "Некоректна зовнішня адреса."
+    "uk": "Некоректна зовнішня адреса.",
+    "fr": "Point d'accès externe invalide.",
+    "de": "Ungültiger externer Endpunkt.",
+    "es": "Endpoint externo no válido."
   },
   "Endpoint HTTPS API non valido.": {
     "en": "Invalid HTTPS API endpoint.",
     "ru": "Некорректный HTTPS-адрес API.",
-    "uk": "Некоректна HTTPS-адреса API."
+    "uk": "Некоректна HTTPS-адреса API.",
+    "fr": "Point d'accès API HTTPS invalide.",
+    "de": "Ungültiger HTTPS-API-Endpunkt.",
+    "es": "Endpoint HTTPS de API no válido."
   },
   "Solo verifica in lettura: prenotazioni non abilitate.": {
     "en": "Read-only checks: bookings are not enabled.",
     "ru": "Только проверка чтения: запись не включена.",
-    "uk": "Лише перевірка читання: запис не ввімкнено."
+    "uk": "Лише перевірка читання: запис не ввімкнено.",
+    "fr": "Vérifications en lecture seule : réservations désactivées.",
+    "de": "Nur-Lese-Prüfungen: Buchungen deaktiviert.",
+    "es": "Comprobaciones de solo lectura: reservas deshabilitadas."
   },
   "Cambio CRM bloccato: esistono prenotazioni o richieste da riconciliare.": {
     "en": "CRM switching blocked: bookings or requests need reconciliation.",
     "ru": "Смена CRM заблокирована: нужно сверить записи и заявки.",
-    "uk": "Зміну CRM заблоковано: потрібно звірити записи та заявки."
+    "uk": "Зміну CRM заблоковано: потрібно звірити записи та заявки.",
+    "fr": "Changement bloqué : réservations ou demandes à rapprocher.",
+    "de": "CRM-Wechsel blockiert: Buchungen oder Anfragen müssen abgeglichen werden.",
+    "es": "Cambio de CRM bloqueado: hay reservas o solicitudes por conciliar."
   },
   "Collega prima il CRM attuale per verificare che sia vuoto.": {
     "en": "Connect the current CRM first to check it is empty.",
     "ru": "Сначала подключите текущую CRM и проверьте, что она пуста.",
-    "uk": "Спочатку підключіть поточну CRM і перевірте, що вона порожня."
+    "uk": "Спочатку підключіть поточну CRM і перевірте, що вона порожня.",
+    "fr": "Connectez d'abord le CRM actuel pour vérifier qu'il est vide.",
+    "de": "Verbinden Sie zuerst das aktuelle CRM, um zu prüfen, ob es leer ist.",
+    "es": "Conecta primero el CRM actual para comprobar que está vacío."
   },
   "Il CRM attuale contiene appuntamenti.": {
     "en": "The current CRM contains appointments.",
     "ru": "В текущей CRM есть записи.",
-    "uk": "У поточній CRM є записи."
+    "uk": "У поточній CRM є записи.",
+    "fr": "Le CRM actuel contient des rendez-vous.",
+    "de": "Das aktuelle CRM enthält Termine.",
+    "es": "El CRM actual contiene citas."
   },
   "confirmation": {
     "en": "Booking confirmation",
@@ -6575,13 +6893,19 @@
     "it": "Beauty Studio",
     "en": "Beauty Studio",
     "ru": "Beauty Studio",
-    "uk": "Beauty Studio"
+    "uk": "Beauty Studio",
+    "fr": "Beauty Studio · environnement de test",
+    "de": "Beauty Studio · Testumgebung",
+    "es": "Beauty Studio · entorno de prueba"
   },
   "Beauty Studio · Prototipo locale": {
     "it": "Beauty Studio",
     "en": "Beauty Studio",
     "ru": "Beauty Studio",
-    "uk": "Beauty Studio"
+    "uk": "Beauty Studio",
+    "fr": "Beauty Studio · prototype local",
+    "de": "Beauty Studio · lokaler Prototyp",
+    "es": "Beauty Studio · prototipo local"
   },
   "Demo Center": {
     "it": "Panoramica della piattaforma",
@@ -6595,59 +6919,92 @@
   "CRM Integration Center": {
     "en": "CRM Integration Center",
     "ru": "Центр интеграций CRM",
-    "uk": "Центр інтеграцій CRM"
+    "uk": "Центр інтеграцій CRM",
+    "fr": "Centre d'intégrations CRM",
+    "de": "CRM-Integrationszentrum",
+    "es": "Centro de integraciones CRM"
   },
   "Automation lab": {
     "en": "Automation lab",
     "ru": "Лаборатория автоматизации",
-    "uk": "Лабораторія автоматизації"
+    "uk": "Лабораторія автоматизації",
+    "fr": "Laboratoire d'automatisation",
+    "de": "Automatisierungslabor",
+    "es": "Laboratorio de automatización"
   },
   "01 / DISCOVER": {
     "en": "01 / DISCOVER",
     "ru": "01 / ОБЗОР",
-    "uk": "01 / ОГЛЯД"
+    "uk": "01 / ОГЛЯД",
+    "fr": "01 / DÉCOUVRIR",
+    "de": "01 / ENTDECKEN",
+    "es": "01 / DESCUBRIR"
   },
   "02 / BOOK": {
     "en": "02 / BOOK",
     "ru": "02 / ЗАПИСЬ",
-    "uk": "02 / ЗАПИС"
+    "uk": "02 / ЗАПИС",
+    "fr": "02 / RÉSERVER",
+    "de": "02 / BUCHEN",
+    "es": "02 / RESERVAR"
   },
   "03 / CHAT": {
     "en": "03 / CHAT",
     "ru": "03 / ЧАТ",
-    "uk": "03 / ЧАТ"
+    "uk": "03 / ЧАТ",
+    "fr": "03 / CHAT",
+    "de": "03 / CHAT",
+    "es": "03 / CHAT"
   },
   "04 / MANAGE · STAFF": {
     "en": "04 / MANAGE · STAFF",
     "ru": "04 / УПРАВЛЕНИЕ · ПЕРСОНАЛ",
-    "uk": "04 / КЕРУВАННЯ · ПЕРСОНАЛ"
+    "uk": "04 / КЕРУВАННЯ · ПЕРСОНАЛ",
+    "fr": "04 / GÉRER · ÉQUIPE",
+    "de": "04 / VERWALTEN · TEAM",
+    "es": "04 / GESTIONAR · EQUIPO"
   },
   "05 / CRM · STAFF": {
     "en": "05 / CRM · STAFF",
     "ru": "05 / CRM · ПЕРСОНАЛ",
-    "uk": "05 / CRM · ПЕРСОНАЛ"
+    "uk": "05 / CRM · ПЕРСОНАЛ",
+    "fr": "05 / CRM · ÉQUIPE",
+    "de": "05 / CRM · TEAM",
+    "es": "05 / CRM · EQUIPO"
   },
   "06 / AUTOMATE · STAFF": {
     "en": "06 / AUTOMATE · STAFF",
     "ru": "06 / АВТОМАТИЗАЦИЯ · ПЕРСОНАЛ",
-    "uk": "06 / АВТОМАТИЗАЦІЯ · ПЕРСОНАЛ"
+    "uk": "06 / АВТОМАТИЗАЦІЯ · ПЕРСОНАЛ",
+    "fr": "06 / AUTOMATISER · ÉQUIPE",
+    "de": "06 / AUTOMATISIEREN · TEAM",
+    "es": "06 / AUTOMATIZAR · EQUIPO"
   },
   "07 / CONNECT · STAFF": {
     "en": "07 / CONNECT · STAFF",
     "ru": "07 / ИНТЕГРАЦИИ · ПЕРСОНАЛ",
-    "uk": "07 / ІНТЕГРАЦІЇ · ПЕРСОНАЛ"
+    "uk": "07 / ІНТЕГРАЦІЇ · ПЕРСОНАЛ",
+    "fr": "07 / CONNECTER · ÉQUIPE",
+    "de": "07 / VERBINDEN · TEAM",
+    "es": "07 / CONECTAR · EQUIPO"
   },
   "EXPERIENCE CENTER": {
     "it": "BEAUTY STUDIO",
     "en": "BEAUTY STUDIO",
     "ru": "BEAUTY STUDIO",
-    "uk": "BEAUTY STUDIO"
+    "uk": "BEAUTY STUDIO",
+    "fr": "CENTRE D'EXPÉRIENCE",
+    "de": "ERLEBNISZENTRUM",
+    "es": "CENTRO DE EXPERIENCIA"
   },
   "DEMONSTRATION STUDIO": {
     "it": "BEAUTY STUDIO",
     "en": "BEAUTY STUDIO",
     "ru": "BEAUTY STUDIO",
-    "uk": "BEAUTY STUDIO"
+    "uk": "BEAUTY STUDIO",
+    "fr": "STUDIO DE DÉMONSTRATION",
+    "de": "DEMONSTRATIONSSTUDIO",
+    "es": "ESTUDIO DE DEMOSTRACIÓN"
   },
   "LASH & BROW STUDIO": {
     "en": "LASH & BROW STUDIO",
@@ -6661,12 +7018,18 @@
   "Studio Sofia · L'arte dello sguardo": {
     "en": "Studio Sofia · The art of beauty",
     "ru": "Studio Sofia · Искусство взгляда",
-    "uk": "Studio Sofia · Мистецтво погляду"
+    "uk": "Studio Sofia · Мистецтво погляду",
+    "fr": "Studio Sofia · L'art du regard",
+    "de": "Studio Sofia · Die Kunst des Blicks",
+    "es": "Studio Sofia · El arte de la mirada"
   },
   "Prenota | Beauty Studio": {
     "en": "Book | Beauty Studio",
     "ru": "Запись | Beauty Studio",
-    "uk": "Запис | Beauty Studio"
+    "uk": "Запис | Beauty Studio",
+    "fr": "Réserver · Beauty Studio",
+    "de": "Buchen · Beauty Studio",
+    "es": "Reservar · Beauty Studio"
   },
   "WhatsApp demo | Beauty Studio": {
     "it": "Assistente prenotazioni | Beauty Studio",
@@ -6680,12 +7043,18 @@
   "Laboratorio | Beauty Studio": {
     "en": "Laboratory | Beauty Studio",
     "ru": "Лаборатория | Beauty Studio",
-    "uk": "Лабораторія | Beauty Studio"
+    "uk": "Лабораторія | Beauty Studio",
+    "fr": "Laboratoire · Beauty Studio",
+    "de": "Labor · Beauty Studio",
+    "es": "Laboratorio · Beauty Studio"
   },
   "Area titolare | Beauty Studio": {
     "en": "Owner area | Beauty Studio",
     "ru": "Кабинет владельца | Beauty Studio",
-    "uk": "Кабінет власника | Beauty Studio"
+    "uk": "Кабінет власника | Beauty Studio",
+    "fr": "Espace propriétaire · Beauty Studio",
+    "de": "Inhaberbereich · Beauty Studio",
+    "es": "Área del propietario · Beauty Studio"
   },
   "FAQ": {
     "en": "FAQ",
@@ -6698,37 +7067,58 @@
   "Configura OWNER_TOKEN sul server.": {
     "en": "Configure the owner token on the server.",
     "ru": "Настройте токен владельца на сервере.",
-    "uk": "Налаштуйте токен власника на сервері."
+    "uk": "Налаштуйте токен власника на сервері.",
+    "fr": "Configurez OWNER_TOKEN sur le serveur.",
+    "de": "OWNER_TOKEN auf dem Server konfigurieren.",
+    "es": "Configura OWNER_TOKEN en el servidor."
   },
   "Configura CONNECTOR_ENCRYPTION_KEY sul server.": {
     "en": "Configure the connector encryption key on the server.",
     "ru": "Настройте ключ шифрования на сервере.",
-    "uk": "Налаштуйте ключ шифрування на сервері."
+    "uk": "Налаштуйте ключ шифрування на сервері.",
+    "fr": "Configurez CONNECTOR_ENCRYPTION_KEY sur le serveur.",
+    "de": "CONNECTOR_ENCRYPTION_KEY auf dem Server konfigurieren.",
+    "es": "Configura CONNECTOR_ENCRYPTION_KEY en el servidor."
   },
   "Richiesta CRM rifiutata (": {
     "en": "CRM request rejected (",
     "ru": "Запрос CRM отклонён (",
-    "uk": "Запит CRM відхилено ("
+    "uk": "Запит CRM відхилено (",
+    "fr": "Demande CRM rejetée (",
+    "de": "CRM-Anfrage abgelehnt (",
+    "es": "Solicitud CRM rechazada ("
   },
   "SimplyBook.me: accesso o metodo non consentito.": {
     "en": "SimplyBook.me: access or method not allowed.",
     "ru": "SimplyBook.me: доступ или метод запрещены.",
-    "uk": "SimplyBook.me: доступ або метод заборонено."
+    "uk": "SimplyBook.me: доступ або метод заборонено.",
+    "fr": "SimplyBook.me : accès ou méthode non autorisés.",
+    "de": "SimplyBook.me: Zugriff oder Methode nicht erlaubt.",
+    "es": "SimplyBook.me: acceso o método no permitido."
   },
   "Token SimplyBook.me non valido.": {
     "en": "Invalid SimplyBook.me token.",
     "ru": "Некорректный токен SimplyBook.me.",
-    "uk": "Некоректний токен SimplyBook.me."
+    "uk": "Некоректний токен SimplyBook.me.",
+    "fr": "Jeton SimplyBook.me invalide.",
+    "de": "Ungültiger SimplyBook.me-Token.",
+    "es": "Token de SimplyBook.me no válido."
   },
   "Token Setmore non valido.": {
     "en": "Invalid Setmore token.",
     "ru": "Некорректный токен Setmore.",
-    "uk": "Некоректний токен Setmore."
+    "uk": "Некоректний токен Setmore.",
+    "fr": "Jeton Setmore invalide.",
+    "de": "Ungültiger Setmore-Token.",
+    "es": "Token de Setmore no válido."
   },
   "Catalogo Setmore non valido.": {
     "en": "Invalid Setmore catalog.",
     "ru": "Некорректный каталог Setmore.",
-    "uk": "Некоректний каталог Setmore."
+    "uk": "Некоректний каталог Setmore.",
+    "fr": "Catalogue Setmore invalide.",
+    "de": "Ungültiger Setmore-Katalog.",
+    "es": "Catálogo de Setmore no válido."
   },
   "Language": {
     "it": "Lingua",
@@ -8155,123 +8545,189 @@
     "it": "BEAUTY CRM / BUSINESS PLATFORM",
     "en": "BEAUTY CRM / BUSINESS PLATFORM",
     "ru": "BEAUTY CRM / БИЗНЕС-ПЛАТФОРМА",
-    "uk": "BEAUTY CRM / БІЗНЕС-ПЛАТФОРМА"
+    "uk": "BEAUTY CRM / БІЗНЕС-ПЛАТФОРМА",
+    "fr": "BEAUTY CRM / PLATEFORME DE GESTION",
+    "de": "BEAUTY CRM / GESCHÄFTSPLATTFORM",
+    "es": "BEAUTY CRM / PLATAFORMA DE GESTIÓN"
   },
   "Un sito, un calendario e uno spazio di lavoro. Prova il percorso cliente e la gestione dello studio.": {
     "en": "One website, one calendar and one workspace. Try the customer journey and studio management.",
     "ru": "Один сайт, календарь и рабочий кабинет. Попробуйте запись клиента и управление студией.",
-    "uk": "Один сайт, календар і робочий кабінет. Спробуйте запис клієнта й керування студією."
+    "uk": "Один сайт, календар і робочий кабінет. Спробуйте запис клієнта й керування студією.",
+    "fr": "Un site, un agenda et un espace de travail. Essayez le parcours client et la gestion du studio.",
+    "de": "Eine Website, ein Kalender und ein Arbeitsbereich. Testen Sie Kundenabläufe und Studioverwaltung.",
+    "es": "Un sitio web, una agenda y un espacio de trabajo. Prueba el recorrido del cliente y la gestión del estudio."
   },
   "01 / WEBSITE": {
     "en": "01 / WEBSITE",
     "ru": "01 / САЙТ",
     "uk": "01 / САЙТ",
-    "it": "01 / SITO"
+    "it": "01 / SITO",
+    "fr": "01 / SITE WEB",
+    "de": "01 / WEBSITE",
+    "es": "01 / SITIO WEB"
   },
   "Trattamenti, prezzi, orari e sito cliente.": {
     "en": "Treatments, prices, hours and customer website.",
     "ru": "Услуги, цены, график и клиентский сайт.",
-    "uk": "Послуги, ціни, графік і клієнтський сайт."
+    "uk": "Послуги, ціни, графік і клієнтський сайт.",
+    "fr": "Soins, prix, horaires et site client.",
+    "de": "Behandlungen, Preise, Arbeitszeiten und Kundenwebsite.",
+    "es": "Tratamientos, precios, horarios y sitio del cliente."
   },
   "Apri il sito →": {
     "en": "Open website →",
     "ru": "Открыть сайт →",
-    "uk": "Відкрити сайт →"
+    "uk": "Відкрити сайт →",
+    "fr": "Ouvrir le site →",
+    "de": "Website öffnen →",
+    "es": "Abrir sitio web →"
   },
   "02 / BOOKING": {
     "en": "02 / BOOKING",
     "ru": "02 / ЗАПИСЬ",
     "uk": "02 / ЗАПИС",
-    "it": "02 / PRENOTAZIONE"
+    "it": "02 / PRENOTAZIONE",
+    "fr": "02 / RÉSERVATION",
+    "de": "02 / BUCHUNG",
+    "es": "02 / RESERVA"
   },
   "Scegli servizio, professionista, data e orario.": {
     "en": "Choose a service, professional, date and time.",
     "ru": "Выберите услугу, мастера, дату и время.",
-    "uk": "Оберіть послугу, майстра, дату й час."
+    "uk": "Оберіть послугу, майстра, дату й час.",
+    "fr": "Choisissez une prestation, un professionnel, une date et une heure.",
+    "de": "Wählen Sie Leistung, Fachkraft, Datum und Uhrzeit.",
+    "es": "Elige un servicio, profesional, fecha y hora."
   },
   "Prova la prenotazione →": {
     "en": "Try booking →",
     "ru": "Попробовать запись →",
-    "uk": "Спробувати запис →"
+    "uk": "Спробувати запис →",
+    "fr": "Essayer la réservation →",
+    "de": "Buchung ausprobieren →",
+    "es": "Probar reserva →"
   },
   "03 / SOLO": {
     "en": "03 / SOLO",
     "ru": "03 / МАСТЕР",
     "uk": "03 / МАЙСТЕР",
-    "it": "03 / PROFESSIONISTA"
+    "it": "03 / PROFESSIONISTA",
+    "fr": "03 / INDÉPENDANT",
+    "de": "03 / SOLO",
+    "es": "03 / INDEPENDIENTE"
   },
   "Agenda, clienti, servizi e orari del singolo professionista.": {
     "en": "Calendar, clients, services and hours for an individual professional.",
     "ru": "Календарь, клиенты, услуги и график частного мастера.",
-    "uk": "Календар, клієнти, послуги й графік приватного майстра."
+    "uk": "Календар, клієнти, послуги й графік приватного майстра.",
+    "fr": "Agenda, clients, prestations et horaires d'un professionnel indépendant.",
+    "de": "Kalender, Kunden, Leistungen und Arbeitszeiten einer einzelnen Fachkraft.",
+    "es": "Agenda, clientes, servicios y horarios de un profesional independiente."
   },
   "Apri la dashboard →": {
     "en": "Open workspace →",
     "ru": "Открыть кабинет →",
-    "uk": "Відкрити кабінет →"
+    "uk": "Відкрити кабінет →",
+    "fr": "Ouvrir l'espace de travail →",
+    "de": "Arbeitsbereich öffnen →",
+    "es": "Abrir espacio de trabajo →"
   },
   "04 / SALON": {
     "en": "04 / SALON",
     "ru": "04 / САЛОН",
     "uk": "04 / САЛОН",
-    "it": "04 / SALONE"
+    "it": "04 / SALONE",
+    "fr": "04 / SALON",
+    "de": "04 / SALON",
+    "es": "04 / SALÓN"
   },
   "Gestione del team, calendario, clienti e servizi.": {
     "en": "Team management, calendar, clients and services.",
     "ru": "Управление командой, календарём, клиентами и услугами.",
-    "uk": "Керування командою, календарем, клієнтами та послугами."
+    "uk": "Керування командою, календарем, клієнтами та послугами.",
+    "fr": "Gestion de l'équipe, agenda, clients et prestations.",
+    "de": "Teamverwaltung, Kalender, Kunden und Leistungen.",
+    "es": "Gestión del equipo, agenda, clientes y servicios."
   },
   "05 / CHAT": {
     "en": "05 / CHAT",
     "ru": "05 / ЧАТ",
     "uk": "05 / ЧАТ",
-    "it": "05 / CHAT"
+    "it": "05 / CHAT",
+    "fr": "05 / CHAT",
+    "de": "05 / CHAT",
+    "es": "05 / CHAT"
   },
   "Conversazione e prenotazione sullo stesso calendario demo.": {
     "it": "Conversazione e prenotazione sullo stesso calendario.",
     "en": "Conversation and booking on the shared calendar.",
     "ru": "Диалог и запись в общий календарь.",
-    "uk": "Діалог і запис у спільний календар."
+    "uk": "Діалог і запис у спільний календар.",
+    "fr": "Conversation et réservation sur l'agenda partagé.",
+    "de": "Gespräch und Buchung im gemeinsamen Kalender.",
+    "es": "Conversación y reserva en la agenda compartida."
   },
   "Prova la chat →": {
     "en": "Try chat →",
     "ru": "Попробовать чат →",
-    "uk": "Спробувати чат →"
+    "uk": "Спробувати чат →",
+    "fr": "Essayer le chat →",
+    "de": "Chat ausprobieren →",
+    "es": "Probar chat →"
   },
   "DEMO · Solo dati fittizi.": {
     "it": "Area di prova",
     "en": "Trial workspace",
     "ru": "Тестовая среда",
-    "uk": "Тестове середовище"
+    "uk": "Тестове середовище",
+    "fr": "Espace de test · données fictives uniquement.",
+    "de": "Testbereich · nur fiktive Daten.",
+    "es": "Espacio de prueba · solo datos ficticios."
   },
   "Lo stato viene conservato nel browser; non è un CRM di produzione. Non inserire dati personali, password o chiavi API. Nessun messaggio o pagamento reale.": {
     "en": "State is stored in this browser; this is not a production CRM. Do not enter personal data, passwords or API keys. No real messages or payments.",
     "ru": "Данные хранятся в этом браузере; это не рабочая CRM. Не вводите личные данные, пароли или ключи API. Реальные сообщения и платежи не выполняются.",
-    "uk": "Дані зберігаються в цьому браузері; це не робоча CRM. Не вводьте особисті дані, паролі або ключі API. Реальні повідомлення й платежі не виконуються."
+    "uk": "Дані зберігаються в цьому браузері; це не робоча CRM. Не вводьте особисті дані, паролі або ключі API. Реальні повідомлення й платежі не виконуються.",
+    "fr": "Les données sont conservées dans ce navigateur ; ce n'est pas un CRM de production. Ne saisissez ni données personnelles, ni mots de passe, ni clés API. Aucun vrai message ni paiement.",
+    "de": "Daten bleiben in diesem Browser; dies ist kein Produktions-CRM. Keine personenbezogenen Daten, Passwörter oder API-Schlüssel eingeben. Keine echten Nachrichten oder Zahlungen.",
+    "es": "Los datos se guardan en este navegador; no es un CRM de producción. No introduzcas datos personales, contraseñas ni claves API. No hay mensajes ni pagos reales."
   },
   "Reset demo": {
     "it": "Ripristina dati iniziali",
     "en": "Restore initial data",
     "ru": "Восстановить исходные данные",
-    "uk": "Відновити початкові дані"
+    "uk": "Відновити початкові дані",
+    "fr": "Restaurer les données initiales",
+    "de": "Ausgangsdaten wiederherstellen",
+    "es": "Restaurar datos iniciales"
   },
   "Engine console": {
     "en": "Engine console",
     "ru": "Техническая консоль",
     "uk": "Технічна консоль",
-    "it": "Console tecnica"
+    "it": "Console tecnica",
+    "fr": "Console du moteur",
+    "de": "Engine-Konsole",
+    "es": "Consola del motor"
   },
   "BUSINESS WORKSPACE": {
     "en": "BUSINESS WORKSPACE",
     "ru": "РАБОЧИЙ КАБИНЕТ",
     "uk": "РОБОЧИЙ КАБІНЕТ",
-    "it": "SPAZIO DI LAVORO"
+    "it": "SPAZIO DI LAVORO",
+    "fr": "ESPACE DE GESTION",
+    "de": "GESCHÄFTSBEREICH",
+    "es": "ESPACIO DE GESTIÓN"
   },
   "Mobile workspace": {
     "en": "Mobile workspace",
     "ru": "Мобильная навигация",
     "uk": "Мобільна навігація",
-    "it": "Navigazione mobile"
+    "it": "Navigazione mobile",
+    "fr": "Espace mobile",
+    "de": "Mobiler Arbeitsbereich",
+    "es": "Espacio móvil"
   },
   "Workspace": {
     "en": "Workspace",
@@ -8286,7 +8742,10 @@
     "en": "Beauty Business · Workspace",
     "ru": "Beauty Business · Рабочий кабинет",
     "uk": "Beauty Business · Робочий кабінет",
-    "it": "Beauty Business · Spazio di lavoro"
+    "it": "Beauty Business · Spazio di lavoro",
+    "fr": "Beauty Business · Espace de travail",
+    "de": "Beauty Business · Arbeitsbereich",
+    "es": "Beauty Business · Espacio de trabajo"
   },
   "Close": {
     "en": "Close",
@@ -8301,7 +8760,10 @@
     "en": "Refresh",
     "ru": "Обновить",
     "uk": "Оновити",
-    "it": "Aggiorna"
+    "it": "Aggiorna",
+    "fr": "Actualiser",
+    "de": "Aktualisieren",
+    "es": "Actualizar"
   },
   "Sign out": {
     "en": "Sign out",
@@ -10849,56 +11311,86 @@
   "Soluzioni digitali per il settore beauty": {
     "en": "Digital solutions for the beauty industry",
     "ru": "Цифровые решения для индустрии красоты",
-    "uk": "Цифрові рішення для індустрії краси"
+    "uk": "Цифрові рішення для індустрії краси",
+    "fr": "Solutions numériques pour le secteur de la beauté",
+    "de": "Digitale Lösungen für die Beauty-Branche",
+    "es": "Soluciones digitales para el sector de la belleza"
   },
   "Esplora i siti dei clienti e i sistemi CRM collegati. Ogni demo è interattiva.": {
     "it": "Esplora i siti e i sistemi CRM collegati. Prova le funzioni direttamente.",
     "en": "Explore connected websites and CRM systems. Try the features directly.",
     "ru": "Посмотрите сайты и связанные CRM-системы. Попробуйте функции самостоятельно.",
-    "uk": "Перегляньте сайти та пов'язані CRM-системи. Спробуйте функції самостійно."
+    "uk": "Перегляньте сайти та пов'язані CRM-системи. Спробуйте функції самостійно.",
+    "fr": "Découvrez les sites clients et les CRM connectés. Essayez directement les fonctions.",
+    "de": "Entdecken Sie verbundene Kundenwebsites und CRM-Systeme. Testen Sie die Funktionen direkt.",
+    "es": "Explora los sitios de clientes y CRM conectados. Prueba las funciones directamente."
   },
   "Apri una demo per provarla, oppure espandi la descrizione per vedere le funzioni.": {
     "it": "Apri una sezione oppure espandi la descrizione per vedere le funzioni.",
     "en": "Open a section or expand its description to see the features.",
     "ru": "Откройте раздел или разверните описание возможностей.",
-    "uk": "Відкрийте розділ або розгорніть опис можливостей."
+    "uk": "Відкрийте розділ або розгорніть опис можливостей.",
+    "fr": "Ouvrez une section ou développez sa description pour découvrir les fonctions.",
+    "de": "Öffnen Sie einen Bereich oder klappen Sie die Beschreibung auf, um die Funktionen zu sehen.",
+    "es": "Abre una sección o despliega su descripción para ver las funciones."
   },
   "Siti web per i clienti": {
     "en": "Customer websites",
     "ru": "Клиентские сайты",
-    "uk": "Клієнтські сайти"
+    "uk": "Клієнтські сайти",
+    "fr": "Sites web pour les clients",
+    "de": "Kundenwebsites",
+    "es": "Sitios web para clientes"
   },
   "Come vede e prenota un cliente.": {
     "en": "How a customer browses and books.",
     "ru": "Как клиент выбирает услуги и записывается.",
-    "uk": "Як клієнт обирає послуги та записується."
+    "uk": "Як клієнт обирає послуги та записується.",
+    "fr": "Comment un client consulte et réserve.",
+    "de": "Wie ein Kunde stöbert und bucht.",
+    "es": "Cómo consulta y reserva un cliente."
   },
   "Sistemi CRM per il business": {
     "en": "Business CRM systems",
     "ru": "CRM-системы для бизнеса",
-    "uk": "CRM-системи для бізнесу"
+    "uk": "CRM-системи для бізнесу",
+    "fr": "CRM pour les entreprises",
+    "de": "Unternehmens-CRM-Systeme",
+    "es": "Sistemas CRM para negocios"
   },
   "Come lavora il titolare o il personale.": {
     "en": "How the owner or staff work.",
     "ru": "Как работает владелец или сотрудник.",
-    "uk": "Як працює власник або працівник."
+    "uk": "Як працює власник або працівник.",
+    "fr": "Comment travaille le propriétaire ou le personnel.",
+    "de": "Wie Inhaber oder Mitarbeitende arbeiten.",
+    "es": "Cómo trabaja el propietario o el personal."
   },
   "Altre demo funzionali": {
     "it": "Moduli della piattaforma",
     "en": "Platform modules",
     "ru": "Модули платформы",
-    "uk": "Модулі платформи"
+    "uk": "Модулі платформи",
+    "fr": "Modules de la plateforme",
+    "de": "Plattformmodule",
+    "es": "Módulos de la plataforma"
   },
   "Accesso diretto ai moduli principali del salone.": {
     "en": "Direct access to key salon modules.",
     "ru": "Прямой доступ к главным модулям салона.",
-    "uk": "Прямий доступ до головних модулів салону."
+    "uk": "Прямий доступ до головних модулів салону.",
+    "fr": "Accès direct aux modules clés du salon.",
+    "de": "Direkter Zugang zu den wichtigsten Salonmodulen.",
+    "es": "Acceso directo a los módulos principales del salón."
   },
   "Ambiente dimostrativo: dati fittizi salvati nello stesso browser. Nessun pagamento o messaggio reale. Non inserire dati personali.": {
     "it": "Area di prova: i dati sono salvati nel browser. Pagamenti, AI e servizi esterni non sono collegati a sistemi reali. Usa solo dati inventati.",
     "en": "Trial workspace: data is stored in this browser. Payments, AI and external services are not connected to live systems. Use fictional data only.",
     "ru": "Песочница: данные сохраняются в браузере. Платежи, ИИ и внешние сервисы не подключены к реальным системам. Используйте вымышленные данные.",
-    "uk": "Пісочниця: дані зберігаються в браузері. Платежі, ШІ та зовнішні сервіси не підключені до реальних систем. Використовуйте вигадані дані."
+    "uk": "Пісочниця: дані зберігаються в браузері. Платежі, ШІ та зовнішні сервіси не підключені до реальних систем. Використовуйте вигадані дані.",
+    "fr": "Espace de test : données fictives conservées dans ce navigateur. Aucun paiement ni message réel. Ne saisissez pas de données personnelles.",
+    "de": "Testbereich: fiktive Daten bleiben in diesem Browser. Keine echten Zahlungen oder Nachrichten. Keine personenbezogenen Daten eingeben.",
+    "es": "Espacio de prueba: datos ficticios guardados en este navegador. No hay pagos ni mensajes reales. No introduzcas datos personales."
   },
   "Complessi di servizi": {
     "en": "Service combinations",
@@ -10943,27 +11435,42 @@
   "Un ecosistema digitale. Non solo un sito.": {
     "en": "One digital ecosystem. More than a website.",
     "ru": "Единая цифровая экосистема. Не просто сайт.",
-    "uk": "Єдина цифрова екосистема. Не просто сайт."
+    "uk": "Єдина цифрова екосистема. Не просто сайт.",
+    "fr": "Un écosystème numérique. Plus qu'un site.",
+    "de": "Ein digitales Ökosystem. Mehr als eine Website.",
+    "es": "Un ecosistema digital. Más que un sitio web."
   },
   "Dal primo contatto alla prenotazione, dalla gestione del team alla fidelizzazione: scopri come un software su misura può collegare ogni fase del tuo business.": {
     "en": "From first contact to booking, team management and retention: discover how custom software can connect every stage of your business.",
     "ru": "От первого обращения и записи до управления командой и удержания клиентов: посмотрите, как индивидуальная разработка объединяет все процессы бизнеса.",
-    "uk": "Від першого звернення й запису до управління командою та утримання клієнтів: подивіться, як індивідуальна розробка об’єднує всі процеси бізнесу."
+    "uk": "Від першого звернення й запису до управління командою та утримання клієнтів: подивіться, як індивідуальна розробка об’єднує всі процеси бізнесу.",
+    "fr": "Du premier contact à la réservation, de la gestion d'équipe à la fidélisation : découvrez comment un logiciel sur mesure relie chaque étape de votre activité.",
+    "de": "Vom ersten Kontakt zur Buchung, von Teamverwaltung bis Kundenbindung: Entdecken Sie, wie individuelle Software alle Phasen verbindet.",
+    "es": "Del primer contacto a la reserva, de la gestión del equipo a la fidelización: descubre cómo un software a medida conecta cada etapa del negocio."
   },
   "Siti per i clienti": {
     "en": "Customer websites",
     "ru": "Сайты для клиентов",
-    "uk": "Сайти для клієнтів"
+    "uk": "Сайти для клієнтів",
+    "fr": "Sites web pour les clients",
+    "de": "Kundenwebsites",
+    "es": "Sitios web para clientes"
   },
   "Gestione del business": {
     "en": "Business management",
     "ru": "Управление бизнесом",
-    "uk": "Управління бізнесом"
+    "uk": "Управління бізнесом",
+    "fr": "Gestion de l'activité",
+    "de": "Betriebsverwaltung",
+    "es": "Gestión del negocio"
   },
   "Moduli avanzati": {
     "en": "Advanced modules",
     "ru": "Расширенные модули",
-    "uk": "Розширені модулі"
+    "uk": "Розширені модулі",
+    "fr": "Modules avancés",
+    "de": "Erweiterte Module",
+    "es": "Módulos avanzados"
   },
   "Come funziona": {
     "en": "How it works",
@@ -10976,7 +11483,10 @@
   "Software su misura": {
     "en": "Custom software",
     "ru": "Индивидуальная разработка",
-    "uk": "Індивідуальна розробка"
+    "uk": "Індивідуальна розробка",
+    "fr": "Logiciel sur mesure",
+    "de": "Individuelle Software",
+    "es": "Software a medida"
   },
   "Il cliente esplora il catalogo, confronta prezzi e durate e sceglie un orario compatibile con il calendario del professionista. Il titolare può aggiornare i contenuti dal CRM, senza modificare il codice.": {
     "en": "Clients browse services, compare prices and durations, and select a compatible calendar slot. The owner can update content from the CRM without editing code.",
@@ -11021,7 +11531,10 @@
   "Il CMS permette di aggiornare la presentazione del business, le sezioni, le immagini e i contenuti multilingue. Prova a pubblicare una modifica e riaprire il sito nello stesso ambiente demo.": {
     "en": "The CMS lets you update business presentation, sections, images and multilingual content. Publish a change and reopen the website in the same demo environment.",
     "ru": "CMS позволяет менять презентацию бизнеса, разделы, фотографии и многоязычный контент. Опубликуйте изменение и откройте сайт в той же демосреде.",
-    "uk": "CMS дає змогу змінювати презентацію бізнесу, розділи, фотографії та багатомовний контент. Опублікуйте зміну й відкрийте сайт у тому самому демосередовищі."
+    "uk": "CMS дає змогу змінювати презентацію бізнесу, розділи, фотографії та багатомовний контент. Опублікуйте зміну й відкрийте сайт у тому самому демосередовищі.",
+    "fr": "Le CMS permet de modifier la présentation, les sections, images et contenus multilingues. Publiez une modification et rouvrez le site dans le même environnement de test.",
+    "de": "Das CMS bearbeitet Präsentation, Abschnitte, Bilder und mehrsprachige Inhalte. Veröffentlichen Sie eine Änderung und öffnen Sie die Website in derselben Testumgebung erneut.",
+    "es": "El CMS permite editar la presentación, secciones, imágenes y contenido multilingüe. Publica un cambio y vuelve a abrir el sitio en el mismo entorno de prueba."
   },
   "Un punto di accesso per consultare lo storico, le visite residue, i vantaggi e le attività del salone. I dati e le immagini sono illustrativi; gli acquisti non comportano addebiti.": {
     "en": "One place to review history, remaining visits, benefits and salon activities. Data and images are illustrative; purchases do not incur charges.",
@@ -11058,7 +11571,10 @@
   "Segui una conversazione guidata dalla scelta del servizio alla conferma. La disponibilità proviene dal calendario demo; puoi verificare la nuova prenotazione nel CRM. Non è un collegamento WhatsApp attivo.": {
     "en": "Follow a guided conversation from service selection to confirmation. Availability comes from the demo calendar; verify the new booking in the CRM. This is not a live WhatsApp connection.",
     "ru": "Пройдите диалог от выбора услуги до подтверждения. Свободные окна берутся из демокалендаря, а новую запись можно проверить в CRM. Это не подключённый WhatsApp.",
-    "uk": "Пройдіть діалог від вибору послуги до підтвердження. Вільні вікна беруться з демокалендаря, а новий запис можна перевірити в CRM. Це не підключений WhatsApp."
+    "uk": "Пройдіть діалог від вибору послуги до підтвердження. Вільні вікна беруться з демокалендаря, а новий запис можна перевірити в CRM. Це не підключений WhatsApp.",
+    "fr": "Suivez un dialogue guidé du choix de la prestation à la confirmation. Les créneaux viennent de l'agenda de test ; vérifiez la réservation dans le CRM. Aucune connexion WhatsApp active.",
+    "de": "Folgen Sie dem geführten Dialog von der Leistungsauswahl bis zur Bestätigung. Termine kommen aus dem Testkalender; prüfen Sie die Buchung im CRM. Keine aktive WhatsApp-Verbindung.",
+    "es": "Sigue un diálogo guiado desde la selección del servicio hasta la confirmación. Los horarios proceden de la agenda de prueba; verifica la reserva en el CRM. No hay una conexión WhatsApp activa."
   },
   "Menu di navigazione": {
     "en": "Navigation menu",
@@ -11071,42 +11587,66 @@
   "Prova il percorso completo": {
     "en": "Try the complete workflow",
     "ru": "Попробуйте полный сценарий",
-    "uk": "Спробуйте повний сценарій"
+    "uk": "Спробуйте повний сценарій",
+    "fr": "Essayez le parcours complet",
+    "de": "Vollständigen Ablauf ausprobieren",
+    "es": "Prueba el proceso completo"
   },
   "Apri il sito del salone e prenota un servizio con dati fittizi.": {
     "en": "Open the salon website and book a service with fictional data.",
     "ru": "Откройте сайт салона и запишитесь на услугу с вымышленными данными.",
-    "uk": "Відкрийте сайт салону та запишіться на послугу з вигаданими даними."
+    "uk": "Відкрийте сайт салону та запишіться на послугу з вигаданими даними.",
+    "fr": "Ouvrez le site du salon et réservez avec des données fictives.",
+    "de": "Öffnen Sie die Salon-Website und buchen Sie mit fiktiven Daten.",
+    "es": "Abre el sitio del salón y reserva con datos ficticios."
   },
   "Apri il CRM del salone nello stesso browser e verifica l'appuntamento.": {
     "en": "Open the salon CRM in the same browser and verify the appointment.",
     "ru": "Откройте CRM салона в том же браузере и проверьте запись.",
-    "uk": "Відкрийте CRM салону в тому самому браузері та перевірте запис."
+    "uk": "Відкрийте CRM салону в тому самому браузері та перевірте запис.",
+    "fr": "Ouvrez le CRM du salon dans le même navigateur et vérifiez le rendez-vous.",
+    "de": "Öffnen Sie das Salon-CRM im selben Browser und prüfen Sie den Termin.",
+    "es": "Abre el CRM del salón en el mismo navegador y verifica la cita."
   },
   "Modifica un'offerta nel CRM e controlla la pubblicazione sul sito.": {
     "en": "Edit an offer in the CRM and check its publication on the website.",
     "ru": "Измените акцию в CRM и проверьте публикацию на сайте.",
-    "uk": "Змініть акцію в CRM та перевірте публікацію на сайті."
+    "uk": "Змініть акцію в CRM та перевірте публікацію на сайті.",
+    "fr": "Modifiez une offre dans le CRM et vérifiez sa publication sur le site.",
+    "de": "Bearbeiten Sie ein Angebot im CRM und prüfen Sie die Veröffentlichung auf der Website.",
+    "es": "Modifica una oferta en el CRM y comprueba su publicación en el sitio."
   },
   "Inizia dal sito": {
     "en": "Start with the website",
     "ru": "Начать с сайта",
-    "uk": "Почати із сайту"
+    "uk": "Почати із сайту",
+    "fr": "Commencer par le site",
+    "de": "Mit der Website beginnen",
+    "es": "Empezar por el sitio web"
   },
   "Una piattaforma progettata intorno al tuo business": {
     "en": "A platform designed around your business",
     "ru": "Платформа, спроектированная под ваш бизнес",
-    "uk": "Платформа, спроєктована під ваш бізнес"
+    "uk": "Платформа, спроєктована під ваш бізнес",
+    "fr": "Une plateforme conçue autour de votre activité",
+    "de": "Eine Plattform, die zu Ihrem Unternehmen passt",
+    "es": "Una plataforma diseñada para tu negocio"
   },
   "Beauty CRM dimostra un approccio modulare alla progettazione software: siti, applicazioni gestionali, portali, automazioni e integrazioni possono essere sviluppati come un unico sistema, anche per settori diversi dal beauty.": {
     "en": "Beauty CRM demonstrates a modular approach to software development: websites, management applications, portals, automation and integrations can be developed as one system, including for industries beyond beauty.",
     "ru": "Beauty CRM демонстрирует модульный подход к разработке: сайты, управленческие приложения, личные кабинеты, автоматизацию и интеграции можно объединить в одну систему, в том числе для отраслей за пределами beauty.",
-    "uk": "Beauty CRM демонструє модульний підхід до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty."
+    "uk": "Beauty CRM демонструє модульний підхід до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty.",
+    "fr": "Beauty CRM illustre une approche modulaire : sites, applications de gestion, portails, automatisations et intégrations peuvent former un système unique, même hors du secteur beauté.",
+    "de": "Beauty CRM zeigt einen modularen Entwicklungsansatz: Websites, Verwaltungsanwendungen, Portale, Automatisierung und Integrationen können ein System bilden, auch außerhalb der Beauty-Branche.",
+    "es": "Beauty CRM demuestra un enfoque modular: sitios web, aplicaciones de gestión, portales, automatización e integraciones pueden formar un solo sistema, también fuera del sector belleza."
   },
   "La configurazione finale, i collegamenti reali e i requisiti di sicurezza vengono definiti per ogni progetto. Le demo utilizzano esclusivamente dati fittizi.": {
     "en": "Final configuration, live connections and security requirements are defined for each project. Demos use fictional data only.",
     "ru": "Итоговая конфигурация, реальные подключения и требования безопасности определяются для каждого проекта. Демонстрации используют только вымышленные данные.",
-    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Демонстрації використовують лише вигадані дані."
+    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Демонстрації використовують лише вигадані дані.",
+    "fr": "La configuration finale, les connexions réelles et les exigences de sécurité sont définies pour chaque projet. Les démonstrations utilisent des données fictives uniquement.",
+    "de": "Endkonfiguration, echte Verbindungen und Sicherheitsanforderungen werden je Projekt festgelegt. Demos verwenden nur fiktive Daten.",
+    "es": "La configuración final, conexiones reales y requisitos de seguridad se definen para cada proyecto. Las demostraciones solo usan datos ficticios."
   },
   "BEAUTY CRM / DIGITAL BUSINESS PLATFORM": {
     "en": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM",
@@ -11143,42 +11683,66 @@
   "Beauty CRM applica un approccio modulare alla progettazione software: siti, applicazioni gestionali, portali, automazioni e integrazioni possono essere sviluppati come un unico sistema, anche per settori diversi dal beauty.": {
     "en": "Beauty CRM applies a modular approach to software development: websites, management applications, portals, automation and integrations can be developed as one system, including for industries beyond beauty.",
     "ru": "Beauty CRM — пример модульного подхода к разработке: сайты, управленческие приложения, личные кабинеты, автоматизацию и интеграции можно объединить в одну систему, в том числе для отраслей за пределами beauty.",
-    "uk": "Beauty CRM — приклад модульного підходу до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty."
+    "uk": "Beauty CRM — приклад модульного підходу до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty.",
+    "fr": "Beauty CRM applique une approche modulaire : sites, applications de gestion, portails, automatisations et intégrations peuvent former un système unique, même hors du secteur beauté.",
+    "de": "Beauty CRM nutzt einen modularen Entwicklungsansatz: Websites, Verwaltungsanwendungen, Portale, Automatisierung und Integrationen können ein System bilden, auch außerhalb der Beauty-Branche.",
+    "es": "Beauty CRM aplica un enfoque modular: sitios web, aplicaciones de gestión, portales, automatización e integraciones pueden formar un solo sistema, también fuera del sector belleza."
   },
   "La configurazione finale, i collegamenti reali e i requisiti di sicurezza vengono definiti per ogni progetto. Questo ambiente di prova utilizza esclusivamente dati fittizi.": {
     "en": "Final configuration, live connections and security requirements are defined for each project. This test environment uses fictional data only.",
     "ru": "Итоговая конфигурация, реальные подключения и требования безопасности определяются для каждого проекта. Эта тестовая среда использует только вымышленные данные.",
-    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Це тестове середовище використовує лише вигадані дані."
+    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Це тестове середовище використовує лише вигадані дані.",
+    "fr": "La configuration finale, les connexions réelles et la sécurité sont définies par projet. Cet environnement de test utilise uniquement des données fictives.",
+    "de": "Endkonfiguration, echte Anbindungen und Sicherheit werden je Projekt festgelegt. Diese Testumgebung verwendet ausschließlich fiktive Daten.",
+    "es": "La configuración final, conexiones reales y seguridad se definen por proyecto. Este entorno de prueba usa solo datos ficticios."
   },
   "Un sito che lavora insieme al CRM": {
     "en": "A website that works with the CRM",
     "ru": "Сайт, который работает вместе с CRM",
-    "uk": "Сайт, що працює разом із CRM"
+    "uk": "Сайт, що працює разом із CRM",
+    "fr": "Un site qui fonctionne avec le CRM",
+    "de": "Eine Website, die mit dem CRM zusammenarbeitet",
+    "es": "Un sitio web que funciona con el CRM"
   },
   "Il catalogo, gli orari, i prezzi e le offerte sono collegati al gestionale. Il cliente sceglie un servizio, trova un orario e invia una prenotazione senza dover aspettare una risposta manuale.": {
     "en": "Catalog, hours, prices and offers connect to the management system. Customers choose a service, find a slot and submit a booking without waiting for a manual reply.",
     "ru": "Каталог, график, цены и акции связаны с системой управления. Клиент выбирает услугу, находит свободное время и записывается без ожидания ручного ответа.",
-    "uk": "Каталог, графік, ціни й акції пов’язані із системою управління. Клієнт обирає послугу, знаходить вільний час і записується без очікування ручної відповіді."
+    "uk": "Каталог, графік, ціни й акції пов’язані із системою управління. Клієнт обирає послугу, знаходить вільний час і записується без очікування ручної відповіді.",
+    "fr": "Le catalogue, les horaires, prix et offres sont reliés au CRM. Le client choisit un soin, trouve un créneau et réserve sans attendre de réponse manuelle.",
+    "de": "Katalog, Öffnungszeiten, Preise und Angebote sind mit dem CRM verbunden. Kunden wählen eine Behandlung, finden einen Termin und buchen ohne manuelle Antwort.",
+    "es": "El catálogo, horarios, precios y ofertas están conectados al CRM. El cliente elige un servicio, encuentra horario y reserva sin esperar respuesta manual."
   },
   "Un centro operativo per ogni dimensione": {
     "en": "An operations hub for every business size",
     "ru": "Единый центр управления для бизнеса любого масштаба",
-    "uk": "Єдиний центр управління для бізнесу будь-якого масштабу"
+    "uk": "Єдиний центр управління для бізнесу будь-якого масштабу",
+    "fr": "Un centre de gestion pour chaque taille d'entreprise",
+    "de": "Ein Verwaltungszentrum für jede Unternehmensgröße",
+    "es": "Un centro operativo para negocios de cualquier tamaño"
   },
   "Il professionista indipendente gestisce la propria agenda; il salone organizza più specialisti, procedure e vendite. Un unico flusso collega disponibilità, appuntamenti, clienti e visite.": {
     "en": "An independent professional manages their own calendar; a salon coordinates specialists, treatments and sales. One workflow connects availability, bookings, customers and visits.",
     "ru": "Частный мастер управляет своим расписанием, а салон координирует специалистов, процедуры и продажи. Единый процесс связывает доступность, записи, клиентов и визиты.",
-    "uk": "Приватний майстер керує своїм розкладом, а салон координує спеціалістів, процедури й продажі. Єдиний процес поєднує доступність, записи, клієнтів і візити."
+    "uk": "Приватний майстер керує своїм розкладом, а салон координує спеціалістів, процедури й продажі. Єдиний процес поєднує доступність, записи, клієнтів і візити.",
+    "fr": "Le professionnel indépendant gère son agenda ; le salon coordonne plusieurs spécialistes, soins et ventes. Un parcours relie disponibilités, rendez-vous, clients et visites.",
+    "de": "Selbstständige verwalten ihren Kalender; Salons koordinieren Fachkräfte, Behandlungen und Verkäufe. Ein Ablauf verbindet Verfügbarkeiten, Termine, Kunden und Besuche.",
+    "es": "El profesional independiente gestiona su agenda; el salón coordina especialistas, tratamientos y ventas. Un proceso conecta disponibilidad, citas, clientes y visitas."
   },
   "Oltre la gestione degli appuntamenti": {
     "en": "Beyond appointment management",
     "ru": "Больше, чем управление записями",
-    "uk": "Більше, ніж управління записами"
+    "uk": "Більше, ніж управління записами",
+    "fr": "Au-delà de la gestion des rendez-vous",
+    "de": "Mehr als Terminverwaltung",
+    "es": "Más allá de la gestión de citas"
   },
   "Abbonamenti, fedeltà, contenuti, eventi, corsi e strumenti di comunicazione possono diventare parte della stessa piattaforma. Pagamenti, AI e collegamenti esterni qui sono simulati.": {
     "en": "Packages, loyalty, content, events, courses and communication tools can be part of the same platform. Payments, AI and external connections are simulated here.",
     "ru": "Абонементы, лояльность, контент, мероприятия, обучение и коммуникации могут стать частью одной платформы. Платежи, AI и внешние подключения здесь симулируются.",
-    "uk": "Абонементи, лояльність, контент, заходи, навчання й комунікації можуть стати частиною однієї платформи. Платежі, AI та зовнішні підключення тут симулюються."
+    "uk": "Абонементи, лояльність, контент, заходи, навчання й комунікації можуть стати частиною однієї платформи. Платежі, AI та зовнішні підключення тут симулюються.",
+    "fr": "Forfaits, fidélité, contenus, événements, cours et communication peuvent faire partie de la même plateforme. Paiements, IA et connexions externes sont ici simulés.",
+    "de": "Pakete, Kundenbindung, Inhalte, Veranstaltungen, Kurse und Kommunikation können Teil derselben Plattform sein. Zahlungen, KI und externe Anbindungen sind hier simuliert.",
+    "es": "Bonos, fidelización, contenidos, eventos, cursos y comunicación pueden formar parte de la misma plataforma. Los pagos, IA y conexiones externas se simulan aquí."
   },
   "Torna alla panoramica": {
     "en": "Back to overview",
