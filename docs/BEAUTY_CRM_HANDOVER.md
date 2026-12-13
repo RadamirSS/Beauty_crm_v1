@@ -1,5 +1,5 @@
 # Beauty CRM — developer handover / master index
-Updated 2026-12-13. Branch `feature/vercel-showroom`. Functional baseline `72cea94` (see deployment logs for exact accepted build). This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
+Updated 2026-12-13. Branch `feature/vercel-showroom`. Functional showroom baseline `b2b952c` (commercial landing redesign); deployment acceptance must be tied to the exact Vercel commit. Previous accepted deployment was `d67b6fc`. This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
 
 ## Read in this order
 
@@ -8,6 +8,27 @@ Updated 2026-12-13. Branch `feature/vercel-showroom`. Functional baseline `72cea
 3. [Assistant and release requirements](ASSISTANT_AND_RELEASE_REQUIREMENTS.md) — existing ChatGPT capabilities versus future agent, tests, security, acceptance and phased delivery.
 
 Existing engineering evidence: [CODE_AUDIT_HANDOVER.md](CODE_AUDIT_HANDOVER.md), [workspace-v2.md](workspace-v2.md), [INTEGRATION_PLATFORM.md](INTEGRATION_PLATFORM.md), [INTEGRATION_DEPLOYMENT_STATUS.md](INTEGRATION_DEPLOYMENT_STATUS.md), [PUBLIC_STUDIO_SITE_AND_BOOKING.md](PUBLIC_STUDIO_SITE_AND_BOOKING.md), [qa/KNOWN_LIMITATIONS.md](qa/KNOWN_LIMITATIONS.md), [qa/TEST_MATRIX.md](qa/TEST_MATRIX.md), [qa/SECURITY_REPORT.md](qa/SECURITY_REPORT.md), [DAILY_WORKFLOWS_AND_CHATGPT.md](DAILY_WORKFLOWS_AND_CHATGPT.md). Historical [proposal audit](../showroom/NM-STUDIO-COVERAGE-2026-12-13.md) and [showroom expansion](../showroom/BUSINESS-PLATFORM-2026-12-13.md) are snapshots; some listed gaps were subsequently implemented locally, not in the real gateway.
+
+## Current commercial entry point
+The public root is generated from `showroom/demo-center.html` by `showroom/build.mjs`. It presents 11 existing routes, a sticky header, language dropdown, five-section burger navigation, expanded descriptions and a complete booking-to-CRM walkthrough. Italian is default; EN/RU/UK share `beauty-language` and the existing dictionary. These are presentation changes, not additional production backend capabilities.
+
+| Demo route | Backend developer responsibility |
+|---|---|
+| /nails/ and /salon/ | Tenant-scoped published catalog, content, team, hours, prices and availability |
+| /studio/workspace/?business=nails&mode=solo#overview | Solo business policy and daily operational APIs |
+| /studio/workspace/?business=salon&mode=salon#overview | Team scheduling, permissions and operations |
+| #promotions | Effective price, validity and publish/unpublish lifecycle |
+| #cms | Draft/revision/published content and media |
+| /salon/portal.html | Verified customer identity and own entitlements |
+| #experience | Packages, loyalty, gifts, events, courses and consent |
+| #demo-tools | Actual provider adapters, payments, marketing, AI and reconciliation |
+| /salon/portal.html?tab=checkout | Payment intent, signed webhook, idempotent fulfillment |
+| /studio/chat.html?business=salon | Channel identity, deterministic booking tools, actual transport and handoff |
+
+Hash-only routes in the table refer to the salon workspace URL above. The existing detailed matrix and contract describe each operation. Do not implement the landing page as a separate backend service.
+
+## Backend developer first deliverable
+Before changing behavior, record the checkout SHA and current test results. Produce a route/action inventory mapping every frontend request to a real gateway handler, status (implemented / partial / missing), authorization, storage and acceptance test. Keep browser demo working while replacing its adapter with a real API client in a separate environment. Prioritize server-owned booking/tenant boundaries, then published CMS and packages, then client portal and external providers. Do not treat the browser models as trusted server logic or expose real personal data in the public showroom. See the three required documents above for concrete contracts and release gates.
 
 ## Critical distinction
 - **Public interactive sample:** Vercel `beauty-crm-showroom.vercel.app`, static HTML/React + browser adapter. Fictional data; each browser has its own state; same-origin tabs share it. No actual payments, LLM invocation, message delivery or provider authorization. New product features must not be called production-ready just because the local UI responds.
