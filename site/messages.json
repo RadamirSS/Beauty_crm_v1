@@ -5864,11 +5864,6 @@
     "ru": "Симуляция",
     "uk": "Симуляція"
   },
-  "Due modalità, un'unica piattaforma: agenda, clienti e prenotazioni condivisi.": {
-    "en": "Two modes, one platform: shared calendar, clients and bookings.",
-    "ru": "Два режима, одна платформа: общий календарь, клиенты и записи.",
-    "uk": "Два режими, одна платформа: спільний календар, клієнти та записи."
-  },
   "La mia giornata · Prossima visita · I miei orari": {
     "en": "My day · Next appointment · My working hours",
     "ru": "Мой день · Следующая запись · Мой график",
@@ -5878,5 +5873,10 @@
     "en": "Team today · Staff calendars · Salon management",
     "ru": "Команда сегодня · Календари мастеров · Управление салоном",
     "uk": "Команда сьогодні · Календарі майстрів · Керування салоном"
+  },
+  "Due modalità, una sola piattaforma: agenda, clienti e prenotazioni condivisi.": {
+    "en": "Two modes, one platform: shared calendar, clients and bookings.",
+    "ru": "Два режима, одна платформа: общий календарь, клиенты и записи.",
+    "uk": "Два режими, одна платформа: спільний календар, клієнти та записи."
   }
 }
