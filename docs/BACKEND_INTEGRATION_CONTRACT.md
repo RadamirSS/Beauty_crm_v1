@@ -135,3 +135,17 @@ Production: add membership sale/payment link, refund/chargeback/void, expiry/tim
 ## 7. Backend port strategy and migration
 
 First freeze API contract and capture fixtures (only fictitious). Add contract tests for current gateway and local adapter, compare types and errors. Implement real typed modules behind feature flags; do not route public API to localStorage or trust role/price/availability sent by browser. Add stable tenant identity and auth, migration/versioning, DB indexes and transactional reservation layer. Use server-provided capabilities to hide genuinely unavailable controls, not pretend success. Map EA ids vs new ids and snapshot historical price/service. Add observable jobs/outbox and idempotent handlers. Port CMS and promotions, team complex, package lifecycle, public portal, growth modules in slices. Cut over after parity tests with rollback, backup and restore, not by copying browser fixtures. The existing real backend remains untouched in this frontend increment.
+
+
+## 8. Static call-site audit (2026-12-13)
+
+A literal-call comparison of workspace.js against demo-adapter.js and local-operations.js found 90 distinct literal API/action strings and 64 explicitly dispatched local route names. These are counts of source strings, not runtime coverage; dynamic route composition, conditionally hidden legacy forms and dedicated CMS/growth op switches are not fully represented.
+
+Known missing local dispatch families (some legacy UI controls can still be reached):
+- Customer import/export and private photo upload/deletion; real pilot has customer-import, customer-export, customer-photo and customer-photo-delete. The growth portal has a separate illustrative photo model; unify instead of duplicating.
+- Staff account-save, appointment resize, legacy site-asset/site-rollback: existing real backend functions differ from static adapter; production API parity needed.
+- External CRM/Stripe calls (external-catalog/connect/disconnect/slots/test-cancel, stripe-checkout/reconcile, connector-activate/probe). Static sandbox channel settings replace the primary integration route; not real provider support.
+- Actual integration-* configuration, OAuth, reminder policy, external send/reply, test calendar event, ICS, CRM mapping, digest, legacy calendar and Altegio probes; retain pilot test-only adapters and credentials boundary.
+- AI-test, messaging-status, Instagram test reply, chatgpt-* and MCP toggle: actual local presentation is deliberately draft-only for setup assistant, FAQ/booking is deterministic, and external transport is disabled. Existing real gateway contracts remain separate.
+
+Priority frontend gap: remove or capability-gate unreachable/unsupported legacy forms as part of the backend contract integration; they must never emit a false success. Browser navigation tests do not prove every control works. Keep these gaps in the issue tracker until actual acceptance. Do not market the showroom as fully connected production software.
