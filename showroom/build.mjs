@@ -54,9 +54,22 @@ for(const name of ['index.html',...['platform','individual','business','booking'
   .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
   .replace('<body data-presentation-page=','<body data-design-revision="editorial-v3" data-presentation-page=')
-  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=editorial-v3"')
-  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=editorial-v3"');
+  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=editorial-v3-nav2"')
+  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=editorial-v3-nav2"');
  html=html.replace(/(<button[^>]*data-integration="(\d+)"[^>]*>)<span class="node-dot"><\/span>/g,(_,tag,i)=>tag+channelIcon(Number(i)));
+ // Contact has its own compact control; FAQ stays in the closing section/footer.
+ const contactUrl=name==='presentation/contact.html'?'#contacts':'/presentation/contact.html#contacts';
+ const phone='<svg class="contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 5.9 5.9l1.3-1.3a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>';
+ html=html.replace('<div class="header-actions">','<div class="header-actions"><a class="header-contact" href="'+contactUrl+'" aria-label="Contatti" title="Contatti">'+phone+'<span>Contatti</span></a>');
+ html=html.replace(/<a href="\/presentation\/contact\.html"><span class="nav-index">11<\/span><span>FAQ e contatti<\/span>[\s\S]*?<\/a>/g,'');
+ // All links leaving the homepage preserve the overview in its existing tab.
+ // Actual product demos always open independently, even on deeper presentation pages.
+ html=html.replace(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g,(tag,href)=>{
+  const product=/^\/(?:nails|salon|studio)\//.test(href);
+  const leavingHome=name==='index.html'&&/^\/presentation\/[^#?]+\.html(?:[?#].*)?$/.test(href);
+  if(!product&&!leavingHome||/\btarget=/.test(tag))return tag;
+  return tag.slice(0,-1)+' target="_blank" rel="noopener noreferrer">';
+ });
  // Present real feature previews as accessible zoom controls rather than tiny static thumbnails.
  html=html.replace(/(<article class="feature feature-\d+">[\s\S]*?<\/div>)(<img class="product-image"[^>]+>)(<\/article>)/g,
   '$1<button type="button" class="feature-preview zoom-image" aria-label="Ingrandisci anteprima">$2</button>$3');
