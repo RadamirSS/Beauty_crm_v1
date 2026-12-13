@@ -16,3 +16,5 @@ test('CRM literal UI keys are declared for every supported language',()=>{const 
 
 test('demo center itself has translations and a shared language selector entry point',()=>{const html=read('showroom/build.mjs').match(/<!doctype html><html lang="it">[\s\S]*?<\/html>/)?.[0];assert.ok(html);assert.ok(html.includes('data-language-host'));assert.ok(html.includes('/studio/i18n.js'));const missing=[...new Set(textNodes(html).filter(x=>!Object.hasOwn(dict,x)&&!allow.has(x)))];assert.deepEqual(missing,[])});
 test('all CRM locale rows contain four nonempty strings',()=>{const src=read('site/workspace/locale.js');const rows=vm.runInNewContext(src.split('export const languages=')[0]+'\nrows;');for(const [k,row] of Object.entries(rows)){assert.ok(Array.isArray(row)&&row.length===4,k);assert.ok(row.every(v=>typeof v==='string'&&v.trim()),k)}});
+
+test('booking time selection uses a value-bearing hidden input',()=>{assert.match(read('site/prenota.html'),/<input id="time" type="hidden">/);assert.doesNotMatch(read('site/prenota.html'),/<select id="time"/)});
