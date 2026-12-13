@@ -1,5 +1,45 @@
+import {uploadCMSImage} from './cms-ui.js';
+import {createQr} from './qr.js';
 // Shared staff and customer UI for the showroom-only business modules.
 const rows={
+photos:["Foto prima e dopo","Before & after","Фото до и после","Фото до та після"],
+before:["Prima","Before","До","До"],
+after:["Dopo","After","После","Після"],
+phase:["Fase","Phase","Этап","Етап"],
+image:["Immagine fittizia","Fictional image","Вымышленное изображение","Вигадане зображення"],
+remove:["Rimuovi","Remove","Удалить","Видалити"],
+photoHint:["Solo immagini illustrative e clienti con consenso fotografico. Non caricare foto reali.","Illustrations only, and clients with photo consent. Do not upload real photos.","Только иллюстрации и клиенты с согласием на фото. Не загружайте реальные фотографии.","Лише ілюстрації та клієнти зі згодою на фото. Не завантажуйте реальні фотографії."],
+advice:["Indicazioni approvate","Approved care notes","Рекомендации специалиста","Рекомендації фахівця"],
+referral:["Invita un amico","Refer a friend","Реферальная программа","Реферальна програма"],
+referred:["Nuovo cliente","New client","Новый клиент","Новий клієнт"],
+family:["Gruppi familiari","Family groups","Семейные группы","Сімейні групи"],
+member:["Secondo membro","Second member","Второй участник","Другий учасник"],
+tier:["Livello","Tier","Уровень","Рівень"],
+material:["Materiale didattico","Lesson material","Учебный материал","Навчальний матеріал"],
+lesson:["Lezione (indice da 0)","Lesson (index from 0)","Урок (номер с 0)","Урок (номер з 0)"],
+video:["Link video HTTPS","HTTPS video link","HTTPS-ссылка на видео","HTTPS-посилання на відео"],
+quiz:["Verifica conoscenze","Knowledge check","Проверка знаний","Перевірка знань"],
+question:["Domanda","Question","Вопрос","Запитання"],
+option1:["Risposta 1","Answer 1","Ответ 1","Відповідь 1"],
+option2:["Risposta 2","Answer 2","Ответ 2","Відповідь 2"],
+option3:["Risposta 3","Answer 3","Ответ 3","Відповідь 3"],
+correct:["Risposta corretta (1–3)","Correct answer (1–3)","Верный ответ (1–3)","Правильна відповідь (1–3)"],
+answer:["Risposta","Answer","Ответ","Відповідь"],
+passed:["Verifica superata","Quiz passed","Тест пройден","Тест пройдено"],
+tryAgain:["Riprova la verifica","Try the quiz again","Повторите тест","Повторіть тест"],
+certificate:["Attestato demo","Demo certificate","Демо-сертификат обучения","Демо-сертифікат навчання"],
+print:["Stampa","Print","Распечатать","Роздрукувати"],
+verify:["Verifica codice","Verify code","Проверить код","Перевірити код"],
+feedback:["Feedback evento","Event feedback","Отзыв о мероприятии","Відгук про подію"],
+rating:["Valutazione (1–5)","Rating (1–5)","Оценка (1–5)","Оцінка (1–5)"],
+run:["Esegui coda demo","Run demo queue","Обработать демо-очередь","Обробити демо-чергу"],
+delivered_demo:["Consegnato in simulazione","Simulated delivery","Отправлено в симуляции","Надіслано в симуляції"],
+graph:["Andamento delle misurazioni","Measurement trend","Динамика измерений","Динаміка вимірювань"],
+notValid:["ANTEPRIMA · NON VALIDO","PREVIEW · NOT VALID","ОБРАЗЕЦ · НЕДЕЙСТВИТЕЛЕН","ЗРАЗОК · НЕДІЙСНИЙ"],
+course:["Corso","Course","Курс","Курс"],
+consentRequired:["Consenso richiesto","Consent required","Требуется согласие","Потрібна згода"],
+download:["Scarica anteprima","Download preview","Скачать образец","Завантажити зразок"],
+
  invite:['Invito cliente demo','Demo client invitation','Приглашение демо-клиента','Запрошення демо-клієнта'],inviteHelp:['Codice monouso, valido 15 minuti. Condividilo solo con il tester.','One-time code valid for 15 minutes. Share it only with the tester.','Одноразовый код на 15 минут. Передайте только тестировщику.','Одноразовий код на 15 хвилин. Передайте лише тестувальнику.'],login:['Accedi','Sign in','Войти','Увійти'],logout:['Esci','Sign out','Выйти','Вийти'],inviteCode:['Codice di invito','Invitation code','Код приглашения','Код запрошення'],privateHint:['Area demo protetta da invito. Richiedi un codice alla reception.','Invitation-protected demo area. Ask reception for a code.','Демо-кабинет по приглашению. Запросите код у администратора.','Демо-кабінет за запрошенням. Запитайте код в адміністратора.'],
  title:['Sviluppo clienti','Client growth','Развитие клиентов','Розвиток клієнтів'],
  portal:['Area personale','Client area','Личный кабинет','Особистий кабінет'],
@@ -22,6 +62,7 @@ function ui(root,lang,request,publicMode=false){
  const list=(items,render)=>items.length?append(make('div','growth-list'),...items.map(render)):note('none');
  const line=(heading,detail,...actions)=>append(make('div','growth-line'),append(make('div','growth-line-copy'),make('strong','',heading),make('small','',detail)),...actions);
  const metric=(k,v)=>append(make('div','growth-metric'),make('span','',L(k)),make('strong','',v));
+ const qrBlock=(type,token)=>{if(!token)return null;const url=location.origin+'/salon/verify.html?type='+encodeURIComponent(type)+'&code='+encodeURIComponent(token);return append(make('div','growth-qr'),createQr(url),anchor('verify',url));};
  const options=(xs)=>xs.map(x=>Array.isArray(x)?x:[x,L(x)]);
  const form=(fields,k,submit)=>{const f=make('form','growth-form');for(const spec of fields){const [key,label,type='text',value='',opts]=spec;let c;if(type==='select'){c=make('select');for(const [v,l] of options(opts||[])){const o=make('option','',l);o.value=v;c.append(o);}if(value!=='')c.value=String(value);}else if(type==='textarea'){c=make('textarea');c.rows=3;c.value=value;}else{c=make('input');c.type=type;c.value=value;if(type==='number'){c.min=0;c.step='any';}}c.name=key;c.required=true;const lab=append(make('label'),S(label),c);f.append(lab);}const b=make('button','growth-button',L(k));b.type='submit';f.append(b);f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;try{await submit(Object.fromEntries(new FormData(f)));}finally{b.disabled=false;}};return f;};
  let inviteText='',state=null,tab=publicMode&&['overview','journeys','loyalty','leads','events','academy'].includes(new URL(location.href).searchParams.get('tab'))?new URL(location.href).searchParams.get('tab'):'overview',cid=1;
@@ -31,6 +72,24 @@ function ui(root,lang,request,publicMode=false){
  const dateField=(k='date',label='date')=>[k,label,'date',dateNow()];
  const activeTab=()=>publicMode?['overview','journeys','loyalty','leads','events','academy']:['overview','journeys','loyalty','gifts','leads','events','academy','content','followup','privacy'];
  function tabs(){const n=make('nav','growth-tabs');n.setAttribute('aria-label',L('title'));for(const k of activeTab()){const b=button(k,()=>{tab=k;draw()});b.dataset.growthTab=k;b.setAttribute('aria-pressed',String(tab===k));n.append(b);}return n;}
+ function trend(items){const box=make('div','growth-trends');for(const label of [...new Set(items.map(x=>x.label))]){const rows=items.filter(x=>x.label===label).sort((a,b)=>a.date.localeCompare(b.date));if(rows.length<2)continue;const low=Math.min(...rows.map(x=>x.value)),high=Math.max(...rows.map(x=>x.value)),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 112');svg.setAttribute('role','img');svg.setAttribute('aria-label',label+' · '+rows.map(x=>x.date+': '+x.value).join(', '));const poly=document.createElementNS(ns,'polyline');poly.setAttribute('points',rows.map((x,i)=>(14+i*292/(rows.length-1))+','+(94-(x.value-low)/Math.max(1,high-low)*76)).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','currentColor');poly.setAttribute('stroke-width','2.5');svg.append(poly);box.append(append(make('div','growth-item'),make('strong','',label),svg,make('small','',rows[0].date+' · '+rows[0].value+' → '+rows.at(-1).date+' · '+rows.at(-1).value)));}return box;}
+ function photoForm(){const f=make('form','growth-form'),customer=make('select'),phase=make('select'),date=make('input'),caption=make('input'),file=make('input'),submit=make('button','growth-button',L('record'));customer.name='customerId';for(const c of state.customers.filter(c=>c.photoConsent===true)){const o=make('option','',name(c));o.value=c.id;customer.append(o)}customer.required=true;for(const k of ['before','after']){const o=make('option','',L(k));o.value=k;phase.append(o)}date.type='date';date.value=dateNow();date.required=true;file.type='file';file.accept='image/jpeg,image/png,image/webp';file.required=true;submit.type='submit';f.append(append(make('label'),S('client'),customer),append(make('label'),S('phase'),phase),append(make('label'),S('date'),date),append(make('label'),S('note'),caption),append(make('label'),S('image'),file),submit);f.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const image=await uploadCMSImage(file.files[0]);await action('photo-add',{customerId:customer.value,phase:phase.value,date:date.value,caption:caption.value,image})}catch{status.textContent=L('error')}finally{submit.disabled=false}};return f;}
+ function photoList(items,staff=false){return list(items,x=>{const img=make('img','growth-photo');img.src=x.image;img.alt=L(x.phase);return append(make('div','growth-item'),img,line((staff?clientName(x.customerId)+' · ':'')+L(x.phase),x.date+' · '+x.caption,staff?button('remove',()=>action('photo-remove',{id:x.id})):null))})}
+ function extraStaff(content){const s=state;
+  if(tab==='journeys'){content.append(card('photos',note('photoHint'),photoForm(),photoList(s.photos||[],true)),card('advice',form([clientField(),['title','name'],['body','body','textarea']],'record',b=>action('advice-add',b)),list(s.advice||[],x=>line(clientName(x.customerId)+' · '+x.title,x.body))));}
+  if(tab==='loyalty'){content.append(card('referral',form([clientField(),['referredId','referred','select','',customerOptions()],['appointmentId','eligible','select','',s.appointments.filter(a=>a.status==='completed'&&a.paidCents>0).map(a=>[a.id,a.customer+' · '+a.start])]],'award',b=>action('loyalty-referral',b)),list(s.referrals||[],x=>line(clientName(x.customerId)+' → '+clientName(x.referredId),x.bonus+' '+L('points')))),card('family',note('consentRequired'),form([clientField(),['memberId','member','select','',customerOptions()],['name','name']],'create',b=>action('family-add',b)),list(s.families||[],x=>line(x.name,x.members.map(clientName).join(' · ')))));}
+  if(tab==='gifts'){content.append(card('verify',list(s.gifts.filter(x=>x.verifyToken),x=>append(make('div','growth-item'),line(x.id,L(x.status)+' · '+money(lang,x.balanceCents)),qrBlock('gift',x.verifyToken)))));}
+  if(tab==='academy'){const courseField=()=>['courseId','course','select','',s.courses.map(c=>[c.id,c.title])];content.append(card('material',form([courseField(),['lesson','lesson','number','0'],['text','body','textarea'],['video','video','url','https://example.invalid/']],'save',b=>action('lesson-material',b)),list(s.lessonMaterials||[],x=>line(s.courses.find(c=>c.id===x.courseId)?.title+' · '+(x.lesson+1),x.text))),card('quiz',form([courseField(),['question','question'],['option1','option1'],['option2','option2'],['option3','option3'],['correct','correct','select','1',[['1','1'],['2','2'],['3','3']]]],'save',b=>action('quiz-save',{...b,correct:Number(b.correct)-1})),list(s.quizzes||[],q=>line(s.courses.find(c=>c.id===q.courseId)?.title,q.question))),card('certificate',list(s.certificates||[],x=>line(x.id,clientName(x.customerId)+' · '+x.date))));}
+  if(tab==='events'){content.append(card('feedback',list(s.eventFeedback||[],x=>line(clientName(x.customerId)+' · '+x.rating+'/5',x.note))));}
+  if(tab==='followup')content.append(card('run',note('consent'),button('run',()=>action('followup-run',{}))));
+ }
+ function extraCustomer(content){const s=state;
+  if(tab==='journeys'){content.append(card('graph',trend(s.measurements)),card('photos',note('photoHint'),photoList(s.photos||[])),card('advice',list(s.advice||[],x=>line(x.title,x.body))));}
+  if(tab==='loyalty')content.append(card('tier',metric('tier',s.tier||'Silver')));
+  if(tab==='events')content.append(card('verify',list(s.registrations.filter(x=>x.verifyToken),x=>{const e=s.events.find(e=>e.id===x.eventId);return append(make('div','growth-item'),line(e?.title||x.code,x.code),qrBlock('event',x.verifyToken),x.checkedIn&&!s.feedback.some(f=>f.eventId===x.eventId)?form([['rating','rating','select','5',[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']]],['note','note']],'record',b=>action('event-feedback',{eventId:x.eventId,...b})):null)})));
+  if(tab==='academy'){for(const e of s.enrollments){const c=s.courses.find(c=>c.id===e.courseId);if(!c)continue;const mats=(s.materials||[]).filter(x=>x.courseId===c.id),q=(s.quizzes||[]).find(x=>x.courseId===c.id),passed=(s.quizResults||[]).find(x=>x.courseId===c.id),cert=(s.certificates||[]).find(x=>x.courseId===c.id);if(mats.length)content.append(card('material',make('h3','',c.title),list(mats,x=>{let video=null;if(/^https:\/\/[^\s]+$/i.test(x.video||'')&&!x.video.includes('example.invalid')){video=anchor('video',x.video);video.target='_blank';video.rel='noopener noreferrer';}return append(make('div','growth-item'),line(c.lessons[x.lesson]||'',x.text),video)})));if(e.completed.length===c.lessons.length){if(q)content.append(card('quiz',make('h3','',c.title),make('p','',q.question),passed?.passed?note('passed'):append(make('div'),passed?note('tryAgain'):null,form([['answer','answer','select','',q.options.map((x,i)=>[i,x])]],'record',b=>action('quiz-answer',{courseId:c.id,...b})))));if(!q||passed?.passed)content.append(card('certificate',cert?append(make('div','growth-certificate'),make('small','',L('notValid')),make('h3','',c.title),make('p','',s.profile.name),make('p','',cert.id+' · '+cert.date),button('print',()=>{document.body.classList.add('printing-demo-certificate');window.print();document.body.classList.remove('printing-demo-certificate')})):button('create',()=>action('course-certificate',{courseId:c.id}))));}}
+  }
+ }
  function staff(){
   const s=state,content=make('div','growth-grid');
   if(tab==='overview'){if(window.__BEAUTY_SHARED__){const box=card('invite',note('inviteHelp'),form([['customerId','client','select','',customerOptions().filter(([id])=>[1,2,3,4].includes(id))]],'create',async b=>{try{const result=await request('portal-invite',b);inviteText=result.code;draw()}catch{status.textContent=L('error')}}));if(inviteText)box.append(make('code','growth-invite-code',inviteText));content.append(box);}content.append(card('overview',note('allTime'),append(make('div','growth-metrics'),metric('leads',s.leads.length),metric('conversion',s.leads.length?Math.round(s.leads.filter(x=>x.status==='booked').length/s.leads.length*100)+'%':'—'),metric('journeys',s.memberships.length),metric('paid',money(lang,s.appointments.reduce((n,a)=>n+(a.paidCents||0),0))),metric('gifts',s.gifts.length),metric('attendees',s.registrations.length))),card('task',form([clientField(),['title','task']],'create',b=>action('task-add',b)),list(s.tasks,x=>line(x.title,clientName(x.customerId),x.done?S('done'):button('done',()=>action('task-done',{id:x.id}))))));}
@@ -43,7 +102,7 @@ function ui(root,lang,request,publicMode=false){
   if(tab==='content'){content.append(card('content',note('approvedContent'),form([['channel','channel','select','',['Instagram','Facebook','TikTok','YouTube','Newsletter','Blog']],['title','name'],['body','body','textarea'],dateField()],'create',b=>action('content-add',b)),list(s.editorial,x=>line(x.title,x.channel+' · '+x.date+' · '+L(x.status)+' · '+x.body,x.status==='draft'?button('approve',()=>action('content-approve',{id:x.id})):x.status==='approved'?button('queue',()=>action('content-queue',{id:x.id})):null))));}
   if(tab==='followup'){content.append(card('followup',note('consent'),form([['customerId','client','select','',s.customers.filter(c=>c.marketingConsent===true).map(c=>[c.id,name(c)])],['kind','category','select','',['review','rebook','inactive','birthday','promotion','postcare']],dateField()],'queue',b=>action('followup-queue',b)),list(s.jobs,x=>line(clientName(x.customerId)+' · '+L(x.kind),x.due+' · '+L(x.status)))));}
   if(tab==='privacy'){content.append(card('privacy',note('privacyHint'),form([clientField(),['type','category','select','',['access','correction','erasure','withdrawal']]],'record',b=>action('privacy-add',b)),list(s.privacy,x=>line(clientName(x.customerId)+' · '+L(x.type),L(x.status),x.status==='open'?button('review',()=>action('privacy-review',{id:x.id})):null))));}
-  return content;
+  extraStaff(content);return content;
  }
  function customer(){
   const s=state,content=make('div','growth-grid');
@@ -53,7 +112,7 @@ function ui(root,lang,request,publicMode=false){
   if(tab==='leads')content.append(card('leads',note('guidance'),form([['category','category','select','',['hair','nails','face','consultation']],['goal','goal','textarea']],'request',b=>action('lead-add',b)),anchor('book','/salon/prenota.html')));
   if(tab==='events')content.append(card('events',note('noPayment'),list(s.events,x=>{const reg=s.registrations.find(r=>r.eventId===x.id);return line(x.title,x.date+' · '+x.available+' '+L('available')+' · '+money(lang,x.priceCents)+(reg?' · '+reg.code:''),!reg&&x.available>0&&x.date>=dateNow()?button('register',()=>action('event-register',{id:x.id})):null)})));
   if(tab==='academy')content.append(card('academy',note('noPayment'),list(s.courses,c=>{const e=s.enrollments.find(x=>x.courseId===c.id);return append(make('div','growth-item'),line(c.title,c.description+' · '+money(lang,c.priceCents),!e?button('enroll',()=>action('course-enroll',{id:c.id})):null),e?append(make('div','growth-lessons'),make('p','',L('progress')+' '+e.completed.length+'/'+c.lessons.length),...c.lessons.map((lesson,i)=>line(lesson,e.completed.includes(i)?L('done'):'',e.completed.includes(i)?null:button('complete',()=>action('lesson-complete',{id:e.id,lesson:i}))))):null)})));
-  return content;
+  extraCustomer(content);return content;
  }
  function draw(){
   if(!root.isConnected)return;const top=append(make('div','growth-top'),title(publicMode?'portal':'title'),note('demo'));
