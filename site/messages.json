@@ -2,12 +2,18 @@
   "Trattamenti": {
     "en": "Treatments",
     "ru": "Процедуры",
-    "uk": "Процедури"
+    "uk": "Процедури",
+    "fr": "Soins",
+    "de": "Behandlungen",
+    "es": "Tratamientos"
   },
   "Portfolio": {
     "en": "Portfolio",
     "ru": "Портфолио",
-    "uk": "Портфоліо"
+    "uk": "Портфоліо",
+    "fr": "Portfolio",
+    "de": "Portfolio",
+    "es": "Portfolio"
   },
   "Lo studio": {
     "en": "The studio",
@@ -17,17 +23,26 @@
   "La master": {
     "en": "The nail artist",
     "ru": "Мастер",
-    "uk": "Майстер"
+    "uk": "Майстер",
+    "fr": "La spécialiste",
+    "de": "Die Spezialistin",
+    "es": "La especialista"
   },
   "Contatti": {
     "en": "Contact",
     "ru": "Контакты",
-    "uk": "Контакти"
+    "uk": "Контакти",
+    "fr": "Contact",
+    "de": "Kontakt",
+    "es": "Contacto"
   },
   "Prenota →": {
     "en": "Book now →",
     "ru": "Записаться →",
-    "uk": "Записатися →"
+    "uk": "Записатися →",
+    "fr": "Réserver →",
+    "de": "Jetzt buchen →",
+    "es": "Reservar →"
   },
   "Prenota in chat →": {
     "en": "Book in chat →",
@@ -43,12 +58,18 @@
   "Il tuo sguardo.": {
     "en": "Your eyes.",
     "ru": "Ваш взгляд.",
-    "uk": "Ваш погляд."
+    "uk": "Ваш погляд.",
+    "fr": "Votre regard.",
+    "de": "Ihr Blick.",
+    "es": "Tu mirada."
   },
   "La tua essenza.": {
     "en": "Your essence.",
     "ru": "Ваша индивидуальность.",
-    "uk": "Ваша індивідуальність."
+    "uk": "Ваша індивідуальність.",
+    "fr": "Votre essence.",
+    "de": "Ihr Wesen.",
+    "es": "Tu esencia."
   },
   "Un piccolo rituale di bellezza, un grande momento per te. Ciglia e sopracciglia curate con precisione, delicatezza e un tocco personale.": {
     "en": "A little beauty ritual. A moment just for you. Thoughtful lash and brow treatments, tailored to your natural beauty.",
@@ -63,12 +84,18 @@
   "Scopri i trattamenti": {
     "en": "Explore treatments",
     "ru": "Выбрать процедуру",
-    "uk": "Обрати процедуру"
+    "uk": "Обрати процедуру",
+    "fr": "Découvrir les soins",
+    "de": "Behandlungen entdecken",
+    "es": "Descubre los tratamientos"
   },
   "BEAUTY, WITH INTENTION · ROMA": {
     "en": "THOUGHTFUL BEAUTY · ROME",
     "ru": "ОСОЗНАННАЯ КРАСОТА · РИМ",
-    "uk": "УСВІДОМЛЕНА КРАСА · РИМ"
+    "uk": "УСВІДОМЛЕНА КРАСА · РИМ",
+    "fr": "BEAUTÉ AVEC INTENTION · ROME",
+    "de": "BEWUSSTE SCHÖNHEIT · ROM",
+    "es": "BELLEZA CON INTENCIÓN · ROMA"
   },
   "01 / Bellezza consapevole": {
     "en": "01 / Thoughtful beauty",
@@ -78,7 +105,10 @@
   "Solo su appuntamento": {
     "en": "By appointment only",
     "ru": "Только по записи",
-    "uk": "Лише за записом"
+    "uk": "Лише за записом",
+    "fr": "Uniquement sur rendez-vous",
+    "de": "Nur nach Terminvereinbarung",
+    "es": "Solo con cita previa"
   },
   "Piccoli dettagli. Grande bellezza.": {
     "en": "Little details. Lasting beauty.",
@@ -88,7 +118,10 @@
   "PERSONALIZZATO PER TE": {
     "en": "TAILORED TO YOU",
     "ru": "ИНДИВИДУАЛЬНО ДЛЯ ВАС",
-    "uk": "ІНДИВІДУАЛЬНО ДЛЯ ВАС"
+    "uk": "ІНДИВІДУАЛЬНО ДЛЯ ВАС",
+    "fr": "PERSONNALISÉ POUR VOUS",
+    "de": "INDIVIDUELL FÜR SIE",
+    "es": "PERSONALIZADO PARA TI"
   },
   "UN CALENDARIO, SEMPRE AGGIORNATO": {
     "en": "ONE CALENDAR, ALWAYS CURRENT",
@@ -98,17 +131,26 @@
   "IL TEMPO CHE MERITI": {
     "en": "THE TIME YOU DESERVE",
     "ru": "ВРЕМЯ ДЛЯ СЕБЯ",
-    "uk": "ЧАС ДЛЯ СЕБЕ"
+    "uk": "ЧАС ДЛЯ СЕБЕ",
+    "fr": "LE TEMPS QUE VOUS MÉRITEZ",
+    "de": "DIE ZEIT, DIE SIE VERDIENEN",
+    "es": "EL TIEMPO QUE MERECES"
   },
   "IL MENU DELLA BELLEZZA": {
     "en": "THE BEAUTY MENU",
     "ru": "МЕНЮ КРАСОТЫ",
-    "uk": "МЕНЮ КРАСИ"
+    "uk": "МЕНЮ КРАСИ",
+    "fr": "LE MENU BEAUTÉ",
+    "de": "DAS BEAUTY-MENÜ",
+    "es": "EL MENÚ DE BELLEZA"
   },
   "Trova il tuo rituale.": {
     "en": "Find your ritual.",
     "ru": "Ваш ритуал красоты.",
-    "uk": "Ваш ритуал краси."
+    "uk": "Ваш ритуал краси.",
+    "fr": "Trouvez votre rituel.",
+    "de": "Finden Sie Ihr Ritual.",
+    "es": "Encuentra tu ritual."
   },
   "Trattamenti pensati per valorizzarti.": {
     "en": "Treatments that bring out your beauty.",
@@ -128,12 +170,18 @@
   "BENVENUTA, SONO SOFIA": {
     "en": "HELLO, I'M SOFIA",
     "ru": "ЗДРАВСТВУЙТЕ, Я СОФИЯ",
-    "uk": "ВІТАЮ, Я СОФІЯ"
+    "uk": "ВІТАЮ, Я СОФІЯ",
+    "fr": "BONJOUR, JE SUIS SOFIA",
+    "de": "HALLO, ICH BIN SOFIA",
+    "es": "HOLA, SOY SOFIA"
   },
   "La cura comincia": {
     "en": "Care begins",
     "ru": "Забота начинается",
-    "uk": "Турбота починається"
+    "uk": "Турбота починається",
+    "fr": "Le soin commence",
+    "de": "Pflege beginnt",
+    "es": "El cuidado comienza"
   },
   " dall'ascolto.": {
     "en": " with listening.",
@@ -143,12 +191,18 @@
   "dall'ascolto.": {
     "en": "with listening.",
     "ru": "с внимания к вам.",
-    "uk": "з уваги до вас."
+    "uk": "з уваги до вас.",
+    "fr": "par l'écoute.",
+    "de": "mit Zuhören.",
+    "es": "escuchando."
   },
   "Uno spazio tranquillo dove sentirti a tuo agio. Ogni trattamento parte da una consulenza: osserviamo, ascoltiamo e scegliamo insieme ciò che ti valorizza.": {
     "en": "A calm space where you can feel at ease. Every treatment starts with a consultation: we listen, look closely and choose what suits you together.",
     "ru": "Спокойное пространство, где вам комфортно. Каждая процедура начинается с консультации: мы выслушаем ваши пожелания и вместе подберём подходящий образ.",
-    "uk": "Спокійний простір, де вам комфортно. Кожна процедура починається з консультації: ми вислухаємо ваші побажання та разом підберемо відповідний образ."
+    "uk": "Спокійний простір, де вам комфортно. Кожна процедура починається з консультації: ми вислухаємо ваші побажання та разом підберемо відповідний образ.",
+    "fr": "Un espace calme où vous sentir à l'aise. Chaque soin commence par une consultation : nous écoutons, observons et choisissons ensemble ce qui vous convient.",
+    "de": "Ein ruhiger Ort zum Wohlfühlen. Jede Behandlung beginnt mit einer Beratung: Wir hören zu, schauen genau hin und wählen gemeinsam das Passende.",
+    "es": "Un espacio tranquilo donde sentirte a gusto. Cada tratamiento comienza con una consulta: escuchamos, observamos y elegimos juntos lo que te favorece."
   },
   "Precisione artigianale, strumenti curati e tempo dedicato solo a te.": {
     "en": "Careful technique, clean tools and time dedicated entirely to you.",
@@ -164,12 +218,18 @@
   "MOODBOARD · ISPIRAZIONI": {
     "en": "PORTFOLIO · INSPIRATION",
     "ru": "ПОРТФОЛИО · ВДОХНОВЕНИЕ",
-    "uk": "ПОРТФОЛІО · НАТХНЕННЯ"
+    "uk": "ПОРТФОЛІО · НАТХНЕННЯ",
+    "fr": "PORTFOLIO · INSPIRATION",
+    "de": "PORTFOLIO · INSPIRATION",
+    "es": "PORTFOLIO · INSPIRACIÓN"
   },
   "Naturalmente, tu.": {
     "en": "Naturally, you.",
     "ru": "Естественно. По-вашему.",
-    "uk": "Природно. По-вашому."
+    "uk": "Природно. По-вашому.",
+    "fr": "Naturellement, vous.",
+    "de": "Ganz natürlich Sie.",
+    "es": "Naturalmente, tú."
   },
   "01 / Natural beauty": {
     "en": "01 / Natural beauty",
@@ -184,7 +244,10 @@
   "03 / Il tuo spazio": {
     "en": "03 / Your space",
     "ru": "03 / Ваше пространство",
-    "uk": "03 / Ваш простір"
+    "uk": "03 / Ваш простір",
+    "fr": "03 / Votre espace",
+    "de": "03 / Ihr Raum",
+    "es": "03 / Tu espacio"
   },
   "Fotografie illustrative da Unsplash. Non sono risultati di trattamenti o clienti reali.": {
     "en": "Illustrative Unsplash photographs. These do not show treatment results or real studio clients.",
@@ -194,22 +257,34 @@
   "PRIMA DEL TUO APPUNTAMENTO": {
     "en": "BEFORE YOUR VISIT",
     "ru": "ПЕРЕД ВИЗИТОМ",
-    "uk": "ПЕРЕД ВІЗИТОМ"
+    "uk": "ПЕРЕД ВІЗИТОМ",
+    "fr": "AVANT VOTRE RENDEZ-VOUS",
+    "de": "VOR IHREM TERMIN",
+    "es": "ANTES DE TU CITA"
   },
   "Qualche risposta,": {
     "en": "A few answers,",
     "ru": "Ответы на вопросы,",
-    "uk": "Відповіді на запитання,"
+    "uk": "Відповіді на запитання,",
+    "fr": "Quelques réponses,",
+    "de": "Einige Antworten,",
+    "es": "Algunas respuestas,"
   },
   "con cura.": {
     "en": "with care.",
     "ru": "с заботой о вас.",
-    "uk": "з турботою про вас."
+    "uk": "з турботою про вас.",
+    "fr": "avec soin.",
+    "de": "mit Sorgfalt.",
+    "es": "con cuidado."
   },
   "Come scelgo il trattamento?": {
     "en": "How do I choose a treatment?",
     "ru": "Как выбрать процедуру?",
-    "uk": "Як обрати процедуру?"
+    "uk": "Як обрати процедуру?",
+    "fr": "Comment choisir un soin ?",
+    "de": "Wie wähle ich eine Behandlung?",
+    "es": "¿Cómo elijo un tratamiento?"
   },
   "Leggi il menu con prezzi e durate. Sofia ti aiuterà a personalizzare il risultato durante la consulenza.": {
     "en": "Browse the menu for prices and durations. Sofia will help tailor the result during your consultation.",
@@ -219,7 +294,10 @@
   "Posso cambiare o annullare?": {
     "en": "Can I reschedule or cancel?",
     "ru": "Можно перенести или отменить запись?",
-    "uk": "Чи можна перенести або скасувати запис?"
+    "uk": "Чи можна перенести або скасувати запис?",
+    "fr": "Puis-je déplacer ou annuler ?",
+    "de": "Kann ich verschieben oder stornieren?",
+    "es": "¿Puedo cambiar o cancelar?"
   },
   "Sì. Conserva il link personale mostrato alla conferma per spostare o annullare il tuo appuntamento.": {
     "en": "Yes. Keep the personal link shown after confirmation to reschedule or cancel your appointment.",
@@ -229,7 +307,10 @@
   "Non trovo un orario?": {
     "en": "Can't find a time?",
     "ru": "Нет подходящего времени?",
-    "uk": "Немає зручного часу?"
+    "uk": "Немає зручного часу?",
+    "fr": "Vous ne trouvez pas de créneau ?",
+    "de": "Kein passender Termin?",
+    "es": "¿No encuentras horario?"
   },
   "Iscriviti alla lista di attesa dalla prenotazione o dalla chat. In questa demo gli avvisi sono simulati.": {
     "it": "Iscriviti alla lista di attesa dalla prenotazione o dalla chat.",
@@ -250,17 +331,26 @@
   "UN MOMENTO TUTTO TUO": {
     "en": "A MOMENT JUST FOR YOU",
     "ru": "ВРЕМЯ ТОЛЬКО ДЛЯ ВАС",
-    "uk": "ЧАС ЛИШЕ ДЛЯ ВАС"
+    "uk": "ЧАС ЛИШЕ ДЛЯ ВАС",
+    "fr": "UN MOMENT RIEN QU'À VOUS",
+    "de": "EIN MOMENT NUR FÜR SIE",
+    "es": "UN MOMENTO SOLO PARA TI"
   },
   "Ci vediamo in studio?": {
     "en": "See you at the studio?",
     "ru": "До встречи в студии?",
-    "uk": "До зустрічі у студії?"
+    "uk": "До зустрічі у студії?",
+    "fr": "On se retrouve au studio ?",
+    "de": "Sehen wir uns im Studio?",
+    "es": "¿Nos vemos en el estudio?"
   },
   "Scegli il tuo appuntamento ↗": {
     "en": "Choose your appointment ↗",
     "ru": "Выбрать время ↗",
-    "uk": "Обрати час ↗"
+    "uk": "Обрати час ↗",
+    "fr": "Choisissez votre rendez-vous ↗",
+    "de": "Termin auswählen ↗",
+    "es": "Elige tu cita ↗"
   },
   "Dati fittizi · EUR · Europe/Rome": {
     "en": "Fictional data · EUR · Europe/Rome",
@@ -336,7 +426,10 @@
   "PRENOTAZIONE ONLINE": {
     "en": "ONLINE BOOKING",
     "ru": "ОНЛАЙН-ЗАПИСЬ",
-    "uk": "ОНЛАЙН-ЗАПИС"
+    "uk": "ОНЛАЙН-ЗАПИС",
+    "fr": "RÉSERVATION EN LIGNE",
+    "de": "ONLINE-BUCHUNG",
+    "es": "RESERVA EN LÍNEA"
   },
   "Il tuo appuntamento": {
     "en": "Your appointment",
@@ -351,7 +444,10 @@
   "Trattamento": {
     "en": "Treatment",
     "ru": "Процедура",
-    "uk": "Процедура"
+    "uk": "Процедура",
+    "fr": "Soin",
+    "de": "Behandlung",
+    "es": "Tratamiento"
   },
   "Operatore": {
     "en": "Specialist",
@@ -361,7 +457,10 @@
   "Data": {
     "en": "Date",
     "ru": "Дата",
-    "uk": "Дата"
+    "uk": "Дата",
+    "fr": "Date",
+    "de": "Datum",
+    "es": "Fecha"
   },
   "Orario": {
     "en": "Time",
@@ -371,7 +470,10 @@
   "Nome e cognome": {
     "en": "Full name",
     "ru": "Имя и фамилия",
-    "uk": "Ім’я та прізвище"
+    "uk": "Ім’я та прізвище",
+    "fr": "Nom et prénom",
+    "de": "Vor- und Nachname",
+    "es": "Nombre y apellidos"
   },
   "Telefono internazionale": {
     "en": "Phone with country code",
@@ -401,7 +503,10 @@
   "La tua prenotazione": {
     "en": "Your booking",
     "ru": "Ваша запись",
-    "uk": "Ваш запис"
+    "uk": "Ваш запис",
+    "fr": "Votre réservation",
+    "de": "Ihre Buchung",
+    "es": "Tu reserva"
   },
   "Annulla": {
     "en": "Cancel",
@@ -421,7 +526,10 @@
   "Torna al sito": {
     "en": "Back to website",
     "ru": "Вернуться на сайт",
-    "uk": "Повернутися на сайт"
+    "uk": "Повернутися на сайт",
+    "fr": "Retour au site",
+    "de": "Zur Website",
+    "es": "Volver al sitio"
   },
   "Prenotazione registrata nel CRM.": {
     "en": "Booking saved in the studio calendar.",
@@ -466,38 +574,59 @@
   "Chat di prova": {
     "en": "WhatsApp booking simulator",
     "ru": "Симулятор записи WhatsApp",
-    "uk": "Симулятор запису WhatsApp"
+    "uk": "Симулятор запису WhatsApp",
+    "fr": "Chat de test",
+    "de": "WhatsApp-Buchungssimulator",
+    "es": "Simulador de reservas de WhatsApp"
   },
   "Simulatore locale, non WhatsApp reale. Utilizza lo stesso CRM del sito.": {
     "en": "This is a simulator, not a connected WhatsApp account. It shares the website's live calendar.",
     "ru": "Это симулятор, а не подключённый аккаунт WhatsApp. Он использует общий календарь с сайтом.",
-    "uk": "Це симулятор, а не підключений акаунт WhatsApp. Він використовує спільний календар із сайтом."
+    "uk": "Це симулятор, а не підключений акаунт WhatsApp. Він використовує спільний календар із сайтом.",
+    "fr": "Simulateur local, pas un vrai compte WhatsApp. Il utilise le même calendrier que le site.",
+    "de": "Lokaler Simulator, kein echtes WhatsApp-Konto. Er nutzt denselben Kalender wie die Website.",
+    "es": "Simulador local, no una cuenta real de WhatsApp. Utiliza la misma agenda que el sitio."
   },
   "Telefono fittizio di test (+ prefisso)": {
     "en": "Fictional test phone (+ country code)",
     "ru": "Вымышленный номер (+ код страны)",
-    "uk": "Вигаданий номер (+ код країни)"
+    "uk": "Вигаданий номер (+ код країни)",
+    "fr": "Téléphone fictif de test (+ indicatif)",
+    "de": "Fiktive Testnummer (+ Vorwahl)",
+    "es": "Teléfono ficticio de prueba (+ prefijo)"
   },
   "Messaggio": {
     "en": "Message",
     "ru": "Сообщение",
-    "uk": "Повідомлення"
+    "uk": "Повідомлення",
+    "fr": "Message",
+    "de": "Nachricht",
+    "es": "Mensaje"
   },
   "Invia": {
     "en": "Send",
     "ru": "Отправить",
-    "uk": "Надіслати"
+    "uk": "Надіслати",
+    "fr": "Envoyer",
+    "de": "Senden",
+    "es": "Enviar"
   },
   "Reset": {
     "en": "Reset",
     "ru": "Сброс",
     "uk": "Скинути",
-    "it": "Ripristina"
+    "it": "Ripristina",
+    "fr": "Réinitialiser",
+    "de": "Zurücksetzen",
+    "es": "Restablecer"
   },
   "Ciao! Scrivi PRENOTA per iniziare.": {
     "en": "Hello! Type BOOK to start.",
     "ru": "Здравствуйте! Напишите ЗАПИСЬ, чтобы начать.",
-    "uk": "Вітаємо! Напишіть ЗАПИС, щоб почати."
+    "uk": "Вітаємо! Напишіть ЗАПИС, щоб почати.",
+    "fr": "Bonjour ! Écrivez BOOK pour commencer.",
+    "de": "Hallo! Schreiben Sie BOOK, um zu beginnen.",
+    "es": "¡Hola! Escribe BOOK para empezar."
   },
   "Ciao! Scrivi PRENOTA per scegliere un trattamento, oppure RESET per ricominciare.": {
     "en": "Hello! Choose Book to select a treatment, or Restart to start again.",
@@ -557,7 +686,10 @@
   "alle": {
     "en": "at",
     "ru": "в",
-    "uk": "о"
+    "uk": "о",
+    "fr": "à",
+    "de": "um",
+    "es": "a las"
   },
   "? Scrivi SI oppure RESET. Usa solo dati di prova.": {
     "en": "? Choose Yes or Restart. Use fictional details only.",
@@ -627,7 +759,10 @@
   "PRENOTA": {
     "en": "BOOK",
     "ru": "ЗАПИСЬ",
-    "uk": "ЗАПИС"
+    "uk": "ЗАПИС",
+    "fr": "BOOK",
+    "de": "BOOK",
+    "es": "BOOK"
   },
   "SPOSTA": {
     "en": "RESCHEDULE",
@@ -818,7 +953,10 @@
   "Laboratorio": {
     "en": "Laboratory",
     "ru": "Лаборатория",
-    "uk": "Лабораторія"
+    "uk": "Лабораторія",
+    "fr": "Laboratoire",
+    "de": "Labor",
+    "es": "Laboratorio"
   },
   "Registro notifiche simulate. Nessun SMS, promemoria WhatsApp o marketing reale viene inviato.": {
     "en": "Simulated notification log. No real SMS, WhatsApp reminders or marketing messages are sent.",
@@ -1143,7 +1281,10 @@
   "Riepilogo": {
     "en": "Summary",
     "ru": "Итого",
-    "uk": "Підсумок"
+    "uk": "Підсумок",
+    "fr": "Récapitulatif",
+    "de": "Zusammenfassung",
+    "es": "Resumen"
   },
   "Seleziona un orario": {
     "en": "Choose a time",
@@ -1491,7 +1632,10 @@
   "Durata": {
     "en": "Duration",
     "ru": "Длительность",
-    "uk": "Тривалість"
+    "uk": "Тривалість",
+    "fr": "Durée",
+    "de": "Dauer",
+    "es": "Duración"
   },
   "Minuti": {
     "en": "Minutes",
@@ -1506,7 +1650,10 @@
   "Precedente": {
     "en": "Previous",
     "ru": "Предыдущее",
-    "uk": "Попереднє"
+    "uk": "Попереднє",
+    "fr": "Précédent",
+    "de": "Zurück",
+    "es": "Anterior"
   },
   "Seleziona data e ora dell'appuntamento": {
     "en": "Appointment Date & Time",
@@ -1554,7 +1701,10 @@
   "Telefono": {
     "en": "Phone",
     "ru": "Телефон",
-    "uk": "Телефон"
+    "uk": "Телефон",
+    "fr": "Téléphone",
+    "de": "Telefon",
+    "es": "Teléfono"
   },
   "Indirizzo": {
     "en": "Address",
@@ -1835,7 +1985,10 @@
   "Ciao": {
     "en": "Hello",
     "ru": "Здравствуйте",
-    "uk": "Привіт"
+    "uk": "Привіт",
+    "fr": "Bonjour",
+    "de": "Hallo",
+    "es": "Hola"
   },
   "Tutto il giorno": {
     "en": "All Day",
@@ -2016,7 +2169,10 @@
   "Dettagli": {
     "en": "Details",
     "ru": "Детали",
-    "uk": "Деталі"
+    "uk": "Деталі",
+    "fr": "Détails",
+    "de": "Details",
+    "es": "Detalles"
   },
   "Nessun record trovato...": {
     "en": "No records found...",
@@ -2026,7 +2182,10 @@
   "Servizi": {
     "en": "Services",
     "ru": "Услуги",
-    "uk": "Послуги"
+    "uk": "Послуги",
+    "fr": "Prestations",
+    "de": "Leistungen",
+    "es": "Servicios"
   },
   "Durata (minuti)": {
     "en": "Duration (Minutes)",
@@ -2622,7 +2781,10 @@
   "Filtra": {
     "en": "Filter",
     "ru": "Фильтр",
-    "uk": "Фільтр"
+    "uk": "Фільтр",
+    "fr": "Filtrer",
+    "de": "Filtern",
+    "es": "Filtrar"
   },
   "Pulisci": {
     "en": "Clear",
@@ -2747,12 +2909,18 @@
   "Tempo": {
     "en": "Time",
     "ru": "Время",
-    "uk": "Час"
+    "uk": "Час",
+    "fr": "Temps",
+    "de": "Zeit",
+    "es": "Tiempo"
   },
   "Ora": {
     "en": "Hour",
     "ru": "Часов",
-    "uk": "Година"
+    "uk": "Година",
+    "fr": "Heure",
+    "de": "Uhrzeit",
+    "es": "Hora"
   },
   "Minuto": {
     "en": "Minute",
@@ -3112,7 +3280,10 @@
   "Colore": {
     "en": "Color",
     "ru": "Цвет",
-    "uk": "Колір"
+    "uk": "Колір",
+    "fr": "Couleur",
+    "de": "Farbe",
+    "es": "Color"
   },
   "Aggiungi l'URL della tua installazione di Matomo per abilitare il tracciamento di Matomo nelle pagine di prenotazione.": {
     "en": "Add the URL to your own Matomo installation to enable Matomo tracking on the booking pages.",
@@ -3513,7 +3684,10 @@
   "Apr": {
     "en": "Apr",
     "ru": "Апр",
-    "uk": "Квіт"
+    "uk": "Квіт",
+    "fr": "Avr.",
+    "de": "Apr.",
+    "es": "Abr."
   },
   "Mag": {
     "en": "May",
@@ -3843,7 +4017,10 @@
   "Cerca": {
     "en": "Search",
     "ru": "Поиск",
-    "uk": "Пошук"
+    "uk": "Пошук",
+    "fr": "Rechercher",
+    "de": "Suchen",
+    "es": "Buscar"
   },
   "Intervallo slot (Minuti)": {
     "en": "Slot Interval (Minutes)",
@@ -4026,7 +4203,10 @@
   "Caricamento": {
     "en": "Loading",
     "ru": "Загрузка",
-    "uk": "Завантаження"
+    "uk": "Завантаження",
+    "fr": "Chargement",
+    "de": "Laden",
+    "es": "Cargando"
   },
   "Impossibile caricare i post del blog. Visita il sito ufficiale per gli aggiornamenti.": {
     "en": "Unable to load blog posts. Please visit the official website for updates.",
@@ -4352,7 +4532,10 @@
     "it": "Area di lavoro",
     "en": "Workspace",
     "ru": "Рабочее пространство",
-    "uk": "Робочий простір"
+    "uk": "Робочий простір",
+    "fr": "Espace local",
+    "de": "Lokaler Arbeitsbereich",
+    "es": "Espacio local"
   },
   "Beauty Studio · ambiente di prova": {
     "it": "Beauty Studio",
@@ -4370,7 +4553,10 @@
     "it": "Panoramica della piattaforma",
     "en": "Platform overview",
     "ru": "Обзор платформы",
-    "uk": "Огляд платформи"
+    "uk": "Огляд платформи",
+    "fr": "Présentation de la plateforme",
+    "de": "Plattformübersicht",
+    "es": "Vista general de la plataforma"
   },
   "CRM Integration Center": {
     "en": "CRM Integration Center",
@@ -4433,7 +4619,10 @@
     "en": "LASH & BROW STUDIO",
     "ru": "СТУДИЯ РЕСНИЦ И БРОВЕЙ",
     "uk": "СТУДІЯ ВІЙ І БРІВ",
-    "it": "STUDIO CIGLIA E SOPRACCIGLIA"
+    "it": "STUDIO CIGLIA E SOPRACCIGLIA",
+    "fr": "STUDIO CILS ET SOURCILS",
+    "de": "WIMPERN- UND BRAUENSTUDIO",
+    "es": "ESTUDIO DE PESTAÑAS Y CEJAS"
   },
   "Studio Sofia · L'arte dello sguardo": {
     "en": "Studio Sofia · The art of beauty",
@@ -4449,7 +4638,10 @@
     "it": "Assistente prenotazioni | Beauty Studio",
     "en": "Booking assistant | Beauty Studio",
     "ru": "Ассистент записи | Beauty Studio",
-    "uk": "Асистент запису | Beauty Studio"
+    "uk": "Асистент запису | Beauty Studio",
+    "fr": "Assistant de réservation · Beauty Studio",
+    "de": "Buchungsassistent · Beauty Studio",
+    "es": "Asistente de reservas · Beauty Studio"
   },
   "Laboratorio | Beauty Studio": {
     "en": "Laboratory | Beauty Studio",
@@ -4464,7 +4656,10 @@
   "FAQ": {
     "en": "FAQ",
     "ru": "Вопросы",
-    "uk": "Запитання"
+    "uk": "Запитання",
+    "fr": "FAQ",
+    "de": "FAQ",
+    "es": "Preguntas frecuentes"
   },
   "Configura OWNER_TOKEN sul server.": {
     "en": "Configure the owner token on the server.",
@@ -4652,37 +4847,58 @@
   "Scegli il trattamento": {
     "en": "Choose a treatment",
     "ru": "Выберите процедуру",
-    "uk": "Оберіть процедуру"
+    "uk": "Оберіть процедуру",
+    "fr": "Choisissez votre soin",
+    "de": "Behandlung auswählen",
+    "es": "Elige el tratamiento"
   },
   "Scegli il professionista": {
     "en": "Choose your specialist",
     "ru": "Выберите мастера",
-    "uk": "Оберіть майстра"
+    "uk": "Оберіть майстра",
+    "fr": "Choisissez votre spécialiste",
+    "de": "Fachkraft auswählen",
+    "es": "Elige al profesional"
   },
   "Scegli giorno e orario": {
     "en": "Choose a day and time",
     "ru": "Выберите день и время",
-    "uk": "Оберіть день і час"
+    "uk": "Оберіть день і час",
+    "fr": "Choisissez le jour et l'heure",
+    "de": "Tag und Uhrzeit auswählen",
+    "es": "Elige el día y la hora"
   },
   "I tuoi dati": {
     "en": "Your details",
     "ru": "Ваши данные",
-    "uk": "Ваші дані"
+    "uk": "Ваші дані",
+    "fr": "Vos coordonnées",
+    "de": "Ihre Angaben",
+    "es": "Tus datos"
   },
   "Durata e prezzo sono aggiornati dal listino dello studio.": {
     "en": "Duration and price are taken from the studio's current service menu.",
     "ru": "Длительность и стоимость берутся из актуального прайс-листа студии.",
-    "uk": "Тривалість і вартість беруться з актуального прайсу студії."
+    "uk": "Тривалість і вартість беруться з актуального прайсу студії.",
+    "fr": "La durée et le prix proviennent du tarif actuel du studio.",
+    "de": "Dauer und Preis stammen aus der aktuellen Preisliste.",
+    "es": "La duración y el precio proceden de la tarifa actual del estudio."
   },
   "Mostriamo solo chi offre il trattamento selezionato.": {
     "en": "Only specialists who offer this treatment are shown.",
     "ru": "Показываем только мастеров, которые выполняют выбранную процедуру.",
-    "uk": "Показуємо лише майстрів, які виконують обрану процедуру."
+    "uk": "Показуємо лише майстрів, які виконують обрану процедуру.",
+    "fr": "Seuls les spécialistes proposant le soin sélectionné sont affichés.",
+    "de": "Es werden nur Fachkräfte angezeigt, die die gewählte Behandlung anbieten.",
+    "es": "Solo se muestran los especialistas que ofrecen el tratamiento elegido."
   },
   "Le disponibilità si aggiornano in base al trattamento e alla durata.": {
     "en": "Availability updates according to the selected treatment and its duration.",
     "ru": "Свободное время рассчитывается с учётом выбранной процедуры и её длительности.",
-    "uk": "Вільний час розраховується з урахуванням обраної процедури та її тривалості."
+    "uk": "Вільний час розраховується з урахуванням обраної процедури та її тривалості.",
+    "fr": "Les disponibilités sont mises à jour selon le soin et sa durée.",
+    "de": "Verfügbarkeiten werden anhand der Behandlung und Dauer aktualisiert.",
+    "es": "La disponibilidad se actualiza según el tratamiento y la duración."
   },
   "Disponibilità aggiornata dal calendario dello studio.": {
     "en": "Availability is updated from the studio calendar.",
@@ -4737,12 +4953,18 @@
   "Orari disponibili": {
     "en": "Available times",
     "ru": "Свободное время",
-    "uk": "Вільний час"
+    "uk": "Вільний час",
+    "fr": "Créneaux disponibles",
+    "de": "Freie Termine",
+    "es": "Horarios disponibles"
   },
   "Seleziona un giorno per vedere gli orari.": {
     "en": "Select a day to see available times.",
     "ru": "Выберите день, чтобы увидеть свободное время.",
-    "uk": "Оберіть день, щоб побачити вільний час."
+    "uk": "Оберіть день, щоб побачити вільний час.",
+    "fr": "Sélectionnez un jour pour afficher les horaires.",
+    "de": "Wählen Sie einen Tag, um die Uhrzeiten anzuzeigen.",
+    "es": "Selecciona un día para ver los horarios."
   },
   "Seleziona un orario per proseguire.": {
     "en": "Select a time to continue.",
@@ -4787,7 +5009,10 @@
   "Scegli un trattamento e un orario per visualizzare qui i dettagli.": {
     "en": "Choose a treatment and time to see your booking details here.",
     "ru": "Выберите процедуру и время, чтобы увидеть здесь детали записи.",
-    "uk": "Оберіть процедуру та час, щоб побачити тут деталі запису."
+    "uk": "Оберіть процедуру та час, щоб побачити тут деталі запису.",
+    "fr": "Choisissez un soin et un créneau pour voir les détails.",
+    "de": "Wählen Sie eine Behandlung und Uhrzeit, um die Details zu sehen.",
+    "es": "Elige un tratamiento y horario para ver los detalles."
   },
   "Da selezionare": {
     "en": "To be selected",
@@ -4807,33 +5032,51 @@
   "Non trovi l'orario che cerchi? Richiedi un avviso ↗": {
     "en": "Can't find a suitable time? Join the waitlist ↗",
     "ru": "Не нашли подходящее время? В лист ожидания ↗",
-    "uk": "Не знайшли зручний час? До списку очікування ↗"
+    "uk": "Не знайшли зручний час? До списку очікування ↗",
+    "fr": "Aucun créneau adapté ? Inscrivez-vous sur la liste d'attente ↗",
+    "de": "Kein passender Termin? Zur Warteliste ↗",
+    "es": "¿No encuentras horario? Apúntate a la lista de espera ↗"
   },
   "Ti avvisiamo se si libera un posto.": {
     "en": "We'll let you know if a time becomes available.",
     "ru": "Сообщим, если появится свободное время.",
-    "uk": "Повідомимо, якщо з'явиться вільний час."
+    "uk": "Повідомимо, якщо з'явиться вільний час.",
+    "fr": "Nous vous avertirons si un créneau se libère.",
+    "de": "Wir informieren Sie, wenn ein Termin frei wird.",
+    "es": "Te avisaremos si queda libre un horario."
   },
   "Indica la data che preferisci. La richiesta non è una prenotazione; in questa anteprima gli avvisi sono simulati.": {
     "it": "Indica la data che preferisci. La richiesta non è una prenotazione.",
     "en": "Choose your preferred date. This is not a confirmed booking.",
     "ru": "Укажите желаемую дату. Это заявка, а не подтвержденная запись.",
-    "uk": "Укажіть бажану дату. Це заявка, а не підтверджений запис."
+    "uk": "Укажіть бажану дату. Це заявка, а не підтверджений запис.",
+    "fr": "Indiquez la date souhaitée. Ce n'est pas une réservation confirmée ; les alertes sont simulées.",
+    "de": "Geben Sie das Wunschdatum an. Dies ist keine bestätigte Buchung; Hinweise sind simuliert.",
+    "es": "Indica la fecha deseada. No es una reserva confirmada; los avisos son simulados."
   },
   "Data desiderata": {
     "en": "Preferred date",
     "ru": "Желаемая дата",
-    "uk": "Бажана дата"
+    "uk": "Бажана дата",
+    "fr": "Date souhaitée",
+    "de": "Wunschdatum",
+    "es": "Fecha deseada"
   },
   "Acconsento a essere contattato per questa richiesta.": {
     "en": "I agree to be contacted about this request.",
     "ru": "Я согласен(на), чтобы со мной связались по этой заявке.",
-    "uk": "Я погоджуюся, щоб зі мною зв'язалися щодо цієї заявки."
+    "uk": "Я погоджуюся, щоб зі мною зв'язалися щодо цієї заявки.",
+    "fr": "J'accepte d'être contacté pour cette demande.",
+    "de": "Ich stimme einer Kontaktaufnahme zu dieser Anfrage zu.",
+    "es": "Acepto que me contacten sobre esta solicitud."
   },
   "Invia richiesta ↗": {
     "en": "Send request ↗",
     "ru": "Отправить заявку ↗",
-    "uk": "Надіслати заявку ↗"
+    "uk": "Надіслати заявку ↗",
+    "fr": "Envoyer la demande ↗",
+    "de": "Anfrage senden ↗",
+    "es": "Enviar solicitud ↗"
   },
   "Richiesta di prova registrata. Non è una prenotazione.": {
     "it": "Richiesta registrata. Non è una prenotazione.",
@@ -4854,7 +5097,10 @@
   "Conferma la prenotazione": {
     "en": "Confirm booking",
     "ru": "Подтвердить запись",
-    "uk": "Підтвердити запис"
+    "uk": "Підтвердити запис",
+    "fr": "Confirmer la réservation",
+    "de": "Buchung bestätigen",
+    "es": "Confirmar reserva"
   },
   "Conferma la prenotazione ↗": {
     "en": "Confirm booking ↗",
@@ -4864,7 +5110,10 @@
   "Ricevi un promemoria prima dell'appuntamento": {
     "en": "Receive a reminder before your appointment",
     "ru": "Получить напоминание перед визитом",
-    "uk": "Отримати нагадування перед візитом"
+    "uk": "Отримати нагадування перед візитом",
+    "fr": "Recevoir un rappel avant le rendez-vous",
+    "de": "Erinnerung vor dem Termin erhalten",
+    "es": "Recibir un recordatorio antes de la cita"
   },
   "Email (facoltativa)": {
     "en": "Email (optional)",
@@ -4914,7 +5163,10 @@
   "Prenota online": {
     "en": "Book online",
     "ru": "Записаться онлайн",
-    "uk": "Записатися онлайн"
+    "uk": "Записатися онлайн",
+    "fr": "Réserver en ligne",
+    "de": "Online buchen",
+    "es": "Reservar en línea"
   },
   "Il tuo appuntamento è stato confermato.": {
     "en": "Your appointment is confirmed.",
@@ -4954,454 +5206,718 @@
   "Studio Sofia · Beauty, con cura": {
     "en": "Studio Sofia · Beauty with care",
     "ru": "Студия Sofia · Красота с заботой",
-    "uk": "Студія Sofia · Краса з турботою"
+    "uk": "Студія Sofia · Краса з турботою",
+    "fr": "Studio Sofia · La beauté avec soin",
+    "de": "Studio Sofia · Schönheit mit Sorgfalt",
+    "es": "Studio Sofia · Belleza con cuidado"
   },
   "Menu": {
     "en": "Menu",
     "ru": "Меню",
-    "uk": "Меню"
+    "uk": "Меню",
+    "fr": "Menu",
+    "de": "Menü",
+    "es": "Menú"
   },
   "Un piccolo rituale di bellezza, un grande momento per te. Trattamenti personalizzati, eseguiti con precisione, delicatezza e attenzione ai dettagli.": {
     "en": "A small beauty ritual, a special moment for you. Personalized treatments with precision, care and attention to detail.",
     "ru": "Небольшой ритуал красоты — особенное время для вас. Индивидуальные процедуры с точностью, заботой и вниманием к деталям.",
-    "uk": "Невеликий ритуал краси — особливий час для вас. Індивідуальні процедури з точністю, турботою й увагою до деталей."
+    "uk": "Невеликий ритуал краси — особливий час для вас. Індивідуальні процедури з точністю, турботою й увагою до деталей.",
+    "fr": "Un petit rituel de beauté, un moment rien qu'à vous. Des soins personnalisés, réalisés avec précision, douceur et souci du détail.",
+    "de": "Ein kleines Schönheitsritual, ein besonderer Moment für Sie. Individuelle Behandlungen mit Präzision, Sorgfalt und Liebe zum Detail.",
+    "es": "Un pequeño ritual de belleza, un momento especial para ti. Tratamientos personalizados con precisión, delicadeza y atención al detalle."
   },
   "Trova il tuo momento": {
     "en": "Find your moment",
     "ru": "Найдите время для себя",
-    "uk": "Знайдіть час для себе"
+    "uk": "Знайдіть час для себе",
+    "fr": "Trouvez votre moment",
+    "de": "Finden Sie Ihren Moment",
+    "es": "Encuentra tu momento"
   },
   "Tempo dedicato a te": {
     "en": "Time reserved for you",
     "ru": "Время только для вас",
-    "uk": "Час лише для вас"
+    "uk": "Час лише для вас",
+    "fr": "Du temps réservé pour vous",
+    "de": "Zeit nur für Sie",
+    "es": "Tiempo reservado para ti"
   },
   "THE BEAUTY EDIT": {
     "en": "THE BEAUTY EDIT",
     "ru": "ИСКУССТВО КРАСОТЫ",
     "uk": "МИСТЕЦТВО КРАСИ",
-    "it": "L'ARTE DELLA BELLEZZA"
+    "it": "L'ARTE DELLA BELLEZZA",
+    "fr": "THE BEAUTY EDIT",
+    "de": "THE BEAUTY EDIT",
+    "es": "THE BEAUTY EDIT"
   },
   "Piccoli dettagli.": {
     "en": "Small details.",
     "ru": "Маленькие детали.",
-    "uk": "Маленькі деталі."
+    "uk": "Маленькі деталі.",
+    "fr": "Petits détails.",
+    "de": "Kleine Details.",
+    "es": "Pequeños detalles."
   },
   "Grande bellezza.": {
     "en": "Beautiful results.",
     "ru": "Большая красота.",
-    "uk": "Велика краса."
+    "uk": "Велика краса.",
+    "fr": "De beaux résultats.",
+    "de": "Schöne Ergebnisse.",
+    "es": "Grandes resultados."
   },
   "MADE": {
     "en": "MADE",
     "ru": "СОЗДАНО",
     "uk": "СТВОРЕНО",
-    "it": "FATTO"
+    "it": "FATTO",
+    "fr": "CRÉÉ",
+    "de": "GEMACHT",
+    "es": "HECHO"
   },
   "FOR YOU": {
     "en": "FOR YOU",
     "ru": "ДЛЯ ВАС",
     "uk": "ДЛЯ ВАС",
-    "it": "PER TE"
+    "it": "PER TE",
+    "fr": "POUR VOUS",
+    "de": "FÜR SIE",
+    "es": "PARA TI"
   },
   "DISPONIBILITÀ DAL CALENDARIO": {
     "en": "CALENDAR AVAILABILITY",
     "ru": "СВОБОДНОЕ ВРЕМЯ В КАЛЕНДАРЕ",
-    "uk": "ВІЛЬНИЙ ЧАС У КАЛЕНДАРІ"
+    "uk": "ВІЛЬНИЙ ЧАС У КАЛЕНДАРІ",
+    "fr": "DISPONIBILITÉS DE L'AGENDA",
+    "de": "KALENDERVERFÜGBARKEIT",
+    "es": "DISPONIBILIDAD DE LA AGENDA"
   },
   "Trattamenti, durate e prezzi sono aggiornati direttamente dal calendario dello studio. Scegli ciò che desideri e trova il momento giusto.": {
     "en": "Treatments, durations and prices come from the studio calendar. Choose a treatment and find a time that suits you.",
     "ru": "Услуги, длительность и цены загружаются из календаря студии. Выберите процедуру и удобное время.",
-    "uk": "Послуги, тривалість і ціни завантажуються з календаря студії. Оберіть процедуру та зручний час."
+    "uk": "Послуги, тривалість і ціни завантажуються з календаря студії. Оберіть процедуру та зручний час.",
+    "fr": "Soins, durées et prix proviennent de l'agenda du studio. Choisissez votre soin et le moment qui vous convient.",
+    "de": "Behandlungen, Dauer und Preise stammen aus dem Studiokalender. Wählen Sie eine Behandlung und einen passenden Termin.",
+    "es": "Los tratamientos, duraciones y precios proceden de la agenda del estudio. Elige el tratamiento y el momento que te convenga."
   },
   "Caricamento dei trattamenti…": {
     "en": "Loading treatments…",
     "ru": "Загрузка процедур…",
-    "uk": "Завантаження процедур…"
+    "uk": "Завантаження процедур…",
+    "fr": "Chargement des soins…",
+    "de": "Behandlungen werden geladen…",
+    "es": "Cargando tratamientos…"
   },
   "Non sai quale trattamento scegliere?": {
     "en": "Not sure which treatment to choose?",
     "ru": "Не знаете, какую процедуру выбрать?",
-    "uk": "Не знаєте, яку процедуру обрати?"
+    "uk": "Не знаєте, яку процедуру обрати?",
+    "fr": "Vous hésitez sur le soin à choisir ?",
+    "de": "Unsicher bei der Wahl der Behandlung?",
+    "es": "¿No sabes qué tratamiento elegir?"
   },
   "Parliamone in studio ↗": {
     "en": "Let's discuss it at the studio ↗",
     "ru": "Обсудим в студии ↗",
-    "uk": "Обговоримо в студії ↗"
+    "uk": "Обговоримо в студії ↗",
+    "fr": "Parlons-en au studio ↗",
+    "de": "Besprechen wir es im Studio ↗",
+    "es": "Hablemos en el estudio ↗"
   },
   "UN LUOGO, IL TUO TEMPO": {
     "en": "A PLACE, YOUR TIME",
     "ru": "МЕСТО ДЛЯ СЕБЯ",
-    "uk": "МІСЦЕ ДЛЯ СЕБЕ"
+    "uk": "МІСЦЕ ДЛЯ СЕБЕ",
+    "fr": "UN LIEU, VOTRE TEMPS",
+    "de": "EIN ORT, IHRE ZEIT",
+    "es": "UN LUGAR, TU TIEMPO"
   },
   "Precisione artigianale, strumenti curati e un approccio sempre personale.": {
     "en": "Craftsmanship, carefully maintained tools and a personal approach.",
     "ru": "Точность работы, ухоженные инструменты и индивидуальный подход.",
-    "uk": "Точність роботи, доглянуті інструменти та індивідуальний підхід."
+    "uk": "Точність роботи, доглянуті інструменти та індивідуальний підхід.",
+    "fr": "Précision artisanale, outils soignés et approche personnelle.",
+    "de": "Handwerkliche Präzision, gepflegte Werkzeuge und persönliche Betreuung.",
+    "es": "Precisión artesanal, herramientas cuidadas y atención personal."
   },
   "ORARI DELLO STUDIO": {
     "en": "STUDIO HOURS",
     "ru": "ЧАСЫ РАБОТЫ",
-    "uk": "ГОДИНИ РОБОТИ"
+    "uk": "ГОДИНИ РОБОТИ",
+    "fr": "HORAIRES DU STUDIO",
+    "de": "STUDIOÖFFNUNGSZEITEN",
+    "es": "HORARIO DEL ESTUDIO"
   },
   "EUROPE / ROME": {
     "en": "EUROPE / ROME",
     "ru": "ЕВРОПА / РИМ",
     "uk": "ЄВРОПА / РИМ",
-    "it": "EUROPA / ROMA"
+    "it": "EUROPA / ROMA",
+    "fr": "EUROPE / ROME",
+    "de": "EUROPA / ROM",
+    "es": "EUROPA / ROMA"
   },
   "Caricamento degli orari…": {
     "en": "Loading hours…",
     "ru": "Загрузка графика…",
-    "uk": "Завантаження графіка…"
+    "uk": "Завантаження графіка…",
+    "fr": "Chargement des horaires…",
+    "de": "Öffnungszeiten werden geladen…",
+    "es": "Cargando horarios…"
   },
   "Verifica le disponibilità ↗": {
     "en": "Check availability ↗",
     "ru": "Проверить свободное время ↗",
-    "uk": "Перевірити вільний час ↗"
+    "uk": "Перевірити вільний час ↗",
+    "fr": "Vérifier les disponibilités ↗",
+    "de": "Verfügbarkeit prüfen ↗",
+    "es": "Consultar disponibilidad ↗"
   },
   "Ogni risultato è diverso, perché parte da te. Una selezione di stili e dettagli che raccontano il nostro approccio.": {
     "en": "Every result is unique because it starts with you. A selection of styles and details reflecting our approach.",
     "ru": "Каждый результат индивидуален. Подборка стилей и деталей, отражающих наш подход.",
-    "uk": "Кожен результат індивідуальний. Добірка стилів і деталей, що відображають наш підхід."
+    "uk": "Кожен результат індивідуальний. Добірка стилів і деталей, що відображають наш підхід.",
+    "fr": "Chaque résultat est unique, car il part de vous. Une sélection de styles et de détails qui reflètent notre approche.",
+    "de": "Jedes Ergebnis ist einzigartig, weil es bei Ihnen beginnt. Eine Auswahl an Stilen und Details, die unseren Ansatz zeigen.",
+    "es": "Cada resultado es único porque parte de ti. Una selección de estilos y detalles que reflejan nuestro enfoque."
   },
   "01 / Extension classiche": {
     "en": "01 / Classic lash extensions",
     "ru": "01 / Классическое наращивание",
-    "uk": "01 / Класичне нарощування"
+    "uk": "01 / Класичне нарощування",
+    "fr": "01 / Extensions de cils classiques",
+    "de": "01 / Klassische Wimpernverlängerung",
+    "es": "01 / Extensiones clásicas de pestañas"
   },
   "02 / Volume e definizione": {
     "en": "02 / Volume and definition",
     "ru": "02 / Объём и выразительность",
-    "uk": "02 / Об’єм і виразність"
+    "uk": "02 / Об’єм і виразність",
+    "fr": "02 / Volume et définition",
+    "de": "02 / Volumen und Definition",
+    "es": "02 / Volumen y definición"
   },
   "Immagini illustrative per questa anteprima. Le fotografie dei lavori reali possono essere caricate dal pannello del sito.": {
     "it": "Galleria fotografica · immagini illustrative.",
     "en": "Photo gallery · illustrative images.",
     "ru": "Фотогалерея · иллюстративные изображения.",
-    "uk": "Фотогалерея · ілюстративні зображення."
+    "uk": "Фотогалерея · ілюстративні зображення.",
+    "fr": "Photos illustratives. Les photos de travaux réels peuvent être ajoutées depuis le panneau du site.",
+    "de": "Illustrative Fotos. Echte Arbeitsfotos können im Website-Panel hochgeladen werden.",
+    "es": "Fotos ilustrativas. Las fotos de trabajos reales se pueden subir desde el panel del sitio."
   },
   "IL TUO PROSSIMO APPUNTAMENTO": {
     "en": "YOUR NEXT APPOINTMENT",
     "ru": "ВАША СЛЕДУЮЩАЯ ЗАПИСЬ",
-    "uk": "ВАШ НАСТУПНИЙ ЗАПИС"
+    "uk": "ВАШ НАСТУПНИЙ ЗАПИС",
+    "fr": "VOTRE PROCHAIN RENDEZ-VOUS",
+    "de": "IHR NÄCHSTER TERMIN",
+    "es": "TU PRÓXIMA CITA"
   },
   "Il momento giusto": {
     "en": "The right moment",
     "ru": "Подходящее время",
-    "uk": "Вдалий час"
+    "uk": "Вдалий час",
+    "fr": "Le bon moment",
+    "de": "Der richtige Moment",
+    "es": "El momento adecuado"
   },
   "inizia da qui.": {
     "en": "starts here.",
     "ru": "начинается здесь.",
-    "uk": "починається тут."
+    "uk": "починається тут.",
+    "fr": "commence ici.",
+    "de": "beginnt hier.",
+    "es": "empieza aquí."
   },
   "Consulta il calendario aggiornato e scegli il trattamento, il giorno e l'orario più comodi per te.": {
     "en": "Check the updated calendar and choose your treatment, day and time.",
     "ru": "Откройте актуальный календарь и выберите удобные процедуру, день и время.",
-    "uk": "Відкрийте актуальний календар та оберіть зручні процедуру, день і час."
+    "uk": "Відкрийте актуальний календар та оберіть зручні процедуру, день і час.",
+    "fr": "Consultez l'agenda et choisissez le soin, le jour et l'heure qui vous conviennent.",
+    "de": "Prüfen Sie den Kalender und wählen Sie Behandlung, Tag und Uhrzeit.",
+    "es": "Consulta la agenda y elige el tratamiento, el día y la hora que te convengan."
   },
   "Se hai ancora dubbi, contattaci: saremo felici di aiutarti.": {
     "en": "If you still have questions, contact us. We're happy to help.",
     "ru": "Если остались вопросы, свяжитесь с нами — будем рады помочь.",
-    "uk": "Якщо залишилися питання, зв’яжіться з нами — будемо раді допомогти."
+    "uk": "Якщо залишилися питання, зв’яжіться з нами — будемо раді допомогти.",
+    "fr": "Des questions ? Contactez-nous, nous serons ravis de vous aider.",
+    "de": "Noch Fragen? Kontaktieren Sie uns, wir helfen gerne.",
+    "es": "Si tienes dudas, contáctanos. Estaremos encantados de ayudarte."
   },
   "Consulta il menu: ogni servizio mostra durata e prezzo. Se hai dubbi, puoi chiedere una consulenza prima dell'appuntamento.": {
     "en": "Check the menu for each treatment's duration and price. You can ask for advice before booking.",
     "ru": "В меню указаны длительность и цена каждой процедуры. При необходимости можно проконсультироваться перед записью.",
-    "uk": "У меню вказано тривалість і ціну кожної процедури. За потреби можна проконсультуватися перед записом."
+    "uk": "У меню вказано тривалість і ціну кожної процедури. За потреби можна проконсультуватися перед записом.",
+    "fr": "Consultez le menu pour connaître les durées et prix. Vous pouvez demander conseil avant de réserver.",
+    "de": "Im Menü finden Sie Dauer und Preis. Vor der Buchung können Sie sich beraten lassen.",
+    "es": "Consulta la duración y el precio de cada servicio. Puedes pedir asesoramiento antes de reservar."
   },
   "Come vengono mostrati gli orari?": {
     "en": "How is availability calculated?",
     "ru": "Как рассчитывается свободное время?",
-    "uk": "Як розраховується вільний час?"
+    "uk": "Як розраховується вільний час?",
+    "fr": "Comment les disponibilités sont-elles calculées ?",
+    "de": "Wie werden freie Termine berechnet?",
+    "es": "¿Cómo se calcula la disponibilidad?"
   },
   "Il calendario considera gli orari di lavoro, le pause, la durata del trattamento e gli appuntamenti già presenti. Prima di confermare, la disponibilità viene verificata nuovamente.": {
     "en": "The calendar considers working hours, breaks, treatment duration and existing appointments. Availability is checked again before confirmation.",
     "ru": "Календарь учитывает рабочие часы, перерывы, длительность процедуры и существующие записи. Перед подтверждением доступность проверяется повторно.",
-    "uk": "Календар враховує робочі години, перерви, тривалість процедури й наявні записи. Перед підтвердженням доступність перевіряється повторно."
+    "uk": "Календар враховує робочі години, перерви, тривалість процедури й наявні записи. Перед підтвердженням доступність перевіряється повторно.",
+    "fr": "L'agenda tient compte des horaires de travail, pauses, durées et rendez-vous existants. La disponibilité est revérifiée avant confirmation.",
+    "de": "Der Kalender berücksichtigt Arbeitszeiten, Pausen, Behandlungsdauer und bestehende Termine. Vor der Bestätigung wird die Verfügbarkeit erneut geprüft.",
+    "es": "La agenda tiene en cuenta horarios, pausas, duración y citas existentes. La disponibilidad se comprueba de nuevo antes de confirmar."
   },
   "Sì. Conserva il link personale mostrato alla conferma per gestire il tuo appuntamento.": {
     "en": "Yes. Keep the personal link shown at confirmation to manage your appointment.",
     "ru": "Да. Сохраните персональную ссылку, показанную при подтверждении, чтобы управлять записью.",
-    "uk": "Так. Збережіть персональне посилання, показане під час підтвердження, щоб керувати записом."
+    "uk": "Так. Збережіть персональне посилання, показане під час підтвердження, щоб керувати записом.",
+    "fr": "Oui. Conservez le lien personnel affiché à la confirmation pour gérer votre rendez-vous.",
+    "de": "Ja. Speichern Sie den persönlichen Link aus der Bestätigung, um Ihren Termin zu verwalten.",
+    "es": "Sí. Conserva el enlace personal que aparece al confirmar para gestionar tu cita."
   },
   "Puoi lasciare una richiesta nella lista di attesa per la data che preferisci.": {
     "en": "You can join the waitlist for your preferred date.",
     "ru": "Можно оставить заявку в листе ожидания на нужную дату.",
-    "uk": "Можна залишити заявку в списку очікування на потрібну дату."
+    "uk": "Можна залишити заявку в списку очікування на потрібну дату.",
+    "fr": "Inscrivez-vous sur la liste d'attente pour la date souhaitée.",
+    "de": "Tragen Sie sich für Ihr Wunschdatum in die Warteliste ein.",
+    "es": "Puedes apuntarte a la lista de espera para la fecha deseada."
   },
   "STUDIO SOFIA · ROMA": {
     "en": "STUDIO SOFIA · ROME",
     "ru": "СТУДИЯ SOFIA · РИМ",
-    "uk": "СТУДІЯ SOFIA · РИМ"
+    "uk": "СТУДІЯ SOFIA · РИМ",
+    "fr": "STUDIO SOFIA · ROME",
+    "de": "STUDIO SOFIA · ROM",
+    "es": "STUDIO SOFIA · ROMA"
   },
   "Ci trovi qui.": {
     "en": "Find us here.",
     "ru": "Как нас найти.",
-    "uk": "Як нас знайти."
+    "uk": "Як нас знайти.",
+    "fr": "Retrouvez-nous ici.",
+    "de": "Hier finden Sie uns.",
+    "es": "Encuéntranos aquí."
   },
   "Via delle Rose 18 · Roma · Demo": {
     "it": "Torino, Italia",
     "en": "Turin, Italy",
     "ru": "Турин, Италия",
-    "uk": "Турин, Італія"
+    "uk": "Турин, Італія",
+    "fr": "Turin, Italie",
+    "de": "Turin, Italien",
+    "es": "Turín, Italia"
   },
   "Indirizzo e contatti sono dati dimostrativi e vengono sostituiti dalle impostazioni dello studio.": {
     "it": "I contatti possono essere aggiornati dalle impostazioni dello studio.",
     "en": "Contact details can be updated in studio settings.",
     "ru": "Контактные данные меняются в настройках студии.",
-    "uk": "Контактні дані змінюються в налаштуваннях студії."
+    "uk": "Контактні дані змінюються в налаштуваннях студії.",
+    "fr": "Les coordonnées de démonstration peuvent être remplacées dans les paramètres du studio.",
+    "de": "Die Beispieldaten können in den Studioeinstellungen ersetzt werden.",
+    "es": "Los datos de contacto de prueba se pueden actualizar en los ajustes del estudio."
   },
   "Un appuntamento,": {
     "en": "An appointment,",
     "ru": "Запись на процедуру",
-    "uk": "Запис на процедуру"
+    "uk": "Запис на процедуру",
+    "fr": "Un rendez-vous,",
+    "de": "Ein Termin,",
+    "es": "Una cita,"
   },
   "senza attese.": {
     "en": "without the wait.",
     "ru": "без ожидания.",
-    "uk": "без очікування."
+    "uk": "без очікування.",
+    "fr": "sans attendre.",
+    "de": "ohne Wartezeit.",
+    "es": "sin esperas."
   },
   "Il calendario online è disponibile in qualsiasi momento. Scegli con calma il servizio e l'orario.": {
     "en": "The online calendar is available anytime. Take your time choosing a service and appointment.",
     "ru": "Онлайн-календарь доступен в любое время. Спокойно выберите услугу и время.",
-    "uk": "Онлайн-календар доступний у будь-який час. Спокійно оберіть послугу й час."
+    "uk": "Онлайн-календар доступний у будь-який час. Спокійно оберіть послугу й час.",
+    "fr": "L'agenda en ligne est disponible à tout moment. Choisissez tranquillement votre soin et votre horaire.",
+    "de": "Der Online-Kalender ist jederzeit verfügbar. Wählen Sie in Ruhe Ihre Behandlung und Uhrzeit.",
+    "es": "La agenda en línea está disponible en todo momento. Elige con calma el servicio y el horario."
   },
   "Apri il calendario ↗": {
     "en": "Open calendar ↗",
     "ru": "Открыть календарь ↗",
-    "uk": "Відкрити календар ↗"
+    "uk": "Відкрити календар ↗",
+    "fr": "Ouvrir l'agenda ↗",
+    "de": "Kalender öffnen ↗",
+    "es": "Abrir agenda ↗"
   },
   "Prova la chat dimostrativa": {
     "it": "Apri la chat",
     "en": "Open chat",
     "ru": "Открыть чат",
-    "uk": "Відкрити чат"
+    "uk": "Відкрити чат",
+    "fr": "Essayer le chat de test",
+    "de": "Test-Chat öffnen",
+    "es": "Abrir chat de prueba"
   },
   "La chat di questa anteprima non invia messaggi reali.": {
     "it": "La chat è disponibile all'interno della piattaforma.",
     "en": "Chat is available inside the platform.",
     "ru": "Чат доступен внутри платформы.",
-    "uk": "Чат доступний у платформі."
+    "uk": "Чат доступний у платформі.",
+    "fr": "Le chat de cet aperçu n'envoie pas de vrais messages.",
+    "de": "Der Chat dieser Vorschau versendet keine echten Nachrichten.",
+    "es": "El chat de esta vista previa no envía mensajes reales."
   },
   "Anteprima dimostrativa · EUR · Europe/Rome": {
     "it": "EUR · Europe/Rome",
     "en": "EUR · Europe/Rome",
     "ru": "EUR · Europe/Rome",
-    "uk": "EUR · Europe/Rome"
+    "uk": "EUR · Europe/Rome",
+    "fr": "Aperçu de test · EUR · Europe/Rome",
+    "de": "Testvorschau · EUR · Europe/Rome",
+    "es": "Vista de prueba · EUR · Europe/Rome"
   },
   "Beauty CRM Experience Center": {
     "it": "Beauty CRM · Piattaforma",
     "en": "Beauty CRM · Platform",
     "ru": "Beauty CRM · Платформа",
-    "uk": "Beauty CRM · Платформа"
+    "uk": "Beauty CRM · Платформа",
+    "fr": "Beauty CRM · Plateforme",
+    "de": "Beauty CRM · Plattform",
+    "es": "Beauty CRM · Plataforma"
   },
   "Torna su ↑": {
     "en": "Back to top ↑",
     "ru": "Наверх ↑",
-    "uk": "Вгору ↑"
+    "uk": "Вгору ↑",
+    "fr": "Retour en haut ↑",
+    "de": "Nach oben ↑",
+    "es": "Volver arriba ↑"
   },
   "Studio Sofia, home": {
     "en": "Studio Sofia, home",
     "ru": "Студия Sofia, главная",
     "uk": "Студія Sofia, головна",
-    "it": "Studio Sofia, pagina iniziale"
+    "it": "Studio Sofia, pagina iniziale",
+    "fr": "Studio Sofia, accueil",
+    "de": "Studio Sofia, Startseite",
+    "es": "Studio Sofia, inicio"
   },
   "Navigazione principale": {
     "en": "Main navigation",
     "ru": "Главная навигация",
-    "uk": "Головна навігація"
+    "uk": "Головна навігація",
+    "fr": "Navigation principale",
+    "de": "Hauptnavigation",
+    "es": "Navegación principal"
   },
   "Dettaglio di un trattamento beauty": {
     "en": "Beauty treatment detail",
     "ru": "Детали процедуры",
-    "uk": "Деталі процедури"
+    "uk": "Деталі процедури",
+    "fr": "Détail d'un soin beauté",
+    "de": "Detail einer Beauty-Behandlung",
+    "es": "Detalle de un tratamiento de belleza"
   },
   "Atmosfera rilassante dello studio": {
     "en": "Relaxing studio atmosphere",
     "ru": "Уютная атмосфера студии",
-    "uk": "Затишна атмосфера студії"
+    "uk": "Затишна атмосфера студії",
+    "fr": "Ambiance relaxante du studio",
+    "de": "Entspannte Studioatmosphäre",
+    "es": "Ambiente relajante del estudio"
   },
   "Ispirazione per un look naturale": {
     "en": "Natural look inspiration",
     "ru": "Пример естественного образа",
-    "uk": "Приклад природного образу"
+    "uk": "Приклад природного образу",
+    "fr": "Inspiration pour un look naturel",
+    "de": "Inspiration für einen natürlichen Look",
+    "es": "Inspiración para un look natural"
   },
   "Dettaglio di un trattamento": {
     "en": "Treatment detail",
     "ru": "Детали процедуры",
-    "uk": "Деталі процедури"
+    "uk": "Деталі процедури",
+    "fr": "Détail d'un soin",
+    "de": "Behandlungsdetail",
+    "es": "Detalle del tratamiento"
   },
   "Atmosfera dello studio": {
     "en": "Studio atmosphere",
     "ru": "Атмосфера студии",
-    "uk": "Атмосфера студії"
+    "uk": "Атмосфера студії",
+    "fr": "Ambiance du studio",
+    "de": "Studioatmosphäre",
+    "es": "Ambiente del estudio"
   },
   "Prenota · Studio Sofia": {
     "en": "Book · Studio Sofia",
     "ru": "Запись · Студия Sofia",
-    "uk": "Запис · Студія Sofia"
+    "uk": "Запис · Студія Sofia",
+    "fr": "Réserver · Studio Sofia",
+    "de": "Buchen · Studio Sofia",
+    "es": "Reservar · Studio Sofia"
   },
   "← Torna al sito": {
     "en": "← Back to website",
     "ru": "← На сайт",
-    "uk": "← На сайт"
+    "uk": "← На сайт",
+    "fr": "← Retour au site",
+    "de": "← Zur Website",
+    "es": "← Volver al sitio"
   },
   "PRENOTAZIONE ONLINE · STUDIO SOFIA": {
     "en": "ONLINE BOOKING · STUDIO SOFIA",
     "ru": "ОНЛАЙН-ЗАПИСЬ · СТУДИЯ SOFIA",
-    "uk": "ОНЛАЙН-ЗАПИС · СТУДІЯ SOFIA"
+    "uk": "ОНЛАЙН-ЗАПИС · СТУДІЯ SOFIA",
+    "fr": "RÉSERVATION EN LIGNE · STUDIO SOFIA",
+    "de": "ONLINE-BUCHUNG · STUDIO SOFIA",
+    "es": "RESERVA EN LÍNEA · STUDIO SOFIA"
   },
   "Il tuo momento,": {
     "en": "Your moment,",
     "ru": "Ваше время,",
-    "uk": "Ваш час,"
+    "uk": "Ваш час,",
+    "fr": "Votre moment,",
+    "de": "Ihr Moment,",
+    "es": "Tu momento,"
   },
   "quando vuoi.": {
     "en": "whenever you want.",
     "ru": "когда вам удобно.",
-    "uk": "коли вам зручно."
+    "uk": "коли вам зручно.",
+    "fr": "quand vous le souhaitez.",
+    "de": "wann Sie möchten.",
+    "es": "cuando tú quieras."
   },
   "Scegli il trattamento e consulta gli orari realmente disponibili. Il calendario tiene conto della durata del servizio, delle pause e degli appuntamenti già confermati.": {
     "en": "Choose a treatment and check available times. The calendar accounts for treatment duration, breaks and confirmed appointments.",
     "ru": "Выберите процедуру и свободное время. Календарь учитывает длительность услуги, перерывы и подтверждённые записи.",
-    "uk": "Оберіть процедуру та вільний час. Календар враховує тривалість послуги, перерви й підтверджені записи."
+    "uk": "Оберіть процедуру та вільний час. Календар враховує тривалість послуги, перерви й підтверджені записи.",
+    "fr": "Choisissez votre soin et consultez les créneaux disponibles. L'agenda tient compte de la durée, des pauses et des rendez-vous confirmés.",
+    "de": "Wählen Sie eine Behandlung und prüfen Sie freie Termine. Der Kalender berücksichtigt Dauer, Pausen und bestätigte Buchungen.",
+    "es": "Elige el tratamiento y consulta los horarios disponibles. La agenda considera la duración, las pausas y las citas confirmadas."
   },
   "Giorno e ora": {
     "en": "Day and time",
     "ru": "День и время",
-    "uk": "День і час"
+    "uk": "День і час",
+    "fr": "Jour et heure",
+    "de": "Tag und Uhrzeit",
+    "es": "Día y hora"
   },
   "Professionista": {
     "en": "Professional",
     "ru": "Мастер",
-    "uk": "Майстер"
+    "uk": "Майстер",
+    "fr": "Professionnel",
+    "de": "Fachkraft",
+    "es": "Profesional"
   },
   "Prossimi giorni": {
     "en": "Upcoming days",
     "ru": "Ближайшие дни",
-    "uk": "Найближчі дні"
+    "uk": "Найближчі дні",
+    "fr": "Prochains jours",
+    "de": "Nächste Tage",
+    "es": "Próximos días"
   },
   "Scegli un trattamento per vedere il calendario.": {
     "en": "Choose a treatment to view the calendar.",
     "ru": "Выберите процедуру, чтобы открыть календарь.",
-    "uk": "Оберіть процедуру, щоб відкрити календар."
+    "uk": "Оберіть процедуру, щоб відкрити календар.",
+    "fr": "Choisissez un soin pour afficher l'agenda.",
+    "de": "Wählen Sie eine Behandlung, um den Kalender zu sehen.",
+    "es": "Elige un tratamiento para ver la agenda."
   },
   "Disponibilità aggiornata dal calendario dello studio · Europe/Rome": {
     "en": "Availability from studio calendar · Europe/Rome",
     "ru": "Доступность по календарю студии · Europe/Rome",
-    "uk": "Доступність за календарем студії · Europe/Rome"
+    "uk": "Доступність за календарем студії · Europe/Rome",
+    "fr": "Disponibilités de l'agenda du studio · Europe/Rome",
+    "de": "Verfügbarkeit aus dem Studiokalender · Europe/Rome",
+    "es": "Disponibilidad de la agenda del estudio · Europe/Rome"
   },
   "Gli orari liberi appariranno qui.": {
     "en": "Available times will appear here.",
     "ru": "Здесь появится свободное время.",
-    "uk": "Тут з’явиться вільний час."
+    "uk": "Тут з’явиться вільний час.",
+    "fr": "Les créneaux libres apparaîtront ici.",
+    "de": "Freie Termine erscheinen hier.",
+    "es": "Los horarios libres aparecerán aquí."
   },
   "Ci servono solo le informazioni necessarie per confermare l'appuntamento.": {
     "en": "We only need the details necessary to confirm your appointment.",
     "ru": "Нужны только данные, необходимые для подтверждения записи.",
-    "uk": "Потрібні лише дані, необхідні для підтвердження запису."
+    "uk": "Потрібні лише дані, необхідні для підтвердження запису.",
+    "fr": "Nous demandons uniquement les informations nécessaires à la confirmation.",
+    "de": "Wir benötigen nur die Angaben zur Terminbestätigung.",
+    "es": "Solo necesitamos los datos necesarios para confirmar la cita."
   },
   "(facoltativa)": {
     "en": "(optional)",
     "ru": "(необязательно)",
-    "uk": "(необов’язково)"
+    "uk": "(необов’язково)",
+    "fr": "(facultatif)",
+    "de": "(optional)",
+    "es": "(opcional)"
   },
   "La disponibilità viene verificata nuovamente prima della conferma. Orari in Europe/Rome.": {
     "en": "Availability is checked again before confirmation. Times in Europe/Rome.",
     "ru": "Перед подтверждением доступность проверяется повторно. Время Europe/Rome.",
-    "uk": "Перед підтвердженням доступність перевіряється повторно. Час Europe/Rome."
+    "uk": "Перед підтвердженням доступність перевіряється повторно. Час Europe/Rome.",
+    "fr": "La disponibilité est revérifiée avant confirmation. Horaires en Europe/Rome.",
+    "de": "Die Verfügbarkeit wird vor Bestätigung erneut geprüft. Zeitzone Europe/Rome.",
+    "es": "La disponibilidad se comprueba antes de confirmar. Horarios en Europe/Rome."
   },
   "IL TUO APPUNTAMENTO": {
     "en": "YOUR APPOINTMENT",
     "ru": "ВАША ЗАПИСЬ",
-    "uk": "ВАШ ЗАПИС"
+    "uk": "ВАШ ЗАПИС",
+    "fr": "VOTRE RENDEZ-VOUS",
+    "de": "IHR TERMIN",
+    "es": "TU CITA"
   },
   "Data e ora": {
     "en": "Date and time",
     "ru": "Дата и время",
-    "uk": "Дата й час"
+    "uk": "Дата й час",
+    "fr": "Date et heure",
+    "de": "Datum und Uhrzeit",
+    "es": "Fecha y hora"
   },
   "Totale": {
     "en": "Total",
     "ru": "Итого",
-    "uk": "Разом"
+    "uk": "Разом",
+    "fr": "Total",
+    "de": "Gesamt",
+    "es": "Total"
   },
   "La prenotazione viene registrata direttamente nel calendario dello studio.": {
     "en": "Your appointment is recorded in the studio calendar.",
     "ru": "Запись сохраняется в календаре студии.",
-    "uk": "Запис зберігається в календарі студії."
+    "uk": "Запис зберігається в календарі студії.",
+    "fr": "Votre réservation est enregistrée directement dans l'agenda du studio.",
+    "de": "Ihr Termin wird direkt im Studiokalender eingetragen.",
+    "es": "Tu cita se registra directamente en la agenda del estudio."
   },
   "Hai bisogno di aiuto?": {
     "en": "Need help?",
     "ru": "Нужна помощь?",
-    "uk": "Потрібна допомога?"
+    "uk": "Потрібна допомога?",
+    "fr": "Besoin d'aide ?",
+    "de": "Brauchen Sie Hilfe?",
+    "es": "¿Necesitas ayuda?"
   },
   "Se non sai quale trattamento scegliere, contatta lo studio prima di prenotare.": {
     "en": "If you're unsure which treatment to choose, contact the studio before booking.",
     "ru": "Если не знаете, какую процедуру выбрать, свяжитесь со студией до записи.",
-    "uk": "Якщо не знаєте, яку процедуру обрати, зв’яжіться зі студією до запису."
+    "uk": "Якщо не знаєте, яку процедуру обрати, зв’яжіться зі студією до запису.",
+    "fr": "Si vous hésitez sur le soin, contactez le studio avant de réserver.",
+    "de": "Wenn Sie unsicher sind, kontaktieren Sie das Studio vor der Buchung.",
+    "es": "Si no sabes qué tratamiento elegir, contacta con el estudio antes de reservar."
   },
   "Contatti dello studio ↗": {
     "en": "Studio contacts ↗",
     "ru": "Контакты студии ↗",
-    "uk": "Контакти студії ↗"
+    "uk": "Контакти студії ↗",
+    "fr": "Contact du studio ↗",
+    "de": "Studiokontakt ↗",
+    "es": "Contacto del estudio ↗"
   },
   "LISTA DI ATTESA": {
     "en": "WAITLIST",
     "ru": "ЛИСТ ОЖИДАНИЯ",
-    "uk": "СПИСОК ОЧІКУВАННЯ"
+    "uk": "СПИСОК ОЧІКУВАННЯ",
+    "fr": "LISTE D'ATTENTE",
+    "de": "WARTELISTE",
+    "es": "LISTA DE ESPERA"
   },
   "STUDIO SOFIA": {
     "en": "STUDIO SOFIA",
     "ru": "СТУДИЯ SOFIA",
-    "uk": "СТУДІЯ SOFIA"
+    "uk": "СТУДІЯ SOFIA",
+    "fr": "STUDIO SOFIA",
+    "de": "STUDIO SOFIA",
+    "es": "STUDIO SOFIA"
   },
   "Sposta appuntamento": {
     "en": "Reschedule appointment",
     "ru": "Перенести запись",
-    "uk": "Перенести запис"
+    "uk": "Перенести запис",
+    "fr": "Déplacer le rendez-vous",
+    "de": "Termin verschieben",
+    "es": "Cambiar cita"
   },
   "Annulla appuntamento": {
     "en": "Cancel appointment",
     "ru": "Отменить запись",
-    "uk": "Скасувати запис"
+    "uk": "Скасувати запис",
+    "fr": "Annuler le rendez-vous",
+    "de": "Termin stornieren",
+    "es": "Cancelar cita"
   },
   "Conserva il link personale in questa sessione per gestire la prenotazione.": {
     "en": "Keep this session to manage your booking.",
     "ru": "Сохраните эту сессию для управления записью.",
-    "uk": "Збережіть цю сесію для керування записом."
+    "uk": "Збережіть цю сесію для керування записом.",
+    "fr": "Conservez cette session pour gérer votre réservation.",
+    "de": "Behalten Sie diese Sitzung, um die Buchung zu verwalten.",
+    "es": "Conserva esta sesión para gestionar tu reserva."
   },
   "Torna al sito ↑": {
     "en": "Back to website ↑",
     "ru": "На сайт ↑",
-    "uk": "На сайт ↑"
+    "uk": "На сайт ↑",
+    "fr": "Retour au site ↑",
+    "de": "Zur Website ↑",
+    "es": "Volver al sitio ↑"
   },
   "Fasi della prenotazione": {
     "en": "Booking steps",
     "ru": "Этапы записи",
-    "uk": "Етапи запису"
+    "uk": "Етапи запису",
+    "fr": "Étapes de réservation",
+    "de": "Buchungsschritte",
+    "es": "Pasos de la reserva"
   },
   "Settimana precedente": {
     "en": "Previous week",
     "ru": "Предыдущая неделя",
-    "uk": "Попередній тиждень"
+    "uk": "Попередній тиждень",
+    "fr": "Semaine précédente",
+    "de": "Vorherige Woche",
+    "es": "Semana anterior"
   },
   "Settimana successiva": {
     "en": "Next week",
     "ru": "Следующая неделя",
-    "uk": "Наступний тиждень"
+    "uk": "Наступний тиждень",
+    "fr": "Semaine suivante",
+    "de": "Nächste Woche",
+    "es": "Semana siguiente"
   },
   "Il tuo nome": {
     "en": "Your name",
     "ru": "Ваше имя",
-    "uk": "Ваше ім’я"
+    "uk": "Ваше ім’я",
+    "fr": "Votre nom",
+    "de": "Ihr Name",
+    "es": "Tu nombre"
   },
   "nome@email.com": {
     "en": "name@email.com",
     "ru": "name@email.com",
-    "uk": "name@email.com"
+    "uk": "name@email.com",
+    "fr": "nom@email.com",
+    "de": "name@email.com",
+    "es": "nombre@email.com"
   },
   "BEAUTY CRM / INTERACTIVE SHOWROOM": {
     "it": "BEAUTY CRM / BUSINESS PLATFORM",
@@ -5626,7 +6142,10 @@
     "en": "Beauty",
     "ru": "Красота",
     "uk": "Краса",
-    "it": "Bellezza"
+    "it": "Bellezza",
+    "fr": "Beauté",
+    "de": "Beauty",
+    "es": "Belleza"
   },
   "Scegli il trattamento (DEMO).": {
     "it": "Scegli il trattamento.",
@@ -5811,18 +6330,27 @@
     "it": "ONLINE",
     "en": "ONLINE",
     "ru": "ОНЛАЙН",
-    "uk": "ОНЛАЙН"
+    "uk": "ОНЛАЙН",
+    "fr": "TEST",
+    "de": "TEST",
+    "es": "PRUEBA"
   },
   "BEAUTY": {
     "en": "BEAUTY",
     "ru": "КРАСОТА",
     "uk": "КРАСА",
-    "it": "BELLEZZA"
+    "it": "BELLEZZA",
+    "fr": "BEAUTY",
+    "de": "BEAUTY",
+    "es": "BEAUTY"
   },
   "STUDIO": {
     "en": "STUDIO",
     "ru": "СТУДИЯ",
-    "uk": "СТУДІЯ"
+    "uk": "СТУДІЯ",
+    "fr": "STUDIO",
+    "de": "STUDIO",
+    "es": "STUDIO"
   },
   "Invalid site": {
     "en": "Invalid website data",
@@ -6012,7 +6540,10 @@
   "Mani": {
     "en": "Hands",
     "ru": "Руки",
-    "uk": "Руки"
+    "uk": "Руки",
+    "fr": "Mains",
+    "de": "Hände",
+    "es": "Manos"
   },
   "Piedi": {
     "en": "Feet",
@@ -6022,22 +6553,34 @@
   "Mani e piedi": {
     "en": "Hands & feet",
     "ru": "Маникюр и педикюр",
-    "uk": "Манікюр і педикюр"
+    "uk": "Манікюр і педикюр",
+    "fr": "Mains et pieds",
+    "de": "Hände und Füße",
+    "es": "Manos y pies"
   },
   "Capelli": {
     "en": "Hair",
     "ru": "Волосы",
-    "uk": "Волосся"
+    "uk": "Волосся",
+    "fr": "Cheveux",
+    "de": "Haare",
+    "es": "Cabello"
   },
   "Viso e benessere": {
     "en": "Face & wellness",
     "ru": "Лицо и уход",
-    "uk": "Обличчя та догляд"
+    "uk": "Обличчя та догляд",
+    "fr": "Visage et bien-être",
+    "de": "Gesicht und Wellness",
+    "es": "Rostro y bienestar"
   },
   "Offerte": {
     "en": "Offers",
     "ru": "Акции",
-    "uk": "Акції"
+    "uk": "Акції",
+    "fr": "Offres",
+    "de": "Angebote",
+    "es": "Ofertas"
   },
   "Taglio e piega": {
     "en": "Cut & blow-dry",
@@ -6102,82 +6645,130 @@
   "Lavori": {
     "en": "Gallery",
     "ru": "Работы",
-    "uk": "Роботи"
+    "uk": "Роботи",
+    "fr": "Galerie",
+    "de": "Galerie",
+    "es": "Galería"
   },
   "Chi sono": {
     "en": "About me",
     "ru": "О мастере",
-    "uk": "Про майстра"
+    "uk": "Про майстра",
+    "fr": "À propos de moi",
+    "de": "Über mich",
+    "es": "Sobre mí"
   },
   "Il team": {
     "en": "Our team",
     "ru": "Команда",
-    "uk": "Команда"
+    "uk": "Команда",
+    "fr": "Notre équipe",
+    "de": "Unser Team",
+    "es": "Nuestro equipo"
   },
   "Regali": {
     "en": "Gift cards",
     "ru": "Сертификаты",
-    "uk": "Сертифікати"
+    "uk": "Сертифікати",
+    "fr": "Cartes cadeaux",
+    "de": "Gutscheine",
+    "es": "Tarjetas regalo"
   },
   "Prenota": {
     "en": "Book now",
     "ru": "Записаться",
-    "uk": "Записатися"
+    "uk": "Записатися",
+    "fr": "Réserver",
+    "de": "Jetzt buchen",
+    "es": "Reservar"
   },
   "Salta al contenuto": {
     "en": "Skip to content",
     "ru": "К содержанию",
-    "uk": "До вмісту"
+    "uk": "До вмісту",
+    "fr": "Aller au contenu",
+    "de": "Zum Inhalt springen",
+    "es": "Ir al contenido"
   },
   "TORINO · SU APPUNTAMENTO": {
     "en": "TURIN · BY APPOINTMENT",
     "ru": "ТУРИН · ПО ЗАПИСИ",
-    "uk": "ТУРИН · ЗА ЗАПИСОМ"
+    "uk": "ТУРИН · ЗА ЗАПИСОМ",
+    "fr": "TURIN · SUR RENDEZ-VOUS",
+    "de": "TURIN · NACH TERMIN",
+    "es": "TURÍN · CON CITA PREVIA"
   },
   "La bellezza": {
     "en": "Beauty",
     "ru": "Красота",
-    "uk": "Краса"
+    "uk": "Краса",
+    "fr": "La beauté",
+    "de": "Schönheit",
+    "es": "La belleza"
   },
   "nei dettagli.": {
     "en": "in the details.",
     "ru": "в деталях.",
-    "uk": "у деталях."
+    "uk": "у деталях.",
+    "fr": "dans les détails.",
+    "de": "im Detail.",
+    "es": "en los detalles."
   },
   "Manicure, pedicure e cura delle unghie in uno spazio intimo, pensato per te. Scegli il trattamento e prenota in pochi clic.": {
     "en": "Manicure, pedicure and nail care in an intimate space designed for you. Choose a treatment and book in a few clicks.",
     "ru": "Маникюр, педикюр и уход за ногтями в камерной студии. Выберите процедуру и запишитесь в несколько кликов.",
-    "uk": "Манікюр, педикюр і догляд за нігтями в затишній студії. Оберіть процедуру та запишіться у кілька кліків."
+    "uk": "Манікюр, педикюр і догляд за нігтями в затишній студії. Оберіть процедуру та запишіться у кілька кліків.",
+    "fr": "Manucure, pédicure et soins des ongles dans un espace intime pensé pour vous. Choisissez votre soin et réservez en quelques clics.",
+    "de": "Maniküre, Pediküre und Nagelpflege in einem persönlichen Raum für Sie. Wählen Sie eine Behandlung und buchen Sie mit wenigen Klicks.",
+    "es": "Manicura, pedicura y cuidado de uñas en un espacio íntimo pensado para ti. Elige el tratamiento y reserva en pocos clics."
   },
   "Esplora i servizi": {
     "en": "Explore services",
     "ru": "Смотреть услуги",
-    "uk": "Переглянути послуги"
+    "uk": "Переглянути послуги",
+    "fr": "Découvrir les prestations",
+    "de": "Leistungen entdecken",
+    "es": "Explorar servicios"
   },
   "Prezzi chiari": {
     "en": "Clear prices",
     "ru": "Прозрачные цены",
-    "uk": "Прозорі ціни"
+    "uk": "Прозорі ціни",
+    "fr": "Prix transparents",
+    "de": "Klare Preise",
+    "es": "Precios claros"
   },
   "01 / IL MENU": {
     "en": "01 / THE MENU",
     "ru": "01 / МЕНЮ",
-    "uk": "01 / МЕНЮ"
+    "uk": "01 / МЕНЮ",
+    "fr": "01 / LE MENU",
+    "de": "01 / DAS MENÜ",
+    "es": "01 / EL MENÚ"
   },
   "Il tuo rituale di cura.": {
     "en": "Your care ritual.",
     "ru": "Ваш ритуал ухода.",
-    "uk": "Ваш ритуал догляду."
+    "uk": "Ваш ритуал догляду.",
+    "fr": "Votre rituel de soin.",
+    "de": "Ihr Pflegeritual.",
+    "es": "Tu ritual de cuidado."
   },
   "Scegli per categoria. Durate e prezzi arrivano dal listino aggiornato.": {
     "en": "Choose a category. Durations and prices come from the current service menu.",
     "ru": "Выберите категорию. Длительность и цены берутся из актуального прайса.",
-    "uk": "Оберіть категорію. Тривалість і ціни беруться з актуального прайсу."
+    "uk": "Оберіть категорію. Тривалість і ціни беруться з актуального прайсу.",
+    "fr": "Choisissez une catégorie. Durées et prix proviennent du tarif actuel.",
+    "de": "Wählen Sie eine Kategorie. Dauer und Preise stammen aus der aktuellen Preisliste.",
+    "es": "Elige una categoría. Las duraciones y precios proceden de la tarifa actual."
   },
   "Cerca un servizio": {
     "en": "Search treatments",
     "ru": "Найти услугу",
-    "uk": "Знайти послугу"
+    "uk": "Знайти послугу",
+    "fr": "Rechercher un soin",
+    "de": "Behandlung suchen",
+    "es": "Buscar un tratamiento"
   },
   "Nessun servizio trovato.": {
     "en": "No treatments found.",
@@ -6187,47 +6778,74 @@
   "Riprova": {
     "en": "Try again",
     "ru": "Повторить",
-    "uk": "Повторити"
+    "uk": "Повторити",
+    "fr": "Réessayer",
+    "de": "Erneut versuchen",
+    "es": "Reintentar"
   },
   "02 / INSPIRAZIONE": {
     "en": "02 / INSPIRATION",
     "ru": "02 / ВДОХНОВЕНИЕ",
-    "uk": "02 / НАТХНЕННЯ"
+    "uk": "02 / НАТХНЕННЯ",
+    "fr": "02 / INSPIRATION",
+    "de": "02 / INSPIRATION",
+    "es": "02 / INSPIRACIÓN"
   },
   "Una palette per ogni stile.": {
     "en": "A palette for every style.",
     "ru": "Палитра для каждого стиля.",
-    "uk": "Палітра для кожного стилю."
+    "uk": "Палітра для кожного стилю.",
+    "fr": "Une palette pour chaque style.",
+    "de": "Eine Palette für jeden Stil.",
+    "es": "Una paleta para cada estilo."
   },
   "Nude essenziale": {
     "en": "Essential nude",
     "ru": "Нюдовый минимализм",
-    "uk": "Нюдовий мінімалізм"
+    "uk": "Нюдовий мінімалізм",
+    "fr": "Nude essentiel",
+    "de": "Schlichtes Nude",
+    "es": "Nude esencial"
   },
   "Colore e precisione": {
     "en": "Colour and precision",
     "ru": "Цвет и точность",
-    "uk": "Колір і точність"
+    "uk": "Колір і точність",
+    "fr": "Couleur et précision",
+    "de": "Farbe und Präzision",
+    "es": "Color y precisión"
   },
   "Cura dei dettagli": {
     "en": "Attention to detail",
     "ru": "Внимание к деталям",
-    "uk": "Увага до деталей"
+    "uk": "Увага до деталей",
+    "fr": "Soin des détails",
+    "de": "Liebe zum Detail",
+    "es": "Cuidado de los detalles"
   },
   "Fotografie illustrative di ispirazione, non lavori di clienti reali.": {
     "en": "Illustrative inspiration photographs, not real client work.",
     "ru": "Иллюстративные фотографии для вдохновения, не работы реальных клиентов.",
-    "uk": "Ілюстративні фотографії для натхнення, не роботи реальних клієнтів."
+    "uk": "Ілюстративні фотографії для натхнення, не роботи реальних клієнтів.",
+    "fr": "Photos d'inspiration illustratives, pas de travaux de vrais clients.",
+    "de": "Illustrative Inspirationsfotos, keine echten Kundenarbeiten.",
+    "es": "Fotos ilustrativas de inspiración, no trabajos de clientes reales."
   },
   "03 / IL MIO APPROCCIO": {
     "en": "03 / MY APPROACH",
     "ru": "03 / МОЙ ПОДХОД",
-    "uk": "03 / МІЙ ПІДХІД"
+    "uk": "03 / МІЙ ПІДХІД",
+    "fr": "03 / MON APPROCHE",
+    "de": "03 / MEIN ANSATZ",
+    "es": "03 / MI ENFOQUE"
   },
   "Ciao, sono Sofia.": {
     "en": "Hi, I'm Sofia.",
     "ru": "Привет, я София.",
-    "uk": "Привіт, я Софія."
+    "uk": "Привіт, я Софія.",
+    "fr": "Bonjour, je suis Sofia.",
+    "de": "Hallo, ich bin Sofia.",
+    "es": "Hola, soy Sofia."
   },
   "Un appuntamento alla volta, un'attenzione completa. Insieme scegliamo forma, colore e finitura più adatti al tuo stile.": {
     "en": "One appointment at a time, with undivided attention. Together we choose the shape, colour and finish that fit your style.",
@@ -6237,7 +6855,10 @@
   "Orari di lavoro": {
     "en": "Working hours",
     "ru": "График работы",
-    "uk": "Графік роботи"
+    "uk": "Графік роботи",
+    "fr": "Horaires de travail",
+    "de": "Arbeitszeiten",
+    "es": "Horario laboral"
   },
   "Un piccolo momento per te.": {
     "en": "A little moment for yourself.",
@@ -6252,17 +6873,26 @@
   "Maison Aura": {
     "en": "Maison Aura",
     "ru": "Maison Aura",
-    "uk": "Maison Aura"
+    "uk": "Maison Aura",
+    "fr": "Maison Aura",
+    "de": "Maison Aura",
+    "es": "Maison Aura"
   },
   "Un luogo.": {
     "en": "One place.",
     "ru": "Одно место.",
-    "uk": "Одне місце."
+    "uk": "Одне місце.",
+    "fr": "Un lieu.",
+    "de": "Ein Ort.",
+    "es": "Un lugar."
   },
   "Molte forme di bellezza.": {
     "en": "Many forms of beauty.",
     "ru": "Много граней красоты.",
-    "uk": "Багато граней краси."
+    "uk": "Багато граней краси.",
+    "fr": "Plusieurs formes de beauté.",
+    "de": "Viele Formen der Schönheit.",
+    "es": "Muchas formas de belleza."
   },
   "Capelli, mani, viso e benessere. Un team di professionisti e un'esperienza su misura, nel cuore di Torino.": {
     "en": "Hair, nails, facials and wellness. A professional team and a tailored experience in the heart of Turin.",
@@ -6282,17 +6912,26 @@
   "Trova il trattamento giusto.": {
     "en": "Find your perfect treatment.",
     "ru": "Найдите свою процедуру.",
-    "uk": "Знайдіть свою процедуру."
+    "uk": "Знайдіть свою процедуру.",
+    "fr": "Trouvez le soin idéal.",
+    "de": "Finden Sie die passende Behandlung.",
+    "es": "Encuentra el tratamiento ideal."
   },
   "I nostri professionisti": {
     "en": "Our professionals",
     "ru": "Наши специалисты",
-    "uk": "Наші фахівці"
+    "uk": "Наші фахівці",
+    "fr": "Nos professionnels",
+    "de": "Unsere Fachkräfte",
+    "es": "Nuestros profesionales"
   },
   "Specialisti, un'unica visione.": {
     "en": "Specialists, one vision.",
     "ru": "Специалисты, единый подход.",
-    "uk": "Фахівці, єдиний підхід."
+    "uk": "Фахівці, єдиний підхід.",
+    "fr": "Des spécialistes, une vision.",
+    "de": "Fachkräfte, eine Vision.",
+    "es": "Especialistas, una visión."
   },
   "Prenota con": {
     "en": "Book with",
@@ -6302,88 +6941,139 @@
   "Scopri le disponibilità": {
     "en": "See availability",
     "ru": "Посмотреть свободное время",
-    "uk": "Переглянути вільний час"
+    "uk": "Переглянути вільний час",
+    "fr": "Voir les disponibilités",
+    "de": "Verfügbarkeit ansehen",
+    "es": "Ver disponibilidad"
   },
   "ESPERIENZE SPECIALI": {
     "en": "SPECIAL EXPERIENCES",
     "ru": "СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ",
-    "uk": "СПЕЦІАЛЬНІ ПРОПОЗИЦІЇ"
+    "uk": "СПЕЦІАЛЬНІ ПРОПОЗИЦІЇ",
+    "fr": "EXPÉRIENCES SPÉCIALES",
+    "de": "BESONDERE ERLEBNISSE",
+    "es": "EXPERIENCIAS ESPECIALES"
   },
   "Più cura, un solo appuntamento.": {
     "en": "More care, one appointment.",
     "ru": "Больше ухода за один визит.",
-    "uk": "Більше догляду за один візит."
+    "uk": "Більше догляду за один візит.",
+    "fr": "Plus de soins, un seul rendez-vous.",
+    "de": "Mehr Pflege, ein Termin.",
+    "es": "Más cuidado, una sola cita."
   },
   "Rituali combinati con prezzo e durata definiti, prenotabili direttamente online.": {
     "en": "Combined treatments with defined prices and durations, bookable directly online.",
     "ru": "Комплексные процедуры с фиксированной ценой и длительностью, доступны для онлайн-записи.",
-    "uk": "Комплексні процедури з фіксованою ціною та тривалістю, доступні для онлайн-запису."
+    "uk": "Комплексні процедури з фіксованою ціною та тривалістю, доступні для онлайн-запису.",
+    "fr": "Soins combinés avec prix et durée définis, réservables en ligne.",
+    "de": "Kombinierte Behandlungen mit festgelegtem Preis und Dauer, direkt online buchbar.",
+    "es": "Tratamientos combinados con precio y duración definidos, reservables en línea."
   },
   "IL REGALO PERFETTO": {
     "en": "THE PERFECT GIFT",
     "ru": "ИДЕАЛЬНЫЙ ПОДАРОК",
-    "uk": "ІДЕАЛЬНИЙ ПОДАРУНОК"
+    "uk": "ІДЕАЛЬНИЙ ПОДАРУНОК",
+    "fr": "LE CADEAU PARFAIT",
+    "de": "DAS PERFEKTE GESCHENK",
+    "es": "EL REGALO PERFECTO"
   },
   "Regala del tempo.": {
     "en": "Give the gift of time.",
     "ru": "Подарите время.",
-    "uk": "Подаруйте час."
+    "uk": "Подаруйте час.",
+    "fr": "Offrez du temps.",
+    "de": "Verschenken Sie Zeit.",
+    "es": "Regala tiempo."
   },
   "Un buono regalo da dedicare a chi ami. Scegli il valore, aggiungi un messaggio e prepara la richiesta.": {
     "en": "A gift card for someone you love. Choose the value, add a message and prepare a request.",
     "ru": "Подарочный сертификат для близких. Выберите номинал, добавьте пожелание и оформите заявку.",
-    "uk": "Подарунковий сертифікат для близьких. Оберіть номінал, додайте побажання та оформіть заявку."
+    "uk": "Подарунковий сертифікат для близьких. Оберіть номінал, додайте побажання та оформіть заявку.",
+    "fr": "Une carte cadeau pour un proche. Choisissez le montant, ajoutez un message et préparez la demande.",
+    "de": "Ein Gutschein für einen lieben Menschen. Betrag wählen, Nachricht hinzufügen und Anfrage vorbereiten.",
+    "es": "Una tarjeta regalo para alguien querido. Elige el importe, añade un mensaje y prepara la solicitud."
   },
   "Scegli il buono regalo": {
     "en": "Choose a gift card",
     "ru": "Выбрать сертификат",
-    "uk": "Обрати сертифікат"
+    "uk": "Обрати сертифікат",
+    "fr": "Choisir une carte cadeau",
+    "de": "Gutschein auswählen",
+    "es": "Elegir tarjeta regalo"
   },
   "Buono regalo": {
     "en": "Gift card",
     "ru": "Подарочный сертификат",
-    "uk": "Подарунковий сертифікат"
+    "uk": "Подарунковий сертифікат",
+    "fr": "Carte cadeau",
+    "de": "Gutschein",
+    "es": "Tarjeta regalo"
   },
   "Valore": {
     "en": "Value",
     "ru": "Номинал",
-    "uk": "Номінал"
+    "uk": "Номінал",
+    "fr": "Montant",
+    "de": "Wert",
+    "es": "Importe"
   },
   "Destinatario": {
     "en": "Recipient",
     "ru": "Получатель",
-    "uk": "Отримувач"
+    "uk": "Отримувач",
+    "fr": "Destinataire",
+    "de": "Empfänger",
+    "es": "Destinatario"
   },
   "Messaggio (facoltativo)": {
     "en": "Message (optional)",
     "ru": "Пожелание (необязательно)",
-    "uk": "Побажання (необов’язково)"
+    "uk": "Побажання (необов’язково)",
+    "fr": "Message (facultatif)",
+    "de": "Nachricht (optional)",
+    "es": "Mensaje (opcional)"
   },
   "Email di prova": {
     "en": "Test email",
     "ru": "Тестовый email",
-    "uk": "Тестовий email"
+    "uk": "Тестовий email",
+    "fr": "E-mail de test",
+    "de": "Test-E-Mail",
+    "es": "Correo de prueba"
   },
   "Crea richiesta demo": {
     "it": "Crea richiesta",
     "en": "Create request",
     "ru": "Оформить заявку",
-    "uk": "Оформити заявку"
+    "uk": "Оформити заявку",
+    "fr": "Créer une demande de test",
+    "de": "Testanfrage erstellen",
+    "es": "Crear solicitud de prueba"
   },
   "Nessun pagamento o invio reale. Il buono non ha valore commerciale.": {
     "en": "No real payment or delivery. The gift card has no commercial value.",
     "ru": "Нет реальной оплаты или отправки. Сертификат не имеет коммерческой ценности.",
-    "uk": "Немає реальної оплати чи надсилання. Сертифікат не має комерційної цінності."
+    "uk": "Немає реальної оплати чи надсилання. Сертифікат не має комерційної цінності.",
+    "fr": "Aucun paiement ni envoi réel. La carte n'a aucune valeur commerciale.",
+    "de": "Keine echte Zahlung oder Zustellung. Der Gutschein hat keinen kommerziellen Wert.",
+    "es": "No hay pagos ni envíos reales. La tarjeta no tiene valor comercial."
   },
   "Richiesta registrata": {
     "en": "Request saved",
     "ru": "Заявка сохранена",
-    "uk": "Заявку збережено"
+    "uk": "Заявку збережено",
+    "fr": "Demande enregistrée",
+    "de": "Anfrage gespeichert",
+    "es": "Solicitud registrada"
   },
   "Riferimento": {
     "en": "Reference",
     "ru": "Номер заявки",
-    "uk": "Номер заявки"
+    "uk": "Номер заявки",
+    "fr": "Référence",
+    "de": "Referenz",
+    "es": "Referencia"
   },
   "Controlla i dati del buono regalo.": {
     "en": "Check the gift card details.",
@@ -6393,74 +7083,116 @@
   "Stampa anteprima": {
     "en": "Print preview",
     "ru": "Распечатать образец",
-    "uk": "Роздрукувати зразок"
+    "uk": "Роздрукувати зразок",
+    "fr": "Imprimer l'aperçu",
+    "de": "Vorschau drucken",
+    "es": "Imprimir vista previa"
   },
   "ANTEPRIMA · NON VALIDO": {
     "en": "PREVIEW · NOT VALID",
     "ru": "ОБРАЗЕЦ · НЕДЕЙСТВИТЕЛЕН",
-    "uk": "ЗРАЗОК · НЕДІЙСНИЙ"
+    "uk": "ЗРАЗОК · НЕДІЙСНИЙ",
+    "fr": "APERÇU · NON VALABLE",
+    "de": "VORSCHAU · UNGÜLTIG",
+    "es": "VISTA PREVIA · NO VÁLIDO"
   },
   "DOMANDE FREQUENTI": {
     "en": "FREQUENTLY ASKED QUESTIONS",
     "ru": "ЧАСТЫЕ ВОПРОСЫ",
-    "uk": "ПОШИРЕНІ ЗАПИТАННЯ"
+    "uk": "ПОШИРЕНІ ЗАПИТАННЯ",
+    "fr": "QUESTIONS FRÉQUENTES",
+    "de": "HÄUFIGE FRAGEN",
+    "es": "PREGUNTAS FRECUENTES"
   },
   "Prima della visita.": {
     "en": "Before your visit.",
     "ru": "Перед визитом.",
-    "uk": "Перед візитом."
+    "uk": "Перед візитом.",
+    "fr": "Avant votre visite.",
+    "de": "Vor Ihrem Besuch.",
+    "es": "Antes de tu visita."
   },
   "Come funziona la prenotazione?": {
     "en": "How does booking work?",
     "ru": "Как работает запись?",
-    "uk": "Як працює запис?"
+    "uk": "Як працює запис?",
+    "fr": "Comment fonctionne la réservation ?",
+    "de": "Wie funktioniert die Buchung?",
+    "es": "¿Cómo funciona la reserva?"
   },
   "Scegli il servizio, il professionista quando disponibile e un orario libero. Il calendario verifica durata, pause e appuntamenti esistenti.": {
     "en": "Choose the service, a professional when applicable, and a free time. The calendar checks duration, breaks and existing appointments.",
     "ru": "Выберите услугу, специалиста при необходимости и свободное время. Календарь учитывает длительность, перерывы и существующие записи.",
-    "uk": "Оберіть послугу, фахівця за потреби та вільний час. Календар враховує тривалість, перерви й наявні записи."
+    "uk": "Оберіть послугу, фахівця за потреби та вільний час. Календар враховує тривалість, перерви й наявні записи.",
+    "fr": "Choisissez la prestation, le professionnel si disponible et un créneau libre. L'agenda vérifie durée, pauses et rendez-vous existants.",
+    "de": "Wählen Sie Leistung, gegebenenfalls Fachkraft und freien Termin. Der Kalender prüft Dauer, Pausen und bestehende Termine.",
+    "es": "Elige el servicio, el profesional cuando esté disponible y un horario libre. La agenda comprueba duración, pausas y citas existentes."
   },
   "Posso modificare la prenotazione?": {
     "en": "Can I change my booking?",
     "ru": "Можно изменить запись?",
-    "uk": "Можна змінити запис?"
+    "uk": "Можна змінити запис?",
+    "fr": "Puis-je modifier ma réservation ?",
+    "de": "Kann ich meine Buchung ändern?",
+    "es": "¿Puedo modificar mi reserva?"
   },
   "Sì, dalla conferma nella stessa sessione puoi spostare o annullare la prenotazione demo.": {
     "it": "Sì, dalla conferma puoi spostare o annullare la prenotazione.",
     "en": "Yes, you can reschedule or cancel from the confirmation.",
     "ru": "Да, из подтверждения можно перенести или отменить запись.",
-    "uk": "Так, із підтвердження можна перенести або скасувати запис."
+    "uk": "Так, із підтвердження можна перенести або скасувати запис.",
+    "fr": "Oui, depuis la confirmation dans la même session, vous pouvez déplacer ou annuler la réservation de test.",
+    "de": "Ja, über die Bestätigung in derselben Sitzung können Sie die Testbuchung verschieben oder stornieren.",
+    "es": "Sí, desde la confirmación en la misma sesión puedes cambiar o cancelar la reserva de prueba."
   },
   "Devo scegliere prima il colore?": {
     "en": "Do I need to choose a colour in advance?",
     "ru": "Нужно заранее выбрать цвет?",
-    "uk": "Чи потрібно заздалегідь обрати колір?"
+    "uk": "Чи потрібно заздалегідь обрати колір?",
+    "fr": "Dois-je choisir la couleur à l'avance ?",
+    "de": "Muss ich die Farbe vorher auswählen?",
+    "es": "¿Tengo que elegir el color antes?"
   },
   "No, puoi scegliere insieme alla professionista durante l'appuntamento.": {
     "en": "No, you can choose together with your nail artist during the appointment.",
     "ru": "Нет, цвет можно выбрать вместе с мастером во время визита.",
-    "uk": "Ні, колір можна обрати разом із майстром під час візиту."
+    "uk": "Ні, колір можна обрати разом із майстром під час візиту.",
+    "fr": "Non, choisissez avec la spécialiste pendant le rendez-vous.",
+    "de": "Nein, Sie können die Farbe während des Termins gemeinsam auswählen.",
+    "es": "No, puedes elegir junto con la profesional durante la cita."
   },
   "Come funzionano i buoni regalo?": {
     "en": "How do gift cards work?",
     "ru": "Как работают сертификаты?",
-    "uk": "Як працюють сертифікати?"
+    "uk": "Як працюють сертифікати?",
+    "fr": "Comment fonctionnent les cartes cadeaux ?",
+    "de": "Wie funktionieren Gutscheine?",
+    "es": "¿Cómo funcionan las tarjetas regalo?"
   },
   "In questa demo puoi creare una richiesta e stampare un'anteprima. Non vengono effettuati pagamenti o invii reali.": {
     "it": "Puoi creare una richiesta e stampare il buono. Il pagamento è in modalità test.",
     "en": "Create a request and print the voucher. Payments are in test mode.",
     "ru": "Можно оформить заявку и распечатать сертификат. Оплата в тестовом режиме.",
-    "uk": "Можна оформити заявку та роздрукувати сертифікат. Оплата в тестовому режимі."
+    "uk": "Можна оформити заявку та роздрукувати сертифікат. Оплата в тестовому режимі.",
+    "fr": "Créez une demande et imprimez un aperçu. Aucun paiement ni envoi réel n'est effectué.",
+    "de": "Anfrage erstellen und Vorschau drucken. Keine echte Zahlung oder Zustellung.",
+    "es": "Crea una solicitud e imprime una vista previa. No se realizan pagos ni envíos reales."
   },
   "Dove ci trovi": {
     "en": "Find us",
     "ru": "Где нас найти",
-    "uk": "Де нас знайти"
+    "uk": "Де нас знайти",
+    "fr": "Nous trouver",
+    "de": "Hier finden Sie uns",
+    "es": "Dónde encontrarnos"
   },
   "Torino, Italia": {
     "en": "Turin, Italy",
     "ru": "Турин, Италия",
-    "uk": "Турин, Італія"
+    "uk": "Турин, Італія",
+    "fr": "Turin, Italie",
+    "de": "Turin, Italien",
+    "es": "Turín, Italia"
   },
   "Studio dimostrativo: indirizzo e contatti reali non configurati.": {
     "it": "Contatti disponibili su appuntamento.",
@@ -6471,40 +7203,61 @@
   "Apri il calendario": {
     "en": "Open the calendar",
     "ru": "Открыть календарь",
-    "uk": "Відкрити календар"
+    "uk": "Відкрити календар",
+    "fr": "Ouvrir l'agenda",
+    "de": "Kalender öffnen",
+    "es": "Abrir agenda"
   },
   "Torna al demo center": {
     "it": "Panoramica della piattaforma",
     "en": "Platform overview",
     "ru": "Обзор платформы",
-    "uk": "Огляд платформи"
+    "uk": "Огляд платформи",
+    "fr": "Présentation de la plateforme",
+    "de": "Plattformübersicht",
+    "es": "Vista general de la plataforma"
   },
   "Solo dati di prova. Non inserire dati personali reali.": {
     "en": "Test data only. Do not enter real personal data.",
     "ru": "Только тестовые данные. Не вводите реальные персональные данные.",
-    "uk": "Лише тестові дані. Не вводьте реальні персональні дані."
+    "uk": "Лише тестові дані. Не вводьте реальні персональні дані.",
+    "fr": "Données de test uniquement. Ne saisissez pas de données personnelles réelles.",
+    "de": "Nur Testdaten. Geben Sie keine echten personenbezogenen Daten ein.",
+    "es": "Solo datos de prueba. No introduzcas datos personales reales."
   },
   "Politica demo": {
     "it": "Informazioni sulla piattaforma",
     "en": "About this environment",
     "ru": "Об этой среде",
-    "uk": "Про це середовище"
+    "uk": "Про це середовище",
+    "fr": "À propos de cet environnement",
+    "de": "Über diese Umgebung",
+    "es": "Acerca de este entorno"
   },
   "La demo salva i dati nel browser. Nessuna comunicazione, pagamento o trattamento reale viene eseguito.": {
     "it": "I dati sono salvati nel browser. I servizi esterni sono in modalità test.",
     "en": "Data is stored in this browser. External services are in test mode.",
     "ru": "Данные хранятся в браузере. Внешние сервисы работают в тестовом режиме.",
-    "uk": "Дані зберігаються у браузері. Зовнішні сервіси працюють у тестовому режимі."
+    "uk": "Дані зберігаються у браузері. Зовнішні сервіси працюють у тестовому режимі.",
+    "fr": "Les données sont enregistrées dans le navigateur. Aucun message, paiement ou soin réel n'est effectué.",
+    "de": "Daten werden im Browser gespeichert. Keine echte Kommunikation, Zahlung oder Behandlung.",
+    "es": "Los datos se guardan en el navegador. No se realiza ninguna comunicación, pago o tratamiento real."
   },
   "Nail atelier · Prenotazione": {
     "en": "Nail atelier · Booking",
     "ru": "Nail-студия · Запись",
-    "uk": "Nail-студія · Запис"
+    "uk": "Nail-студія · Запис",
+    "fr": "Nail atelier · Réservation",
+    "de": "Nail atelier · Buchung",
+    "es": "Nail atelier · Reserva"
   },
   "Maison Aura · Prenotazione": {
     "en": "Maison Aura · Booking",
     "ru": "Maison Aura · Запись",
-    "uk": "Maison Aura · Запис"
+    "uk": "Maison Aura · Запис",
+    "fr": "Maison Aura · Réservation",
+    "de": "Maison Aura · Buchung",
+    "es": "Maison Aura · Reserva"
   },
   "Scegli il tuo servizio": {
     "en": "Choose your treatment",
@@ -6553,17 +7306,26 @@
   "Mani e unghie": {
     "en": "Hands & nails",
     "ru": "Руки и ногти",
-    "uk": "Руки та нігті"
+    "uk": "Руки та нігті",
+    "fr": "Mains et ongles",
+    "de": "Hände und Nägel",
+    "es": "Manos y uñas"
   },
   "Dettaglio manicure": {
     "en": "Manicure detail",
     "ru": "Детали маникюра",
-    "uk": "Деталі манікюру"
+    "uk": "Деталі манікюру",
+    "fr": "Détail manucure",
+    "de": "Maniküredetail",
+    "es": "Detalle de manicura"
   },
   "Interno del salone": {
     "en": "Salon interior",
     "ru": "Интерьер салона",
-    "uk": "Інтер’єр салону"
+    "uk": "Інтер’єр салону",
+    "fr": "Intérieur du salon",
+    "de": "Saloninterieur",
+    "es": "Interior del salón"
   },
   "Cura dei capelli": {
     "en": "Hair care",
@@ -6583,12 +7345,18 @@
   "ORARI E CONTATTI": {
     "en": "HOURS & CONTACT",
     "ru": "ГРАФИК И КОНТАКТЫ",
-    "uk": "ГРАФІК І КОНТАКТИ"
+    "uk": "ГРАФІК І КОНТАКТИ",
+    "fr": "HORAIRES ET CONTACT",
+    "de": "ÖFFNUNGSZEITEN UND KONTAKT",
+    "es": "HORARIOS Y CONTACTO"
   },
   "Concediti il tuo momento.": {
     "en": "Make time for yourself.",
     "ru": "Найдите время для себя.",
-    "uk": "Знайдіть час для себе."
+    "uk": "Знайдіть час для себе.",
+    "fr": "Accordez-vous un moment.",
+    "de": "Gönnen Sie sich einen Moment.",
+    "es": "Dedícate un momento."
   },
   "Scegli il trattamento, il giorno e l'orario. Al resto pensiamo noi.": {
     "en": "Choose a treatment, date and time. We'll take care of the rest.",
@@ -6603,13 +7371,19 @@
   "Sofia · Nail Atelier": {
     "en": "Sofia · Nail Atelier",
     "ru": "Sofia · Nail Atelier",
-    "uk": "Sofia · Nail Atelier"
+    "uk": "Sofia · Nail Atelier",
+    "fr": "Sofia · Nail Atelier",
+    "de": "Sofia · Nail Atelier",
+    "es": "Sofia · Nail Atelier"
   },
   "Buono regalo demo": {
     "it": "Buono regalo",
     "en": "Gift card",
     "ru": "Подарочный сертификат",
-    "uk": "Подарунковий сертифікат"
+    "uk": "Подарунковий сертифікат",
+    "fr": "Carte cadeau de test",
+    "de": "Testgutschein",
+    "es": "Tarjeta regalo de prueba"
   },
   "Prenota un rituale": {
     "en": "Book a ritual",
@@ -6625,17 +7399,26 @@
   "Chiudi anteprima": {
     "en": "Close preview",
     "ru": "Закрыть просмотр",
-    "uk": "Закрити перегляд"
+    "uk": "Закрити перегляд",
+    "fr": "Fermer l'aperçu",
+    "de": "Vorschau schließen",
+    "es": "Cerrar vista previa"
   },
   "Successiva": {
     "en": "Next",
     "ru": "Следующее",
-    "uk": "Наступне"
+    "uk": "Наступне",
+    "fr": "Suivant",
+    "de": "Weiter",
+    "es": "Siguiente"
   },
   "Caricamento…": {
     "en": "Loading…",
     "ru": "Загрузка…",
-    "uk": "Завантаження…"
+    "uk": "Завантаження…",
+    "fr": "Chargement…",
+    "de": "Wird geladen…",
+    "es": "Cargando…"
   },
   "Prenota online →": {
     "en": "Book online →",
@@ -6655,7 +7438,10 @@
   "Su appuntamento": {
     "en": "By appointment",
     "ru": "По записи",
-    "uk": "За записом"
+    "uk": "За записом",
+    "fr": "Sur rendez-vous",
+    "de": "Nach Terminvereinbarung",
+    "es": "Con cita previa"
   },
   "Scegli un servizio": {
     "en": "Choose a service",
@@ -6665,37 +7451,58 @@
   "Trattamenti e prezzi": {
     "en": "Treatments & prices",
     "ru": "Процедуры и цены",
-    "uk": "Процедури та ціни"
+    "uk": "Процедури та ціни",
+    "fr": "Soins et prix",
+    "de": "Behandlungen und Preise",
+    "es": "Tratamientos y precios"
   },
   "Contatti e orari": {
     "en": "Contact & hours",
     "ru": "Контакты и часы",
-    "uk": "Контакти й години"
+    "uk": "Контакти й години",
+    "fr": "Contact et horaires",
+    "de": "Kontakt und Öffnungszeiten",
+    "es": "Contacto y horarios"
   },
   "Nail Atelier": {
     "en": "Nail Atelier",
     "ru": "Nail Atelier",
-    "uk": "Nail Atelier"
+    "uk": "Nail Atelier",
+    "fr": "Nail Atelier",
+    "de": "Nail Atelier",
+    "es": "Nail Atelier"
   },
   "Beauty House": {
     "en": "Beauty House",
     "ru": "Beauty House",
-    "uk": "Beauty House"
+    "uk": "Beauty House",
+    "fr": "Beauty House",
+    "de": "Beauty House",
+    "es": "Beauty House"
   },
   "I tuoi appuntamenti": {
     "en": "Your appointments",
     "ru": "Ваши записи",
-    "uk": "Ваші записи"
+    "uk": "Ваші записи",
+    "fr": "Vos rendez-vous",
+    "de": "Ihre Termine",
+    "es": "Tus citas"
   },
   "Sofia · Nail Atelier · Torino": {
     "en": "Sofia · Nail Atelier · Turin",
     "ru": "Sofia · Nail Atelier · Турин",
-    "uk": "Sofia · Nail Atelier · Турин"
+    "uk": "Sofia · Nail Atelier · Турин",
+    "fr": "Sofia · Nail Atelier · Turin",
+    "de": "Sofia · Nail Atelier · Turin",
+    "es": "Sofia · Nail Atelier · Turín"
   },
   "Maison Aura · Torino": {
     "en": "Maison Aura · Turin",
     "ru": "Maison Aura · Турин",
-    "uk": "Maison Aura · Турин"
+    "uk": "Maison Aura · Турин",
+    "fr": "Maison Aura · Turin",
+    "de": "Maison Aura · Turin",
+    "es": "Maison Aura · Turín"
   },
   "Tutti i trattamenti": {
     "en": "All treatments",
@@ -6715,7 +7522,10 @@
   "Le nostre specialità": {
     "en": "Our specialties",
     "ru": "Наши направления",
-    "uk": "Наші напрями"
+    "uk": "Наші напрями",
+    "fr": "Nos spécialités",
+    "de": "Unsere Spezialitäten",
+    "es": "Nuestras especialidades"
   },
   "Catalogo non disponibile. Riprova.": {
     "en": "Catalog unavailable. Try again.",
@@ -6725,7 +7535,10 @@
   "TORINO · BEAUTY HOUSE": {
     "en": "TURIN · BEAUTY HOUSE",
     "ru": "ТУРИН · BEAUTY HOUSE",
-    "uk": "ТУРИН · BEAUTY HOUSE"
+    "uk": "ТУРИН · BEAUTY HOUSE",
+    "fr": "TURIN · BEAUTY HOUSE",
+    "de": "TURIN · BEAUTY HOUSE",
+    "es": "TURÍN · BEAUTY HOUSE"
   },
   "02 / WEBSITE": {
     "en": "02 / WEBSITE",
@@ -6735,12 +7548,18 @@
   "Torino, Italia ·": {
     "en": "Turin, Italy ·",
     "ru": "Турин, Италия ·",
-    "uk": "Турин, Італія ·"
+    "uk": "Турин, Італія ·",
+    "fr": "Turin, Italie ·",
+    "de": "Turin, Italien ·",
+    "es": "Turín, Italia ·"
   },
   "Beauty House · Torino": {
     "en": "Beauty House · Turin",
     "ru": "Beauty House · Турин",
-    "uk": "Beauty House · Турин"
+    "uk": "Beauty House · Турин",
+    "fr": "Beauty House · Turin",
+    "de": "Beauty House · Turin",
+    "es": "Beauty House · Turín"
   },
   "PREVIEW · DRAFT": {
     "en": "PREVIEW · DRAFT",
@@ -6750,12 +7569,18 @@
   "demo@example.invalid": {
     "en": "demo@example.invalid",
     "ru": "demo@example.invalid",
-    "uk": "demo@example.invalid"
+    "uk": "demo@example.invalid",
+    "fr": "demo@example.invalid",
+    "de": "demo@example.invalid",
+    "es": "demo@example.invalid"
   },
   "Filtra i trattamenti": {
     "en": "Filter treatments",
     "ru": "Фильтр процедур",
-    "uk": "Фільтр процедур"
+    "uk": "Фільтр процедур",
+    "fr": "Filtrer les soins",
+    "de": "Behandlungen filtern",
+    "es": "Filtrar tratamientos"
   },
   "06 / PORTAL": {
     "en": "06 / PORTAL",
@@ -6770,17 +7595,26 @@
   "Area personale": {
     "en": "Client area",
     "ru": "Личный кабинет",
-    "uk": "Особистий кабінет"
+    "uk": "Особистий кабінет",
+    "fr": "Espace client",
+    "de": "Kundenbereich",
+    "es": "Área personal"
   },
   "Percorsi, fedeltà, eventi e Academy.": {
     "en": "Treatment plans, loyalty, events and Academy.",
     "ru": "Курсы процедур, лояльность, мероприятия и Academy.",
-    "uk": "Курси процедур, лояльність, події та Academy."
+    "uk": "Курси процедур, лояльність, події та Academy.",
+    "fr": "Parcours de soins, fidélité, événements et Academy.",
+    "de": "Behandlungspläne, Kundenbindung, Veranstaltungen und Academy.",
+    "es": "Planes de tratamiento, fidelización, eventos y Academy."
   },
   "Apri area personale →": {
     "en": "Open client area →",
     "ru": "Открыть личный кабинет →",
-    "uk": "Відкрити особистий кабінет →"
+    "uk": "Відкрити особистий кабінет →",
+    "fr": "Ouvrir l'espace client →",
+    "de": "Kundenbereich öffnen →",
+    "es": "Abrir área personal →"
   },
   "Sviluppo clienti": {
     "en": "Client growth",
@@ -6795,12 +7629,18 @@
   "Il tuo percorso": {
     "en": "Your treatment journey",
     "ru": "Ваш курс процедур",
-    "uk": "Ваш курс процедур"
+    "uk": "Ваш курс процедур",
+    "fr": "Votre parcours de soins",
+    "de": "Ihr Behandlungsplan",
+    "es": "Tu plan de tratamiento"
   },
   "Maison Aura · Area personale": {
     "en": "Maison Aura · Client area",
     "ru": "Maison Aura · Личный кабинет",
-    "uk": "Maison Aura · Особистий кабінет"
+    "uk": "Maison Aura · Особистий кабінет",
+    "fr": "Maison Aura · Espace client",
+    "de": "Maison Aura · Kundenbereich",
+    "es": "Maison Aura · Área personal"
   },
   "Invalid demo action": {
     "it": "Operazione non valida",
@@ -6826,12 +7666,18 @@
   "Esplora": {
     "en": "Explore",
     "ru": "Разделы",
-    "uk": "Розділи"
+    "uk": "Розділи",
+    "fr": "Explorer",
+    "de": "Entdecken",
+    "es": "Explorar"
   },
   "Altri servizi": {
     "en": "More services",
     "ru": "Другие разделы",
-    "uk": "Інші розділи"
+    "uk": "Інші розділи",
+    "fr": "Autres prestations",
+    "de": "Weitere Leistungen",
+    "es": "Más servicios"
   },
   "Invalid image": {
     "en": "Invalid image",
@@ -6841,28 +7687,43 @@
   "Design del buono": {
     "en": "Gift design",
     "ru": "Дизайн сертификата",
-    "uk": "Дизайн сертифіката"
+    "uk": "Дизайн сертифіката",
+    "fr": "Design de la carte cadeau",
+    "de": "Gutscheindesign",
+    "es": "Diseño de la tarjeta regalo"
   },
   "Data di consegna (demo)": {
     "it": "Data di consegna",
     "en": "Delivery date",
     "ru": "Дата доставки",
-    "uk": "Дата доставки"
+    "uk": "Дата доставки",
+    "fr": "Date de livraison (test)",
+    "de": "Lieferdatum (Test)",
+    "es": "Fecha de entrega (prueba)"
   },
   "Classico": {
     "en": "Classic",
     "ru": "Классический",
-    "uk": "Класичний"
+    "uk": "Класичний",
+    "fr": "Classique",
+    "de": "Klassisch",
+    "es": "Clásico"
   },
   "Oro": {
     "en": "Gold",
     "ru": "Золотой",
-    "uk": "Золотий"
+    "uk": "Золотий",
+    "fr": "Or",
+    "de": "Gold",
+    "es": "Oro"
   },
   "Rosa": {
     "en": "Rose",
     "ru": "Розовый",
-    "uk": "Рожевий"
+    "uk": "Рожевий",
+    "fr": "Rose",
+    "de": "Rosa",
+    "es": "Rosa"
   },
   "Shared demo": {
     "it": "Spazio condiviso",
@@ -7366,7 +8227,10 @@
   "Complessi di servizi": {
     "en": "Service combinations",
     "ru": "Комплексы услуг",
-    "uk": "Комплекси послуг"
+    "uk": "Комплекси послуг",
+    "fr": "Combinaisons de prestations",
+    "de": "Leistungskombinationen",
+    "es": "Combinaciones de servicios"
   },
   "Edit the service complex in Sales": {
     "en": "Edit the service complex in Sales",
