@@ -65,5 +65,5 @@ async function applyPublished(){
  }catch(e){console.warn('Published site content unavailable');}
 }
 let reloadTimer;function reloadPublished(){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>{load();applyPublished()},150)}
-window.addEventListener('storage',e=>{if(e.key?.startsWith('beauty-showroom-')||e.key===null)reloadPublished()});window.addEventListener('beauty-data-changed',reloadPublished);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadPublished()});window.addEventListener('pageshow',reloadPublished);
+window.addEventListener('storage',e=>{if(e.key?.startsWith('beauty-showroom-')||e.key===null)reloadPublished()});window.addEventListener('beauty-data-changed',reloadPublished);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadPublished()});window.addEventListener('pageshow',reloadPublished);if(window.__BEAUTY_SHARED__)setInterval(()=>{if(!document.hidden)reloadPublished()},12000);
 load();applyPublished();
