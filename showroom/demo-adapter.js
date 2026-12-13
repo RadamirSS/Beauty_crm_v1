@@ -24,16 +24,16 @@ if(business!=='legacy'){
    makeService(6,'Rimozione e cura',30,20,'Rimozione delicata del prodotto e cura finale.','Mani','nail-detail.jpg',[1])];
   site={...site,name:'SOFIA · Nail Atelier',accent:'#783f46',theme:'minimal',contact:{...site.contact,address:'Torino · Demo'}};
  }else{
-  providers=[makeProvider(1,'Marta Ricci',[3,4,8]),makeProvider(2,'Giulia Bianchi',[1,2,7]),makeProvider(3,'Elena Conti',[5,6])];
+  providers=[makeProvider(1,'Marta Ricci',[3,4,8]),makeProvider(2,'Giulia Bianchi',[1,2,7]),makeProvider(3,'Elena Conti',[5,6]),makeProvider(4,'Anna Moretti',[3,4,8])];providers[3].workingPlan.monday=null;providers[3].workingPlan.saturday={start:'10:00',end:'19:00',breaks:[{start:'14:00',end:'15:00'}]};
   services=[
    makeService(1,'Taglio e piega',60,55,'Consulenza, taglio su misura e styling.','Capelli','hair.jpg',[2]),
    makeService(2,'Colore e trattamento',120,105,'Colore personalizzato e trattamento nutriente.','Capelli','hair.jpg',[2]),
-   makeService(3,'Manicure semipermanente',60,45,'Colore luminoso e finitura a lunga durata.','Mani e piedi','nail-polish.jpg',[1]),
-   makeService(4,'Pedicure estetico',60,45,'Cura estetica dei piedi e delle unghie.','Mani e piedi','pedicure.jpg',[1]),
+   makeService(3,'Manicure semipermanente',60,45,'Colore luminoso e finitura a lunga durata.','Mani e piedi','nail-polish.jpg',[1,4]),
+   makeService(4,'Pedicure estetico',60,45,'Cura estetica dei piedi e delle unghie.','Mani e piedi','pedicure.jpg',[1,4]),
    makeService(5,'Rituale viso illuminante',60,80,'Detersione, maschera e massaggio rilassante.','Viso e benessere','facial.jpg',[3]),
    makeService(6,'Laminazione ciglia',60,55,'Curvatura e luminosità.','Viso e benessere','portrait.jpg',[3]),
    makeService(7,'Rituale capelli',90,69,'Taglio, piega e trattamento nutriente in un unico appuntamento.','Offerte','hair.jpg',[2]),
-   makeService(8,'Rituale mani e piedi',120,79,'Manicure semipermanente e pedicure estetico.','Offerte','nail-hero.jpg',[1])];
+   makeService(8,'Rituale mani e piedi',120,79,'Manicure semipermanente e pedicure estetico.','Offerte','nail-hero.jpg',[1,4])];
   site={...site,name:'MAISON AURA',accent:'#33574a',theme:'elegant',contact:{...site.contact,address:'Torino · Demo'}};
  }
 }
