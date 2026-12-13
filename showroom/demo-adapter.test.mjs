@@ -310,3 +310,30 @@ test('membership lifecycle is complete and archival does not erase existing enti
  assert.equal((await api('workspace/package-issue',{packageId:pid,customerId:2})).status,409);assert.equal((await membership()).remaining,5);
  assert.equal((await api('workspace/package-status',{id,status:'cancelled'})).status,200);assert.equal((await api('workspace/package-status',{id,status:'active'})).status,409);assert.ok((await membership()).history.length>=4);
 });
+
+test('assistant preview is read-only, explicit apply is idempotent and scope is isolated',async()=>{
+ const state=new Map(),api=harness('en','/studio/workspace/',state,'?business=nails'),salon=harness('en','/studio/workspace/',state,'?business=salon');
+ const c=(await api('workspace/chatgpt-context',{})).data,service=c.services[0],before=service.price;
+ const plan={version:1,operations:[{kind:'service',id:service.id,price:before+3}]};
+ const r=await api('workspace/chatgpt-preview',{plan});assert.equal(r.status,200);assert.equal(r.data.status,'draft');
+ assert.equal((await api('workspace/chatgpt-context',{})).data.services[0].price,before);
+ assert.equal((await api('workspace/chatgpt-apply',{id:r.data.id,confirmed:false})).status,409);
+ assert.equal((await salon('workspace/chatgpt-apply',{id:r.data.id,confirmed:true})).status,409);
+ assert.equal((await api('workspace/chatgpt-apply',{id:r.data.id,confirmed:true})).data.status,'done');
+ assert.equal((await api('workspace/chatgpt-context',{})).data.services.find(x=>x.id===service.id).price,before+3);
+ assert.equal((await api('workspace/chatgpt-apply',{id:r.data.id,confirmed:true})).data.status,'done');
+ assert.equal((await api('workspace/chatgpt-preview',{plan:{version:1,operations:[{kind:'delete',id:service.id}]}})).status,409);
+ const pending=await api('workspace/chatgpt-preview',{plan:{version:1,operations:[{kind:'service',id:service.id,price:before+9}]}});
+ await api('workspace/rules',{reminder24:false});
+ assert.equal((await api('workspace/chatgpt-apply',{id:pending.data.id,confirmed:true})).status,409);
+});
+test('assistant publishes approved demo homepage without exposing personal data',async()=>{
+ const state=new Map(),api=harness('en','/studio/workspace/',state,'?business=nails'),pub=harness('en','/nails/',state);
+ const context=(await api('workspace/chatgpt-context',{})).data;
+ assert.ok(!JSON.stringify(context).includes('demo@example.invalid'));
+ const plan={version:1,operations:[{kind:'hero',language:'en',title:'A new editorial headline',body:'A fictional example'}]};
+ const r=await api('workspace/chatgpt-preview',{plan});assert.equal(r.status,200);
+ assert.notEqual((await pub('cms-public')).data.hero.title.en,'A new editorial headline');
+ assert.equal((await api('workspace/chatgpt-apply',{id:r.data.id,confirmed:true})).status,200);
+ assert.equal((await pub('cms-public')).data.hero.title.en,'A new editorial headline');
+});
