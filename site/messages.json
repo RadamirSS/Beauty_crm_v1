@@ -7344,5 +7344,65 @@
     "en": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM",
     "ru": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM",
     "uk": "BEAUTY CRM / DIGITAL BUSINESS PLATFORM"
+  },
+  "Il CMS permette di aggiornare la presentazione del business, le sezioni, le immagini e i contenuti multilingue. Pubblica una modifica e riapri il sito nello stesso browser.": {
+    "en": "The CMS lets you update business presentation, sections, images and multilingual content. Publish a change and reopen the website in the same browser.",
+    "ru": "CMS позволяет менять презентацию бизнеса, разделы, фотографии и многоязычный контент. Опубликуйте изменение и откройте сайт в том же браузере.",
+    "uk": "CMS дає змогу змінювати презентацію бізнесу, розділи, фотографії та багатомовний контент. Опублікуйте зміну й відкрийте сайт у тому самому браузері."
+  },
+  "Un punto di accesso per consultare lo storico, le visite residue, i vantaggi e le attività del salone. Dati e immagini sono illustrativi; gli acquisti non comportano addebiti.": {
+    "en": "One place to review history, remaining visits, benefits and salon activities. Data and images are illustrative; purchases do not incur charges.",
+    "ru": "Единый личный кабинет с историей, оставшимися посещениями, бонусами и мероприятиями салона. Данные и фотографии вымышлены, покупки не списывают деньги.",
+    "uk": "Єдиний особистий кабінет з історією, залишком відвідувань, бонусами й заходами салону. Дані та фото умовні, покупки не списують кошти."
+  },
+  "Segui una conversazione guidata dalla scelta del servizio alla conferma. La disponibilità proviene dal calendario di prova; verifica la nuova prenotazione nel CRM. Non è un collegamento WhatsApp attivo.": {
+    "en": "Follow a guided conversation from service selection to confirmation. Availability comes from the test calendar; verify the new booking in the CRM. This is not a live WhatsApp connection.",
+    "ru": "Пройдите диалог от выбора услуги до подтверждения. Свободные окна берутся из тестового календаря, а новую запись можно проверить в CRM. Это не подключённый WhatsApp.",
+    "uk": "Пройдіть діалог від вибору послуги до підтвердження. Вільні вікна беруться з тестового календаря, а новий запис можна перевірити в CRM. Це не підключений WhatsApp."
+  },
+  "Beauty CRM applica un approccio modulare alla progettazione software: siti, applicazioni gestionali, portali, automazioni e integrazioni possono essere sviluppati come un unico sistema, anche per settori diversi dal beauty.": {
+    "en": "Beauty CRM applies a modular approach to software development: websites, management applications, portals, automation and integrations can be developed as one system, including for industries beyond beauty.",
+    "ru": "Beauty CRM — пример модульного подхода к разработке: сайты, управленческие приложения, личные кабинеты, автоматизацию и интеграции можно объединить в одну систему, в том числе для отраслей за пределами beauty.",
+    "uk": "Beauty CRM — приклад модульного підходу до розробки: сайти, управлінські застосунки, особисті кабінети, автоматизацію та інтеграції можна об’єднати в одну систему, зокрема для галузей поза beauty."
+  },
+  "La configurazione finale, i collegamenti reali e i requisiti di sicurezza vengono definiti per ogni progetto. Questo ambiente di prova utilizza esclusivamente dati fittizi.": {
+    "en": "Final configuration, live connections and security requirements are defined for each project. This test environment uses fictional data only.",
+    "ru": "Итоговая конфигурация, реальные подключения и требования безопасности определяются для каждого проекта. Эта тестовая среда использует только вымышленные данные.",
+    "uk": "Остаточна конфігурація, реальні підключення й вимоги безпеки визначаються для кожного проєкту. Це тестове середовище використовує лише вигадані дані."
+  },
+  "Un sito che lavora insieme al CRM": {
+    "en": "A website that works with the CRM",
+    "ru": "Сайт, который работает вместе с CRM",
+    "uk": "Сайт, що працює разом із CRM"
+  },
+  "Il catalogo, gli orari, i prezzi e le offerte sono collegati al gestionale. Il cliente sceglie un servizio, trova un orario e invia una prenotazione senza dover aspettare una risposta manuale.": {
+    "en": "Catalog, hours, prices and offers connect to the management system. Customers choose a service, find a slot and submit a booking without waiting for a manual reply.",
+    "ru": "Каталог, график, цены и акции связаны с системой управления. Клиент выбирает услугу, находит свободное время и записывается без ожидания ручного ответа.",
+    "uk": "Каталог, графік, ціни й акції пов’язані із системою управління. Клієнт обирає послугу, знаходить вільний час і записується без очікування ручної відповіді."
+  },
+  "Un centro operativo per ogni dimensione": {
+    "en": "An operations hub for every business size",
+    "ru": "Единый центр управления для бизнеса любого масштаба",
+    "uk": "Єдиний центр управління для бізнесу будь-якого масштабу"
+  },
+  "Il professionista indipendente gestisce la propria agenda; il salone organizza più specialisti, procedure e vendite. Un unico flusso collega disponibilità, appuntamenti, clienti e visite.": {
+    "en": "An independent professional manages their own calendar; a salon coordinates specialists, treatments and sales. One workflow connects availability, bookings, customers and visits.",
+    "ru": "Частный мастер управляет своим расписанием, а салон координирует специалистов, процедуры и продажи. Единый процесс связывает доступность, записи, клиентов и визиты.",
+    "uk": "Приватний майстер керує своїм розкладом, а салон координує спеціалістів, процедури й продажі. Єдиний процес поєднує доступність, записи, клієнтів і візити."
+  },
+  "Oltre la gestione degli appuntamenti": {
+    "en": "Beyond appointment management",
+    "ru": "Больше, чем управление записями",
+    "uk": "Більше, ніж управління записами"
+  },
+  "Abbonamenti, fedeltà, contenuti, eventi, corsi e strumenti di comunicazione possono diventare parte della stessa piattaforma. Pagamenti, AI e collegamenti esterni qui sono simulati.": {
+    "en": "Packages, loyalty, content, events, courses and communication tools can be part of the same platform. Payments, AI and external connections are simulated here.",
+    "ru": "Абонементы, лояльность, контент, мероприятия, обучение и коммуникации могут стать частью одной платформы. Платежи, AI и внешние подключения здесь симулируются.",
+    "uk": "Абонементи, лояльність, контент, заходи, навчання й комунікації можуть стати частиною однієї платформи. Платежі, AI та зовнішні підключення тут симулюються."
+  },
+  "Torna alla panoramica": {
+    "en": "Back to overview",
+    "ru": "Вернуться к обзору",
+    "uk": "Повернутися до огляду"
   }
 }
