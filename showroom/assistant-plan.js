@@ -34,7 +34,7 @@ function checkSchedule(s,p,plan){
  const st=a.start.slice(11,16),en=a.end.slice(11,16);
  if(!w||a.end.slice(0,10)!==d||st<w.start||en>w.end||(w.breaks||[]).some(b=>overlap(st,en,b.start,b.end)))err('Existing appointments conflict with proposed hours');
  }}
-export function assistantContext(s){return {version:1,demo:true,timezone:'Europe/Rome',business:{name:s.site.name,mode:s.mode,soloProviderId:s.soloProviderId},services:s.services.filter(x=>!x.archived&&!x.bundleId).map(({id,name,description,duration,price,category,providers})=>({id,name,description,duration,price,category,providers})),professionals:s.providers.filter(p=>s.mode==='salon'||p.id===s.soloProviderId).map(({id,name,workingPlan,services})=>({id,name,workingPlan,services})),rules:{...s.rules},website:{hero:s.cms?.hero||{}},supportedOperations:['service','schedule','block','reminders','hero','offer','package']}}
+export function assistantContext(s){return {version:1,demo:true,timezone:'Europe/Rome',business:{name:s.site.name,mode:s.mode,soloProviderId:s.soloProviderId},services:s.services.filter(x=>!x.archived&&!x.bundleId).map(({id,name,description,duration,price,category,providers})=>({id,name,description,duration,price,category,providers})),professionals:s.providers.filter(p=>s.mode==='salon'||p.id===s.soloProviderId).map(({id,name,workingPlan,services})=>({id,name,workingPlan,services})),rules:{...s.rules},website:{hero:s.cms?.hero||{},pages:Object.fromEntries(Object.entries(s.cms?.pages||{}).map(([k,p])=>[k,{title:p.title||{},body:p.body||{},visible:p.visible}]))},summary:{appointments:s.appointments.filter(live).length,waitlist:s.waitlist?.filter(x=>!['booked','cancelled'].includes(x.status)).length||0,packages:s.growth?.packages?.filter(x=>!x.archived).length||0},supportedOperations:['service','schedule','block','reminders','hero','site-page','offer','package']}}
 const fingerprint=s=>JSON.stringify([s.mode,s.soloProviderId,s.services,s.providers,s.appointments,s.blocks,s.rules,s.cms,s.growth?.packages,s.site,s.draftSite]);
 function simulate(source,business,plan){
  only(plan,['version','operations']);if(plan.version!==1||!Array.isArray(plan.operations)||!plan.operations.length||plan.operations.length>12)err('Expected version 1 with 1–12 supported operations');
@@ -67,6 +67,13 @@ function simulate(source,business,plan){
    only(op,['kind','language','title','body']);if(business==='legacy'||!langs.includes(op.language))err('Choose a supported website and language');const h=s.cms.hero,l=op.language,title=str(op.title,180),body=op.body===undefined?h.body[l]||'':str(op.body,800);
    step('Website · '+l,{before:{title:h.title[l]||'',body:h.body[l]||''},after:{title,body},publication:'Demo website'});
    cmsAction(s,business,'hero-save',{...h,languages:[...new Set([...(h.languages||[]),l])],title:{...h.title,[l]:title},body:{...h.body,[l]:body}});break;
+  }
+  case 'site-page':{
+   only(op,['kind','key','language','title','body','visible']);if(business==='legacy'||!langs.includes(op.language)||!Object.hasOwn(s.cms.pages,op.key))err('Choose a supported website page and language');
+   const p=s.cms.pages[op.key],l=op.language,title=str(op.title,120),body=op.body===undefined?p.body[l]||'':str(op.body,1000),visible=op.visible===undefined?p.visible:op.visible;
+   if(typeof visible!=='boolean')err('Choose page visibility');
+   step('Website · '+op.key+' · '+l,{before:{title:p.title[l]||'',body:p.body[l]||'',visible:p.visible},after:{title,body,visible}});
+   cmsAction(s,business,'page-save',{...p,key:op.key,visible,languages:[...new Set([...(p.languages||[]),l])],title:{...p.title,[l]:title},body:{...p.body,[l]:body}});break;
   }
   case 'offer':{
    only(op,['kind','serviceId','language','title','price','start','end']);const svc=get(s.services,op.serviceId),l=op.language;if(business==='legacy'||!langs.includes(l)||svc.archived||svc.bundleId)err('Choose a supported website and service');const title=str(op.title,120),price=num(op.price,0,100000),start=date(op.start),end=date(op.end);if(start<today()||end<start)err('Invalid promotion dates');
