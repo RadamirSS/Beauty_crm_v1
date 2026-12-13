@@ -7189,5 +7189,20 @@
     "en": "Edit the service complex in Sales",
     "ru": "Редактируйте комплекс в разделе «Продажи и акции»",
     "uk": "Редагуйте комплекс у розділі «Продажі та акції»"
+  },
+  "Team di professionisti": {
+    "en": "Team of professionals",
+    "ru": "Команда специалистов",
+    "uk": "Команда фахівців"
+  },
+  "In parallelo": {
+    "en": "Parallel",
+    "ru": "Одновременно",
+    "uk": "Одночасно"
+  },
+  "In sequenza": {
+    "en": "Sequential",
+    "ru": "По очереди",
+    "uk": "Послідовно"
   }
 }
