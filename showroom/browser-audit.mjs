@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import vm from 'node:vm';
+import {createRequire} from 'node:module';
 import {chromium} from '../scripts/qa/node_modules/playwright/index.mjs';
 const root=resolve('showroom-dist'),types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(u.pathname);let file=resolve(root,'.'+pathname);if(!file.startsWith(root+sep)&&file!==root)throw Error('Forbidden');if((await stat(file)).isDirectory())file=resolve(file,'index.html');const body=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body)}catch{res.writeHead(404);res.end('Not found')}});
@@ -11,7 +12,10 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
 const messages=JSON.parse(await readFile('site/messages.json','utf8')),localeSource=await readFile('site/workspace/locale.js','utf8'),locale=vm.runInNewContext(localeSource.split('export const languages=')[0]+'\nrows;'),languages=['it','en','ru','uk'];
 const t=(lang,key)=>messages[key]?.[lang]??key,tr=(lang,key)=>locale[key]?.[languages.indexOf(lang)]??key;
-const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const require=createRequire(new URL('../scripts/qa/package.json',import.meta.url));
+let launch={headless:true,args:['--no-sandbox','--disable-dev-shm-usage']};
+if(process.env.SHOWROOM_SERVERLESS_CHROMIUM==='1'){const pkg=require('@sparticuz/chromium'),chrome=pkg.default??pkg;launch={headless:true,executablePath:await chrome.executablePath(),args:chrome.args};}
+const browser=await chromium.launch(launch);
 const errors=[];let pages=0,flows=0;
 try{
  for(const lang of languages)for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
