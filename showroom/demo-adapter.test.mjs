@@ -249,3 +249,30 @@ test('service complexes publish as a single qualified booking with summed durati
  assert.equal((await act('bundle-publish',{id:result.data.id,published:true})).status,200);
  await api('workspace/service-options',{id:3,archived:true});assert.ok(!(await api('catalog')).data.some(x=>x.id===serviceId));assert.ok(!(await api('cms-public')).data.bundles.some(x=>x.serviceId===serviceId));
 });
+
+test('local operations persist across independent workspace views, with validated inventory, money and conversation updates',async()=>{
+ const store=new Map(),api=harness('en','/studio/workspace/',store,'?business=salon'),other=harness('en','/studio/workspace/',store,'?business=salon');
+ const stock=await api('workspace/stock-save',{name:'Polish',unit:'pcs',minimum:2});assert.equal(stock.status,200);
+ assert.equal((await api('workspace/stock-move',{id:stock.data.id,delta:8,note:'Restock'})).status,200);
+ assert.equal((await api('workspace/stock-move',{id:stock.data.id,delta:-9})).status,409);
+ assert.equal((await other('workspace/snapshot')).data.advanced.stock.find(x=>x.id===stock.data.id).quantity,8);
+ const conv=await api('workspace/conversation-create',{customerId:1});assert.equal(conv.status,200);
+ assert.equal((await api('workspace/conversation-send',{id:conv.data.id,text:'Your appointment is confirmed'})).status,200);
+ assert.equal((await other('workspace/snapshot')).data.advanced.inbox[0].messages[0].text,'Your appointment is confirmed');
+ const a=(await api('workspace/snapshot')).data.appointments[0],entry={appointmentId:a.id,requestId:'payment-1',amount:5,type:'payment',method:'cash',date:today};
+ assert.equal((await api('workspace/ledger-entry',entry)).status,200);assert.equal((await api('workspace/ledger-entry',entry)).status,200);
+ assert.equal((await api('workspace/expense',{date:today,amount:12.50,description:'Supplies'})).status,200);
+ const snapshot=(await other('workspace/snapshot')).data;assert.equal(snapshot.appointments.find(x=>x.id===a.id).paidCents,500);assert.equal(snapshot.expenses[0].amount,1250);
+ assert.equal(snapshot.advanced.ledger.length,1);assert.ok(snapshot.customers.every(c=>c.lastName!=='Demo'));
+ assert.equal((await api('workspace/sandbox-channel',{channel:'WhatsApp',op:'connect'})).status,200);
+ assert.equal((await api('workspace/sandbox-channel',{channel:'WhatsApp',op:'test'})).status,200);
+ assert.equal((await other('workspace/sandbox-channels')).data.connections[0].tests,1);
+});
+test('new service in CRM is immediately bookable on website and booking persists in CRM',async()=>{
+ const store=new Map(),crm=harness('en','/studio/workspace/',store,'?business=nails'),web=harness('en','/nails/',store);
+ const created=await crm('workspace/service-save',{name:'Summer nails',category:'Mani',description:'Care and color',duration:45,price:39,providerIds:[1]});assert.equal(created.status,200);
+ const service=(await web('catalog')).data.find(s=>s.id===created.data.id);assert.equal(service.name,'Summer nails');assert.equal(service.providers[0].price,39);
+ const slots=(await web('slots?serviceId='+service.id+'&providerId=1&date='+date)).data;assert.ok(slots.length);
+ const result=await web('book',{serviceId:service.id,providerId:1,date,time:slots[0],name:'Test Client',phone:'+39000000000',requestId:'summer',expectedPriceCents:3900});assert.equal(result.status,200);
+ assert.ok((await crm('workspace/snapshot')).data.appointments.some(a=>a.id===result.data.id&&a.serviceId===service.id&&a.agreedCents===3900));
+});
