@@ -5,6 +5,7 @@ const dictionary=JSON.parse(readFileSync(new URL('../site/messages.json',import.
 const validBusiness=new Set(['legacy','nails','salon']);
 const publicReads=new Set(['catalog','profile','site-content','cms-public','slots','booking-days','experience','health','verify-code']);
 const publicWrites=new Set(['book','manage','waitlist','gift-request','chat','experience-action']);
+const publicFields={book:['serviceId','providerId','date','time','name','email','phone','expectedPriceCents','reminders','requestId'],manage:['token','action','date','time'],waitlist:['serviceId','providerId','date','phone','consent'],['gift-request']:['amount','recipient','email','message','design','deliveryDate'],chat:['session','message','phone']};
 const staffReads=new Set(['workspace/session','workspace/snapshot','workspace/cms','workspace/growth','workspace/site-preview','workspace/integration-list','workspace/mcp-status','workspace/integration-digest-status','workspace/visit-attention']);
 const bytes=x=>Buffer.byteLength(x,'utf8');
 const maxState=2_500_000;
@@ -28,9 +29,9 @@ export function redisStore(url,token,namespace){
  const u=new URL(url);if(u.protocol!=='https:'||!u.hostname.endsWith('.upstash.io')||!token||! /^[A-Za-z0-9_-]{1,60}$/.test(namespace))throw Error('Invalid shared demo database configuration');
  async function command(...args){const res=await fetch(u.origin,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(6000),cache:'no-store'});const x=await res.json();if(!res.ok||x.error)throw Error('Shared demo storage unavailable');return x.result}
  const prefix='beauty-demo:'+namespace+':';
- const casScript="local v=redis.call('GET',KEYS[1]); if (v or '') ~= ARGV[1] then return 0 end; redis.call('SET',KEYS[1],ARGV[2]); return 1";
+ const casScript="local v=redis.call('GET',KEYS[1]); if (v or '') ~= ARGV[1] then return 0 end; if tonumber(ARGV[3]) > 0 then redis.call('SET',KEYS[1],ARGV[2],'EX',ARGV[3]) else redis.call('SET',KEYS[1],ARGV[2]) end; return 1";
  const rateScript="local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; return n";
- return {get:key=>command('GET',prefix+key),cas:async(key,old,value)=>Number(await command('EVAL',casScript,1,prefix+key,old??'',value))===1,rate:key=>command('EVAL',rateScript,1,prefix+'rate:'+key)};
+ return {get:key=>command('GET',prefix+key),cas:async(key,old,value,ttl=0)=>Number(await command('EVAL',casScript,1,prefix+key,old??'',value,ttl))===1,rate:key=>command('EVAL',rateScript,1,prefix+'rate:'+key)};
 }
 function invoke({business,language,pathname,path,method,body,raw}){
  const key=business==='legacy'?'beauty-showroom-v1':'beauty-showroom-v2-'+business;
@@ -54,8 +55,8 @@ export function createSharedHandler({store,auth}){
    if(route==='workspace/login'){if(method!=='POST'||!auth.login(body.username,body.password))return fail(401,'Invalid login');return {status:200,body:{username:'demo',role:'owner',csrf:'showroom-only',checkoutEnabled:true,pages:['overview','calendar','waitlist','clients','services','team','website','messages','automation','finance','inventory','packages','analytics','integrations','chatgpt','settings',...(business==='salon'?['experience','cms']:business==='nails'?['cms']:[])]},cookie:auth.issue()}}
    if(route==='workspace/logout'){if(method!=='POST')return fail(405,'Method not allowed');return {status:200,body:{ok:true},clearCookie:true}}
    if(staff&&!logged)return fail(401,'Login required');
-   if(route==='workspace/portal-invite'){if(method!=='POST'||business!=='salon'||![1,2,3,4].includes(Number(body.customerId)))return fail(400,'Fictional demo profiles only');const code=randomBytes(18).toString('base64url'),k='invite:'+business+':'+hash(code).toString('hex'),value=JSON.stringify({customerId:Number(body.customerId),exp:Date.now()+15*60_000});if(!await store.cas(k,null,value))return fail(409,'Invite unavailable');return {status:200,body:{code,expiresIn:900}}}
-   if(route==='experience-login'){if(method!=='POST'||business!=='salon')return fail(405,'Method not allowed');const code=String(body.code||'');if(!/^[A-Za-z0-9_-]{24}$/.test(code))return fail(401,'Invalid login');const k='invite:'+business+':'+hash(code).toString('hex'),v=await store.get(k);if(!v)return fail(401,'Invalid login');const data=JSON.parse(v);if(data.exp<Date.now()||data.used||!await store.cas(k,v,JSON.stringify({...data,used:true})))return fail(401,'Invalid login');return {status:200,body:{customerId:data.customerId},clientCookie:auth.issue({role:'client',business,customerId:data.customerId})}}
+   if(route==='workspace/portal-invite'){if(method!=='POST'||business!=='salon'||![1,2,3,4].includes(Number(body.customerId)))return fail(400,'Fictional demo profiles only');const code=randomBytes(18).toString('base64url'),k='invite:'+business+':'+hash(code).toString('hex'),value=JSON.stringify({customerId:Number(body.customerId),exp:Date.now()+15*60_000});if(!await store.cas(k,null,value,900))return fail(409,'Invite unavailable');return {status:200,body:{code,expiresIn:900}}}
+   if(route==='experience-login'){if(method!=='POST'||business!=='salon')return fail(405,'Method not allowed');const code=String(body.code||'');if(!/^[A-Za-z0-9_-]{24}$/.test(code))return fail(401,'Invalid login');const k='invite:'+business+':'+hash(code).toString('hex'),v=await store.get(k);if(!v)return fail(401,'Invalid login');const data=JSON.parse(v);if(data.exp<Date.now()||data.used||!await store.cas(k,v,JSON.stringify({...data,used:true}),900))return fail(401,'Invalid login');return {status:200,body:{customerId:data.customerId},clientCookie:auth.issue({role:'client',business,customerId:data.customerId})}}
    if(route==='experience-logout'){if(method!=='POST')return fail(405,'Method not allowed');return {status:200,body:{ok:true},clearClientCookie:true}}
    if(route==='experience'||route==='experience-action'){
     if(clientAuth?.role!=='client'||clientAuth.business!==business||![1,2,3,4].includes(clientAuth.customerId))return fail(401,'Login required');
@@ -64,6 +65,7 @@ export function createSharedHandler({store,auth}){
    if(!staff&&!(method==='GET'?publicReads.has(route):publicWrites.has(route)))return fail(404,'Unknown route');
    if(staff&&method==='GET'&&!staffReads.has(route))return fail(405,'Method not allowed');
    if(staff&&method==='POST'&&['workspace/session','workspace/snapshot','workspace/cms','workspace/growth','workspace/site-preview'].includes(route))return fail(405,'Method not allowed');
+   if(!staff&&method==='POST'&&publicFields[route])body=Object.fromEntries(publicFields[route].filter(k=>Object.hasOwn(body,k)).map(k=>[k,body[k]]));
    // The public showroom never collects actual contact data: only fictional addresses are accepted.
    if(!staff&&method==='POST'&&['book','gift-request','waitlist','chat'].includes(route)){
     const email=String(body.email||'');if(email&&!/^[^@\s]+@(?:[^@\s]+\.)?invalid$/i.test(email))return fail(400,'Use a fictional .invalid email');
