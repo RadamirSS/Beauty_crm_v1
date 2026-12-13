@@ -337,3 +337,12 @@ test('assistant publishes approved demo homepage without exposing personal data'
  assert.equal((await api('workspace/chatgpt-apply',{id:r.data.id,confirmed:true})).status,200);
  assert.equal((await pub('cms-public')).data.hero.title.en,'A new editorial headline');
 });
+
+// Regression: Italy has crossed midnight while UTC is still on the previous day.
+test('business day follows Europe/Rome midnight in winter and summer',async()=>{
+ const {businessDay}=await import('./presentation-model.js');
+ assert.equal(businessDay(0,new Date('2026-12-13T23:15:00Z')),'2026-12-14');
+ assert.equal(businessDay(-1,new Date('2026-12-13T23:15:00Z')),'2026-12-13');
+ assert.equal(businessDay(1,new Date('2026-07-13T22:15:00Z')),'2026-07-15');
+ assert.equal(businessDay(0,new Date('2026-12-13T22:15:00Z')),'2026-12-13');
+});
