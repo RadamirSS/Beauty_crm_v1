@@ -1,6 +1,10 @@
 import {language} from '/studio/i18n.js';
 document.querySelector('#current-language').textContent=language==='uk'?'UA':language.toUpperCase();
 const menus=[...document.querySelectorAll('.header-menu')];
+// A page scroll must dismiss an open dropdown; scrolling inside the dropdown does not.
+let lastPageY=window.scrollY;
+window.addEventListener('scroll',()=>{const y=window.scrollY;if(Math.abs(y-lastPageY)>8){for(const m of menus)m.open=false;lastPageY=y;}},{passive:true});
+window.addEventListener('orientationchange',()=>{for(const m of menus)m.open=false;});
 for(const m of menus)m.addEventListener('toggle',()=>{if(m.open)for(const other of menus)if(other!==m)other.open=false});
 document.addEventListener('click',e=>{for(const m of menus)if(!m.contains(e.target))m.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of menus)if(m.open){m.open=false;m.querySelector('summary').focus()}});
