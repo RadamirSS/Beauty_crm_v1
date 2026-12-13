@@ -270,3 +270,8 @@ h1,h2,h3{hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word;word-break:n
 }
 @media(max-width:359px){.hero h1{font-size:37px}.feature h3,.demo-card h3{font-size:27px}.product-body,.card-content,.feature{padding:16px}.comparison th,.comparison td{font-size:10px;padding:10px 4px}}
 @media(prefers-reduced-motion:reduce){.btn,.demo-open,.ui-arrow,.ui-chevron{transition:none!important}}
+
+.network-nodes .channel-icon{flex:0 0 20px;width:20px;height:20px;opacity:.86}
+.network-nodes button[aria-pressed=true] .channel-icon{opacity:1}
+.network-nodes button:not([aria-pressed=true]):hover{background:#39342E}
+@media(max-width:359px){.network-nodes button{font-size:12px;gap:6px;padding:8px}.network-nodes .channel-icon{width:17px;height:17px;flex-basis:17px}}
