@@ -2,23 +2,23 @@ import {uploadCMSImage} from './cms-ui.js';
 import {createQr} from './qr.js';
 // Shared staff and customer UI for the showroom-only business modules.
 const rows={
-demoLab:["Laboratorio demo","Demo operations","Демо-операции","Демо-операції"],
-checkout:["Acquisti demo","Demo checkout","Демо-покупки","Демо-покупки"],
+demoLab:["Gestione operativa","Business operations","Управление бизнесом","Керування бізнесом"],
+checkout:["Acquisti","Purchases","Покупки","Покупки"],
 webinars:["Webinar","Webinars","Вебинары","Вебінари"],
 assistant:["Assistente virtuale","Virtual assistant","Виртуальный ассистент","Віртуальний асистент"],
-sandbox:["Simulazioni interattive: nessun pagamento, messaggio, pubblicazione o collegamento esterno reale.","Interactive simulations: no actual payments, messages, publishing or external connections.","Интерактивная симуляция: без реальных платежей, сообщений, публикаций и внешних подключений.","Інтерактивна симуляція: без реальних платежів, повідомлень, публікацій і зовнішніх підключень."],
-pay:["Simula pagamento","Simulate payment","Симулировать оплату","Симулювати оплату"],
-decline:["Simula rifiuto","Simulate decline","Симулировать отказ","Симулювати відмову"],
-paid_demo:["Pagato (demo)","Paid (demo)","Оплачено (демо)","Оплачено (демо)"],
-declined_demo:["Rifiutato (demo)","Declined (demo)","Отклонено (демо)","Відхилено (демо)"],
+sandbox:["I servizi esterni sono in modalità test.","External services are in test mode.","Внешние сервисы в тестовом режиме.","Зовнішні сервіси в тестовому режимі."],
+pay:["Paga in modalità test","Pay in test mode","Оплатить в тестовом режиме","Сплатити в тестовому режимі"],
+decline:["Verifica rifiuto","Test declined payment","Проверить отказ оплаты","Перевірити відмову оплати"],
+paid_demo:["Pagato · test","Paid · test","Оплачено · тест","Сплачено · тест"],
+declined_demo:["Rifiutato","Declined","Отклонено","Відхилено"],
 gift:["Buono regalo","Gift card","Подарочный сертификат","Подарунковий сертифікат"],
 package:["Percorso","Treatment plan","Абонемент","Абонемент"],
 event:["Evento","Event","Мероприятие","Подія"],
-deliver:["Simula consegna","Simulate delivery","Симулировать доставку","Симулювати доставку"],
-deliveryLog:["Registro consegne demo","Demo delivery log","Журнал демо-доставки","Журнал демо-доставки"],
+deliver:["Registra consegna","Record delivery","Зафиксировать доставку","Зафіксувати доставку"],
+deliveryLog:["Registro consegne","Delivery log","Журнал доставки","Журнал доставки"],
 agenda:["Agenda (una voce per riga)","Agenda (one item per line)","Программа (по строкам)","Програма (по рядках)"],
-join:["Entra nella sala demo","Join demo room","Войти в демо-комнату","Увійти в демо-кімнату"],
-webinarRoom:["Sala webinar dimostrativa","Demo webinar room","Демонстрационная комната вебинара","Демонстраційна кімната вебінару"],
+join:["Entra nella sala","Join room","Войти в комнату","Увійти до кімнати"],
+webinarRoom:["Sala webinar","Webinar room","Комната вебинара","Кімната вебінару"],
 knowledge:["Base di conoscenza","Knowledge base","База знаний","База знань"],
 topic:["Argomento","Topic","Тема","Тема"],
 prices:["Prezzi","Prices","Цены","Ціни"],
@@ -36,13 +36,13 @@ media:["Studio contenuti","Content studio","Студия контента","Ст
 script:["Copione (una scena per riga)","Script (one scene per line)","Сценарий (по сценам, построчно)","Сценарій (по сценах, построково)"],
 storyboard:["Storyboard e sottotitoli","Storyboard and captions","Раскадровка и субтитры","Розкадрування й субтитри"],
 translate:["Salva versione tradotta","Save translated version","Сохранить перевод","Зберегти переклад"],
-publishDemo:["Simula pubblicazione","Simulate publication","Симулировать публикацию","Симулювати публікацію"],
-published_demo:["Pubblicato (demo)","Published (demo)","Опубликовано (демо)","Опубліковано (демо)"],
+publishDemo:["Pubblica in anteprima","Publish preview","Опубликовать предпросмотр","Опублікувати перегляд"],
+published_demo:["Pubblicato in anteprima","Preview published","Предпросмотр опубликован","Перегляд опубліковано"],
 channels:["Canali e integrazioni","Channels and integrations","Каналы и интеграции","Канали та інтеграції"],
-connect:["Collega demo","Connect demo","Подключить демо","Підключити демо"],
+connect:["Collega in modalità test","Connect in test mode","Подключить в тестовом режиме","Підключити в тестовому режимі"],
 disconnect:["Scollega","Disconnect","Отключить","Відключити"],
-testChannel:["Invia test demo","Send demo test","Отправить демо-тест","Надіслати демо-тест"],
-connected:["Collegato (demo)","Connected (demo)","Подключено (демо)","Підключено (демо)"],
+testChannel:["Verifica connessione","Test connection","Проверить подключение","Перевірити підключення"],
+connected:["Collegato · test","Connected · test","Подключено · тест","Підключено · тест"],
 disconnected:["Non collegato","Not connected","Не подключено","Не підключено"],
 campaigns:["Campagne e attribuzione","Campaigns & attribution","Кампании и атрибуция","Кампанії та атрибуція"],
 spend:["Spesa (€)","Spend (€)","Расходы (€)","Витрати (€)"],
@@ -50,7 +50,7 @@ impressions:["Impressioni","Impressions","Показы","Покази"],
 clicks:["Clic","Clicks","Клики","Кліки"],
 bookings:["Prenotazioni","Bookings","Записи","Записи"],
 revenue:["Ricavi (€)","Revenue (€)","Выручка (€)","Виторг (€)"],
-backup:["Backup demo","Demo backup","Демо-резервирование","Демо-резервування"],
+backup:["Backup","Backup","Резервирование","Резервування"],
 verifyBackup:["Simula verifica ripristino","Simulate restore verification","Симулировать проверку восстановления","Симулювати перевірку відновлення"],
 backupVerified:["Verificato (simulazione)","Verified (simulation)","Проверено (симуляция)","Перевірено (симуляція)"],
 backupHint:["Anteprima dei conteggi. Non è un backup di produzione.","Record-count preview, not a production backup.","Снимок количества записей, не резервная копия продакшена.","Знімок кількості записів, не резервна копія продакшену."],
@@ -63,7 +63,7 @@ mediaHint:["Prepara una bozza da un copione, con scene e sottotitoli modificabil
 preview:["Anteprima","Preview","Предпросмотр","Попередній перегляд"],
 next:["Avanti","Next","Далее","Далі"],
 previous:["Indietro","Previous","Назад","Назад"],
-sample:["Modello demo","Demo template","Демо-шаблон","Демо-шаблон"],
+sample:["Usa modello","Use template","Использовать шаблон","Використати шаблон"],
 sampleScript:["Scopri il nostro studio.\nScegli il tuo trattamento.\nPrenota online.","Discover our studio.\nChoose your treatment.\nBook online.","Познакомьтесь с нашей студией.\nВыберите процедуру.\nЗапишитесь онлайн.","Познайомтеся з нашою студією.\nОберіть процедуру.\nЗапишіться онлайн."],
 
 photos:["Foto prima e dopo","Before & after","Фото до и после","Фото до та після"],
@@ -91,20 +91,20 @@ correct:["Risposta corretta (1–3)","Correct answer (1–3)","Верный от
 answer:["Risposta","Answer","Ответ","Відповідь"],
 passed:["Verifica superata","Quiz passed","Тест пройден","Тест пройдено"],
 tryAgain:["Riprova la verifica","Try the quiz again","Повторите тест","Повторіть тест"],
-certificate:["Attestato demo","Demo certificate","Демо-сертификат обучения","Демо-сертифікат навчання"],
+certificate:["Attestato di formazione","Training certificate","Сертификат обучения","Сертифікат навчання"],
 print:["Stampa","Print","Распечатать","Роздрукувати"],
 verify:["Verifica codice","Verify code","Проверить код","Перевірити код"],
 feedback:["Feedback evento","Event feedback","Отзыв о мероприятии","Відгук про подію"],
 rating:["Valutazione (1–5)","Rating (1–5)","Оценка (1–5)","Оцінка (1–5)"],
-run:["Esegui coda demo","Run demo queue","Обработать демо-очередь","Обробити демо-чергу"],
-delivered_demo:["Consegnato in simulazione","Simulated delivery","Отправлено в симуляции","Надіслано в симуляції"],
+run:["Elabora coda","Process queue","Обработать очередь","Обробити чергу"],
+delivered_demo:["Registrato nel log","Recorded in log","Записано в журнал","Записано в журнал"],
 graph:["Andamento delle misurazioni","Measurement trend","Динамика измерений","Динаміка вимірювань"],
 notValid:["ANTEPRIMA · NON VALIDO","PREVIEW · NOT VALID","ОБРАЗЕЦ · НЕДЕЙСТВИТЕЛЕН","ЗРАЗОК · НЕДІЙСНИЙ"],
 course:["Corso","Course","Курс","Курс"],
 consentRequired:["Consenso richiesto","Consent required","Требуется согласие","Потрібна згода"],
 download:["Scarica anteprima","Download preview","Скачать образец","Завантажити зразок"],
 
- invite:['Invito cliente demo','Demo client invitation','Приглашение демо-клиента','Запрошення демо-клієнта'],inviteHelp:['Codice monouso, valido 15 minuti. Condividilo solo con il tester.','One-time code valid for 15 minutes. Share it only with the tester.','Одноразовый код на 15 минут. Передайте только тестировщику.','Одноразовий код на 15 хвилин. Передайте лише тестувальнику.'],login:['Accedi','Sign in','Войти','Увійти'],logout:['Esci','Sign out','Выйти','Вийти'],inviteCode:['Codice di invito','Invitation code','Код приглашения','Код запрошення'],privateHint:['Area demo protetta da invito. Richiedi un codice alla reception.','Invitation-protected demo area. Ask reception for a code.','Демо-кабинет по приглашению. Запросите код у администратора.','Демо-кабінет за запрошенням. Запитайте код в адміністратора.'],
+ invite:["Invito cliente","Client invitation","Приглашение клиента","Запрошення клієнта"],inviteHelp:['Codice monouso, valido 15 minuti. Condividilo solo con il tester.','One-time code valid for 15 minutes. Share it only with the tester.','Одноразовый код на 15 минут. Передайте только тестировщику.','Одноразовий код на 15 хвилин. Передайте лише тестувальнику.'],login:['Accedi','Sign in','Войти','Увійти'],logout:['Esci','Sign out','Выйти','Вийти'],inviteCode:['Codice di invito','Invitation code','Код приглашения','Код запрошення'],privateHint:["Area personale protetta da invito.","Invitation-protected client area.","Личный кабинет по приглашению.","Особистий кабінет за запрошенням."],
  title:['Sviluppo clienti','Client growth','Развитие клиентов','Розвиток клієнтів'],
  portal:['Area personale','Client area','Личный кабинет','Особистий кабінет'],
  demo:['Solo dati fittizi. Questa demo non autentica clienti, non riscuote pagamenti e non invia messaggi.','Fictional data only. This demo does not authenticate clients, collect payments or send messages.','Только вымышленные данные. Демо не авторизует реальных клиентов, не принимает платежи и не отправляет сообщения.','Лише вигадані дані. Демо не авторизує реальних клієнтів, не приймає платежі й не надсилає повідомлення.'],
@@ -171,8 +171,8 @@ function ui(root,lang,request,publicMode=false,initialTab=null){
  }
  function demoCustomer(content){const s=state,d=s.demo;if(!d||!s.profile)return;
   if(tab==='checkout'){const tiles=[];for(const amount of d.giftAmounts)tiles.push(line(L('gift'),cash(amount*100),...payButtons('gift',String(amount))));for(const p of d.packages)tiles.push(line(p.name,cash(p.priceCents),...payButtons('package',p.id)));for(const c of s.courses.filter(c=>!s.enrollments.some(e=>e.courseId===c.id)))tiles.push(line(c.title,cash(c.priceCents),...payButtons('course',c.id)));for(const e of s.events.filter(e=>e.available>0&&!s.registrations.some(r=>r.eventId===e.id)))tiles.push(line(e.title,cash(e.priceCents),...payButtons('event',e.id)));content.append(card('checkout',note('sandbox'),...tiles),card('history',list(d.payments,x=>line(x.id,L(x.kind)+' · '+cash(x.amountCents)+' · '+L(x.status)))));}
-  if(tab==='webinars')content.append(card('webinars',note('sandbox'),list(d.webinars,w=>{const reg=d.seats.find(x=>x.webinarId===w.id);return append(make('div','growth-item'),line(w.title,w.date+' · '+w.available+'/'+w.capacity,!reg&&w.available>0?button('register',()=>action('demo-webinar-register',{id:w.id})):reg&&!reg.joined?button('join',()=>action('demo-webinar-join',{id:w.id})):null),reg?.joined?previewFrames(L('webinarRoom')+' · '+w.title,w.agenda):null)})));
-  if(tab==='assistant'){const fallback={prices:'fallbackPrices',hours:'fallbackHours',booking:'fallbackBooking',offers:'fallbackOffers',aftercare:'fallbackCare'};content.append(card('assistant',note('sandbox'),form([['topic','topic','select','',topics]],'ask',async b=>{const res=await action('demo-assistant',{...b,language:lang});if(res){reply=res.answer||L(fallback[b.topic]);draw()}}),reply?make('p','growth-note',reply):null,anchor('book','/salon/prenota.html'),anchor('offers','/salon/offers.html')),card('handoff',form([['question','question','textarea']],'request',b=>action('demo-handoff',b)),list(d.handoffs,x=>line(x.question,x.answer||L(x.status)))));}
+  if(tab==='webinars')content.append(card('webinars',list(d.webinars,w=>{const reg=d.seats.find(x=>x.webinarId===w.id);return append(make('div','growth-item'),line(w.title,w.date+' · '+w.available+'/'+w.capacity,!reg&&w.available>0?button('register',()=>action('demo-webinar-register',{id:w.id})):reg&&!reg.joined?button('join',()=>action('demo-webinar-join',{id:w.id})):null),reg?.joined?previewFrames(L('webinarRoom')+' · '+w.title,w.agenda):null)})));
+  if(tab==='assistant'){const fallback={prices:'fallbackPrices',hours:'fallbackHours',booking:'fallbackBooking',offers:'fallbackOffers',aftercare:'fallbackCare'};content.append(card('assistant',form([['topic','topic','select','',topics]],'ask',async b=>{const res=await action('demo-assistant',{...b,language:lang});if(res){reply=res.answer||L(fallback[b.topic]);draw()}}),reply?make('p','growth-note',reply):null,anchor('book','/salon/prenota.html'),anchor('offers','/salon/offers.html')),card('handoff',form([['question','question','textarea']],'request',b=>action('demo-handoff',b)),list(d.handoffs,x=>line(x.question,x.answer||L(x.status)))));}
  }
  function staff(){
   const s=state,content=make('div','growth-grid');
@@ -199,12 +199,12 @@ function ui(root,lang,request,publicMode=false,initialTab=null){
   extraCustomer(content);demoCustomer(content);return content;
  }
  function draw(){
-  if(!root.isConnected)return;const top=append(make('div','growth-top'),title(publicMode?'portal':'title'),note('demo'));
+  if(!root.isConnected)return;const top=append(make('div','growth-top'),title(publicMode?'portal':'title'));
   if(publicMode&&window.__BEAUTY_SHARED__){top.append(note('privateHint'),button('logout',async()=>{try{await request('experience-logout',{});showLogin()}catch{status.textContent=L('error')}}),anchor('back','/salon/'));}
   else if(publicMode){const choose=make('select');choose.setAttribute('aria-label',L('client'));for(const c of state.profiles){const o=make('option','',c.name);o.value=c.id;choose.append(o);}choose.value=String(cid);choose.onchange=()=>{cid=Number(choose.value);status.textContent='';load();};top.append(note('portalHint'),choose,anchor('back','/salon/'));}
   root.replaceChildren(append(make('div','growth-shell'),top,tabs(),status,publicMode?customer():staff()));
  }
- function showLogin(){state=null;if(!root.isConnected)return;const box=append(make('div','growth-shell'),title('portal'),note('demo'),note('privateHint'),status,card('login',form([['code','inviteCode','text']],'login',async b=>{try{const result=await request('experience-login',b);cid=result.customerId;status.textContent='';await load()}catch(e){status.textContent=L('error')}})),anchor('back','/salon/'));root.replaceChildren(box)}
+ function showLogin(){state=null;if(!root.isConnected)return;const box=append(make('div','growth-shell'),title('portal'),note('privateHint'),status,card('login',form([['code','inviteCode','text']],'login',async b=>{try{const result=await request('experience-login',b);cid=result.customerId;status.textContent='';await load()}catch(e){status.textContent=L('error')}})),anchor('back','/salon/'));root.replaceChildren(box)}
  let seq=0;async function load(){const ticket=++seq;try{const next=await request(publicMode?'experience?customerId='+cid:'growth');if(ticket!==seq)return;state=next;if(publicMode&&window.__BEAUTY_SHARED__&&state.profile)cid=state.profile.id;if(publicMode&&!state.profile&&state.profiles.length){cid=state.profiles[0].id;state=await request('experience?customerId='+cid);}draw();}catch(e){if(root.isConnected){if(publicMode&&window.__BEAUTY_SHARED__)showLogin();else root.replaceChildren(title(publicMode?'portal':'title'),note('error'));}}}
  if(publicMode){window.addEventListener('storage',e=>{if(e.key?.startsWith('beauty-showroom-')||e.key===null)load()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});}
  load();
