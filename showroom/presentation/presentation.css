@@ -108,3 +108,15 @@ h1{font-size:clamp(52px,6.7vw,100px)}h2{font-size:clamp(40px,4.6vw,68px)}h3{font
 }
 @media(max-width:380px){:root{--gutter:16px}.hero h1{font-size:46px}.header-inner{gap:6px}.brand{font-size:22px}.header-menu summary{min-width:40px;padding-inline:8px}.feature{grid-template-columns:1fr}.journey-tabs button{font-size:10px}.btn{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Editorial ecosystem: six linked destinations, one visual identity. */
+h1,h2,h3{overflow-wrap:break-word}
+.section-heading:not(:has(>p)){display:block}
+.ecosystem{background:var(--espresso);color:var(--porcelain);padding:clamp(28px,6vw,80px);margin:38px 0;border-radius:4px}
+.ecosystem .section-heading p{color:var(--stone)}
+.ecosystem-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.ecosystem-map>a{min-height:84px;display:flex;align-items:center;gap:12px;padding:18px;border:1px solid #756C62;color:var(--porcelain);font-size:15px;font-weight:600;overflow-wrap:anywhere;border-radius:4px}
+.ecosystem-map>a span{color:var(--stone);font-size:11px;font-weight:400}.ecosystem-map>a:hover{background:#39342E}
+.ecosystem-center{grid-column:1/-1;min-height:105px;border-top:1px solid #756C62;border-bottom:1px solid #756C62;display:flex;align-items:center;justify-content:center;gap:14px}
+.ecosystem-center strong{font:400 clamp(36px,4vw,60px)/1.1 var(--display)}.ecosystem-center .mark{background:#4A4138}
+@media(max-width:720px){.ecosystem{padding:28px 20px}.ecosystem-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecosystem-map>a{padding:12px 10px;min-height:66px;font-size:12px}.ecosystem-center{grid-column:1/-1;grid-row:1;min-height:76px}}
