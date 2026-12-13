@@ -3,7 +3,7 @@ import {installDemoRuntime} from './demo-adapter.js';
 import {readFileSync} from 'node:fs';
 const dictionary=JSON.parse(readFileSync(new URL('../site/messages.json',import.meta.url),'utf8'));
 const validBusiness=new Set(['legacy','nails','salon']);
-const publicReads=new Set(['catalog','profile','site-content','cms-public','slots','booking-days','experience','health']);
+const publicReads=new Set(['catalog','profile','site-content','cms-public','slots','booking-days','experience','health','verify-code']);
 const publicWrites=new Set(['book','manage','waitlist','gift-request','chat','experience-action']);
 const staffReads=new Set(['workspace/session','workspace/snapshot','workspace/cms','workspace/growth','workspace/site-preview','workspace/integration-list','workspace/mcp-status','workspace/integration-digest-status','workspace/visit-attention']);
 const bytes=x=>Buffer.byteLength(x,'utf8');
