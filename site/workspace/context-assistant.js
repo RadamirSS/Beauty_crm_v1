@@ -69,6 +69,7 @@ export function createContextAssistant({lang,page,section,api,icon,routeLabel,sc
  let context=null,selected=null,build=null,sequence=0,recognition=null;
  const chooser=make('div','assistant-scenarios'),fields=make('div','assistant-fields'),result=make('div','assistant-result');
  const suggest=action(L('choose'),()=>{const text=request.value.toLocaleLowerCase(lang);const match=[
+ ['create',/create a service|new service|nuovo servizio|созда.{0,12}услуг|нов.{0,10}услуг|створ.{0,12}послуг|créer une prestation|neue leistung|crear servicio/iu],
  ['price',/price|prezz|цен|цін|tarif|prix|preis|precio|durat|длительн|тривал/iu],
  ['schedule',/hours|schedule|orar|график|распис|розклад|horair|arbeitszeit|horario/iu],
  ['block',/block|blocc|закры|закри|bloqu|sperr/iu],
@@ -104,7 +105,7 @@ export function createContextAssistant({lang,page,section,api,icon,routeLabel,sc
    // Only prefill an explicit amount in a request with an unambiguous EUR marker.
    const m=request.value.match(/(?:€\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur|евро))/i);if(m)price.value=(m[1]||m[2]).replace(',','.');
    const mins=request.value.match(/(\d{1,3})\s*(?:min\b|мин\b|хв\b|minutes\b)/iu);if(mins)duration.value=mins[1];
-   grid.append(k==='price'?field('service',sel):field('name',name),k==='create'?field('provider',staff):null,field('cost',price),field('duration',duration));build=()=>({kind:'service',...(k==='price'?{id:readNumber(sel)}:{name:name.value,providerId:readNumber(staff)}),price:readNumber(price),duration:readNumber(duration)});
+   add(grid,k==='price'?field('service',sel):field('name',name),k==='create'?field('provider',staff):null,field('cost',price),field('duration',duration));build=()=>({kind:'service',...(k==='price'?{id:readNumber(sel)}:{name:name.value,providerId:readNumber(staff)}),price:readNumber(price),duration:readNumber(duration)});
   }else if(k==='schedule'){
    const p=provider(),start=val('time','09:00'),end=val('time','18:00'),bs=val('time','13:00'),be=val('time','14:00');bs.required=be.required=false;const checks=dayList.map((d,i)=>check(new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,0,5+i))),i<6));
    function refresh(){const plan=context.professionals.find(x=>x.id===Number(p.value))?.workingPlan||{};checks.forEach(([n],i)=>n.checked=!!plan[dayList[i]]);const w=dayList.map(d=>plan[d]).find(Boolean);start.value=w?.start?.slice(0,5)||'09:00';end.value=w?.end?.slice(0,5)||'18:00';bs.value=w?.breaks?.[0]?.start||'';be.value=w?.breaks?.[0]?.end||'';}p.onchange=refresh;refresh();
