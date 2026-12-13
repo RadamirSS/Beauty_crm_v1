@@ -1,5 +1,5 @@
 /* Deterministic showroom business modules. No production authorization or external delivery. */
-function growthInit(s){
+export function growthInit(s){
  const date=(n=0)=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  s.growth??={leads:[],packages:[],memberships:[],measurements:[],loyalty:[],events:[],registrations:[],courses:[],enrollments:[],editorial:[],tasks:[],jobs:[],privacy:[],settings:{pointsPerEuro:1,rewardPoints:100},audit:[]};
  const g=s.growth;
@@ -13,7 +13,7 @@ function growthInit(s){
  g.seeded=true;
  return g;
 }
-function growthAction(s,op,b,publicMode=false){
+export function growthAction(s,op,b,publicMode=false){
  const g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),date=()=>new Date().toISOString().slice(0,10),str=(v,n=160)=>String(v??'').trim().slice(0,n),required=(v,n)=>{const x=str(v,n);if(!x)err();return x},int=(v,min,max)=>{const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)err();return x},cents=v=>int(Math.round(Number(v)*100),0,10000000),find=(rows,id)=>{const x=rows.find(x=>String(x.id)===String(id));if(!x)err();return x},client=()=>find(s.customers,b.customerId),service=()=>find(s.services,b.serviceId),validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)err();return v};
  const points=customerId=>g.loyalty.filter(x=>x.customerId===customerId).reduce((a,x)=>a+x.delta,0);
  const audit=()=>g.audit.push({id:id(),op,at:new Date().toISOString()});
@@ -50,7 +50,7 @@ function growthAction(s,op,b,publicMode=false){
  }
  audit();return result;
 }
-function growthPublic(s,customerId){
+export function growthPublic(s,customerId){
  const g=growthInit(s),c=s.customers.find(x=>x.id===Number(customerId)),cid=c?.id;
  // All users and records in this showroom are fictional. This selection is not authentication.
  return {profiles:s.customers.filter(x=>x.lastName==='Demo').map(x=>({id:x.id,name:x.firstName+' '+x.lastName})),profile:c&&c.lastName==='Demo'?{id:cid,name:c.firstName+' '+c.lastName}:null,appointments:c&&c.lastName==='Demo'?s.appointments.filter(x=>x.customerId===cid).map(({id,serviceId,start,status})=>({id,serviceId,start,status})):[],services:s.services.map(({id,name,translations})=>({id,name,translations})),memberships:c&&c.lastName==='Demo'?g.memberships.filter(x=>x.customerId===cid):[],measurements:c&&c.lastName==='Demo'?g.measurements.filter(x=>x.customerId===cid):[],points:c&&c.lastName==='Demo'?g.loyalty.filter(x=>x.customerId===cid).reduce((a,x)=>a+x.delta,0):0,events:g.events.filter(e=>e.published).map(e=>({...e,available:e.capacity-g.registrations.filter(x=>x.eventId===e.id).length})),registrations:c&&c.lastName==='Demo'?g.registrations.filter(x=>x.customerId===cid):[],courses:g.courses.filter(x=>x.published),enrollments:c&&c.lastName==='Demo'?g.enrollments.filter(x=>x.customerId===cid):[]};
