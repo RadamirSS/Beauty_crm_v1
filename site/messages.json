@@ -6642,5 +6642,35 @@
     "en": "TURIN · BEAUTY HOUSE",
     "ru": "ТУРИН · BEAUTY HOUSE",
     "uk": "ТУРИН · BEAUTY HOUSE"
+  },
+  "02 / WEBSITE": {
+    "en": "02 / WEBSITE",
+    "ru": "02 / САЙТ",
+    "uk": "02 / САЙТ"
+  },
+  "Torino, Italia ·": {
+    "en": "Turin, Italy ·",
+    "ru": "Турин, Италия ·",
+    "uk": "Турин, Італія ·"
+  },
+  "Beauty House · Torino": {
+    "en": "Beauty House · Turin",
+    "ru": "Beauty House · Турин",
+    "uk": "Beauty House · Турин"
+  },
+  "PREVIEW · DRAFT": {
+    "en": "PREVIEW · DRAFT",
+    "ru": "ПРЕДПРОСМОТР · ЧЕРНОВИК",
+    "uk": "ПОПЕРЕДНІЙ ПЕРЕГЛЯД · ЧЕРНЕТКА"
+  },
+  "demo@example.invalid": {
+    "en": "demo@example.invalid",
+    "ru": "demo@example.invalid",
+    "uk": "demo@example.invalid"
+  },
+  "Filtra i trattamenti": {
+    "en": "Filter treatments",
+    "ru": "Фильтр процедур",
+    "uk": "Фільтр процедур"
   }
 }
