@@ -1,7 +1,7 @@
-import {demoInit,demoAction,demoPublic} from './presentation-model.js';
+import {demoInit,demoAction,demoPublic,businessDay} from './presentation-model.js';
 /* Deterministic showroom business modules. No production authorization or external delivery. */
 export function growthInit(s){
- const date=(n=0)=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ const date=businessDay;
  s.growth??={leads:[],packages:[],memberships:[],measurements:[],loyalty:[],events:[],registrations:[],courses:[],enrollments:[],editorial:[],tasks:[],jobs:[],privacy:[],settings:{pointsPerEuro:1,rewardPoints:100},audit:[]};
  const g=s.growth;demoInit(g);
  g.photos??=[];g.advice??=[];g.referrals??=[];g.families??=[];g.lessonMaterials??=[];g.quizzes??=[];g.quizResults??=[];g.certificates??=[];g.eventFeedback??=[];
@@ -16,7 +16,7 @@ export function growthInit(s){
  return g;
 }
 export function growthAction(s,op,b,publicMode=false){
- const g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),date=()=>new Date().toISOString().slice(0,10),str=(v,n=160)=>String(v??'').trim().slice(0,n),required=(v,n)=>{const x=str(v,n);if(!x)err();return x},int=(v,min,max)=>{const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)err();return x},cents=v=>int(Math.round(Number(v)*100),0,10000000),find=(rows,id)=>{const x=rows.find(x=>String(x.id)===String(id));if(!x)err();return x},client=()=>find(s.customers,b.customerId),service=()=>find(s.services,b.serviceId),validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)err();return v};
+ const g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),date=businessDay,str=(v,n=160)=>String(v??'').trim().slice(0,n),required=(v,n)=>{const x=str(v,n);if(!x)err();return x},int=(v,min,max)=>{const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)err();return x},cents=v=>int(Math.round(Number(v)*100),0,10000000),find=(rows,id)=>{const x=rows.find(x=>String(x.id)===String(id));if(!x)err();return x},client=()=>find(s.customers,b.customerId),service=()=>find(s.services,b.serviceId),validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)err();return v};
  const points=customerId=>g.loyalty.filter(x=>x.customerId===customerId).reduce((a,x)=>a+x.delta,0);
  const audit=()=>g.audit.push({id:id(),op,at:new Date().toISOString()});
  if(op.startsWith('demo-')){const result=demoAction(s,g,op,b,publicMode,(op,b,p)=>growthAction(s,op,b,p));audit();return result;}
@@ -39,7 +39,7 @@ export function growthAction(s,op,b,publicMode=false){
  case 'loyalty-config':g.settings.pointsPerEuro=int(b.pointsPerEuro,1,10);g.settings.rewardPoints=int(b.rewardPoints,10,10000);break;
  case 'loyalty-award':{const a=find(s.appointments,b.appointmentId);if(a.status!=='completed'||!Number.isSafeInteger(a.paidCents)||a.paidCents<=0||g.loyalty.some(x=>x.appointmentId===a.id))err();const delta=Math.floor(a.paidCents/100*g.settings.pointsPerEuro);if(delta<=0)err();g.loyalty.push({id:id(),customerId:a.customerId,appointmentId:a.id,delta,date:date(),kind:'visit'});break;}
  case 'loyalty-redeem':{const c=client(),n=g.settings.rewardPoints;if(points(c.id)<n)err();g.loyalty.push({id:id(),customerId:c.id,delta:-n,date:date(),kind:'reward'});break;}
- case 'gift-issue':{const x=find(s.giftRequests||[],b.id);if(x.status!=='requested')err();x.status='issued';x.verifyToken=crypto.randomUUID();x.balanceCents=int(Number(x.amount)*100,1,10000000);x.expiry=validDate(b.expiry);if(x.expiry<date())err();break;}
+ case 'gift-issue':{const x=find(s.giftRequests||[],b.id);if(x.status!=='requested')err();const expiry=validDate(b.expiry);if(expiry<date())err();x.status='issued';x.verifyToken=crypto.randomUUID();x.balanceCents=int(Number(x.amount)*100,1,10000000);x.expiry=expiry;break;}
  case 'gift-redeem':{const x=find(s.giftRequests||[],b.id),n=cents(b.amount);if(x.status!=='issued'||x.expiry<date()||n<1||n>x.balanceCents)err();x.balanceCents-=n;if(!x.balanceCents)x.status='redeemed';(x.redemptions??=[]).push({id:id(),amountCents:n,date:date()});break;}
  case 'event-add':{g.events.push({id:id(),title:required(b.title,120),date:validDate(b.date),capacity:int(b.capacity,1,500),priceCents:cents(b.price),published:true});break;}
  case 'event-register':{const e=find(g.events,b.id),c=client();if(!e.published||e.date<date()||g.registrations.filter(x=>x.eventId===e.id).length>=e.capacity||g.registrations.some(x=>x.eventId===e.id&&x.customerId===c.id))err();const x={id:id(),eventId:e.id,customerId:c.id,code:'EV-'+id().slice(0,8).toUpperCase(),verifyToken:id(),checkedIn:false};g.registrations.push(x);result={code:x.code,verifyToken:x.verifyToken};break;}
