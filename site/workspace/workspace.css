@@ -399,3 +399,5 @@ body[data-workspace-mode="solo"] .mode-option.active,body[data-workspace-mode="s
  .team-day-count small{font-size:10px}
  .mode-options{grid-template-columns:1fr}
 }
+
+#setup-assistant-button{color:var(--accent);background:var(--accent-soft);font-size:21px;border-radius:10px}body.signed-out #setup-assistant-button{display:none}.package-actions summary{cursor:pointer;min-height:40px;padding:8px}.package-actions[open]{display:flex;flex-direction:column;gap:6px}.cms-language-panes [hidden]{display:none!important}.cms-language-tabs button[aria-pressed=true]{background:var(--accent);color:white}.cms-language-options{display:flex;flex-wrap:wrap;gap:8px}.cms-language-options .checkline{width:auto}.cms-language-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.segmented button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
