@@ -762,9 +762,10 @@
     "uk": "Керувати інтеграціями ↗"
   },
   "Il tuo percorso di prova": {
-    "en": "Your demo walkthrough",
-    "ru": "Ваш тестовый маршрут",
-    "uk": "Ваш тестовий маршрут"
+    "it": "Il tuo percorso",
+    "en": "Your journey",
+    "ru": "Ваш путь",
+    "uk": "Ваш шлях"
   },
   "1. Prenota sul sito con un nome e numero fittizi.": {
     "en": "1. Book on the website with a fictional name and number.",
@@ -5036,9 +5037,10 @@
     "uk": "02 / Об’єм і виразність"
   },
   "Immagini illustrative per questa anteprima. Le fotografie dei lavori reali possono essere caricate dal pannello del sito.": {
-    "en": "Illustrative preview images. Real portfolio photos can be uploaded in the website editor.",
-    "ru": "Иллюстративные изображения для демонстрации. Реальные фотографии работ можно загрузить в редакторе сайта.",
-    "uk": "Ілюстративні зображення для демонстрації. Реальні фотографії робіт можна завантажити в редакторі сайту."
+    "it": "Galleria fotografica · immagini illustrative.",
+    "en": "Photo gallery · illustrative images.",
+    "ru": "Фотогалерея · иллюстративные изображения.",
+    "uk": "Фотогалерея · ілюстративні зображення."
   },
   "IL TUO PROSSIMO APPUNTAMENTO": {
     "en": "YOUR NEXT APPOINTMENT",
@@ -5439,9 +5441,10 @@
     "it": "05 / CHAT"
   },
   "Conversazione e prenotazione sullo stesso calendario demo.": {
-    "en": "Chat and booking using the same demo calendar.",
-    "ru": "Диалог и запись в общий демонстрационный календарь.",
-    "uk": "Діалог і запис до спільного демонстраційного календаря."
+    "it": "Conversazione e prenotazione sullo stesso calendario.",
+    "en": "Conversation and booking on the shared calendar.",
+    "ru": "Диалог и запись в общий календарь.",
+    "uk": "Діалог і запис у спільний календар."
   },
   "Prova la chat →": {
     "en": "Try chat →",
@@ -6847,9 +6850,10 @@
     "uk": "Вкажіть тестовий телефон, наприклад +39000000000"
   },
   "09 / DEMO LAB": {
-    "en": "09 / DEMO LAB",
-    "ru": "09 / ДЕМО",
-    "uk": "09 / ДЕМО"
+    "it": "09 / OPERAZIONI",
+    "en": "09 / OPERATIONS",
+    "ru": "09 / УПРАВЛЕНИЕ",
+    "uk": "09 / КЕРУВАННЯ"
   },
   "10 / CHECKOUT": {
     "en": "10 / CHECKOUT",
