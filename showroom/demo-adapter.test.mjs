@@ -220,3 +220,32 @@ test('webinar, assistant handoff, media approval and channel test are interactiv
  d=(await staff('workspace/growth')).data.demo;
  assert.equal((await act('demo-backup-verify',{id:d.backups[0].id})).status,200);
 });
+
+test('discounts compute percentage and fixed reductions without stacking; lowest effective price is booked',async()=>{
+ const api=harness('en','/salon/'),act=(op,b)=>api('workspace/cms-action',{op,...b}),base={title:{it:'Discount'},serviceId:3,start:today,end:add(today,30),published:true};
+ const p=await act('offer-save',{...base,kind:'discount',method:'percent',value:20});assert.equal(p.status,200);
+ assert.equal((await api('catalog')).data.find(x=>x.id===3).providers[0].price,36);
+ const o=await act('offer-save',{...base,price:40});assert.equal(o.status,200);
+ assert.equal((await api('catalog')).data.find(x=>x.id===3).providers[0].price,36);
+ assert.equal((await act('offer-save',{...base,kind:'discount',method:'amount',value:10})).status,409);
+ assert.equal((await act('offer-save',{...base,id:p.data.id,kind:'discount',method:'amount',value:10})).status,200);
+ assert.equal((await api('catalog')).data.find(x=>x.id===3).providers[0].price,35);
+ const slots=(await api('slots?serviceId=3&providerId=1&date='+date)).data;
+ const b=await api('book',{serviceId:3,providerId:1,date,time:slots[0],name:'Discount Client',phone:'+39000000000',requestId:'discount-test',expectedPriceCents:3500});assert.equal(b.status,200);assert.equal(b.data.agreedCents,3500);
+ assert.equal((await act('offer-publish',{id:p.data.id,published:false})).status,200);
+ assert.equal((await api('catalog')).data.find(x=>x.id===3).providers[0].price,40);
+});
+test('service complexes publish as a single qualified booking with summed durations, buffers and separate business state',async()=>{
+ const store=new Map(),api=harness('en','/salon/',store),nails=harness('en','/nails/',store),act=(op,b)=>api('workspace/cms-action',{op,...b});
+ const body={title:{ru:'Праздничный комплекс'},body:{ru:'Маникюр и педикюр'},componentIds:[3,4],price:70,published:true};
+ assert.equal((await act('bundle-save',{...body,componentIds:[1,3]})).status,409);
+ const result=await act('bundle-save',body);assert.equal(result.status,200);const serviceId=result.data.serviceId;
+ const svc=(await api('catalog')).data.find(x=>x.id===serviceId);assert.equal(svc.duration,130);assert.deepEqual(svc.providers.map(p=>p.id),[1,4]);assert.equal(svc.providers[0].price,70);
+ assert.ok((await api('cms-public')).data.bundles.some(x=>x.serviceId===serviceId));assert.ok(!(await nails('catalog')).data.some(x=>x.id===serviceId));
+ assert.deepEqual((await api('slots?serviceId='+serviceId+'&providerId=2&date='+date)).data,[]);
+ const slots=(await api('slots?serviceId='+serviceId+'&providerId=1&date='+date)).data;assert.ok(slots.length);
+ const b=await api('book',{serviceId,providerId:1,date,time:slots[0],name:'Bundle Client',phone:'+39000000000',requestId:'bundle-test',expectedPriceCents:7000});assert.equal(b.status,200);assert.equal(b.data.duration,130);assert.equal(b.data.agreedCents,7000);
+ assert.equal((await act('bundle-publish',{id:result.data.id,published:false})).status,200);assert.ok(!(await api('catalog')).data.some(x=>x.id===serviceId));
+ assert.equal((await act('bundle-publish',{id:result.data.id,published:true})).status,200);
+ await api('workspace/service-options',{id:3,archived:true});assert.ok(!(await api('catalog')).data.some(x=>x.id===serviceId));assert.ok(!(await api('cms-public')).data.bundles.some(x=>x.serviceId===serviceId));
+});
