@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {translator} from '../site/i18n-core.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const dict=JSON.parse(read('site/messages.json'));
@@ -12,3 +13,6 @@ const allow=new Set(['Studio Sofia','studio@example.invalid','LIVE','+39…','Be
 function textNodes(html){const source=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');return [...[...source.matchAll(/>([^<>]+)</g)].map(m=>m[1]),...[...source.matchAll(/(?:placeholder|title|aria-label|alt)="([^"]+)"/g)].map(m=>m[1])].map(s=>decode(s.trim())).filter(s=>/[A-Za-zÀ-ÿ]{3}/.test(s));}
 test('all static customer website, booking and chat messages are in the dictionary or intentional brand/technical exceptions',()=>{for(const file of ['site/index.html','site/prenota.html','site/chat.html']){const missing=[...new Set(textNodes(read(file)).filter(x=>!Object.hasOwn(dict,x)&&!allow.has(x)))];assert.deepEqual(missing,[],file)}});
 test('CRM literal UI keys are declared for every supported language',()=>{const locale=read('site/workspace/locale.js');const keys=new Set([...locale.matchAll(/(?:^|[,\n])\s*([A-Za-z_][\w]*)\s*:\s*\[/g)].map(m=>m[1]));for(const file of ['site/workspace/workspace.js','site/workspace/professional.js']){const required=[...read(file).matchAll(/\b(?:tr|field|head)\(['"]([^'"\n]+)['"]/g)].map(m=>m[1]);assert.deepEqual([...new Set(required.filter(k=>!keys.has(k)&&k!=='wl_'))],[],file)}});
+
+test('demo center itself has translations and a shared language selector entry point',()=>{const html=read('showroom/build.mjs').match(/<!doctype html><html lang="it">[\s\S]*?<\/html>/)?.[0];assert.ok(html);assert.ok(html.includes('data-language-host'));assert.ok(html.includes('/studio/i18n.js'));const missing=[...new Set(textNodes(html).filter(x=>!Object.hasOwn(dict,x)&&!allow.has(x)))];assert.deepEqual(missing,[])});
+test('all CRM locale rows contain four nonempty strings',()=>{const src=read('site/workspace/locale.js');const rows=vm.runInNewContext(src.split('export const languages=')[0]+'\nrows;');for(const [k,row] of Object.entries(rows)){assert.ok(Array.isArray(row)&&row.length===4,k);assert.ok(row.every(v=>typeof v==='string'&&v.trim()),k)}});
