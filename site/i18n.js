@@ -5,7 +5,7 @@ if(languages.includes(requested)){localStorage.setItem('beauty-language',request
 export const language=languages.includes(localStorage.getItem('beauty-language'))?localStorage.getItem('beauty-language'):'it';
 const messages=await (await fetch('/studio/messages.json')).json();
 export const t=translator(messages,language);
-export const dateLabel=value=>new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value.replace(' ','T')));
+export const dateLabel=value=>new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(new Date(String(value).replace(' ','T').slice(0,19)+'Z'));
 document.documentElement.lang=language;
 document.cookie='beauty_language='+language+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
 const original=new WeakMap();
@@ -16,7 +16,7 @@ function translate(root){
  for(const c of root.childNodes)translate(c);
 }
 const select=document.createElement('nav');select.className='lang-switch';select.setAttribute('aria-label',t('Language'));
-for(const lang of ['it','en','ru','uk']){const b=document.createElement('button');b.type='button';b.textContent=lang.toUpperCase();b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};select.append(b);}
+for(const lang of ['it','en','ru','uk']){const b=document.createElement('button');b.type='button';b.textContent=lang==='uk'?'UA':lang.toUpperCase();b.title={it:'Italiano',en:'English',ru:'Русский',uk:'Українська'}[lang];b.lang=lang;b.className=language===lang?'active':'';b.setAttribute('aria-pressed',String(language===lang));b.onclick=()=>{localStorage.setItem('beauty-language',lang);document.cookie='beauty_language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');location.reload();};select.append(b);}
 if(location.pathname.startsWith('/index.php')){select.classList.add('crm-language');document.body.prepend(select);}else (document.querySelector('[data-language-host]')||document.querySelector('header')||document.body).append(select);
 translate(document);
 new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
