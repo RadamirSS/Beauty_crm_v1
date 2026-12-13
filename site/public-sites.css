@@ -319,3 +319,108 @@
 @media(max-width:600px){.cms-public-grid{grid-template-columns:1fr;gap:12px}.cms-public-card-body{padding:18px}.cms-public-card>img{height:190px}.cms-page .cms-page-head h1{font-size:clamp(35px,10vw,55px)}}
 
 .gift-dialog select{display:block;width:100%;min-height:44px;background:white;border:1px solid var(--line);border-radius:3px;padding:10px;font-size:16px}.gift-print[data-design=gold]{background:#faf1d8;border:3px double #b59757;color:#493b24}.gift-print[data-design=rose]{background:#f8e6e9;border-color:#bc8b92;color:#783f46}
+
+/* Editorial v4 — the same premium language for SOFIA and MAISON AURA.
+   Distinct photography and content; shared type, surfaces and controls. */
+.atelier-site,.atelier-booking,.salon-site{
+ --ink:#25221F;--muted:#756C62;--paper:#F6F3ED;--surface:#FCFAF7;--line:#DED5C8;
+ --accent:#28241F;--site-accent:#28241F;--brand-soft:#EEE8DF;--brand-dark:#4A4138;--shadow:0 12px 32px #25221f0e;
+ font-family:"Manrope Variable","Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.atelier-site h1,.atelier-site h2,.atelier-site h3,.atelier-booking .booking-intro h1,.atelier-monogram,.atelier-wordmark strong{
+ font-family:"EB Garamond Variable","EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.10;hyphens:none;overflow-wrap:break-word;text-wrap:balance
+}
+.atelier-site h1{font-size:clamp(58px,6.6vw,104px)}.atelier-site h2{font-size:clamp(40px,4.7vw,68px)}.atelier-site h3{font-size:clamp(25px,2.4vw,34px)}
+.atelier-site .atelier-kicker{font-family:inherit;color:#756C62;letter-spacing:.13em;font-weight:750}
+.atelier-header,.atelier-booking .atelier-header{position:relative;top:auto;background:var(--paper);backdrop-filter:none}
+.atelier-header-inner{min-height:76px;padding:12px clamp(18px,4vw,54px);max-width:1450px}
+.atelier-wordmark strong{font-size:23px;letter-spacing:.07em;font-weight:500;line-height:1}
+.atelier-wordmark small{font-family:inherit;letter-spacing:.09em}
+.atelier-monogram,.salon-site .atelier-monogram{border-radius:8px;background:var(--accent);border:0;color:var(--surface);font-size:27px;font-style:normal}
+.atelier-header .atelier-nav a{font-size:13px;font-weight:650}
+.compact-language,.atelier-menu-toggle{background:var(--surface);border-color:var(--line);border-radius:8px;min-height:44px}
+.atelier-btn,.atelier-booking .atelier-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:12px 18px;
+ border:1px solid var(--accent);border-radius:10px;font:650 14px/1.35 "Manrope Variable","Manrope",system-ui,sans-serif;
+ background:var(--accent);color:var(--surface)!important;box-shadow:0 3px 10px #25221f12;
+}
+.atelier-btn::after{content:"";flex:0 0 23px;width:23px;height:23px;border:1px solid currentColor;border-radius:50%;background:currentColor;mask: none;position:relative;display:none}
+.atelier-btn .atelier-arrow,.atelier-text-link .atelier-arrow,.gallery-tile .atelier-arrow,.specialty-card .atelier-arrow,.team-card-links .atelier-arrow{display:inline-block;width:18px;height:18px;flex-shrink:0;vertical-align:middle;stroke:currentColor}
+.atelier-btn .atelier-arrow{width:24px;height:24px;border:1px solid currentColor;border-radius:50%;padding:4px}
+.atelier-btn.outline{border-color:#968778;background:var(--surface);color:var(--ink)!important}
+.atelier-btn.outline:hover{background:#eae4da}
+.atelier-btn.header-book{min-height:44px;padding:8px 13px;font-size:12px}
+.atelier-btn.header-book .atelier-arrow{width:20px;height:20px;padding:3px}
+.atelier-actions{align-items:stretch;gap:14px}
+.atelier-actions .atelier-btn{min-width:190px}
+.atelier-text-link{min-height:50px;border-bottom:1px solid var(--line);font-size:14px}
+.atelier-section{max-width:1400px;padding:clamp(60px,8vw,112px) clamp(20px,5vw,62px)}
+.atelier-section-head{gap:30px;margin-bottom:36px}
+.atelier-lead{font-size:clamp(16px,1.4vw,19px);line-height:1.75}
+.nail-hero{gap:clamp(32px,6vw,88px);padding-top:48px;padding-bottom:72px}
+.nail-hero h1 em{color:var(--ink)}
+.nail-hero-visual>img{height:clamp(390px,44vw,620px);border-radius:12px;filter:saturate(.83);box-shadow:0 12px 28px #25221f10}
+.nail-orbit{display:none}
+.nail-photo-label{background:#fcfaf7ed;border:1px solid #fff9;border-radius:8px;padding:14px 18px}
+.nail-photo-label b{font-family:"EB Garamond Variable","EB Garamond",Georgia,serif;font-size:24px;font-weight:500}
+.hero-benefits{font-size:13px}.hero-benefits span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#A18A6D;vertical-align:middle}
+.salon-hero{max-width:1400px;margin:22px auto 0;border-radius:12px;min-height:clamp(480px,47vw,680px);overflow:hidden;background:#25221F}
+.salon-hero>img{filter:saturate(.76);object-position:center}
+.salon-hero-shade{background:linear-gradient(90deg,#25221fdf 0%,#25221f8c 48%,#25221f26 100%)}
+.salon-hero-copy .atelier-kicker,.salon-hero-copy .atelier-lead{color:#f5eee4}
+.salon-hero-copy h1{color:#fcfaf7}
+.salon-hero-copy .atelier-btn{background:var(--surface);color:var(--ink)!important;border-color:var(--surface)}
+.salon-hero-copy .atelier-text-link{color:#fcfaf7}
+.catalog-filters button{border-radius:8px;min-height:44px;background:var(--surface);font-weight:650}
+.catalog-search{border-radius:8px}
+.atelier-catalog-grid,.nails-site .atelier-catalog-grid{gap:20px;align-items:stretch}
+.atelier-service,.nails-site .atelier-service,.cms-public-card{display:flex;flex-direction:column;border-radius:12px;min-width:0;background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+.atelier-service>img,.nails-site .atelier-service>img{width:100%;height:220px;min-height:0;aspect-ratio:16/10;object-fit:cover;filter:saturate(.85)}
+.service-info{padding:22px;gap:10px}.service-info h3{font-size:31px}.service-info p{font-size:14px}
+.service-info .service-cat{color:var(--muted)}
+.service-bottom{margin-top:auto;padding:16px 22px;gap:12px}
+.service-bottom .atelier-btn{min-height:46px;min-width:122px;padding:10px 12px;font-size:13px}
+.service-bottom .atelier-btn .atelier-arrow{width:20px;height:20px;padding:3px}
+.gallery-tile img,.specialty-card img,.nail-about>div:first-child,.gift-display{border-radius:10px}
+.gallery-tile span,.specialty-card span{font-size:14px;line-height:1.4}
+.atelier-team-card,.atelier-hours,.atelier-faq-list details,.atelier-dialog,.gift-copy{border-radius:12px;border-color:var(--line)}
+.atelier-faq-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.atelier-faq-list summary::-webkit-details-marker{display:none}
+.atelier-faq-list summary::marker{content:""}
+.atelier-faq-list summary::after{content:"";width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex-shrink:0}
+.atelier-faq-list details[open] summary::after{transform:rotate(225deg)}
+.atelier-final{background:var(--accent);color:var(--surface);border-radius:12px;margin:20px auto 60px;max-width:1276px}
+.atelier-final .atelier-kicker,.atelier-final p{color:#DED5C8}
+.atelier-final .atelier-btn{background:var(--surface);color:var(--ink)!important;border-color:var(--surface)}
+.atelier-booking .booking-intro h1{font-size:clamp(40px,5vw,66px)}
+.atelier-booking .booking-step,.atelier-booking .summary-card,.atelier-booking .booking-service-card,.atelier-booking .field-control,.atelier-booking .slot-button{border-radius:10px}
+.atelier-booking .booking-step,.atelier-booking .summary-card{border:1px solid var(--line);box-shadow:0 4px 14px #25221f07}
+.atelier-booking .booking-service-card.selected,.atelier-booking .slot-button.selected{border-color:var(--accent)}
+@media(max-width:1180px){.atelier-header .atelier-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);padding:10px 20px;box-shadow:var(--shadow);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;max-height:calc(100svh - 85px);overflow:auto}.atelier-header .atelier-nav.is-open{display:flex}.atelier-menu-toggle{display:block;flex-shrink:0}.atelier-nav a{font-size:15px;min-height:46px;padding:12px 0;border-bottom:1px solid var(--line)}.salon-hero,.atelier-final{margin-inline:20px}}
+@media(max-width:600px){
+ .atelier-site,.atelier-booking{font-size:15px}
+ .atelier-header-inner{min-height:64px;padding:10px 12px;gap:6px}
+ .atelier-wordmark strong{font-size:14px;letter-spacing:.045em}
+ .atelier-wordmark small{font-size:8px;letter-spacing:.055em}
+ .atelier-monogram,.salon-site .atelier-monogram{width:30px;height:30px;font-size:21px;border-radius:6px}
+ .atelier-header-actions{gap:5px}.compact-language{min-height:40px;width:50px}
+ .atelier-menu-toggle{width:39px;height:40px;min-height:40px}
+ .atelier-btn.header-book{min-height:40px;padding:7px 8px;font-size:11px;gap:5px}
+ .atelier-btn.header-book .atelier-arrow{display:none}
+ .atelier-section{padding:48px 18px}.atelier-section-head{gap:12px;margin-bottom:22px}
+ .atelier-site h1{font-size:clamp(45px,11vw,61px)}.atelier-site h2{font-size:clamp(36px,9vw,48px)}
+ .nail-hero{padding-top:32px;gap:25px;padding-bottom:38px}.nail-hero-visual{margin:0}
+ .nail-hero-visual>img{height:clamp(290px,85vw,420px);border-radius:10px}
+ .atelier-actions{gap:12px}.atelier-actions>.atelier-btn{width:100%;min-width:0;justify-content:space-between}.atelier-actions .atelier-text-link{min-height:44px}
+ .salon-hero{margin:12px 12px 0;min-height:530px;border-radius:12px}.salon-hero-copy{padding:35px 20px}.salon-hero-copy h1{font-size:clamp(43px,10.5vw,60px)}
+ .salon-hero-shade{background:linear-gradient(90deg,#25221fdf,#25221f75)}
+ .atelier-service>img,.nails-site .atelier-service>img{height:195px;min-height:0}
+ .service-info{padding:17px}.service-info h3{font-size:29px}
+ .service-bottom{padding:14px 17px}
+ .atelier-catalog-grid,.nails-site .atelier-catalog-grid{gap:16px}
+ .atelier-final{margin:16px 16px 40px;padding:40px 22px}
+ .gallery-tile span,.specialty-card span{font-size:12px}
+ .atelier-booking .booking-intro h1{font-size:42px}
+ .atelier-booking .booking-aside{top:auto}
+}
+@media(max-width:350px){.atelier-header-inner{padding:9px 10px}.atelier-wordmark strong{font-size:12px}.atelier-wordmark small,.atelier-monogram{display:none}.atelier-btn.header-book{font-size:10px}.atelier-header-actions{gap:4px}.atelier-site h1{font-size:42px}}
