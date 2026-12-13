@@ -177,3 +177,46 @@ test('scheduled demo followup rechecks withdrawn consent and gift QR verificatio
  await act('gift-issue',{id:gift.id,expiry:add(today,30)});const g=(await api('workspace/growth')).data.gifts[0];
  const v=(await api('verify-code?type=gift&code='+g.verifyToken)).data;assert.equal(v.status,'issued');assert.equal(v.balanceCents,10000);assert.equal(v.recipient,undefined);assert.equal(v.email,undefined);
 });
+
+test('demo checkout shares payments and entitlements; declines and repeat request do not create new orders',async()=>{
+ const store=new Map(),web=harness('en','/salon/',store),staff=harness('en','/studio/workspace/',store,'?business=salon'),pub=(op,b)=>web('experience-action',{customerId:1,op,...b});
+ const body={kind:'gift',ref:'100',requestId:'gift-1',outcome:'decline'};
+ assert.equal((await pub('demo-pay',body)).data.status,'declined_demo');
+ assert.equal((await staff('workspace/growth')).data.gifts.length,0);
+ const paid=await pub('demo-pay',{...body,requestId:'gift-2',outcome:'success'});assert.equal(paid.status,200);assert.equal(paid.data.amountCents,10000);
+ assert.equal((await pub('demo-pay',{...body,requestId:'gift-2',outcome:'success'})).data.id,paid.data.id);
+ let s=(await staff('workspace/growth')).data;assert.equal(s.gifts.length,1);assert.equal(s.demo.payments.length,2);
+ assert.equal((await web('experience?customerId=2')).data.demo.payments.length,0);
+ assert.equal((await pub('demo-pay',{kind:'package',ref:s.packages[0].id,requestId:'pack-1',outcome:'success'})).status,200);
+ assert.equal((await web('experience?customerId=1')).data.memberships.length,2);
+ await staff('workspace/growth-action',{op:'gift-issue',id:s.gifts[0].id,expiry:add(today,30)});
+ assert.equal((await staff('workspace/growth-action',{op:'demo-deliver-gift',id:s.gifts[0].id})).status,200);
+ assert.equal((await staff('workspace/growth-action',{op:'demo-deliver-gift',id:s.gifts[0].id})).status,409);
+});
+test('webinar, assistant handoff, media approval and channel test are interactive and persist',async()=>{
+ const store=new Map(),web=harness('en','/salon/',store),staff=harness('en','/studio/workspace/',store,'?business=salon'),pub=(op,b)=>web('experience-action',{customerId:1,op,...b}),act=(op,b)=>staff('workspace/growth-action',{op,...b});
+ const w=(await web('experience?customerId=1')).data.demo.webinars[0];
+ assert.equal((await pub('demo-webinar-join',{id:w.id})).status,409);
+ assert.equal((await pub('demo-webinar-register',{id:w.id})).status,200);
+ assert.equal((await pub('demo-webinar-join',{id:w.id})).status,200);
+ assert.equal((await act('demo-knowledge-save',{topic:'prices',language:'en',answer:'Example price policy'})).status,200);
+ assert.equal((await pub('demo-assistant',{topic:'prices',language:'en'})).data.answer,'Example price policy');
+ assert.equal((await pub('demo-handoff',{question:'Example question'})).status,200);
+ let d=(await staff('workspace/growth')).data.demo;
+ assert.equal(d.webinarSeats[0].joined,true);
+ assert.equal((await act('demo-handoff-answer',{id:d.handoffs[0].id,answer:'Example response'})).status,200);
+ assert.equal((await web('experience?customerId=1')).data.demo.handoffs[0].answer,'Example response');
+ assert.equal((await pub('demo-connect',{channel:'Stripe',connected:true})).status,409);
+ assert.equal((await act('demo-connect',{channel:'Stripe',connected:true})).status,200);
+ assert.equal((await act('demo-test-channel',{channel:'Stripe'})).status,200);
+ assert.equal((await act('demo-media-create',{title:'Example',body:'First scene\nSecond scene',language:'en',channel:'Instagram'})).status,200);
+ d=(await staff('workspace/growth')).data.demo;
+ assert.equal(d.media[0].captions.length,2);assert.equal(d.connections[0].tests,1);
+ assert.equal((await act('demo-media-publish',{id:d.media[0].id})).status,409);
+ assert.equal((await act('demo-media-approve',{id:d.media[0].id})).status,200);
+ assert.equal((await act('demo-media-publish',{id:d.media[0].id})).status,200);
+ assert.equal((await staff('workspace/growth')).data.demo.media[0].status,'published_demo');
+ assert.equal((await act('demo-backup',{})).status,200);
+ d=(await staff('workspace/growth')).data.demo;
+ assert.equal((await act('demo-backup-verify',{id:d.backups[0].id})).status,200);
+});
