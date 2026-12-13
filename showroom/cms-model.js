@@ -1,0 +1,41 @@
+/* Shared business content model for the isolated showroom. Public read models exclude private records. */
+const cmsLanguages=['it','en','ru','uk'];
+const cmsText=(v,n=240)=>String(v??'').trim().slice(0,n);
+const cmsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+const cmsToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
+const cmsImage=v=>{v=String(v||'');if(!v)return '';if(/^\/studio\/images\/[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(v)||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<420000)return v;throw Error('Invalid image');};
+const cmsCopy=(v,limit)=>Object.fromEntries(cmsLanguages.map(l=>[l,cmsText(v?.[l],limit)]));
+const cmsSections=['services','offers','team','gallery','about','faq','contact','portal','events','academy','consultation','loyalty','gifts','chat'];
+function cmsInit(s,business){
+ if(!s.cms){s.cms={version:1,revision:0,offers:[],pages:{},assets:[],giftDesigns:['classic','gold','rose'],giftAmounts:[50,100,150,200],audit:[]};}
+ const c=s.cms;for(const k of cmsSections){if(c.pages[k]===undefined)c.pages[k]={visible:business==='salon'||['services','offers','gallery','about','faq','contact','chat'].includes(k),title:{},body:{},image:''};}
+ c.order??=cmsSections.slice();
+ c.hero??={image:'',title:{},body:{},button:{}};
+ c.contact??={address:'',email:'',phone:'',show:false};
+ c.loyalty??={enabled:true,tiers:[{name:'Silver',points:0},{name:'Gold',points:250},{name:'Platinum',points:750}],referralBonus:50};
+ return c;
+}
+function cmsAction(s,business,op,b){
+ const c=cmsInit(s,business),g=growthInit(s),err=()=>{throw Error('Invalid demo action')},id=()=>crypto.randomUUID(),num=(v,lo,hi)=>{const n=Number(v);if(!Number.isFinite(n)||n<lo||n>hi)err();return n},get=(list,id)=>{const x=list.find(x=>String(x.id)===String(id));if(!x)err();return x},titles=b=>{const x=cmsCopy(b.title,120);if(!x.it)err();return x},newRecord=(old,v)=>({...old,...v,id:old?.id||id()});
+ let result={ok:true};
+ switch(op){
+ case 'hero-save':c.hero={title:cmsCopy(b.title,180),body:cmsCopy(b.body,800),button:cmsCopy(b.button,80),image:cmsImage(b.image)};break;
+ case 'page-save':{const k=b.key;if(!cmsSections.includes(k))err();c.pages[k]={visible:b.visible===true,title:cmsCopy(b.title,120),body:cmsCopy(b.body,1000),image:cmsImage(b.image)};break;}
+ case 'page-order':{if(!Array.isArray(b.order)||b.order.length!==cmsSections.length||new Set(b.order).size!==cmsSections.length||b.order.some(k=>!cmsSections.includes(k)))err();c.order=b.order;break;}
+ case 'contact-save':c.contact={address:cmsText(b.address,200),email:cmsText(b.email,150),phone:cmsText(b.phone,40),show:b.show===true};break;
+ case 'offer-save':{const old=b.id?get(c.offers,b.id):null,svc=get(s.services,b.serviceId),start=String(b.start||''),end=String(b.end||'');if(!cmsDate(start)||!cmsDate(end)||start>end||svc.archived)err();const x=newRecord(old,{title:titles(b),body:cmsCopy(b.body,1000),image:cmsImage(b.image),serviceId:svc.id,start,end,published:b.published===true,priceCents:Math.round(num(b.price,0,100000)*100)});c.offers=c.offers.filter(o=>o.id!==x.id);c.offers.push(x);result={id:x.id};break;}
+ case 'offer-publish':get(c.offers,b.id).published=b.published===true;break;
+ case 'event-save':{const old=b.id?get(g.events,b.id):null,title=titles(b),date=String(b.date),capacity=num(b.capacity,1,500);if(!cmsDate(date)||!Number.isInteger(capacity)||old&&capacity<g.registrations.filter(x=>x.eventId===old.id).length)err();const x=newRecord(old,{title:title.it,translations:title,description:cmsCopy(b.body,1000),image:cmsImage(b.image),date,capacity,priceCents:Math.round(num(b.price,0,100000)*100),published:b.published===true});g.events=g.events.filter(o=>o.id!==x.id);g.events.push(x);result={id:x.id};break;}
+ case 'course-save':{const old=b.id?get(g.courses,b.id):null,title=titles(b),lessons=String(b.lessons||'').split('\n').map(x=>cmsText(x,180)).filter(Boolean).slice(0,30);if(!lessons.length||old&&g.enrollments.some(x=>x.courseId===old.id)&&JSON.stringify(old.lessons)!==JSON.stringify(lessons))err();const x=newRecord(old,{title:title.it,translations:title,description:cmsText(b.body?.it,1000),descriptions:cmsCopy(b.body,1000),image:cmsImage(b.image),lessons,priceCents:Math.round(num(b.price,0,100000)*100),published:b.published===true});g.courses=g.courses.filter(o=>o.id!==x.id);g.courses.push(x);result={id:x.id};break;}
+ case 'gallery-add':{const x={id:id(),image:cmsImage(b.image),title:titles(b)};if(!x.image||c.assets.length>=12)err();c.assets.push(x);break;}
+ case 'gallery-remove':get(c.assets,b.id);c.assets=c.assets.filter(x=>x.id!==b.id);break;
+ case 'gift-config':{const amounts=String(b.amounts).split(',').map(x=>Number(x.trim()));if(!amounts.length||amounts.length>8||new Set(amounts).size!==amounts.length||amounts.some(x=>!Number.isInteger(x)||x<10||x>1000))err();c.giftAmounts=amounts;break;}
+ default:err();
+ }
+ c.revision++;c.audit.push({at:new Date().toISOString(),op});c.audit=c.audit.slice(-100);return result;
+}
+function cmsPublic(s,business){
+ const c=cmsInit(s,business),g=growthInit(s),d=cmsToday();
+ return {revision:c.revision,hero:c.hero,contact:c.contact,pages:c.pages,order:c.order,assets:c.assets,giftAmounts:c.giftAmounts,giftDesigns:c.giftDesigns,loyalty:{...c.loyalty,pointsPerEuro:g.settings.pointsPerEuro,rewardPoints:g.settings.rewardPoints},offers:c.offers.filter(x=>x.published&&x.start<=d&&x.end>=d&&s.services.some(v=>v.id===x.serviceId&&!v.archived)),events:g.events.filter(x=>x.published&&x.date>=d).map(x=>({...x,available:x.capacity-g.registrations.filter(r=>r.eventId===x.id).length})),courses:g.courses.filter(x=>x.published),packages:g.packages.map(({id,name,serviceId,visits,priceCents})=>({id,name,serviceId,visits,priceCents}))};
+}
+function cmsPrice(s,serviceId,base){const d=cmsToday(),offers=(s.cms?.offers||[]).filter(x=>x.published&&x.serviceId===serviceId&&x.start<=d&&x.end>=d);return Math.min(base,...offers.map(x=>x.priceCents));}
