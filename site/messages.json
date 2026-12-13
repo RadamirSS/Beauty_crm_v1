@@ -35,9 +35,10 @@
     "uk": "Запис у чаті →"
   },
   "Esplora la demo": {
-    "en": "Explore the demo",
-    "ru": "Обзор демо",
-    "uk": "Огляд демо"
+    "it": "Esplora la piattaforma",
+    "en": "Explore the platform",
+    "ru": "Посмотреть систему",
+    "uk": "Переглянути систему"
   },
   "Il tuo sguardo.": {
     "en": "Your eyes.",
@@ -155,9 +156,10 @@
     "uk": "Точна робота, чисті інструменти й час, присвячений лише вам."
   },
   "Studio e professionista fittizi · ambiente dimostrativo.": {
-    "en": "Fictional studio and specialist · demonstration environment.",
-    "ru": "Вымышленные студия и мастер · демонстрационная среда.",
-    "uk": "Вигадані студія та майстриня · демонстраційне середовище."
+    "it": "Studio Sofia · Servizi su appuntamento",
+    "en": "Studio Sofia · By appointment",
+    "ru": "Studio Sofia · По предварительной записи",
+    "uk": "Studio Sofia · За попереднім записом"
   },
   "MOODBOARD · ISPIRAZIONI": {
     "en": "PORTFOLIO · INSPIRATION",
@@ -230,9 +232,10 @@
     "uk": "Немає зручного часу?"
   },
   "Iscriviti alla lista di attesa dalla prenotazione o dalla chat. In questa demo gli avvisi sono simulati.": {
-    "en": "Join the waitlist from booking or chat. Notifications are simulated in this demo.",
-    "ru": "Присоединитесь к листу ожидания при записи или в чате. Уведомления в демо имитируются.",
-    "uk": "Приєднайтеся до списку очікування під час запису або в чаті. Сповіщення в демо імітуються."
+    "it": "Iscriviti alla lista di attesa dalla prenotazione o dalla chat.",
+    "en": "Join the waiting list through booking or chat.",
+    "ru": "Добавьтесь в лист ожидания при записи или в чате.",
+    "uk": "Додайтеся до списку очікування під час запису або в чаті."
   },
   "Come mi preparo?": {
     "en": "How should I prepare?",
@@ -859,9 +862,10 @@
     "uk": "(потрібно підтвердити)"
   },
   "AREA TITOLARE · DEMO LOCALE": {
-    "en": "OWNER AREA · DEMO",
-    "ru": "КАБИНЕТ ВЛАДЕЛЬЦА · ДЕМО",
-    "uk": "КАБІНЕТ ВЛАСНИКА · ДЕМО"
+    "it": "AREA TITOLARE",
+    "en": "OWNER WORKSPACE",
+    "ru": "КАБИНЕТ ВЛАДЕЛЬЦА",
+    "uk": "КАБІНЕТ ВЛАСНИКА"
   },
   "Integrazioni CRM": {
     "en": "CRM integrations",
@@ -1039,9 +1043,10 @@
     "uk": "Ви вийшли."
   },
   "Conferma ambiente demo isolato.": {
-    "en": "Confirm the isolated demo environment.",
-    "ru": "Подтвердите изолированную демосреду.",
-    "uk": "Підтвердьте ізольоване демосередовище."
+    "it": "Conferma ambiente di prova.",
+    "en": "Confirm test environment.",
+    "ru": "Подтвердите тестовую среду.",
+    "uk": "Підтвердьте тестове середовище."
   },
   "CRM configurato.": {
     "en": "CRM configured.",
@@ -1246,9 +1251,10 @@
     "uk": "Підтвердьте запит на сповіщення."
   },
   "Lista demo piena.": {
-    "en": "Demo waitlist is full.",
-    "ru": "Демонстрационный лист ожидания заполнен.",
-    "uk": "Демонстраційний список очікування заповнений."
+    "it": "Lista di attesa piena.",
+    "en": "Waiting list full.",
+    "ru": "Лист ожидания заполнен.",
+    "uk": "Список очікування заповнений."
   },
   "Messaggio troppo lungo.": {
     "en": "Message too long.",
@@ -1301,9 +1307,10 @@
     "uk": "Некоректний розклад CRM."
   },
   "Limite di paginazione del prototipo.": {
-    "en": "Demo pagination limit reached.",
-    "ru": "Достигнут лимит страниц демо.",
-    "uk": "Досягнуто ліміту сторінок демо."
+    "it": "Limite di paginazione raggiunto.",
+    "en": "Pagination limit reached.",
+    "ru": "Достигнут лимит страниц.",
+    "uk": "Досягнуто ліміту сторінок."
   },
   "Richiesta troppo grande.": {
     "en": "Request too large.",
@@ -4302,25 +4309,28 @@
     "uk": "Дозволити та підключитися"
   },
   "Solo ambiente locale": {
-    "en": "Demonstration environment",
-    "ru": "Демонстрационная среда",
-    "uk": "Демонстраційне середовище"
+    "it": "Area di lavoro",
+    "en": "Workspace",
+    "ru": "Рабочее пространство",
+    "uk": "Робочий простір"
   },
   "Beauty Studio · ambiente di prova": {
-    "en": "Beauty Studio · demonstration environment",
-    "ru": "Beauty Studio · демонстрационная среда",
-    "uk": "Beauty Studio · демонстраційне середовище"
+    "it": "Beauty Studio",
+    "en": "Beauty Studio",
+    "ru": "Beauty Studio",
+    "uk": "Beauty Studio"
   },
   "Beauty Studio · Prototipo locale": {
-    "en": "Beauty Studio · demonstration",
-    "ru": "Beauty Studio · демонстрация",
-    "uk": "Beauty Studio · демонстрація"
+    "it": "Beauty Studio",
+    "en": "Beauty Studio",
+    "ru": "Beauty Studio",
+    "uk": "Beauty Studio"
   },
   "Demo Center": {
-    "en": "Demo Center",
-    "ru": "Демо-центр",
-    "uk": "Демоцентр",
-    "it": "Centro demo"
+    "it": "Panoramica della piattaforma",
+    "en": "Platform overview",
+    "ru": "Обзор платформы",
+    "uk": "Огляд платформи"
   },
   "CRM Integration Center": {
     "en": "CRM Integration Center",
@@ -4368,14 +4378,16 @@
     "uk": "07 / ІНТЕГРАЦІЇ · ПЕРСОНАЛ"
   },
   "EXPERIENCE CENTER": {
-    "en": "EXPERIENCE CENTER",
-    "ru": "ДЕМОНСТРАЦИОННЫЙ ЦЕНТР",
-    "uk": "ДЕМОНСТРАЦІЙНИЙ ЦЕНТР"
+    "it": "BEAUTY STUDIO",
+    "en": "BEAUTY STUDIO",
+    "ru": "BEAUTY STUDIO",
+    "uk": "BEAUTY STUDIO"
   },
   "DEMONSTRATION STUDIO": {
-    "en": "DEMONSTRATION STUDIO",
-    "ru": "ДЕМОНСТРАЦИОННАЯ СТУДИЯ",
-    "uk": "ДЕМОНСТРАЦІЙНА СТУДІЯ"
+    "it": "BEAUTY STUDIO",
+    "en": "BEAUTY STUDIO",
+    "ru": "BEAUTY STUDIO",
+    "uk": "BEAUTY STUDIO"
   },
   "LASH & BROW STUDIO": {
     "en": "LASH & BROW STUDIO",
@@ -4394,9 +4406,10 @@
     "uk": "Запис | Beauty Studio"
   },
   "WhatsApp demo | Beauty Studio": {
-    "en": "WhatsApp demo | Beauty Studio",
-    "ru": "Демо WhatsApp | Beauty Studio",
-    "uk": "Демо WhatsApp | Beauty Studio"
+    "it": "Assistente prenotazioni | Beauty Studio",
+    "en": "Booking assistant | Beauty Studio",
+    "ru": "Ассистент записи | Beauty Studio",
+    "uk": "Асистент запису | Beauty Studio"
   },
   "Laboratorio | Beauty Studio": {
     "en": "Laboratory | Beauty Studio",
@@ -4762,9 +4775,10 @@
     "uk": "Повідомимо, якщо з'явиться вільний час."
   },
   "Indica la data che preferisci. La richiesta non è una prenotazione; in questa anteprima gli avvisi sono simulati.": {
-    "en": "Choose your preferred date. This is a waitlist request, not a booking; notifications are simulated in this preview.",
-    "ru": "Укажите желаемую дату. Это заявка в лист ожидания, а не запись; уведомления в этой демонстрации симулируются.",
-    "uk": "Вкажіть бажану дату. Це заявка до списку очікування, а не запис; сповіщення в цій демонстрації симулюються."
+    "it": "Indica la data che preferisci. La richiesta non è una prenotazione.",
+    "en": "Choose your preferred date. This is not a confirmed booking.",
+    "ru": "Укажите желаемую дату. Это заявка, а не подтвержденная запись.",
+    "uk": "Укажіть бажану дату. Це заявка, а не підтверджений запис."
   },
   "Data desiderata": {
     "en": "Preferred date",
@@ -4782,9 +4796,10 @@
     "uk": "Надіслати заявку ↗"
   },
   "Richiesta di prova registrata. Non è una prenotazione.": {
-    "en": "Demo request saved. This is not a booking.",
-    "ru": "Тестовая заявка сохранена. Это ещё не запись.",
-    "uk": "Тестову заявку збережено. Це ще не запис."
+    "it": "Richiesta registrata. Non è una prenotazione.",
+    "en": "Request saved. This is not a booking.",
+    "ru": "Заявка сохранена. Это ещё не запись.",
+    "uk": "Заявку збережено. Це ще не запис."
   },
   "Il tuo appuntamento viene registrato direttamente nel calendario dello studio.": {
     "en": "Your appointment is added directly to the studio calendar.",
@@ -5086,14 +5101,16 @@
     "uk": "Як нас знайти."
   },
   "Via delle Rose 18 · Roma · Demo": {
-    "en": "Via delle Rose 18 · Rome · Demo",
-    "ru": "Via delle Rose 18 · Рим · Демо",
-    "uk": "Via delle Rose 18 · Рим · Демо"
+    "it": "Torino, Italia",
+    "en": "Turin, Italy",
+    "ru": "Турин, Италия",
+    "uk": "Турин, Італія"
   },
   "Indirizzo e contatti sono dati dimostrativi e vengono sostituiti dalle impostazioni dello studio.": {
-    "en": "Address and contact details are fictional and can be replaced in studio settings.",
-    "ru": "Адрес и контакты демонстрационные, их можно заменить в настройках студии.",
-    "uk": "Адреса й контакти демонстраційні, їх можна замінити в налаштуваннях студії."
+    "it": "I contatti possono essere aggiornati dalle impostazioni dello studio.",
+    "en": "Contact details can be updated in studio settings.",
+    "ru": "Контактные данные меняются в настройках студии.",
+    "uk": "Контактні дані змінюються в налаштуваннях студії."
   },
   "Un appuntamento,": {
     "en": "An appointment,",
@@ -5116,25 +5133,28 @@
     "uk": "Відкрити календар ↗"
   },
   "Prova la chat dimostrativa": {
-    "en": "Try the demo chat",
-    "ru": "Попробовать демо-чат",
-    "uk": "Спробувати демочат"
+    "it": "Apri la chat",
+    "en": "Open chat",
+    "ru": "Открыть чат",
+    "uk": "Відкрити чат"
   },
   "La chat di questa anteprima non invia messaggi reali.": {
-    "en": "This preview chat does not send real messages.",
-    "ru": "Этот демо-чат не отправляет реальные сообщения.",
-    "uk": "Цей демочат не надсилає реальних повідомлень."
+    "it": "La chat è disponibile all'interno della piattaforma.",
+    "en": "Chat is available inside the platform.",
+    "ru": "Чат доступен внутри платформы.",
+    "uk": "Чат доступний у платформі."
   },
   "Anteprima dimostrativa · EUR · Europe/Rome": {
-    "en": "Demo preview · EUR · Europe/Rome",
-    "ru": "Демонстрация · EUR · Europe/Rome",
-    "uk": "Демонстрація · EUR · Europe/Rome"
+    "it": "EUR · Europe/Rome",
+    "en": "EUR · Europe/Rome",
+    "ru": "EUR · Europe/Rome",
+    "uk": "EUR · Europe/Rome"
   },
   "Beauty CRM Experience Center": {
-    "en": "Beauty CRM Demo Center",
-    "ru": "Демо-центр Beauty CRM",
-    "uk": "Демоцентр Beauty CRM",
-    "it": "Centro demo Beauty CRM"
+    "it": "Beauty CRM · Piattaforma",
+    "en": "Beauty CRM · Platform",
+    "ru": "Beauty CRM · Платформа",
+    "uk": "Beauty CRM · Платформа"
   },
   "Torna su ↑": {
     "en": "Back to top ↑",
@@ -5343,10 +5363,10 @@
     "uk": "name@email.com"
   },
   "BEAUTY CRM / INTERACTIVE SHOWROOM": {
-    "en": "BEAUTY CRM / INTERACTIVE SHOWROOM",
-    "ru": "BEAUTY CRM / ИНТЕРАКТИВНАЯ ДЕМОНСТРАЦИЯ",
-    "uk": "BEAUTY CRM / ІНТЕРАКТИВНА ДЕМОНСТРАЦІЯ",
-    "it": "BEAUTY CRM / DEMO INTERATTIVA"
+    "it": "BEAUTY CRM / BUSINESS PLATFORM",
+    "en": "BEAUTY CRM / BUSINESS PLATFORM",
+    "ru": "BEAUTY CRM / БИЗНЕС-ПЛАТФОРМА",
+    "uk": "BEAUTY CRM / БІЗНЕС-ПЛАТФОРМА"
   },
   "Un sito, un calendario e uno spazio di lavoro. Prova il percorso cliente e la gestione dello studio.": {
     "en": "One website, one calendar and one workspace. Try the customer journey and studio management.",
@@ -5429,9 +5449,10 @@
     "uk": "Спробувати чат →"
   },
   "DEMO · Solo dati fittizi.": {
-    "en": "DEMO · Fictional data only.",
-    "ru": "ДЕМО · Только вымышленные данные.",
-    "uk": "ДЕМО · Лише вигадані дані."
+    "it": "Area di prova",
+    "en": "Trial workspace",
+    "ru": "Тестовая среда",
+    "uk": "Тестове середовище"
   },
   "Lo stato viene conservato nel browser; non è un CRM di produzione. Non inserire dati personali, password o chiavi API. Nessun messaggio o pagamento reale.": {
     "en": "State is stored in this browser; this is not a production CRM. Do not enter personal data, passwords or API keys. No real messages or payments.",
@@ -5439,10 +5460,10 @@
     "uk": "Дані зберігаються в цьому браузері; це не робоча CRM. Не вводьте особисті дані, паролі або ключі API. Реальні повідомлення й платежі не виконуються."
   },
   "Reset demo": {
-    "en": "Reset demo",
-    "ru": "Сбросить демо",
-    "uk": "Скинути демо",
-    "it": "Ripristina demo"
+    "it": "Ripristina dati iniziali",
+    "en": "Restore initial data",
+    "ru": "Восстановить исходные данные",
+    "uk": "Відновити початкові дані"
   },
   "Engine console": {
     "en": "Engine console",
@@ -5542,15 +5563,16 @@
     "it": "Ciglia e sopracciglia"
   },
   "Cliente Demo": {
-    "en": "Demo client",
-    "ru": "Демо-клиент",
-    "uk": "Демоклієнт"
+    "it": "Cliente",
+    "en": "Client",
+    "ru": "Клиент",
+    "uk": "Клієнт"
   },
   "Extra demo": {
-    "en": "Demo extra",
-    "ru": "Демо-дополнение",
-    "uk": "Демодоповнення",
-    "it": "Extra dimostrativo"
+    "it": "Servizio aggiuntivo",
+    "en": "Additional service",
+    "ru": "Дополнительная услуга",
+    "uk": "Додаткова послуга"
   },
   "Master": {
     "en": "Professional",
@@ -5565,9 +5587,10 @@
     "it": "Bellezza"
   },
   "Scegli il trattamento (DEMO).": {
-    "en": "Choose a treatment (demo).",
-    "ru": "Выберите процедуру (демо).",
-    "uk": "Оберіть процедуру (демо)."
+    "it": "Scegli il trattamento.",
+    "en": "Choose a treatment.",
+    "ru": "Выберите процедуру.",
+    "uk": "Оберіть процедуру."
   },
   "Scegli un trattamento.": {
     "en": "Choose a treatment.",
@@ -5600,14 +5623,16 @@
     "uk": "Немає вільного часу. Обрати інший день?"
   },
   "Confermi la prenotazione demo per": {
-    "en": "Confirm demo booking for",
-    "ru": "Подтвердить демо-запись на",
-    "uk": "Підтвердити демозапис на"
+    "it": "Confermi la prenotazione per",
+    "en": "Confirm your booking for",
+    "ru": "Подтвердить запись на",
+    "uk": "Підтвердити запис на"
   },
   "Prenotazione demo confermata! Visibile nella dashboard di questo browser.": {
-    "en": "Demo booking confirmed! It appears in this browser's workspace.",
-    "ru": "Демо-запись подтверждена! Она видна в кабинете этого браузера.",
-    "uk": "Демозапис підтверджено! Він доступний у кабінеті цього браузера."
+    "it": "Prenotazione confermata!",
+    "en": "Booking confirmed!",
+    "ru": "Запись подтверждена!",
+    "uk": "Запис підтверджено!"
   },
   "Orario non più disponibile. Scegli un nuovo giorno.": {
     "en": "Time no longer available. Choose a new day.",
@@ -5636,15 +5661,16 @@
     "it": "RIPRISTINA"
   },
   "Orario non più disponibile · Demo": {
-    "en": "Time no longer available · Demo",
-    "ru": "Время больше недоступно · Демо",
-    "uk": "Час більше недоступний · Демо"
+    "it": "Orario non più disponibile",
+    "en": "Time no longer available",
+    "ru": "Время больше недоступно",
+    "uk": "Час більше недоступний"
   },
   "Funzione non collegata · Demo only / visual preview": {
-    "en": "This feature is not connected in the demo.",
-    "ru": "Эта функция не подключена в демо-режиме.",
-    "uk": "Ця функція не підключена в деморежимі.",
-    "it": "Funzione non collegata in questa demo."
+    "it": "Funzione non disponibile in questo ambiente",
+    "en": "Function unavailable in this environment",
+    "ru": "Функция недоступна в этой среде",
+    "uk": "Функція недоступна в цьому середовищі"
   },
   "Not found": {
     "en": "Not found",
@@ -5653,10 +5679,10 @@
     "it": "Non trovato"
   },
   "Demo appointment not found": {
-    "en": "Demo appointment not found",
-    "ru": "Демо-запись не найдена",
-    "uk": "Демозапис не знайдено",
-    "it": "Appuntamento demo non trovato"
+    "it": "Prenotazione non trovata",
+    "en": "Appointment not found",
+    "ru": "Запись не найдена",
+    "uk": "Запис не знайдено"
   },
   "Invalid service": {
     "en": "Invalid service",
@@ -5683,10 +5709,10 @@
     "it": "Visita non disponibile"
   },
   "No demo receipt": {
-    "en": "No demo receipt",
-    "ru": "Демо-чек отсутствует",
-    "uk": "Демочек відсутній",
-    "it": "Ricevuta demo non disponibile"
+    "it": "Ricevuta non disponibile",
+    "en": "Receipt unavailable",
+    "ru": "Чек отсутствует",
+    "uk": "Чек відсутній"
   },
   "Switch to salon mode": {
     "en": "Switch to salon mode",
@@ -5700,14 +5726,16 @@
     "uk": "Ціна змінилася"
   },
   "Conferma demo": {
-    "en": "Demo confirmation",
-    "ru": "Демо-подтверждение",
-    "uk": "Демопідтвердження"
+    "it": "Conferma prenotazione",
+    "en": "Booking confirmation",
+    "ru": "Подтверждение записи",
+    "uk": "Підтвердження запису"
   },
   "Torino · Demo": {
-    "en": "Turin · Demo",
-    "ru": "Турин · Демо",
-    "uk": "Турин · Демо"
+    "it": "Torino, Italia",
+    "en": "Turin, Italy",
+    "ru": "Турин, Италия",
+    "uk": "Турин, Італія"
   },
   "Studio Sofia · Roma": {
     "en": "Studio Sofia · Rome",
@@ -5715,10 +5743,10 @@
     "uk": "Студія Sofia · Рим"
   },
   "Demo only": {
-    "en": "Demo only",
-    "ru": "Только демо",
-    "uk": "Лише демо",
-    "it": "Solo demo"
+    "it": "Connessione di prova",
+    "en": "Test connection",
+    "ru": "Тестовое подключение",
+    "uk": "Тестове підключення"
   },
   "Test booking": {
     "en": "Test booking",
@@ -5732,14 +5760,16 @@
     "uk": "СТУДІЯ SOFIA · ТУРИН"
   },
   "Solo dati dimostrativi": {
-    "en": "Demo data only",
-    "ru": "Только демонстрационные данные",
-    "uk": "Лише демонстраційні дані"
+    "it": "Area di lavoro",
+    "en": "Workspace",
+    "ru": "Рабочее пространство",
+    "uk": "Робочий простір"
   },
   "DEMO": {
-    "en": "DEMO",
-    "ru": "ДЕМО",
-    "uk": "ДЕМО"
+    "it": "ONLINE",
+    "en": "ONLINE",
+    "ru": "ОНЛАЙН",
+    "uk": "ОНЛАЙН"
   },
   "BEAUTY": {
     "en": "BEAUTY",
@@ -5809,15 +5839,16 @@
     "it": "professionista disponibile"
   },
   "Impostazioni demo": {
-    "en": "Demo settings",
-    "ru": "Настройки демо",
-    "uk": "Налаштування демо"
+    "it": "Impostazioni",
+    "en": "Settings",
+    "ru": "Настройки",
+    "uk": "Налаштування"
   },
   "Beauty CRM · Demo Center": {
-    "it": "Beauty CRM · Centro demo",
-    "en": "Beauty CRM · Demo Center",
-    "ru": "Beauty CRM · Демо-центр",
-    "uk": "Beauty CRM · Демоцентр"
+    "it": "Beauty CRM · Piattaforma",
+    "en": "Beauty CRM · Platform",
+    "ru": "Beauty CRM · Платформа",
+    "uk": "Beauty CRM · Платформа"
   },
   "queued": {
     "it": "In coda",
@@ -5856,10 +5887,10 @@
     "uk": "Зареєстровано"
   },
   "simulation": {
-    "it": "Simulazione",
-    "en": "Simulation",
-    "ru": "Симуляция",
-    "uk": "Симуляція"
+    "it": "Registro interno",
+    "en": "Internal log",
+    "ru": "Внутренний журнал",
+    "uk": "Внутрішній журнал"
   },
   "La mia giornata · Prossima visita · I miei orari": {
     "en": "My day · Next appointment · My working hours",
@@ -6292,9 +6323,10 @@
     "uk": "Тестовий email"
   },
   "Crea richiesta demo": {
-    "en": "Create demo request",
-    "ru": "Создать демо-заявку",
-    "uk": "Створити демо-заявку"
+    "it": "Crea richiesta",
+    "en": "Create request",
+    "ru": "Оформить заявку",
+    "uk": "Оформити заявку"
   },
   "Nessun pagamento o invio reale. Il buono non ha valore commerciale.": {
     "en": "No real payment or delivery. The gift card has no commercial value.",
@@ -6352,9 +6384,10 @@
     "uk": "Можна змінити запис?"
   },
   "Sì, dalla conferma nella stessa sessione puoi spostare o annullare la prenotazione demo.": {
-    "en": "Yes, from the confirmation in the same session you can reschedule or cancel the demo booking.",
-    "ru": "Да, из подтверждения в той же сессии можно перенести или отменить демо-запись.",
-    "uk": "Так, із підтвердження в тій самій сесії можна перенести або скасувати демо-запис."
+    "it": "Sì, dalla conferma puoi spostare o annullare la prenotazione.",
+    "en": "Yes, you can reschedule or cancel from the confirmation.",
+    "ru": "Да, из подтверждения можно перенести или отменить запись.",
+    "uk": "Так, із підтвердження можна перенести або скасувати запис."
   },
   "Devo scegliere prima il colore?": {
     "en": "Do I need to choose a colour in advance?",
@@ -6372,9 +6405,10 @@
     "uk": "Як працюють сертифікати?"
   },
   "In questa demo puoi creare una richiesta e stampare un'anteprima. Non vengono effettuati pagamenti o invii reali.": {
-    "en": "In this demo you can create a request and print a preview. No actual payments or deliveries are made.",
-    "ru": "В демо можно оформить заявку и распечатать образец. Реальных платежей и отправок нет.",
-    "uk": "У демо можна оформити заявку та роздрукувати зразок. Реальних платежів і надсилань немає."
+    "it": "Puoi creare una richiesta e stampare il buono. Il pagamento è in modalità test.",
+    "en": "Create a request and print the voucher. Payments are in test mode.",
+    "ru": "Можно оформить заявку и распечатать сертификат. Оплата в тестовом режиме.",
+    "uk": "Можна оформити заявку та роздрукувати сертифікат. Оплата в тестовому режимі."
   },
   "Dove ci trovi": {
     "en": "Find us",
@@ -6387,9 +6421,10 @@
     "uk": "Турин, Італія"
   },
   "Studio dimostrativo: indirizzo e contatti reali non configurati.": {
-    "en": "Demo business: real address and contact details are not configured.",
-    "ru": "Демо-студия: реальный адрес и контакты не настроены.",
-    "uk": "Демо-студія: реальна адреса та контакти не налаштовані."
+    "it": "Contatti disponibili su appuntamento.",
+    "en": "Contact by appointment.",
+    "ru": "Связь по предварительной записи.",
+    "uk": "Зв'язок за попереднім записом."
   },
   "Apri il calendario": {
     "en": "Open the calendar",
@@ -6397,9 +6432,10 @@
     "uk": "Відкрити календар"
   },
   "Torna al demo center": {
-    "en": "Back to demo centre",
-    "ru": "В демо-центр",
-    "uk": "До демо-центру"
+    "it": "Panoramica della piattaforma",
+    "en": "Platform overview",
+    "ru": "Обзор платформы",
+    "uk": "Огляд платформи"
   },
   "Solo dati di prova. Non inserire dati personali reali.": {
     "en": "Test data only. Do not enter real personal data.",
@@ -6407,14 +6443,16 @@
     "uk": "Лише тестові дані. Не вводьте реальні персональні дані."
   },
   "Politica demo": {
-    "en": "Demo policy",
-    "ru": "Правила демо",
-    "uk": "Правила демо"
+    "it": "Informazioni sulla piattaforma",
+    "en": "About this environment",
+    "ru": "Об этой среде",
+    "uk": "Про це середовище"
   },
   "La demo salva i dati nel browser. Nessuna comunicazione, pagamento o trattamento reale viene eseguito.": {
-    "en": "The demo saves data in your browser. No real communications, payments or treatments take place.",
-    "ru": "Демо хранит данные в браузере. Реальные сообщения, платежи и процедуры не выполняются.",
-    "uk": "Демо зберігає дані у браузері. Реальні повідомлення, платежі й процедури не виконуються."
+    "it": "I dati sono salvati nel browser. I servizi esterni sono in modalità test.",
+    "en": "Data is stored in this browser. External services are in test mode.",
+    "ru": "Данные хранятся в браузере. Внешние сервисы работают в тестовом режиме.",
+    "uk": "Дані зберігаються у браузері. Зовнішні сервіси працюють у тестовому режимі."
   },
   "Nail atelier · Prenotazione": {
     "en": "Nail atelier · Booking",
@@ -6462,9 +6500,10 @@
     "uk": "Відкрити сайт салону →"
   },
   "Siti e dashboard separati per due attività dimostrative, con lo stesso motore di prenotazione.": {
-    "en": "Separate websites and dashboards for two demo businesses, powered by the same booking engine.",
-    "ru": "Отдельные сайты и кабинеты двух демо-бизнесов с общим движком записи.",
-    "uk": "Окремі сайти та кабінети двох демо-бізнесів зі спільним механізмом запису."
+    "it": "Siti e CRM per due attività, con un motore di prenotazione comune.",
+    "en": "Websites and CRM for two businesses, with a shared booking engine.",
+    "ru": "Сайты и CRM двух бизнесов с единым механизмом записи.",
+    "uk": "Сайти та CRM двох бізнесів зі спільним механізмом запису."
   },
   "Mani e unghie": {
     "en": "Hands & nails",
@@ -6522,9 +6561,10 @@
     "uk": "Sofia · Nail Atelier"
   },
   "Buono regalo demo": {
-    "en": "Demo gift card",
-    "ru": "Демо-сертификат",
-    "uk": "Демо-сертифікат"
+    "it": "Buono regalo",
+    "en": "Gift card",
+    "ru": "Подарочный сертификат",
+    "uk": "Подарунковий сертифікат"
   },
   "Prenota un rituale": {
     "en": "Book a ritual",
@@ -6532,9 +6572,10 @@
     "uk": "Записатися на комплекс"
   },
   "Informazioni sulla demo": {
-    "en": "About this demo",
-    "ru": "Информация о демо",
-    "uk": "Інформація про демо"
+    "it": "Informazioni",
+    "en": "Information",
+    "ru": "Информация",
+    "uk": "Інформація"
   },
   "Chiudi anteprima": {
     "en": "Close preview",
@@ -6717,9 +6758,10 @@
     "uk": "Maison Aura · Особистий кабінет"
   },
   "Invalid demo action": {
-    "en": "Invalid demo action",
-    "ru": "Недопустимое демо-действие",
-    "uk": "Неприпустима демо-дія"
+    "it": "Operazione non valida",
+    "en": "Invalid action",
+    "ru": "Недопустимое действие",
+    "uk": "Недопустима дія"
   },
   "08 / CMS": {
     "en": "08 / CMS",
@@ -6757,9 +6799,10 @@
     "uk": "Дизайн сертифіката"
   },
   "Data di consegna (demo)": {
-    "en": "Delivery date (demo)",
-    "ru": "Дата доставки (демо)",
-    "uk": "Дата доставки (демо)"
+    "it": "Data di consegna",
+    "en": "Delivery date",
+    "ru": "Дата доставки",
+    "uk": "Дата доставки"
   },
   "Classico": {
     "en": "Classic",
@@ -6777,9 +6820,10 @@
     "uk": "Рожевий"
   },
   "Shared demo": {
-    "en": "Shared demo",
-    "ru": "Общее демо",
-    "uk": "Спільне демо"
+    "it": "Spazio condiviso",
+    "en": "Shared workspace",
+    "ru": "Общее пространство",
+    "uk": "Спільний простір"
   },
   "Invalid login": {
     "en": "Invalid login",
@@ -6787,9 +6831,10 @@
     "uk": "Невірні дані входу"
   },
   "Shared demo storage unavailable": {
-    "en": "Shared demo storage unavailable",
-    "ru": "Общее хранилище демо недоступно",
-    "uk": "Спільне сховище демо недоступне"
+    "it": "Archivio non disponibile",
+    "en": "Storage unavailable",
+    "ru": "Хранилище недоступно",
+    "uk": "Сховище недоступне"
   },
   "Use a fictional .invalid email": {
     "en": "Use a fictional .invalid email",
@@ -6812,14 +6857,16 @@
     "uk": "10 / ПОКУПКИ"
   },
   "Laboratorio demo": {
-    "en": "Demo operations",
-    "ru": "Демо-операции",
-    "uk": "Демо-операції"
+    "it": "Gestione operativa",
+    "en": "Business operations",
+    "ru": "Управление бизнесом",
+    "uk": "Керування бізнесом"
   },
   "Acquisti demo": {
-    "en": "Demo checkout",
-    "ru": "Демо-покупки",
-    "uk": "Демо-покупки"
+    "it": "Acquisti",
+    "en": "Purchases",
+    "ru": "Покупки",
+    "uk": "Покупки"
   },
   "Pagamenti, webinar, assistente, contenuti e integrazioni.": {
     "en": "Payments, webinars, assistant, content and integrations.",
@@ -6837,9 +6884,10 @@
     "uk": "Що входить"
   },
   "Apri la demo": {
-    "en": "Open demo",
-    "ru": "Открыть демо",
-    "uk": "Відкрити демо"
+    "it": "Apri",
+    "en": "Open",
+    "ru": "Открыть",
+    "uk": "Відкрити"
   },
   "Sito del professionista indipendente": {
     "en": "Independent professional website",
@@ -6932,9 +6980,10 @@
     "uk": "Продажі: акції, знижки, комплекси, абонементи та сертифікати."
   },
   "Sito, fedeltà, Academy, eventi, marketing, AI e integrazioni demo.": {
-    "en": "Website, loyalty, Academy, events, marketing, AI and demo integrations.",
-    "ru": "Сайт, лояльность, Academy, мероприятия, маркетинг, ИИ и демо-интеграции.",
-    "uk": "Сайт, лояльність, Academy, події, маркетинг, ШІ та демо-інтеграції."
+    "it": "Sito, fedeltà, Academy, eventi, marketing, AI e integrazioni.",
+    "en": "Website, loyalty, Academy, events, marketing, AI and integrations.",
+    "ru": "Сайт, лояльность, Academy, мероприятия, маркетинг, ИИ и интеграции.",
+    "uk": "Сайт, лояльність, Academy, події, маркетинг, ШІ та інтеграції."
   },
   "CRM · Vendite e promozioni": {
     "en": "CRM · Sales and promotions",
@@ -6987,14 +7036,16 @@
     "uk": "Подивіться, як клієнт користується послугами салону."
   },
   "Visite, pacchetti, foto illustrative, progressi e punti fedeltà.": {
-    "en": "Visits, plans, illustrative photos, progress and loyalty points.",
-    "ru": "Визиты, абонементы, демонстрационные фото, прогресс и баллы.",
-    "uk": "Візити, абонементи, демонстраційні фото, прогрес та бали."
+    "it": "Visite, pacchetti, foto, progressi e punti fedeltà.",
+    "en": "Visits, plans, photos, progress and loyalty points.",
+    "ru": "Визиты, абонементы, фото, прогресс и баллы.",
+    "uk": "Візити, абонементи, фото, прогрес та бали."
   },
   "Consulenze, acquisti simulati, corsi, eventi e webinar.": {
-    "en": "Consultations, simulated purchases, courses, events and webinars.",
-    "ru": "Консультации, имитация покупок, курсы, мероприятия и вебинары.",
-    "uk": "Консультації, імітація покупок, курси, події та вебінари."
+    "it": "Consulenze, acquisti, corsi, eventi e webinar.",
+    "en": "Consultations, purchases, courses, events and webinars.",
+    "ru": "Консультации, покупки, курсы, мероприятия и вебинары.",
+    "uk": "Консультації, покупки, курси, події та вебінари."
   },
   "CRM · Sviluppo clienti": {
     "en": "CRM · Client growth",
@@ -7022,9 +7073,10 @@
     "uk": "CRM · Платежі, ШІ та маркетинг"
   },
   "Simulazioni interattive dei servizi avanzati.": {
-    "en": "Interactive simulations of advanced services.",
-    "ru": "Интерактивная демонстрация расширенных сервисов.",
-    "uk": "Інтерактивна демонстрація розширених сервісів."
+    "it": "Strumenti avanzati di gestione.",
+    "en": "Advanced management tools.",
+    "ru": "Расширенные инструменты управления.",
+    "uk": "Розширені інструменти керування."
   },
   "Pagamenti, webinar, base di conoscenza e risposte della reception.": {
     "en": "Payments, webinars, knowledge base and reception replies.",
@@ -7037,9 +7089,10 @@
     "uk": "Контент, субтитри, погодження, рекламні кампанії та тести каналів."
   },
   "Acquisti demo del cliente": {
-    "en": "Customer demo checkout",
-    "ru": "Демо-покупки клиента",
-    "uk": "Демо-покупки клієнта"
+    "it": "Acquisti del cliente",
+    "en": "Customer purchases",
+    "ru": "Покупки клиента",
+    "uk": "Покупки клієнта"
   },
   "Prova il pagamento e ritrova l'ordine nel CRM.": {
     "en": "Try payment and find the order in CRM.",
@@ -7047,9 +7100,10 @@
     "uk": "Спробуйте оплату та знайдіть замовлення в CRM."
   },
   "Acquisto simulato di buoni, percorsi, corsi e biglietti.": {
-    "en": "Simulated purchase of gifts, plans, courses and tickets.",
-    "ru": "Имитация покупки сертификатов, абонементов, курсов и билетов.",
-    "uk": "Імітація купівлі сертифікатів, абонементів, курсів та квитків."
+    "it": "Acquisto di buoni, percorsi, corsi e biglietti.",
+    "en": "Purchase gift cards, plans, courses and tickets.",
+    "ru": "Покупка сертификатов, абонементов, курсов и билетов.",
+    "uk": "Купівля сертифікатів, абонементів, курсів та квитків."
   },
   "Assistente di prenotazione": {
     "en": "Booking assistant",
@@ -7057,14 +7111,16 @@
     "uk": "Асистент запису в месенджері"
   },
   "Conversazione e prenotazione sul calendario demo.": {
-    "en": "Conversation and booking on the demo calendar.",
-    "ru": "Диалог и запись в общий демонстрационный календарь.",
-    "uk": "Діалог і запис у спільний демонстраційний календар."
+    "it": "Conversazione e prenotazione sul calendario.",
+    "en": "Conversation and booking on the calendar.",
+    "ru": "Диалог и запись в общий календарь.",
+    "uk": "Діалог і запис у спільний календар."
   },
   "Simulazione WhatsApp: servizio, specialista, data e conferma.": {
-    "en": "WhatsApp simulation: service, professional, date and confirmation.",
-    "ru": "Симуляция WhatsApp: услуга, специалист, дата и подтверждение.",
-    "uk": "Симуляція WhatsApp: послуга, фахівець, дата та підтвердження."
+    "it": "Assistente: servizio, specialista, data e conferma.",
+    "en": "Assistant: service, professional, date and confirmation.",
+    "ru": "Ассистент: услуга, специалист, дата и подтверждение.",
+    "uk": "Асистент: послуга, фахівець, дата та підтвердження."
   },
   "Soluzioni digitali per il settore beauty": {
     "en": "Digital solutions for the beauty industry",
@@ -7072,14 +7128,16 @@
     "uk": "Цифрові рішення для індустрії краси"
   },
   "Esplora i siti dei clienti e i sistemi CRM collegati. Ogni demo è interattiva.": {
-    "en": "Explore customer websites and connected CRM systems. Every demo is interactive.",
-    "ru": "Посмотрите клиентские сайты и связанные с ними CRM-системы. Все демо интерактивны.",
-    "uk": "Перегляньте клієнтські сайти та пов’язані CRM-системи. Усі демо інтерактивні."
+    "it": "Esplora i siti e i sistemi CRM collegati. Prova le funzioni direttamente.",
+    "en": "Explore connected websites and CRM systems. Try the features directly.",
+    "ru": "Посмотрите сайты и связанные CRM-системы. Попробуйте функции самостоятельно.",
+    "uk": "Перегляньте сайти та пов'язані CRM-системи. Спробуйте функції самостійно."
   },
   "Apri una demo per provarla, oppure espandi la descrizione per vedere le funzioni.": {
-    "en": "Open a demo to try it, or expand its description to see the features.",
-    "ru": "Откройте демо, чтобы попробовать систему, или разверните описание функций.",
-    "uk": "Відкрийте демо, щоб спробувати систему, або розгорніть опис функцій."
+    "it": "Apri una sezione oppure espandi la descrizione per vedere le funzioni.",
+    "en": "Open a section or expand its description to see the features.",
+    "ru": "Откройте раздел или разверните описание возможностей.",
+    "uk": "Відкрийте розділ або розгорніть опис можливостей."
   },
   "Siti web per i clienti": {
     "en": "Customer websites",
@@ -7102,9 +7160,10 @@
     "uk": "Як працює власник або працівник."
   },
   "Altre demo funzionali": {
-    "en": "Additional functional demos",
-    "ru": "Отдельные функциональные демо",
-    "uk": "Окремі функціональні демо"
+    "it": "Moduli della piattaforma",
+    "en": "Platform modules",
+    "ru": "Модули платформы",
+    "uk": "Модулі платформи"
   },
   "Accesso diretto ai moduli principali del salone.": {
     "en": "Direct access to key salon modules.",
@@ -7112,9 +7171,10 @@
     "uk": "Прямий доступ до головних модулів салону."
   },
   "Ambiente dimostrativo: dati fittizi salvati nello stesso browser. Nessun pagamento o messaggio reale. Non inserire dati personali.": {
-    "en": "Demo environment: fictional data stored in the same browser. No real payments or messages. Do not enter personal data.",
-    "ru": "Демонстрационная среда: вымышленные данные сохраняются в одном браузере. Без реальных платежей и сообщений. Не вводите персональные данные.",
-    "uk": "Демонстраційне середовище: вигадані дані зберігаються в одному браузері. Без реальних платежів і повідомлень. Не вводьте персональні дані."
+    "it": "Area di prova: i dati sono salvati nel browser. Pagamenti, AI e servizi esterni non sono collegati a sistemi reali. Usa solo dati inventati.",
+    "en": "Trial workspace: data is stored in this browser. Payments, AI and external services are not connected to live systems. Use fictional data only.",
+    "ru": "Песочница: данные сохраняются в браузере. Платежи, ИИ и внешние сервисы не подключены к реальным системам. Используйте вымышленные данные.",
+    "uk": "Пісочниця: дані зберігаються в браузері. Платежі, ШІ та зовнішні сервіси не підключені до реальних систем. Використовуйте вигадані дані."
   },
   "Complessi di servizi": {
     "en": "Service combinations",
