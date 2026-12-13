@@ -43,8 +43,8 @@ async function applyPublished(){
   const lang=document.documentElement.lang,content=site.content[lang]||site.content.it;
   const write=(selector,value)=>{const nodes=document.querySelectorAll(selector);if(value)for(const e of nodes){e.dataset.noTranslate='';e.textContent=value;if(selector==='[data-site-headline]')e.style.whiteSpace='pre-line';}};
   write('[data-site-name]',site.name);write('[data-site-headline]',content.headline);write('[data-site-intro]',content.intro);write('[data-site-about]',content.about);write('[data-site-address]',site.contact.address);write('[data-site-phone]',site.contact.phone);write('[data-site-email]',site.contact.email);
-  const tel=document.querySelector('[data-site-phone]');if(tel&&site.contact.phone)tel.href='tel:'+site.contact.phone.replace(/[^+\\d]/g,'');
-  if(site.contact.email)document.querySelector('[data-site-email]').href='mailto:'+site.contact.email;
+  const tel=document.querySelector('[data-site-phone]');if(tel&&site.contact.phone&&!window.__BEAUTY_SHOWROOM__)tel.href='tel:'+site.contact.phone.replace(/[^+\\d]/g,'');
+  if(site.contact.email&&!window.__BEAUTY_SHOWROOM__)document.querySelector('[data-site-email]').href='mailto:'+site.contact.email;
   for(const [key,selector] of [['about','#studio'],['portfolio','#portfolio'],['faq','#faq']])if(site.sections[key]===false)document.querySelector(selector).hidden=true;
   if(content.faq?.length){const f=document.querySelector('#faq .faq-list');if(f)f.replaceChildren(...content.faq.map(item=>{const d=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');q.textContent=item.q;a.textContent=item.a;d.dataset.noTranslate='';d.append(q,a);return d;}));}
   if(site.logo){const logo=document.createElement('img');logo.src=site.logo;logo.alt=site.name;logo.style.maxHeight='48px';const b=document.querySelector('[data-site-name]');if(b)b.replaceChildren(logo);}
