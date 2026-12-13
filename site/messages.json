@@ -15,9 +15,9 @@
     "uk": "Про студію"
   },
   "La master": {
-    "en": "Your specialist",
+    "en": "The nail artist",
     "ru": "Мастер",
-    "uk": "Майстриня"
+    "uk": "Майстер"
   },
   "Contatti": {
     "en": "Contact",
@@ -416,9 +416,9 @@
     "uk": "Керуйте записом у цій сесії браузера. Не передавайте код іншим."
   },
   "Torna al sito": {
-    "en": "Back to the website",
-    "ru": "На сайт",
-    "uk": "На сайт"
+    "en": "Back to website",
+    "ru": "Вернуться на сайт",
+    "uk": "Повернутися на сайт"
   },
   "Prenotazione registrata nel CRM.": {
     "en": "Booking saved in the studio calendar.",
@@ -1487,9 +1487,9 @@
     "uk": "Ціна"
   },
   "Precedente": {
-    "en": "Back",
-    "ru": "Предыдущий",
-    "uk": "Назад"
+    "en": "Previous",
+    "ru": "Предыдущее",
+    "uk": "Попереднє"
   },
   "Seleziona data e ora dell'appuntamento": {
     "en": "Appointment Date & Time",
@@ -4905,8 +4905,7 @@
   "Menu": {
     "en": "Menu",
     "ru": "Меню",
-    "uk": "Меню",
-    "it": "Menu"
+    "uk": "Меню"
   },
   "Un piccolo rituale di bellezza, un grande momento per te. Trattamenti personalizzati, eseguiti con precisione, delicatezza e attenzione ai dettagli.": {
     "en": "A small beauty ritual, a special moment for you. Personalized treatments with precision, care and attention to detail.",
@@ -4919,9 +4918,9 @@
     "uk": "Знайдіть час для себе"
   },
   "Tempo dedicato a te": {
-    "en": "Time just for you",
-    "ru": "Время для себя",
-    "uk": "Час для себе"
+    "en": "Time reserved for you",
+    "ru": "Время только для вас",
+    "uk": "Час лише для вас"
   },
   "THE BEAUTY EDIT": {
     "en": "THE BEAUTY EDIT",
@@ -5878,5 +5877,770 @@
     "en": "Two modes, one platform: shared calendar, clients and bookings.",
     "ru": "Два режима, одна платформа: общий календарь, клиенты и записи.",
     "uk": "Два режими, одна платформа: спільний календар, клієнти та записи."
+  },
+  "Manicure essenziale": {
+    "en": "Essential manicure",
+    "ru": "Классический маникюр",
+    "uk": "Класичний манікюр"
+  },
+  "Forma, cuticole e cura delle mani.": {
+    "en": "Shaping, cuticle and hand care.",
+    "ru": "Форма, кутикула и уход за руками.",
+    "uk": "Форма, кутикула й догляд за руками."
+  },
+  "Manicure semipermanente": {
+    "en": "Gel polish manicure",
+    "ru": "Маникюр с гель-лаком",
+    "uk": "Манікюр з гель-лаком"
+  },
+  "Colore luminoso e finitura a lunga durata.": {
+    "en": "Glossy colour and a long-lasting finish.",
+    "ru": "Насыщенный цвет и стойкое покрытие.",
+    "uk": "Насичений колір та стійке покриття."
+  },
+  "Rinforzo gel": {
+    "en": "Gel overlay",
+    "ru": "Укрепление гелем",
+    "uk": "Зміцнення гелем"
+  },
+  "Rinforzo e definizione della forma naturale.": {
+    "en": "Strengthening and shaping of natural nails.",
+    "ru": "Укрепление и моделирование натуральной формы.",
+    "uk": "Зміцнення та моделювання натуральної форми."
+  },
+  "Pedicure estetico": {
+    "en": "Beauty pedicure",
+    "ru": "Эстетический педикюр",
+    "uk": "Естетичний педикюр"
+  },
+  "Cura estetica dei piedi e delle unghie.": {
+    "en": "Cosmetic foot and nail care.",
+    "ru": "Эстетический уход за стопами и ногтями.",
+    "uk": "Естетичний догляд за стопами й нігтями."
+  },
+  "Pedicure semipermanente": {
+    "en": "Gel polish pedicure",
+    "ru": "Педикюр с гель-лаком",
+    "uk": "Педикюр з гель-лаком"
+  },
+  "Pedicure completo con colore semipermanente.": {
+    "en": "Full pedicure with gel polish.",
+    "ru": "Полный педикюр со стойким покрытием.",
+    "uk": "Повний педикюр зі стійким покриттям."
+  },
+  "Rimozione e cura": {
+    "en": "Removal and care",
+    "ru": "Снятие и уход",
+    "uk": "Зняття та догляд"
+  },
+  "Rimozione delicata del prodotto e cura finale.": {
+    "en": "Gentle product removal and finishing care.",
+    "ru": "Деликатное снятие покрытия и завершающий уход.",
+    "uk": "Делікатне зняття покриття та завершальний догляд."
+  },
+  "Mani": {
+    "en": "Hands",
+    "ru": "Руки",
+    "uk": "Руки"
+  },
+  "Piedi": {
+    "en": "Feet",
+    "ru": "Ноги",
+    "uk": "Ноги"
+  },
+  "Mani e piedi": {
+    "en": "Hands & feet",
+    "ru": "Маникюр и педикюр",
+    "uk": "Манікюр і педикюр"
+  },
+  "Capelli": {
+    "en": "Hair",
+    "ru": "Волосы",
+    "uk": "Волосся"
+  },
+  "Viso e benessere": {
+    "en": "Face & wellness",
+    "ru": "Лицо и уход",
+    "uk": "Обличчя та догляд"
+  },
+  "Offerte": {
+    "en": "Offers",
+    "ru": "Акции",
+    "uk": "Акції"
+  },
+  "Taglio e piega": {
+    "en": "Cut & blow-dry",
+    "ru": "Стрижка и укладка",
+    "uk": "Стрижка та укладання"
+  },
+  "Consulenza, taglio su misura e styling.": {
+    "en": "Consultation, tailored cut and styling.",
+    "ru": "Консультация, индивидуальная стрижка и укладка.",
+    "uk": "Консультація, індивідуальна стрижка та укладання."
+  },
+  "Colore e trattamento": {
+    "en": "Colour & treatment",
+    "ru": "Окрашивание и уход",
+    "uk": "Фарбування та догляд"
+  },
+  "Colore personalizzato e trattamento nutriente.": {
+    "en": "Personalised colour and nourishing care.",
+    "ru": "Индивидуальное окрашивание и питательный уход.",
+    "uk": "Індивідуальне фарбування та живильний догляд."
+  },
+  "Rituale viso illuminante": {
+    "en": "Radiance facial",
+    "ru": "Сияние лица",
+    "uk": "Сяйво обличчя"
+  },
+  "Detersione, maschera e massaggio rilassante.": {
+    "en": "Cleansing, mask and relaxing massage.",
+    "ru": "Очищение, маска и расслабляющий массаж.",
+    "uk": "Очищення, маска й розслаблювальний масаж."
+  },
+  "Rituale capelli": {
+    "en": "Hair ritual",
+    "ru": "Ритуал для волос",
+    "uk": "Ритуал для волосся"
+  },
+  "Taglio, piega e trattamento nutriente in un unico appuntamento.": {
+    "en": "Cut, blow-dry and nourishing care in one appointment.",
+    "ru": "Стрижка, укладка и питательный уход за один визит.",
+    "uk": "Стрижка, укладання та живильний догляд за один візит."
+  },
+  "Rituale mani e piedi": {
+    "en": "Hand & foot ritual",
+    "ru": "Ритуал для рук и ног",
+    "uk": "Ритуал для рук і ніг"
+  },
+  "Manicure semipermanente e pedicure estetico.": {
+    "en": "Gel polish manicure and beauty pedicure.",
+    "ru": "Маникюр с гель-лаком и эстетический педикюр.",
+    "uk": "Манікюр з гель-лаком та естетичний педикюр."
+  },
+  "Nail studio privato": {
+    "en": "Private nail studio",
+    "ru": "Частная nail-студия",
+    "uk": "Приватна nail-студія"
+  },
+  "Salone di bellezza": {
+    "en": "Beauty salon",
+    "ru": "Салон красоты",
+    "uk": "Салон краси"
+  },
+  "Lavori": {
+    "en": "Gallery",
+    "ru": "Работы",
+    "uk": "Роботи"
+  },
+  "Chi sono": {
+    "en": "About me",
+    "ru": "О мастере",
+    "uk": "Про майстра"
+  },
+  "Il team": {
+    "en": "Our team",
+    "ru": "Команда",
+    "uk": "Команда"
+  },
+  "Regali": {
+    "en": "Gift cards",
+    "ru": "Сертификаты",
+    "uk": "Сертифікати"
+  },
+  "Prenota": {
+    "en": "Book now",
+    "ru": "Записаться",
+    "uk": "Записатися"
+  },
+  "Salta al contenuto": {
+    "en": "Skip to content",
+    "ru": "К содержанию",
+    "uk": "До вмісту"
+  },
+  "TORINO · SU APPUNTAMENTO": {
+    "en": "TURIN · BY APPOINTMENT",
+    "ru": "ТУРИН · ПО ЗАПИСИ",
+    "uk": "ТУРИН · ЗА ЗАПИСОМ"
+  },
+  "La bellezza": {
+    "en": "Beauty",
+    "ru": "Красота",
+    "uk": "Краса"
+  },
+  "nei dettagli.": {
+    "en": "in the details.",
+    "ru": "в деталях.",
+    "uk": "у деталях."
+  },
+  "Manicure, pedicure e cura delle unghie in uno spazio intimo, pensato per te. Scegli il trattamento e prenota in pochi clic.": {
+    "en": "Manicure, pedicure and nail care in an intimate space designed for you. Choose a treatment and book in a few clicks.",
+    "ru": "Маникюр, педикюр и уход за ногтями в камерной студии. Выберите процедуру и запишитесь в несколько кликов.",
+    "uk": "Манікюр, педикюр і догляд за нігтями в затишній студії. Оберіть процедуру та запишіться у кілька кліків."
+  },
+  "Esplora i servizi": {
+    "en": "Explore services",
+    "ru": "Смотреть услуги",
+    "uk": "Переглянути послуги"
+  },
+  "Prezzi chiari": {
+    "en": "Clear prices",
+    "ru": "Прозрачные цены",
+    "uk": "Прозорі ціни"
+  },
+  "01 / IL MENU": {
+    "en": "01 / THE MENU",
+    "ru": "01 / МЕНЮ",
+    "uk": "01 / МЕНЮ"
+  },
+  "Il tuo rituale di cura.": {
+    "en": "Your care ritual.",
+    "ru": "Ваш ритуал ухода.",
+    "uk": "Ваш ритуал догляду."
+  },
+  "Scegli per categoria. Durate e prezzi arrivano dal listino aggiornato.": {
+    "en": "Choose a category. Durations and prices come from the current service menu.",
+    "ru": "Выберите категорию. Длительность и цены берутся из актуального прайса.",
+    "uk": "Оберіть категорію. Тривалість і ціни беруться з актуального прайсу."
+  },
+  "Cerca un servizio": {
+    "en": "Search treatments",
+    "ru": "Найти услугу",
+    "uk": "Знайти послугу"
+  },
+  "Nessun servizio trovato.": {
+    "en": "No treatments found.",
+    "ru": "Услуги не найдены.",
+    "uk": "Послуги не знайдено."
+  },
+  "Riprova": {
+    "en": "Try again",
+    "ru": "Повторить",
+    "uk": "Повторити"
+  },
+  "02 / INSPIRAZIONE": {
+    "en": "02 / INSPIRATION",
+    "ru": "02 / ВДОХНОВЕНИЕ",
+    "uk": "02 / НАТХНЕННЯ"
+  },
+  "Una palette per ogni stile.": {
+    "en": "A palette for every style.",
+    "ru": "Палитра для каждого стиля.",
+    "uk": "Палітра для кожного стилю."
+  },
+  "Nude essenziale": {
+    "en": "Essential nude",
+    "ru": "Нюдовый минимализм",
+    "uk": "Нюдовий мінімалізм"
+  },
+  "Colore e precisione": {
+    "en": "Colour and precision",
+    "ru": "Цвет и точность",
+    "uk": "Колір і точність"
+  },
+  "Cura dei dettagli": {
+    "en": "Attention to detail",
+    "ru": "Внимание к деталям",
+    "uk": "Увага до деталей"
+  },
+  "Fotografie illustrative di ispirazione, non lavori di clienti reali.": {
+    "en": "Illustrative inspiration photographs, not real client work.",
+    "ru": "Иллюстративные фотографии для вдохновения, не работы реальных клиентов.",
+    "uk": "Ілюстративні фотографії для натхнення, не роботи реальних клієнтів."
+  },
+  "03 / IL MIO APPROCCIO": {
+    "en": "03 / MY APPROACH",
+    "ru": "03 / МОЙ ПОДХОД",
+    "uk": "03 / МІЙ ПІДХІД"
+  },
+  "Ciao, sono Sofia.": {
+    "en": "Hi, I'm Sofia.",
+    "ru": "Привет, я София.",
+    "uk": "Привіт, я Софія."
+  },
+  "Un appuntamento alla volta, un'attenzione completa. Insieme scegliamo forma, colore e finitura più adatti al tuo stile.": {
+    "en": "One appointment at a time, with undivided attention. Together we choose the shape, colour and finish that fit your style.",
+    "ru": "Одна запись за раз — всё внимание вам. Вместе подберём форму, цвет и покрытие под ваш стиль.",
+    "uk": "Один запис за раз — уся увага вам. Разом підберемо форму, колір та покриття під ваш стиль."
+  },
+  "Orari di lavoro": {
+    "en": "Working hours",
+    "ru": "График работы",
+    "uk": "Графік роботи"
+  },
+  "Un piccolo momento per te.": {
+    "en": "A little moment for yourself.",
+    "ru": "Небольшой момент для себя.",
+    "uk": "Невеликий момент для себе."
+  },
+  "Prenditi cura di te, al tuo ritmo.": {
+    "en": "Take care of yourself, at your own pace.",
+    "ru": "Заботьтесь о себе в своём ритме.",
+    "uk": "Дбайте про себе у своєму ритмі."
+  },
+  "Maison Aura": {
+    "en": "Maison Aura",
+    "ru": "Maison Aura",
+    "uk": "Maison Aura"
+  },
+  "Un luogo.": {
+    "en": "One place.",
+    "ru": "Одно место.",
+    "uk": "Одне місце."
+  },
+  "Molte forme di bellezza.": {
+    "en": "Many forms of beauty.",
+    "ru": "Много граней красоты.",
+    "uk": "Багато граней краси."
+  },
+  "Capelli, mani, viso e benessere. Un team di professionisti e un'esperienza su misura, nel cuore di Torino.": {
+    "en": "Hair, nails, facials and wellness. A professional team and a tailored experience in the heart of Turin.",
+    "ru": "Волосы, ногти, лицо и уход. Команда специалистов и индивидуальный подход в сердце Турина.",
+    "uk": "Волосся, нігті, обличчя та догляд. Команда фахівців та індивідуальний підхід у серці Турина."
+  },
+  "Scopri il salone": {
+    "en": "Discover the salon",
+    "ru": "О салоне",
+    "uk": "Про салон"
+  },
+  "Un'esperienza, pensata per te.": {
+    "en": "An experience designed for you.",
+    "ru": "Всё продумано для вас.",
+    "uk": "Усе продумано для вас."
+  },
+  "Trova il trattamento giusto.": {
+    "en": "Find your perfect treatment.",
+    "ru": "Найдите свою процедуру.",
+    "uk": "Знайдіть свою процедуру."
+  },
+  "I nostri professionisti": {
+    "en": "Our professionals",
+    "ru": "Наши специалисты",
+    "uk": "Наші фахівці"
+  },
+  "Specialisti, un'unica visione.": {
+    "en": "Specialists, one vision.",
+    "ru": "Специалисты, единый подход.",
+    "uk": "Фахівці, єдиний підхід."
+  },
+  "Prenota con": {
+    "en": "Book with",
+    "ru": "Записаться к",
+    "uk": "Записатися до"
+  },
+  "Scopri le disponibilità": {
+    "en": "See availability",
+    "ru": "Посмотреть свободное время",
+    "uk": "Переглянути вільний час"
+  },
+  "ESPERIENZE SPECIALI": {
+    "en": "SPECIAL EXPERIENCES",
+    "ru": "СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ",
+    "uk": "СПЕЦІАЛЬНІ ПРОПОЗИЦІЇ"
+  },
+  "Più cura, un solo appuntamento.": {
+    "en": "More care, one appointment.",
+    "ru": "Больше ухода за один визит.",
+    "uk": "Більше догляду за один візит."
+  },
+  "Rituali combinati con prezzo e durata definiti, prenotabili direttamente online.": {
+    "en": "Combined treatments with defined prices and durations, bookable directly online.",
+    "ru": "Комплексные процедуры с фиксированной ценой и длительностью, доступны для онлайн-записи.",
+    "uk": "Комплексні процедури з фіксованою ціною та тривалістю, доступні для онлайн-запису."
+  },
+  "IL REGALO PERFETTO": {
+    "en": "THE PERFECT GIFT",
+    "ru": "ИДЕАЛЬНЫЙ ПОДАРОК",
+    "uk": "ІДЕАЛЬНИЙ ПОДАРУНОК"
+  },
+  "Regala del tempo.": {
+    "en": "Give the gift of time.",
+    "ru": "Подарите время.",
+    "uk": "Подаруйте час."
+  },
+  "Un buono regalo da dedicare a chi ami. Scegli il valore, aggiungi un messaggio e prepara la richiesta.": {
+    "en": "A gift card for someone you love. Choose the value, add a message and prepare a request.",
+    "ru": "Подарочный сертификат для близких. Выберите номинал, добавьте пожелание и оформите заявку.",
+    "uk": "Подарунковий сертифікат для близьких. Оберіть номінал, додайте побажання та оформіть заявку."
+  },
+  "Scegli il buono regalo": {
+    "en": "Choose a gift card",
+    "ru": "Выбрать сертификат",
+    "uk": "Обрати сертифікат"
+  },
+  "Buono regalo": {
+    "en": "Gift card",
+    "ru": "Подарочный сертификат",
+    "uk": "Подарунковий сертифікат"
+  },
+  "Valore": {
+    "en": "Value",
+    "ru": "Номинал",
+    "uk": "Номінал"
+  },
+  "Destinatario": {
+    "en": "Recipient",
+    "ru": "Получатель",
+    "uk": "Отримувач"
+  },
+  "Messaggio (facoltativo)": {
+    "en": "Message (optional)",
+    "ru": "Пожелание (необязательно)",
+    "uk": "Побажання (необов’язково)"
+  },
+  "Email di prova": {
+    "en": "Test email",
+    "ru": "Тестовый email",
+    "uk": "Тестовий email"
+  },
+  "Crea richiesta demo": {
+    "en": "Create demo request",
+    "ru": "Создать демо-заявку",
+    "uk": "Створити демо-заявку"
+  },
+  "Nessun pagamento o invio reale. Il buono non ha valore commerciale.": {
+    "en": "No real payment or delivery. The gift card has no commercial value.",
+    "ru": "Нет реальной оплаты или отправки. Сертификат не имеет коммерческой ценности.",
+    "uk": "Немає реальної оплати чи надсилання. Сертифікат не має комерційної цінності."
+  },
+  "Richiesta registrata": {
+    "en": "Request saved",
+    "ru": "Заявка сохранена",
+    "uk": "Заявку збережено"
+  },
+  "Riferimento": {
+    "en": "Reference",
+    "ru": "Номер заявки",
+    "uk": "Номер заявки"
+  },
+  "Controlla i dati del buono regalo.": {
+    "en": "Check the gift card details.",
+    "ru": "Проверьте данные сертификата.",
+    "uk": "Перевірте дані сертифіката."
+  },
+  "Stampa anteprima": {
+    "en": "Print preview",
+    "ru": "Распечатать образец",
+    "uk": "Роздрукувати зразок"
+  },
+  "ANTEPRIMA · NON VALIDO": {
+    "en": "PREVIEW · NOT VALID",
+    "ru": "ОБРАЗЕЦ · НЕДЕЙСТВИТЕЛЕН",
+    "uk": "ЗРАЗОК · НЕДІЙСНИЙ"
+  },
+  "DOMANDE FREQUENTI": {
+    "en": "FREQUENTLY ASKED QUESTIONS",
+    "ru": "ЧАСТЫЕ ВОПРОСЫ",
+    "uk": "ПОШИРЕНІ ЗАПИТАННЯ"
+  },
+  "Prima della visita.": {
+    "en": "Before your visit.",
+    "ru": "Перед визитом.",
+    "uk": "Перед візитом."
+  },
+  "Come funziona la prenotazione?": {
+    "en": "How does booking work?",
+    "ru": "Как работает запись?",
+    "uk": "Як працює запис?"
+  },
+  "Scegli il servizio, il professionista quando disponibile e un orario libero. Il calendario verifica durata, pause e appuntamenti esistenti.": {
+    "en": "Choose the service, a professional when applicable, and a free time. The calendar checks duration, breaks and existing appointments.",
+    "ru": "Выберите услугу, специалиста при необходимости и свободное время. Календарь учитывает длительность, перерывы и существующие записи.",
+    "uk": "Оберіть послугу, фахівця за потреби та вільний час. Календар враховує тривалість, перерви й наявні записи."
+  },
+  "Posso modificare la prenotazione?": {
+    "en": "Can I change my booking?",
+    "ru": "Можно изменить запись?",
+    "uk": "Можна змінити запис?"
+  },
+  "Sì, dalla conferma nella stessa sessione puoi spostare o annullare la prenotazione demo.": {
+    "en": "Yes, from the confirmation in the same session you can reschedule or cancel the demo booking.",
+    "ru": "Да, из подтверждения в той же сессии можно перенести или отменить демо-запись.",
+    "uk": "Так, із підтвердження в тій самій сесії можна перенести або скасувати демо-запис."
+  },
+  "Devo scegliere prima il colore?": {
+    "en": "Do I need to choose a colour in advance?",
+    "ru": "Нужно заранее выбрать цвет?",
+    "uk": "Чи потрібно заздалегідь обрати колір?"
+  },
+  "No, puoi scegliere insieme alla professionista durante l'appuntamento.": {
+    "en": "No, you can choose together with your nail artist during the appointment.",
+    "ru": "Нет, цвет можно выбрать вместе с мастером во время визита.",
+    "uk": "Ні, колір можна обрати разом із майстром під час візиту."
+  },
+  "Come funzionano i buoni regalo?": {
+    "en": "How do gift cards work?",
+    "ru": "Как работают сертификаты?",
+    "uk": "Як працюють сертифікати?"
+  },
+  "In questa demo puoi creare una richiesta e stampare un'anteprima. Non vengono effettuati pagamenti o invii reali.": {
+    "en": "In this demo you can create a request and print a preview. No actual payments or deliveries are made.",
+    "ru": "В демо можно оформить заявку и распечатать образец. Реальных платежей и отправок нет.",
+    "uk": "У демо можна оформити заявку та роздрукувати зразок. Реальних платежів і надсилань немає."
+  },
+  "Dove ci trovi": {
+    "en": "Find us",
+    "ru": "Где нас найти",
+    "uk": "Де нас знайти"
+  },
+  "Torino, Italia": {
+    "en": "Turin, Italy",
+    "ru": "Турин, Италия",
+    "uk": "Турин, Італія"
+  },
+  "Studio dimostrativo: indirizzo e contatti reali non configurati.": {
+    "en": "Demo business: real address and contact details are not configured.",
+    "ru": "Демо-студия: реальный адрес и контакты не настроены.",
+    "uk": "Демо-студія: реальна адреса та контакти не налаштовані."
+  },
+  "Apri il calendario": {
+    "en": "Open the calendar",
+    "ru": "Открыть календарь",
+    "uk": "Відкрити календар"
+  },
+  "Torna al demo center": {
+    "en": "Back to demo centre",
+    "ru": "В демо-центр",
+    "uk": "До демо-центру"
+  },
+  "Solo dati di prova. Non inserire dati personali reali.": {
+    "en": "Test data only. Do not enter real personal data.",
+    "ru": "Только тестовые данные. Не вводите реальные персональные данные.",
+    "uk": "Лише тестові дані. Не вводьте реальні персональні дані."
+  },
+  "Politica demo": {
+    "en": "Demo policy",
+    "ru": "Правила демо",
+    "uk": "Правила демо"
+  },
+  "La demo salva i dati nel browser. Nessuna comunicazione, pagamento o trattamento reale viene eseguito.": {
+    "en": "The demo saves data in your browser. No real communications, payments or treatments take place.",
+    "ru": "Демо хранит данные в браузере. Реальные сообщения, платежи и процедуры не выполняются.",
+    "uk": "Демо зберігає дані у браузері. Реальні повідомлення, платежі й процедури не виконуються."
+  },
+  "Nail atelier · Prenotazione": {
+    "en": "Nail atelier · Booking",
+    "ru": "Nail-студия · Запись",
+    "uk": "Nail-студія · Запис"
+  },
+  "Maison Aura · Prenotazione": {
+    "en": "Maison Aura · Booking",
+    "ru": "Maison Aura · Запись",
+    "uk": "Maison Aura · Запис"
+  },
+  "Scegli il tuo servizio": {
+    "en": "Choose your treatment",
+    "ru": "Выберите услугу",
+    "uk": "Оберіть послугу"
+  },
+  "Sito del nail atelier": {
+    "en": "Nail atelier website",
+    "ru": "Сайт nail-мастера",
+    "uk": "Сайт nail-майстра"
+  },
+  "Sito del salone": {
+    "en": "Salon website",
+    "ru": "Сайт салона",
+    "uk": "Сайт салону"
+  },
+  "Manicure, pedicure, listino e prenotazione personale.": {
+    "en": "Manicure, pedicure, prices and personal booking.",
+    "ru": "Маникюр, педикюр, прайс и персональная запись.",
+    "uk": "Манікюр, педикюр, прайс та персональний запис."
+  },
+  "Capelli, mani, viso, offerte e buoni regalo.": {
+    "en": "Hair, nails, facials, offers and gift cards.",
+    "ru": "Волосы, ногти, лицо, акции и сертификаты.",
+    "uk": "Волосся, нігті, обличчя, акції та сертифікати."
+  },
+  "Apri il sito del professionista →": {
+    "en": "Open the individual website →",
+    "ru": "Открыть сайт мастера →",
+    "uk": "Відкрити сайт майстра →"
+  },
+  "Apri il sito del salone →": {
+    "en": "Open the salon website →",
+    "ru": "Открыть сайт салона →",
+    "uk": "Відкрити сайт салону →"
+  },
+  "Siti e dashboard separati per due attività dimostrative, con lo stesso motore di prenotazione.": {
+    "en": "Separate websites and dashboards for two demo businesses, powered by the same booking engine.",
+    "ru": "Отдельные сайты и кабинеты двух демо-бизнесов с общим движком записи.",
+    "uk": "Окремі сайти та кабінети двох демо-бізнесів зі спільним механізмом запису."
+  },
+  "Mani e unghie": {
+    "en": "Hands & nails",
+    "ru": "Руки и ногти",
+    "uk": "Руки та нігті"
+  },
+  "Dettaglio manicure": {
+    "en": "Manicure detail",
+    "ru": "Детали маникюра",
+    "uk": "Деталі манікюру"
+  },
+  "Interno del salone": {
+    "en": "Salon interior",
+    "ru": "Интерьер салона",
+    "uk": "Інтер’єр салону"
+  },
+  "Cura dei capelli": {
+    "en": "Hair care",
+    "ru": "Уход за волосами",
+    "uk": "Догляд за волоссям"
+  },
+  "Trattamento viso": {
+    "en": "Facial treatment",
+    "ru": "Уход за лицом",
+    "uk": "Догляд за обличчям"
+  },
+  "Pedicure": {
+    "en": "Pedicure",
+    "ru": "Педикюр",
+    "uk": "Педикюр"
+  },
+  "ORARI E CONTATTI": {
+    "en": "HOURS & CONTACT",
+    "ru": "ГРАФИК И КОНТАКТЫ",
+    "uk": "ГРАФІК І КОНТАКТИ"
+  },
+  "Concediti il tuo momento.": {
+    "en": "Make time for yourself.",
+    "ru": "Найдите время для себя.",
+    "uk": "Знайдіть час для себе."
+  },
+  "Scegli il trattamento, il giorno e l'orario. Al resto pensiamo noi.": {
+    "en": "Choose a treatment, date and time. We'll take care of the rest.",
+    "ru": "Выберите процедуру, день и время. Остальное — за нами.",
+    "uk": "Оберіть процедуру, день і час. Решта — за нами."
+  },
+  "Seleziona un valore": {
+    "en": "Select a value",
+    "ru": "Выберите номинал",
+    "uk": "Оберіть номінал"
+  },
+  "Sofia · Nail Atelier": {
+    "en": "Sofia · Nail Atelier",
+    "ru": "Sofia · Nail Atelier",
+    "uk": "Sofia · Nail Atelier"
+  },
+  "Buono regalo demo": {
+    "en": "Demo gift card",
+    "ru": "Демо-сертификат",
+    "uk": "Демо-сертифікат"
+  },
+  "Prenota un rituale": {
+    "en": "Book a ritual",
+    "ru": "Записаться на комплекс",
+    "uk": "Записатися на комплекс"
+  },
+  "Informazioni sulla demo": {
+    "en": "About this demo",
+    "ru": "Информация о демо",
+    "uk": "Інформація про демо"
+  },
+  "Chiudi anteprima": {
+    "en": "Close preview",
+    "ru": "Закрыть просмотр",
+    "uk": "Закрити перегляд"
+  },
+  "Successiva": {
+    "en": "Next",
+    "ru": "Следующее",
+    "uk": "Наступне"
+  },
+  "Caricamento…": {
+    "en": "Loading…",
+    "ru": "Загрузка…",
+    "uk": "Завантаження…"
+  },
+  "Prenota online →": {
+    "en": "Book online →",
+    "ru": "Записаться онлайн →",
+    "uk": "Записатися онлайн →"
+  },
+  "Disponibilità": {
+    "en": "Availability",
+    "ru": "Доступность",
+    "uk": "Доступність"
+  },
+  "Nessuna disponibilità configurata.": {
+    "en": "No availability configured.",
+    "ru": "Расписание не настроено.",
+    "uk": "Розклад не налаштовано."
+  },
+  "Su appuntamento": {
+    "en": "By appointment",
+    "ru": "По записи",
+    "uk": "За записом"
+  },
+  "Scegli un servizio": {
+    "en": "Choose a service",
+    "ru": "Выберите услугу",
+    "uk": "Оберіть послугу"
+  },
+  "Trattamenti e prezzi": {
+    "en": "Treatments & prices",
+    "ru": "Процедуры и цены",
+    "uk": "Процедури та ціни"
+  },
+  "Contatti e orari": {
+    "en": "Contact & hours",
+    "ru": "Контакты и часы",
+    "uk": "Контакти й години"
+  },
+  "Nail Atelier": {
+    "en": "Nail Atelier",
+    "ru": "Nail Atelier",
+    "uk": "Nail Atelier"
+  },
+  "Beauty House": {
+    "en": "Beauty House",
+    "ru": "Beauty House",
+    "uk": "Beauty House"
+  },
+  "I tuoi appuntamenti": {
+    "en": "Your appointments",
+    "ru": "Ваши записи",
+    "uk": "Ваші записи"
+  },
+  "Sofia · Nail Atelier · Torino": {
+    "en": "Sofia · Nail Atelier · Turin",
+    "ru": "Sofia · Nail Atelier · Турин",
+    "uk": "Sofia · Nail Atelier · Турин"
+  },
+  "Maison Aura · Torino": {
+    "en": "Maison Aura · Turin",
+    "ru": "Maison Aura · Турин",
+    "uk": "Maison Aura · Турин"
+  },
+  "Tutti i trattamenti": {
+    "en": "All treatments",
+    "ru": "Все процедуры",
+    "uk": "Усі процедури"
+  },
+  "Prenota con il team": {
+    "en": "Book with the team",
+    "ru": "Записаться к специалистам",
+    "uk": "Записатися до фахівців"
+  },
+  "Una visita, una cura su misura.": {
+    "en": "One visit, tailored care.",
+    "ru": "Один визит, индивидуальный уход.",
+    "uk": "Один візит, індивідуальний догляд."
+  },
+  "Le nostre specialità": {
+    "en": "Our specialties",
+    "ru": "Наши направления",
+    "uk": "Наші напрями"
+  },
+  "Catalogo non disponibile. Riprova.": {
+    "en": "Catalog unavailable. Try again.",
+    "ru": "Каталог недоступен. Повторите попытку.",
+    "uk": "Каталог недоступний. Спробуйте ще раз."
+  },
+  "TORINO · BEAUTY HOUSE": {
+    "en": "TURIN · BEAUTY HOUSE",
+    "ru": "ТУРИН · BEAUTY HOUSE",
+    "uk": "ТУРИН · BEAUTY HOUSE"
   }
 }
