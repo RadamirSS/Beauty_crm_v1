@@ -2,6 +2,70 @@ import {uploadCMSImage} from './cms-ui.js';
 import {createQr} from './qr.js';
 // Shared staff and customer UI for the showroom-only business modules.
 const rows={
+demoLab:["Laboratorio demo","Demo operations","Демо-операции","Демо-операції"],
+checkout:["Acquisti demo","Demo checkout","Демо-покупки","Демо-покупки"],
+webinars:["Webinar","Webinars","Вебинары","Вебінари"],
+assistant:["Assistente virtuale","Virtual assistant","Виртуальный ассистент","Віртуальний асистент"],
+sandbox:["Simulazioni interattive: nessun pagamento, messaggio, pubblicazione o collegamento esterno reale.","Interactive simulations: no actual payments, messages, publishing or external connections.","Интерактивная симуляция: без реальных платежей, сообщений, публикаций и внешних подключений.","Інтерактивна симуляція: без реальних платежів, повідомлень, публікацій і зовнішніх підключень."],
+pay:["Simula pagamento","Simulate payment","Симулировать оплату","Симулювати оплату"],
+decline:["Simula rifiuto","Simulate decline","Симулировать отказ","Симулювати відмову"],
+paid_demo:["Pagato (demo)","Paid (demo)","Оплачено (демо)","Оплачено (демо)"],
+declined_demo:["Rifiutato (demo)","Declined (demo)","Отклонено (демо)","Відхилено (демо)"],
+gift:["Buono regalo","Gift card","Подарочный сертификат","Подарунковий сертифікат"],
+package:["Percorso","Treatment plan","Абонемент","Абонемент"],
+event:["Evento","Event","Мероприятие","Подія"],
+deliver:["Simula consegna","Simulate delivery","Симулировать доставку","Симулювати доставку"],
+deliveryLog:["Registro consegne demo","Demo delivery log","Журнал демо-доставки","Журнал демо-доставки"],
+agenda:["Agenda (una voce per riga)","Agenda (one item per line)","Программа (по строкам)","Програма (по рядках)"],
+join:["Entra nella sala demo","Join demo room","Войти в демо-комнату","Увійти в демо-кімнату"],
+webinarRoom:["Sala webinar dimostrativa","Demo webinar room","Демонстрационная комната вебинара","Демонстраційна кімната вебінару"],
+knowledge:["Base di conoscenza","Knowledge base","База знаний","База знань"],
+topic:["Argomento","Topic","Тема","Тема"],
+prices:["Prezzi","Prices","Цены","Ціни"],
+hours:["Orari","Hours","График","Графік"],
+booking:["Prenotazione","Booking","Запись","Запис"],
+offers:["Offerte","Promotions","Акции","Акції"],
+aftercare:["Cura dopo il trattamento","Aftercare","Уход после процедуры","Догляд після процедури"],
+language:["Lingua","Language","Язык","Мова"],
+ask:["Chiedi","Ask","Спросить","Запитати"],
+handoff:["Contatta la reception","Contact reception","Обратиться к администратору","Звернутися до адміністратора"],
+question:["Domanda","Question","Вопрос","Запитання"],
+answer:["Risposta","Answer","Ответ","Відповідь"],
+answered:["Risposta ricevuta","Answered","Получен ответ","Отримано відповідь"],
+media:["Studio contenuti","Content studio","Студия контента","Студія контенту"],
+script:["Copione (una scena per riga)","Script (one scene per line)","Сценарий (по сценам, построчно)","Сценарій (по сценах, построково)"],
+storyboard:["Storyboard e sottotitoli","Storyboard and captions","Раскадровка и субтитры","Розкадрування й субтитри"],
+translate:["Salva versione tradotta","Save translated version","Сохранить перевод","Зберегти переклад"],
+publishDemo:["Simula pubblicazione","Simulate publication","Симулировать публикацию","Симулювати публікацію"],
+published_demo:["Pubblicato (demo)","Published (demo)","Опубликовано (демо)","Опубліковано (демо)"],
+channels:["Canali e integrazioni","Channels and integrations","Каналы и интеграции","Канали та інтеграції"],
+connect:["Collega demo","Connect demo","Подключить демо","Підключити демо"],
+disconnect:["Scollega","Disconnect","Отключить","Відключити"],
+testChannel:["Invia test demo","Send demo test","Отправить демо-тест","Надіслати демо-тест"],
+connected:["Collegato (demo)","Connected (demo)","Подключено (демо)","Підключено (демо)"],
+disconnected:["Non collegato","Not connected","Не подключено","Не підключено"],
+campaigns:["Campagne e attribuzione","Campaigns & attribution","Кампании и атрибуция","Кампанії та атрибуція"],
+spend:["Spesa (€)","Spend (€)","Расходы (€)","Витрати (€)"],
+impressions:["Impressioni","Impressions","Показы","Покази"],
+clicks:["Clic","Clicks","Клики","Кліки"],
+bookings:["Prenotazioni","Bookings","Записи","Записи"],
+revenue:["Ricavi (€)","Revenue (€)","Выручка (€)","Виторг (€)"],
+backup:["Backup demo","Demo backup","Демо-резервирование","Демо-резервування"],
+verifyBackup:["Simula verifica ripristino","Simulate restore verification","Симулировать проверку восстановления","Симулювати перевірку відновлення"],
+backupVerified:["Verificato (simulazione)","Verified (simulation)","Проверено (симуляция)","Перевірено (симуляція)"],
+backupHint:["Anteprima dei conteggi. Non è un backup di produzione.","Record-count preview, not a production backup.","Снимок количества записей, не резервная копия продакшена.","Знімок кількості записів, не резервна копія продакшену."],
+fallbackHours:["Consulta gli orari aggiornati sul sito.","See current opening hours on the website.","Посмотрите актуальный график на сайте.","Перегляньте актуальний графік на сайті."],
+fallbackCare:["Chiedi indicazioni personalizzate alla specialista.","Ask your specialist for individual aftercare guidance.","За индивидуальными рекомендациями обратитесь к специалисту.","За індивідуальними рекомендаціями зверніться до фахівця."],
+fallbackBooking:["Scegli servizio, professionista e orario nel calendario.","Choose a service, professional and time in the booking calendar.","Выберите услугу, мастера и время в календаре записи.","Оберіть послугу, майстра та час у календарі запису."],
+fallbackOffers:["Consulta le offerte pubblicate sul sito.","See published offers on the website.","Посмотрите опубликованные акции на сайте.","Перегляньте опубліковані акції на сайті."],
+fallbackPrices:["Il catalogo mostra i prezzi aggiornati.","The catalog shows current prices.","В каталоге указаны актуальные цены.","У каталозі вказані актуальні ціни."],
+mediaHint:["Prepara una bozza da un copione, con scene e sottotitoli modificabili tramite il testo. Nessuna generazione video esterna.","Prepare a script-based draft with scenes and captions. No external video generation.","Подготовка черновика по сценарию с раскадровкой и субтитрами. Без внешней генерации видео.","Підготовка чернетки за сценарієм із розкадруванням і субтитрами. Без зовнішньої генерації відео."],
+preview:["Anteprima","Preview","Предпросмотр","Попередній перегляд"],
+next:["Avanti","Next","Далее","Далі"],
+previous:["Indietro","Previous","Назад","Назад"],
+sample:["Modello demo","Demo template","Демо-шаблон","Демо-шаблон"],
+sampleScript:["Scopri il nostro studio.\nScegli il tuo trattamento.\nPrenota online.","Discover our studio.\nChoose your treatment.\nBook online.","Познакомьтесь с нашей студией.\nВыберите процедуру.\nЗапишитесь онлайн.","Познайомтеся з нашою студією.\nОберіть процедуру.\nЗапишіться онлайн."],
+
 photos:["Foto prima e dopo","Before & after","Фото до и после","Фото до та після"],
 before:["Prima","Before","До","До"],
 after:["Dopo","After","После","Після"],
@@ -65,12 +129,12 @@ function ui(root,lang,request,publicMode=false){
  const qrBlock=(type,token)=>{if(!token)return null;const url=location.origin+'/salon/verify.html?type='+encodeURIComponent(type)+'&code='+encodeURIComponent(token);return append(make('div','growth-qr'),createQr(url),anchor('verify',url));};
  const options=(xs)=>xs.map(x=>Array.isArray(x)?x:[x,L(x)]);
  const form=(fields,k,submit)=>{const f=make('form','growth-form');for(const spec of fields){const [key,label,type='text',value='',opts]=spec;let c;if(type==='select'){c=make('select');for(const [v,l] of options(opts||[])){const o=make('option','',l);o.value=v;c.append(o);}if(value!=='')c.value=String(value);}else if(type==='textarea'){c=make('textarea');c.rows=3;c.value=value;}else{c=make('input');c.type=type;c.value=value;if(type==='number'){c.min=0;c.step='any';}}c.name=key;c.required=true;const lab=append(make('label'),S(label),c);f.append(lab);}const b=make('button','growth-button',L(k));b.type='submit';f.append(b);f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;try{await submit(Object.fromEntries(new FormData(f)));}finally{b.disabled=false;}};return f;};
- let inviteText='',state=null,tab=publicMode&&['overview','journeys','loyalty','leads','events','academy'].includes(new URL(location.href).searchParams.get('tab'))?new URL(location.href).searchParams.get('tab'):'overview',cid=1;
+ let inviteText='',state=null,tab=(publicMode?['overview','journeys','loyalty','leads','events','academy','checkout','webinars','assistant']:['demoLab']).includes(new URL(location.href).searchParams.get('tab'))?new URL(location.href).searchParams.get('tab'):'overview',cid=1;let reply='',scene=0;
  const action=async(op,b={})=>{try{const result=await request(publicMode?'experience-action':'growth-action',{op,...b,...(publicMode?{customerId:cid}:{})});status.textContent=L('success')+(result.code?' · '+result.code:'');await load();return result;}catch(e){status.textContent=L('error');return null;}};
  const customerOptions=()=>state.customers.map(c=>[c.id,name(c)]),serviceOptions=()=>state.services.map(s=>[s.id,s.translations?.[lang]?.name||s.name]),clientName=id=>name(state.customers.find(c=>c.id===Number(id))),serviceName=id=>{const s=state.services.find(s=>s.id===Number(id));return s?.translations?.[lang]?.name||s?.name||'—';};
  const cf=['customerId','client','select','',null],sf=['serviceId','service','select','',null],clientField=()=>[...cf.slice(0,4),customerOptions()],serviceField=()=>[...sf.slice(0,4),serviceOptions()];
  const dateField=(k='date',label='date')=>[k,label,'date',dateNow()];
- const activeTab=()=>publicMode?['overview','journeys','loyalty','leads','events','academy']:['overview','journeys','loyalty','gifts','leads','events','academy','content','followup','privacy'];
+ const activeTab=()=>publicMode?['overview','journeys','loyalty','leads','events','academy','checkout','webinars','assistant']:['overview','journeys','loyalty','gifts','leads','events','academy','content','followup','privacy','demoLab'];
  function tabs(){const n=make('nav','growth-tabs');n.setAttribute('aria-label',L('title'));for(const k of activeTab()){const b=button(k,()=>{tab=k;draw()});b.dataset.growthTab=k;b.setAttribute('aria-pressed',String(tab===k));n.append(b);}return n;}
  function trend(items){const box=make('div','growth-trends');for(const label of [...new Set(items.map(x=>x.label))]){const rows=items.filter(x=>x.label===label).sort((a,b)=>a.date.localeCompare(b.date));if(rows.length<2)continue;const low=Math.min(...rows.map(x=>x.value)),high=Math.max(...rows.map(x=>x.value)),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 112');svg.setAttribute('role','img');svg.setAttribute('aria-label',label+' · '+rows.map(x=>x.date+': '+x.value).join(', '));const poly=document.createElementNS(ns,'polyline');poly.setAttribute('points',rows.map((x,i)=>(14+i*292/(rows.length-1))+','+(94-(x.value-low)/Math.max(1,high-low)*76)).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','currentColor');poly.setAttribute('stroke-width','2.5');svg.append(poly);box.append(append(make('div','growth-item'),make('strong','',label),svg,make('small','',rows[0].date+' · '+rows[0].value+' → '+rows.at(-1).date+' · '+rows.at(-1).value)));}return box;}
  function photoForm(){const f=make('form','growth-form'),customer=make('select'),phase=make('select'),date=make('input'),caption=make('input'),file=make('input'),submit=make('button','growth-button',L('record'));customer.name='customerId';for(const c of state.customers.filter(c=>c.photoConsent===true)){const o=make('option','',name(c));o.value=c.id;customer.append(o)}customer.required=true;for(const k of ['before','after']){const o=make('option','',L(k));o.value=k;phase.append(o)}date.type='date';date.value=dateNow();date.required=true;file.type='file';file.accept='image/jpeg,image/png,image/webp';file.required=true;submit.type='submit';f.append(append(make('label'),S('client'),customer),append(make('label'),S('phase'),phase),append(make('label'),S('date'),date),append(make('label'),S('note'),caption),append(make('label'),S('image'),file),submit);f.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;try{const image=await uploadCMSImage(file.files[0]);await action('photo-add',{customerId:customer.value,phase:phase.value,date:date.value,caption:caption.value,image})}catch{status.textContent=L('error')}finally{submit.disabled=false}};return f;}
@@ -90,6 +154,26 @@ function ui(root,lang,request,publicMode=false){
   if(tab==='academy'){for(const e of s.enrollments){const c=s.courses.find(c=>c.id===e.courseId);if(!c)continue;const mats=(s.materials||[]).filter(x=>x.courseId===c.id),q=(s.quizzes||[]).find(x=>x.courseId===c.id),passed=(s.quizResults||[]).find(x=>x.courseId===c.id),cert=(s.certificates||[]).find(x=>x.courseId===c.id);if(mats.length)content.append(card('material',make('h3','',c.title),list(mats,x=>{let video=null;if(/^https:\/\/[^\s]+$/i.test(x.video||'')&&!x.video.includes('example.invalid')){video=anchor('video',x.video);video.target='_blank';video.rel='noopener noreferrer';}return append(make('div','growth-item'),line(c.lessons[x.lesson]||'',x.text),video)})));if(e.completed.length===c.lessons.length){if(q)content.append(card('quiz',make('h3','',c.title),make('p','',q.question),passed?.passed?note('passed'):append(make('div'),passed?note('tryAgain'):null,form([['answer','answer','select','',q.options.map((x,i)=>[i,x])]],'record',b=>action('quiz-answer',{courseId:c.id,...b})))));if(!q||passed?.passed)content.append(card('certificate',cert?append(make('div','growth-certificate'),make('small','',L('notValid')),make('h3','',c.title),make('p','',s.profile.name),make('p','',cert.id+' · '+cert.date),button('print',()=>{document.body.classList.add('printing-demo-certificate');window.print();document.body.classList.remove('printing-demo-certificate')})):button('create',()=>action('course-certificate',{courseId:c.id}))));}}
   }
  }
+ const channels=['WhatsApp','Instagram','Telegram','Email','Google Calendar','Stripe','ChatGPT','SimplyBook.me','Setmore','Facebook','TikTok','YouTube'];
+ const topics=['prices','hours','booking','offers','aftercare'],langs=[['it','IT'],['en','EN'],['ru','RU'],['uk','UA']];
+ const cash=x=>money(lang,x);
+ const payButtons=(kind,ref)=>[button('pay',()=>action('demo-pay',{kind,ref,requestId:crypto.randomUUID(),outcome:'success'})),button('decline',()=>action('demo-pay',{kind,ref,requestId:crypto.randomUUID(),outcome:'decline'}))];
+ function previewFrames(title,frames){const box=make('div','growth-certificate');let i=0;const slide=make('h3','',frames[0]||title),counter=make('small','','1 / '+frames.length);const update=()=>{slide.textContent=frames[i];counter.textContent=(i+1)+' / '+frames.length};box.append(make('small','',L('preview')+' · '+title),slide,counter,append(make('div','actions'),button('previous',()=>{i=(i+frames.length-1)%frames.length;update()}),button('next',()=>{i=(i+1)%frames.length;update()})));return box}
+ function demoStaff(content){const s=state,d=s.demo;if(!d||tab!=='demoLab')return;
+  content.append(card('checkout',note('sandbox'),list(d.payments,x=>line(x.id+' · '+clientName(x.customerId),L(x.kind)+' · '+cash(x.amountCents)+' · '+L(x.status)))),card('deliveryLog',list(s.gifts.filter(x=>x.status==='issued'),x=>line(x.id,x.deliveryDate||'',d.deliveries.some(y=>y.giftId===x.id)?S('delivered_demo'):button('deliver',()=>action('demo-deliver-gift',{id:x.id})))),list(d.deliveries,x=>line(x.giftId||x.channel,x.at+' · '+L(x.status)))));
+  content.append(card('webinars',form([['title','name'],dateField(),['capacity','capacity','number','20'],['agenda','agenda','textarea',L('sampleScript')],['published','published','select','true',[['true',L('approved')],['false',L('draft')]]]],'create',b=>action('demo-webinar-save',b)),list(d.webinars,w=>append(make('div','growth-item'),line(w.title,w.date+' · '+d.webinarSeats.filter(x=>x.webinarId===w.id).length+'/'+w.capacity),previewFrames(w.title,w.agenda))))));
+  content.append(card('knowledge',form([['topic','topic','select','',topics],['language','language','select',lang,langs],['answer','answer','textarea']],'save',b=>action('demo-knowledge-save',b)),list(d.knowledge,x=>line(L(x.topic)+' · '+x.language.toUpperCase(),x.answer))),card('handoff',list(d.handoffs,x=>append(make('div','growth-item'),line(clientName(x.customerId),x.question+' · '+L(x.status)),x.answer?make('p','',x.answer):form([['answer','answer','textarea']],'save',b=>action('demo-handoff-answer',{id:x.id,...b})))))));
+  const mediaForm=form([['title','name'],['channel','channel','select','Instagram',['Instagram','Facebook','TikTok','YouTube','Newsletter','Blog']],['language','language','select',lang,langs],['body','script','textarea',L('sampleScript')]],'create',b=>action('demo-media-create',b));
+  content.append(card('media',note('mediaHint'),mediaForm,list(d.media,x=>append(make('div','growth-item'),line(x.title,x.channel+' · '+L(x.status)),previewFrames(x.title,x.captions.map(c=>c.text)),list(x.captions,c=>line(c.from+'–'+c.to+' s',c.text)),x.status!=='published_demo'?form([['language','language','select',lang,langs],['body','body','textarea',x.translations[lang]||'']],'translate',b=>action('demo-media-translate',{id:x.id,...b})):null,x.status==='draft'?button('approve',()=>action('demo-media-approve',{id:x.id})):x.status==='approved'?button('publishDemo',()=>action('demo-media-publish',{id:x.id})):null))));
+  content.append(card('channels',note('sandbox'),list(channels,k=>{const x=d.connections.find(x=>x.channel===k);return line(k,L(x?.connected?'connected':'disconnected')+' · '+(x?.tests||0),button(x?.connected?'disconnect':'connect',()=>action('demo-connect',{channel:k,connected:!x?.connected})),x?.connected?button('testChannel',()=>action('demo-test-channel',{channel:k})):null)})));
+  content.append(card('campaigns',note('allTime'),form([['name','name'],['channel','channel','select','Instagram',channels],['spend','spend','number','50'],['impressions','impressions','number','1000'],['clicks','clicks','number','100'],['leads','leads','number','10'],['bookings','bookings','number','5'],['revenue','revenue','number','250']],'create',b=>action('demo-campaign',{...b,spend:Math.round(Number(b.spend)*100),revenue:Math.round(Number(b.revenue)*100)})),list(d.campaigns,x=>append(make('div','growth-item'),line(x.name,x.channel+' · '+L('spend')+' '+cash(x.spend)+' · '+L('revenue')+' '+cash(x.revenue)),line(L('impressions')+' '+x.impressions+' → '+L('clicks')+' '+x.clicks+' → '+L('leads')+' '+x.leads+' → '+L('bookings')+' '+x.bookings,'CTR '+(x.impressions?(100*x.clicks/x.impressions).toFixed(1)+'%':'—')+' · ROAS '+(x.spend?(x.revenue/x.spend).toFixed(2):'—'))))));
+  content.append(card('backup',note('backupHint'),button('create',()=>action('demo-backup',{})),list(d.backups,x=>line(x.at,Object.values(x.counts).join(' / '),x.verified?S('backupVerified'):button('verifyBackup',()=>action('demo-backup-verify',{id:x.id}))))));
+ }
+ function demoCustomer(content){const s=state,d=s.demo;if(!d||!s.profile)return;
+  if(tab==='checkout'){const tiles=[];for(const amount of d.giftAmounts)tiles.push(line(L('gift'),cash(amount*100),...payButtons('gift',String(amount))));for(const p of d.packages)tiles.push(line(p.name,cash(p.priceCents),...payButtons('package',p.id)));for(const c of s.courses.filter(c=>!s.enrollments.some(e=>e.courseId===c.id)))tiles.push(line(c.title,cash(c.priceCents),...payButtons('course',c.id)));for(const e of s.events.filter(e=>e.available>0&&!s.registrations.some(r=>r.eventId===e.id)))tiles.push(line(e.title,cash(e.priceCents),...payButtons('event',e.id)));content.append(card('checkout',note('sandbox'),...tiles),card('history',list(d.payments,x=>line(x.id,L(x.kind)+' · '+cash(x.amountCents)+' · '+L(x.status)))));}
+  if(tab==='webinars')content.append(card('webinars',note('sandbox'),list(d.webinars,w=>{const reg=d.seats.find(x=>x.webinarId===w.id);return append(make('div','growth-item'),line(w.title,w.date+' · '+w.available+'/'+w.capacity,!reg&&w.available>0?button('register',()=>action('demo-webinar-register',{id:w.id})):reg&&!reg.joined?button('join',()=>action('demo-webinar-join',{id:w.id})):null),reg?.joined?previewFrames(L('webinarRoom')+' · '+w.title,w.agenda):null)})));
+  if(tab==='assistant'){const fallback={prices:'fallbackPrices',hours:'fallbackHours',booking:'fallbackBooking',offers:'fallbackOffers',aftercare:'fallbackCare'};content.append(card('assistant',note('sandbox'),form([['topic','topic','select','',topics]],'ask',async b=>{const res=await action('demo-assistant',{...b,language:lang});if(res){reply=res.answer||L(fallback[b.topic]);draw()}}),reply?make('p','growth-note',reply):null,anchor('book','/salon/prenota.html'),anchor('offers','/salon/offers.html')),card('handoff',form([['question','question','textarea']],'request',b=>action('demo-handoff',b)),list(d.handoffs,x=>line(x.question,x.answer||L(x.status)))));}
+ }
  function staff(){
   const s=state,content=make('div','growth-grid');
   if(tab==='overview'){if(window.__BEAUTY_SHARED__){const box=card('invite',note('inviteHelp'),form([['customerId','client','select','',customerOptions().filter(([id])=>[1,2,3,4].includes(id))]],'create',async b=>{try{const result=await request('portal-invite',b);inviteText=result.code;draw()}catch{status.textContent=L('error')}}));if(inviteText)box.append(make('code','growth-invite-code',inviteText));content.append(box);}content.append(card('overview',note('allTime'),append(make('div','growth-metrics'),metric('leads',s.leads.length),metric('conversion',s.leads.length?Math.round(s.leads.filter(x=>x.status==='booked').length/s.leads.length*100)+'%':'—'),metric('journeys',s.memberships.length),metric('paid',money(lang,s.appointments.reduce((n,a)=>n+(a.paidCents||0),0))),metric('gifts',s.gifts.length),metric('attendees',s.registrations.length))),card('task',form([clientField(),['title','task']],'create',b=>action('task-add',b)),list(s.tasks,x=>line(x.title,clientName(x.customerId),x.done?S('done'):button('done',()=>action('task-done',{id:x.id}))))));}
@@ -102,7 +186,7 @@ function ui(root,lang,request,publicMode=false){
   if(tab==='content'){content.append(card('content',note('approvedContent'),form([['channel','channel','select','',['Instagram','Facebook','TikTok','YouTube','Newsletter','Blog']],['title','name'],['body','body','textarea'],dateField()],'create',b=>action('content-add',b)),list(s.editorial,x=>line(x.title,x.channel+' · '+x.date+' · '+L(x.status)+' · '+x.body,x.status==='draft'?button('approve',()=>action('content-approve',{id:x.id})):x.status==='approved'?button('queue',()=>action('content-queue',{id:x.id})):null))));}
   if(tab==='followup'){content.append(card('followup',note('consent'),form([['customerId','client','select','',s.customers.filter(c=>c.marketingConsent===true).map(c=>[c.id,name(c)])],['kind','category','select','',['review','rebook','inactive','birthday','promotion','postcare']],dateField()],'queue',b=>action('followup-queue',b)),list(s.jobs,x=>line(clientName(x.customerId)+' · '+L(x.kind),x.due+' · '+L(x.status)))));}
   if(tab==='privacy'){content.append(card('privacy',note('privacyHint'),form([clientField(),['type','category','select','',['access','correction','erasure','withdrawal']]],'record',b=>action('privacy-add',b)),list(s.privacy,x=>line(clientName(x.customerId)+' · '+L(x.type),L(x.status),x.status==='open'?button('review',()=>action('privacy-review',{id:x.id})):null))));}
-  extraStaff(content);return content;
+  extraStaff(content);demoStaff(content);return content;
  }
  function customer(){
   const s=state,content=make('div','growth-grid');
@@ -112,7 +196,7 @@ function ui(root,lang,request,publicMode=false){
   if(tab==='leads')content.append(card('leads',note('guidance'),form([['category','category','select','',['hair','nails','face','consultation']],['goal','goal','textarea']],'request',b=>action('lead-add',b)),anchor('book','/salon/prenota.html')));
   if(tab==='events')content.append(card('events',note('noPayment'),list(s.events,x=>{const reg=s.registrations.find(r=>r.eventId===x.id);return line(x.title,x.date+' · '+x.available+' '+L('available')+' · '+money(lang,x.priceCents)+(reg?' · '+reg.code:''),!reg&&x.available>0&&x.date>=dateNow()?button('register',()=>action('event-register',{id:x.id})):null)})));
   if(tab==='academy')content.append(card('academy',note('noPayment'),list(s.courses,c=>{const e=s.enrollments.find(x=>x.courseId===c.id);return append(make('div','growth-item'),line(c.title,c.description+' · '+money(lang,c.priceCents),!e?button('enroll',()=>action('course-enroll',{id:c.id})):null),e?append(make('div','growth-lessons'),make('p','',L('progress')+' '+e.completed.length+'/'+c.lessons.length),...c.lessons.map((lesson,i)=>line(lesson,e.completed.includes(i)?L('done'):'',e.completed.includes(i)?null:button('complete',()=>action('lesson-complete',{id:e.id,lesson:i}))))):null)})));
-  extraCustomer(content);return content;
+  extraCustomer(content);demoCustomer(content);return content;
  }
  function draw(){
   if(!root.isConnected)return;const top=append(make('div','growth-top'),title(publicMode?'portal':'title'),note('demo'));
