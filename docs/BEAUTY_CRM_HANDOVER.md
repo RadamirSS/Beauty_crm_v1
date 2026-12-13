@@ -1,5 +1,5 @@
 # Beauty CRM — developer handover / master index
-Updated 2026-12-13. Branch `feature/vercel-showroom`. Functional showroom baseline `b2b952c` (commercial landing redesign); deployment acceptance must be tied to the exact Vercel commit. Previous accepted deployment was `d67b6fc`. This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
+Updated 2026-12-13. Branch `feature/vercel-showroom`. Commercial landing baseline `bea5b9a`, with subsequent localization-readiness fix; deployment acceptance must be tied to the exact Vercel commit. Previous accepted deployment was `d67b6fc`. This document supersedes older scope/status claims for the showroom only. **It does not certify production readiness.**
 
 ## Read in this order
 
@@ -10,7 +10,7 @@ Updated 2026-12-13. Branch `feature/vercel-showroom`. Functional showroom baseli
 Existing engineering evidence: [CODE_AUDIT_HANDOVER.md](CODE_AUDIT_HANDOVER.md), [workspace-v2.md](workspace-v2.md), [INTEGRATION_PLATFORM.md](INTEGRATION_PLATFORM.md), [INTEGRATION_DEPLOYMENT_STATUS.md](INTEGRATION_DEPLOYMENT_STATUS.md), [PUBLIC_STUDIO_SITE_AND_BOOKING.md](PUBLIC_STUDIO_SITE_AND_BOOKING.md), [qa/KNOWN_LIMITATIONS.md](qa/KNOWN_LIMITATIONS.md), [qa/TEST_MATRIX.md](qa/TEST_MATRIX.md), [qa/SECURITY_REPORT.md](qa/SECURITY_REPORT.md), [DAILY_WORKFLOWS_AND_CHATGPT.md](DAILY_WORKFLOWS_AND_CHATGPT.md). Historical [proposal audit](../showroom/NM-STUDIO-COVERAGE-2026-12-13.md) and [showroom expansion](../showroom/BUSINESS-PLATFORM-2026-12-13.md) are snapshots; some listed gaps were subsequently implemented locally, not in the real gateway.
 
 ## Current commercial entry point
-The public root is generated from `showroom/demo-center.html` by `showroom/build.mjs`. It presents 11 existing routes, a sticky header, language dropdown, five-section burger navigation, expanded descriptions and a complete booking-to-CRM walkthrough. Italian is default; EN/RU/UK share `beauty-language` and the existing dictionary. These are presentation changes, not additional production backend capabilities.
+The public root is generated from `showroom/demo-center.html` by `showroom/build.mjs`. It presents 11 existing routes, a sticky header, language dropdown, five-section burger navigation with individually addressable views (?section=web, crm, modules, how, custom), expanded descriptions and a complete booking-to-CRM walkthrough. Italian is default; EN/RU/UK share `beauty-language` and the existing dictionary. These are presentation changes, not additional production backend capabilities.
 
 | Demo route | Backend developer responsibility |
 |---|---|
