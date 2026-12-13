@@ -337,15 +337,7 @@ body.signed-out main{display:grid;justify-items:center;align-content:center;min-
 .ip-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ip-tabs button.selected{background:var(--accent-soft);color:var(--accent);border-color:#b9aceb}.ip-title{display:flex;align-items:center;gap:12px}.ip-title>.ux-stack{gap:4px;min-width:0}.ip-logo{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:#ece9f8;color:#6550c9;font-weight:750;font-size:15px}.ip-whatsapp{background:#e2f5ea;color:#087c4e}.ip-instagram{background:#fce7f1;color:#b83874}.ip-telegram,.ip-outlook{background:#e1effc;color:#176ba3}.ip-google{background:#e7f2e5;color:#357b42}.ip-card{padding:16px;gap:12px}.ip-card>button{width:100%;min-height:44px}.ip-card .actions{flex-wrap:wrap}.ip-card .actions button{min-height:40px}@media(max-width:600px){.ip-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ip-tabs button{min-height:44px;white-space:normal}.ip-grid{grid-template-columns:1fr}}
 
 
-/* Two presentation modes, one workspace and data model. */
-body[data-workspace-mode="solo"]{--bg:#f7f5f2;--ink:#302c30;--muted:#776d70;--line:#e8e0de;--accent:#986477;--accent-hover:#79495b;--accent-soft:#f5e8ed;--radius:15px;--success:#397968;--shadow:0 2px 8px #4c2b3410;background:var(--bg)}
-body[data-workspace-mode="solo"] #sidebar{background:#fffcfa}
-body[data-workspace-mode="solo"] #nav a.active{background:var(--accent-soft);color:#79495b}
-body[data-workspace-mode="solo"] #nav a:hover{background:#f8efef;color:var(--accent-hover)}
-body[data-workspace-mode="solo"] .business-icon,body[data-workspace-mode="solo"] .stat-icon,body[data-workspace-mode="solo"] .service-icon{background:var(--accent-soft);color:var(--accent-hover)}
-body[data-workspace-mode="solo"] .appointment-row:hover,body[data-workspace-mode="solo"] .stat-link:hover{background:#fdf8f7}
-body[data-workspace-mode="solo"] .stat-link:hover{border-color:#d7b8c2}
-body[data-workspace-mode="solo"] .mode-option.active,body[data-workspace-mode="solo"] .mode-option:hover{background:var(--accent-soft);border-color:#d7b8c2}
+/* One visual theme for both workspace modes; only functionality and layout differ. */
 .nav-group-links{display:grid;gap:3px;min-width:0}
 .nav-advanced>summary{cursor:pointer;min-height:36px;padding:9px 10px;display:list-item;list-style-position:inside;margin:0}
 .nav-advanced[open]>summary{color:var(--accent)}
@@ -355,12 +347,11 @@ body[data-workspace-mode="solo"] .mode-option.active,body[data-workspace-mode="s
 .mode-kicker{display:block;color:var(--accent-hover);font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1.5}
 .mode-hero h2{font-size:clamp(23px,3vw,32px);line-height:1.15;letter-spacing:-.7px;margin:6px 0}
 .mode-hero p{color:var(--muted);max-width:48ch;overflow-wrap:anywhere}
-.individual-hero{background:linear-gradient(115deg,#f8e9ed,#fff8f1 76%)}
-.salon-hero{background:linear-gradient(115deg,#ece9fd,#f9f8ff 76%)}
+.individual-hero,.salon-hero{background:linear-gradient(115deg,#ece9fd,#f9f8ff 76%)}
 .mode-hero-person{display:flex;align-items:center;gap:10px;margin-top:18px}
 .mode-hero-person>span:last-child,.team-day-person{display:grid;gap:2px;min-width:0}
 .mode-hero-person small,.team-day-person small,.team-day-count small{color:var(--muted);font-size:12px}
-.mode-hero-next{border:1px solid #e8cfd8;background:#fffcfb;border-radius:12px;padding:16px;flex:0 1 270px;min-width:0;display:grid;gap:8px}
+.mode-hero-next{border:1px solid #ded9f8;background:#fff;border-radius:13px;padding:16px;flex:0 1 270px;min-width:0;display:grid;gap:8px}
 .next-visit-card{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;text-align:left;background:transparent;color:var(--ink);border:0;padding:2px 0;border-radius:0;width:100%;min-width:0}
 .next-visit-card:hover{background:transparent;color:var(--accent-hover)}
 .next-visit-card>strong{font-size:27px;font-variant-numeric:tabular-nums;grid-column:1/-1}
