@@ -13136,5 +13136,165 @@
     "fr": "Présentez les avantages et les points aux clients ; les règles réelles nécessitent un backend validé.",
     "de": "Zeigen Sie Kunden Vorteile und Punkte; echte Regeln benötigen ein validiertes Backend.",
     "es": "Muestra ventajas y puntos a los clientes; las reglas reales requieren un backend validado."
+  },
+  "Tutto per il tuo business beauty": {
+    "en": "Everything for your beauty business",
+    "ru": "Всё для бизнеса в сфере красоты",
+    "uk": "Усе для бізнесу у сфері краси",
+    "fr": "Tout pour votre activité beauté",
+    "de": "Alles für Ihr Beauty-Business",
+    "es": "Todo para tu negocio de belleza"
+  },
+  "Sito, prenotazioni, clienti e automazione. Per professionisti e saloni.": {
+    "en": "Website, booking, clients and automation for independent professionals and salons.",
+    "ru": "Сайт, запись, клиенты и автоматизация для мастеров и салонов.",
+    "uk": "Сайт, запис, клієнти й автоматизація для майстрів і салонів.",
+    "fr": "Site, réservation, clientèle et automatisation pour indépendants et salons.",
+    "de": "Website, Buchung, Kunden und Automatisierung für Selbstständige und Salons.",
+    "es": "Web, reservas, clientes y automatización para profesionales y salones."
+  },
+  "Scegli la tua soluzione": {
+    "en": "Choose your solution",
+    "ru": "Выберите своё решение",
+    "uk": "Виберіть своє рішення",
+    "fr": "Choisissez votre solution",
+    "de": "Wählen Sie Ihre Lösung",
+    "es": "Elige tu solución"
+  },
+  "Sito personale, agenda, clienti e servizi.": {
+    "en": "Personal website, calendar, clients and services.",
+    "ru": "Персональный сайт, календарь, клиенты и услуги.",
+    "uk": "Персональний сайт, календар, клієнти й послуги.",
+    "fr": "Site personnel, agenda, clients et prestations.",
+    "de": "Eigene Website, Kalender, Kunden und Leistungen.",
+    "es": "Web personal, agenda, clientes y servicios."
+  },
+  "Sito del salone, agende del team, vendite e gestione.": {
+    "en": "Salon website, team calendars, sales and management.",
+    "ru": "Сайт салона, расписание команды, продажи и управление.",
+    "uk": "Сайт салону, розклад команди, продажі й управління.",
+    "fr": "Site du salon, agendas de l’équipe, ventes et gestion.",
+    "de": "Salonwebsite, Teamkalender, Verkauf und Verwaltung.",
+    "es": "Web del salón, agendas del equipo, ventas y gestión."
+  },
+  "Prenotazioni, disponibilità e turni.": {
+    "en": "Bookings, availability and shifts.",
+    "ru": "Записи, свободное время и смены.",
+    "uk": "Записи, вільний час і зміни.",
+    "fr": "Réservations, disponibilités et horaires.",
+    "de": "Buchungen, Verfügbarkeit und Schichten.",
+    "es": "Reservas, disponibilidad y turnos."
+  },
+  "Assistente e messaggi in modalità demo.": {
+    "en": "Assistant and messages in demo mode.",
+    "ru": "Помощник и сообщения в деморежиме.",
+    "uk": "Помічник і повідомлення в деморежимі.",
+    "fr": "Assistant et messages en mode démo.",
+    "de": "Assistent und Nachrichten im Demomodus.",
+    "es": "Asistente y mensajes en modo demo."
+  },
+  "Incassi, spese e indicatori.": {
+    "en": "Revenue, expenses and metrics.",
+    "ru": "Доходы, расходы и показатели.",
+    "uk": "Доходи, витрати й показники.",
+    "fr": "Recettes, dépenses et indicateurs.",
+    "de": "Einnahmen, Ausgaben und Kennzahlen.",
+    "es": "Ingresos, gastos e indicadores."
+  },
+  "Il percorso del cliente": {
+    "en": "The client journey",
+    "ru": "Путь клиента",
+    "uk": "Шлях клієнта",
+    "fr": "Le parcours client",
+    "de": "Der Kundenweg",
+    "es": "El recorrido del cliente"
+  },
+  "Dalla prenotazione alla prossima visita.": {
+    "en": "From booking to the next visit.",
+    "ru": "От записи до повторного визита.",
+    "uk": "Від запису до повторного візиту.",
+    "fr": "De la réservation à la prochaine visite.",
+    "de": "Von der Buchung bis zum nächsten Besuch.",
+    "es": "Desde la reserva hasta la próxima visita."
+  },
+  "Il cliente prenota online": {
+    "en": "The client books online",
+    "ru": "Клиент записывается онлайн",
+    "uk": "Клієнт записується онлайн",
+    "fr": "Le client réserve en ligne",
+    "de": "Der Kunde bucht online",
+    "es": "El cliente reserva en línea"
+  },
+  "Scelta del servizio e dell’orario disponibile.": {
+    "en": "Choose a service and available time.",
+    "ru": "Выбор услуги и свободного времени.",
+    "uk": "Вибір послуги й вільного часу.",
+    "fr": "Choix de la prestation et d’un créneau libre.",
+    "de": "Auswahl der Leistung und einer freien Zeit.",
+    "es": "Elección del servicio y del horario disponible."
+  },
+  "La prenotazione appare in agenda.": {
+    "en": "The booking appears in the calendar.",
+    "ru": "Запись появляется в календаре.",
+    "uk": "Запис з’являється в календарі.",
+    "fr": "La réservation apparaît dans l’agenda.",
+    "de": "Die Buchung erscheint im Kalender.",
+    "es": "La reserva aparece en la agenda."
+  },
+  "Registra la visita": {
+    "en": "Record the visit",
+    "ru": "Отметьте визит",
+    "uk": "Позначте візит",
+    "fr": "Enregistrez la visite",
+    "de": "Besuch erfassen",
+    "es": "Registra la visita"
+  },
+  "Offerte e abbonamenti": {
+    "en": "Offers and memberships",
+    "ru": "Акции и абонементы",
+    "uk": "Акції й абонементи",
+    "fr": "Offres et abonnements",
+    "de": "Angebote und Abonnements",
+    "es": "Ofertas y bonos"
+  },
+  "Fidelizzazione": {
+    "en": "Loyalty",
+    "ru": "Лояльность",
+    "uk": "Лояльність",
+    "fr": "Fidélisation",
+    "de": "Kundenbindung",
+    "es": "Fidelización"
+  },
+  "Punti, promemoria e visite successive.": {
+    "en": "Points, reminders and repeat visits.",
+    "ru": "Баллы, напоминания и повторные визиты.",
+    "uk": "Бали, нагадування й повторні візити.",
+    "fr": "Points, rappels et nouvelles visites.",
+    "de": "Punkte, Erinnerungen und weitere Besuche.",
+    "es": "Puntos, recordatorios y próximas visitas."
+  },
+  "Un centro di gestione": {
+    "en": "One management hub",
+    "ru": "Единый центр управления",
+    "uk": "Єдиний центр управління",
+    "fr": "Un centre de gestion",
+    "de": "Eine zentrale Verwaltung",
+    "es": "Un centro de gestión"
+  },
+  "Collegamenti esterni in modalità demo.": {
+    "en": "External connections in demo mode.",
+    "ru": "Внешние подключения в деморежиме.",
+    "uk": "Зовнішні підключення в деморежимі.",
+    "fr": "Connexions externes en mode démo.",
+    "de": "Externe Verbindungen im Demomodus.",
+    "es": "Conexiones externas en modo demo."
+  },
+  "Collega il tuo ChatGPT o prova gli scenari guidati.": {
+    "en": "Connect your ChatGPT or try guided scenarios.",
+    "ru": "Подключите свой ChatGPT или попробуйте готовые сценарии.",
+    "uk": "Підключіть свій ChatGPT або спробуйте готові сценарії.",
+    "fr": "Connectez votre ChatGPT ou essayez les scénarios guidés.",
+    "de": "Verbinden Sie Ihr ChatGPT oder testen Sie geführte Szenarien.",
+    "es": "Conecta tu ChatGPT o prueba escenarios guiados."
   }
 }
