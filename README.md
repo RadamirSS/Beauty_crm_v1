@@ -1,5 +1,7 @@
 # Beauty CRM v1
 
+**Current developer handover:** [Beauty CRM master documentation](docs/BEAUTY_CRM_HANDOVER.md) — product scope, showroom and real backend architecture, API contracts, remaining implementation, AI assistant and acceptance. Historical status sections below describe earlier pilot revisions.
+
 Local, single-studio pilot based on upstream Easy!Appointments **1.6.1**. The CRM is the only source of truth for appointments, clients and availability. No live client data or credentials belong in this repository.
 
 ## Expanded local pilot — start here

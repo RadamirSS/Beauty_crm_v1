@@ -8,14 +8,14 @@ async function load(){
   document.getElementById('catalog-status').textContent='';
   catalog.replaceChildren(...list.map((s,i)=>{
    const card=el('article','');card.className='service-card';
-   const image=document.createElement('img');image.src=s.photo||'images/'+(['beauty.jpg','portrait.jpg','studio.jpg'][i%3]);image.alt=t(s.name);image.loading='lazy';
-   const number=el('span',String(i+1).padStart(2,'0')+' / '+s.duration+' min');number.className='service-number';
+   const image=document.createElement('img');image.src=s.photo||'images/'+(['beauty.jpg','portrait.jpg','studio.jpg'][i%3]);image.alt=s.translations?.[document.documentElement.lang]?.name||t(s.name);image.loading='lazy';
+   const number=el('span',String(i+1).padStart(2,'0')+' / '+s.duration+' '+t('min'));number.className='service-number';
    const title=el('h3',s.translations?.[document.documentElement.lang]?.name||t(s.name));
    const description=el('p',s.translations?.[document.documentElement.lang]?.description||t(s.description));
    const prices=s.providers.map(p=>Number(p.price??s.price)).filter(Number.isFinite),min=prices.length?Math.min(...prices):Number(s.price);
    const from=prices.some(v=>v!==min)?t('Da')+' ':'';
    const price=el('strong',from+new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:s.currency}).format(min));price.className='service-price';
-   const provider=el('small',s.providers.length===1?s.providers[0].name:s.providers.length+' '+t('professionisti disponibili'));provider.className='service-provider';
+   const provider=el('small',s.providers.length===1?s.providers[0].name:s.providers.length+' '+t(new Intl.PluralRules(document.documentElement.lang).select(s.providers.length)==='few'?'professionisti disponibili (few)':'professionisti disponibili'));provider.className='service-provider';
    const link=el('a',t('Prenota questo trattamento →'));link.className='text-link';link.href='prenota.html?service='+s.id;
    const body=document.createElement('div');body.className='service-card-body';body.append(number,title,description,provider);
    const foot=document.createElement('div');foot.className='service-card-foot';foot.append(price,link);
@@ -43,8 +43,8 @@ async function applyPublished(){
   const lang=document.documentElement.lang,content=site.content[lang]||site.content.it;
   const write=(selector,value)=>{const nodes=document.querySelectorAll(selector);if(value)for(const e of nodes){e.dataset.noTranslate='';e.textContent=value;if(selector==='[data-site-headline]')e.style.whiteSpace='pre-line';}};
   write('[data-site-name]',site.name);write('[data-site-headline]',content.headline);write('[data-site-intro]',content.intro);write('[data-site-about]',content.about);write('[data-site-address]',site.contact.address);write('[data-site-phone]',site.contact.phone);write('[data-site-email]',site.contact.email);
-  const tel=document.querySelector('[data-site-phone]');if(tel&&site.contact.phone)tel.href='tel:'+site.contact.phone.replace(/[^+\\d]/g,'');
-  if(site.contact.email)document.querySelector('[data-site-email]').href='mailto:'+site.contact.email;
+  const tel=document.querySelector('[data-site-phone]');if(tel&&site.contact.phone&&!window.__BEAUTY_SHOWROOM__)tel.href='tel:'+site.contact.phone.replace(/[^+\\d]/g,'');
+  if(site.contact.email&&!window.__BEAUTY_SHOWROOM__)document.querySelector('[data-site-email]').href='mailto:'+site.contact.email;
   for(const [key,selector] of [['about','#studio'],['portfolio','#portfolio'],['faq','#faq']])if(site.sections[key]===false)document.querySelector(selector).hidden=true;
   if(content.faq?.length){const f=document.querySelector('#faq .faq-list');if(f)f.replaceChildren(...content.faq.map(item=>{const d=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');q.textContent=item.q;a.textContent=item.a;d.dataset.noTranslate='';d.append(q,a);return d;}));}
   if(site.logo){const logo=document.createElement('img');logo.src=site.logo;logo.alt=site.name;logo.style.maxHeight='48px';const b=document.querySelector('[data-site-name]');if(b)b.replaceChildren(logo);}
