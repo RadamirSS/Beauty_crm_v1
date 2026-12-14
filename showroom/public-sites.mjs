@@ -3,7 +3,7 @@ import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
 // Source pages: https://www.pexels.com/photo/<id>/ (see manifest below).
 export const photos=[
  ['nail-hero.jpg',6941115,1500,'beauty.jpg'],['nail-detail.jpg',16041437,900,'beauty.jpg'],['nail-polish.jpg',6135695,900,'beauty.jpg'],['pedicure.jpg',34930117,900,'beauty.jpg'],
- ['salon-hero.jpg',7750125,1900,'studio.jpg'],['hair.jpg',17784000,900,'portrait.jpg'],['facial.jpg',6663574,900,'beauty.jpg'],['salon-interior.jpg',7750125,1200,'studio.jpg']
+ ['salon-hero.jpg',7750125,1900,'studio.jpg'],['hair.jpg',17784000,900,'portrait.jpg'],['facial.jpg',6663574,900,'beauty.jpg'],['editorial-care.jpg',6663565,1500,'beauty.jpg'],['salon-interior.jpg',7750125,1200,'studio.jpg']
 ];
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const asset=name=>'/studio/images/'+name;
