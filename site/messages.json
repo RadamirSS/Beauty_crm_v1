@@ -14154,5 +14154,113 @@
     "fr": "Les disponibilités sont vérifiées avant confirmation. Les horaires sont locaux.",
     "de": "Die Verfügbarkeit wird vor Bestätigung geprüft. Alle Zeiten sind Ortszeit.",
     "es": "La disponibilidad se comprueba antes de confirmar. Las horas son locales."
+  },
+  "Scopri Beauty Individual": {
+    "it": "Scopri Beauty Individual",
+    "en": "Explore Beauty Individual",
+    "ru": "О Beauty Individual",
+    "uk": "Про Beauty Individual",
+    "fr": "Découvrir Beauty Individual",
+    "de": "Beauty Individual entdecken",
+    "es": "Descubre Beauty Individual"
+  },
+  "Scopri Beauty Business": {
+    "it": "Scopri Beauty Business",
+    "en": "Explore Beauty Business",
+    "ru": "О Beauty Business",
+    "uk": "Про Beauty Business",
+    "fr": "Découvrir Beauty Business",
+    "de": "Beauty Business entdecken",
+    "es": "Descubre Beauty Business"
+  },
+  "Come funziona la prenotazione": {
+    "it": "Come funziona la prenotazione",
+    "en": "How booking works",
+    "ru": "Как работает запись",
+    "uk": "Як працює запис",
+    "fr": "Comment fonctionnent les rendez-vous",
+    "de": "So funktioniert die Buchung",
+    "es": "Cómo funcionan las reservas"
+  },
+  "Scopri l'automazione": {
+    "it": "Scopri l'automazione",
+    "en": "Explore automation",
+    "ru": "Посмотреть автоматизацию",
+    "uk": "Переглянути автоматизацію",
+    "fr": "Découvrir l’automatisation",
+    "de": "Automatisierung entdecken",
+    "es": "Descubre la automatización"
+  },
+  "Scopri gli strumenti di vendita": {
+    "it": "Scopri gli strumenti di vendita",
+    "en": "Explore sales tools",
+    "ru": "Посмотреть инструменты продаж",
+    "uk": "Переглянути інструменти продажів",
+    "fr": "Découvrir les outils de vente",
+    "de": "Verkaufswerkzeuge entdecken",
+    "es": "Descubre las herramientas de venta"
+  },
+  "Scopri l'esperienza del cliente": {
+    "it": "Scopri l'esperienza del cliente",
+    "en": "Explore the client experience",
+    "ru": "Посмотреть клиентский сервис",
+    "uk": "Переглянути клієнтський сервіс",
+    "fr": "Découvrir l’expérience client",
+    "de": "Kundenerlebnis entdecken",
+    "es": "Descubre la experiencia del cliente"
+  },
+  "Come si gestisce il salone": {
+    "it": "Come si gestisce il salone",
+    "en": "How salon management works",
+    "ru": "Как управлять салоном",
+    "uk": "Як керувати салоном",
+    "fr": "Comment gérer le salon",
+    "de": "So funktioniert die Salonverwaltung",
+    "es": "Cómo se gestiona el salón"
+  },
+  "Scopri la piattaforma": {
+    "it": "Scopri la piattaforma",
+    "en": "Explore the platform",
+    "ru": "Посмотреть платформу",
+    "uk": "Переглянути платформу",
+    "fr": "Découvrir la plateforme",
+    "de": "Plattform entdecken",
+    "es": "Descubre la plataforma"
+  },
+  "Apri il sito del professionista": {
+    "it": "Apri il sito del professionista",
+    "en": "Open the professional website",
+    "ru": "Открыть сайт мастера",
+    "uk": "Відкрити сайт майстра",
+    "fr": "Ouvrir le site du professionnel",
+    "de": "Website für Selbstständige öffnen",
+    "es": "Abrir la web del profesional"
+  },
+  "Apri il sito del salone": {
+    "it": "Apri il sito del salone",
+    "en": "Open the salon website",
+    "ru": "Открыть сайт салона",
+    "uk": "Відкрити сайт салону",
+    "fr": "Ouvrir le site du salon",
+    "de": "Salon-Website öffnen",
+    "es": "Abrir la web del salón"
+  },
+  "Apri il CRM del professionista": {
+    "it": "Apri il CRM del professionista",
+    "en": "Open the professional CRM",
+    "ru": "Открыть CRM мастера",
+    "uk": "Відкрити CRM майстра",
+    "fr": "Ouvrir le CRM du professionnel",
+    "de": "CRM für Selbstständige öffnen",
+    "es": "Abrir el CRM del profesional"
+  },
+  "Apri il CRM del salone": {
+    "it": "Apri il CRM del salone",
+    "en": "Open the salon CRM",
+    "ru": "Открыть CRM салона",
+    "uk": "Відкрити CRM салону",
+    "fr": "Ouvrir le CRM du salon",
+    "de": "Salon-CRM öffnen",
+    "es": "Abrir el CRM del salón"
   }
 }

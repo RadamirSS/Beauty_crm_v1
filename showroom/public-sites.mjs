@@ -1,4 +1,5 @@
-import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 // Pexels free stock photos, used as illustrative images rather than claims of actual work.
 // Source pages: https://www.pexels.com/photo/<id>/ (see manifest below).
 export const photos=[
@@ -34,7 +35,17 @@ function bookingPage(c,source){
 function cmsPage(c,key){const title={explore:'Esplora',offers:'Offerte',bundles:'Complessi di servizi',events:'Eventi',academy:'Academy',consultation:'Consulenza',loyalty:'Fedeltà',packages:'Percorsi'}[key];return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>'+title+' · '+esc(c.brand)+'</title><link rel="icon" href="/studio/images/'+c.id+'-icon.svg"><link rel="stylesheet" href="/studio/public-sites.css"><script src="/studio/demo-adapter.js"></script></head><body class="atelier-site '+c.id+'-site" data-business="'+c.id+'"><header class="atelier-header"><div class="atelier-header-inner">'+brand(c)+'<nav class="atelier-nav"><a href="/'+c.id+'/explore.html">Esplora</a><a href="/'+c.id+'/#servizi">Servizi</a></nav><div class="atelier-header-actions"><div data-language-host data-language-compact></div>'+cta('prenota.html','Prenota','header-book')+'</div></div></header><main class="atelier-section cms-page" data-cms-page="'+key+'"><p>Caricamento…</p></main>'+footer(c)+'<script type="module" src="/studio/cms-public.js"></script></body></html>'}
 export const publicSiteTemplates=booking=>[page(nail),bookingPage(nail,booking),page(salon),bookingPage(salon,booking)];
 export async function buildPublicSites(output){
- await Promise.all(photos.map(async([name,id,width,fallback])=>{const dest=output+'/studio/images/'+name;try{const url='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+width;const r=await fetch(url,{signal:AbortSignal.timeout(16000)});if(!r.ok||!r.headers.get('content-type')?.includes('image/'))throw Error('HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());if(data.length<5000)throw Error('image too small');await writeFile(dest,data);console.log('Public asset '+name+' '+data.length+' bytes');}catch(e){console.warn('PUBLIC ASSET FALLBACK '+name+': '+e.message);await copyFile(output+'/studio/images/'+fallback,dest);}}));
+ const manifest=await Promise.all(photos.map(async([name,id,width,fallback])=>{
+  const dest=output+'/studio/images/'+name,source='https://www.pexels.com/photo/'+id+'/',url='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+width;
+  let data,origin='vendored';
+  const valid=bytes=>bytes.length>=5000&&bytes[0]===0xff&&bytes[1]===0xd8;
+  try{data=await readFile('site/images/'+name);if(!valid(data))throw Error('Invalid vendored JPEG '+name);}
+  catch(e){if(e.code!=='ENOENT')throw e;origin='pexels';try{const r=await fetch(url,{signal:AbortSignal.timeout(25000)});if(!r.ok||!r.headers.get('content-type')?.includes('image/'))throw Error('HTTP '+r.status);data=Buffer.from(await r.arrayBuffer());if(!valid(data))throw Error('Invalid JPEG');}catch(e){if(process.env.VERCEL==='1'||process.env.BEAUTY_ALLOW_ASSET_FALLBACK!=='1')throw Error('Required photo '+name+' unavailable: '+e.message);origin='local-development-fallback';data=await readFile('site/images/'+fallback);}}
+  await writeFile(dest,data);
+  console.log('Public asset '+name+' '+data.length+' bytes ('+origin+')');
+  return {file:name,source,url,width,origin,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex'),license:'https://www.pexels.com/license/'};
+ }));
+ await writeFile(output+'/studio/images/photo-manifest.json',JSON.stringify(manifest,null,2)+'\n');
  for(const c of [nail,salon]){
   await mkdir(output+'/'+c.id,{recursive:true});
   await writeFile(output+'/'+c.id+'/index.html',page(c));
