@@ -1,3 +1,4 @@
+import {stage2Text} from './workspace/stage2-labels.js';
 import {localizedRow} from './extra-locales.js';
 import {uploadCMSImage} from './cms-ui.js';
 import {createQr} from './qr.js';
@@ -191,7 +192,7 @@ function ui(root,lang,request,publicMode=false,initialTab=null){
  }
  function customer(){
   const s=state,content=make('div','growth-grid');
-  if(tab==='overview'){content.append(card('overview',make('h3','',s.profile?.name||'—'),append(make('div','growth-metrics'),metric('remaining',s.memberships.reduce((n,x)=>n+x.remaining,0)),metric('points',s.points)),anchor('book','/salon/prenota.html'),list(s.appointments,x=>line(serviceName(x.serviceId),x.start+' · '+L(x.status)))));}
+  if(tab==='overview'){const now=dateNow(),future=s.appointments.filter(x=>x.start.slice(0,10)>=now&&['confirmed','arrived'].includes(x.status)).sort((a,b)=>a.start.localeCompare(b.start)),next=future[0],active=s.memberships.filter(m=>!['cancelled','paused'].includes(m.status)&&(!m.expiry||m.expiry>=now));const headline=append(make('section','portal-next-visit'),make('p','',stage2Text('future',lang)),make('h2','',next?serviceName(next.serviceId):stage2Text('noFuture',lang)),next?make('p','',next.start.slice(0,16)+' · '+L(next.status)):null,anchor('book','/salon/prenota.html'));content.append(headline,card('overview',make('h3','',s.profile?.name||'—'),append(make('div','growth-metrics'),metric('remaining',active.reduce((n,x)=>n+x.remaining,0)),metric('points',s.points))),append(make('section','growth-card'),make('h2','',stage2Text('history',lang)),list([...s.appointments].sort((a,b)=>b.start.localeCompare(a.start)),x=>line(serviceName(x.serviceId),x.start.slice(0,16)+' · '+L(x.status)))));}
   if(tab==='journeys'){content.append(card('journeys',list(s.memberships,m=>append(make('div','growth-item'),line(m.name,m.remaining+'/'+m.total+' · '+L('remaining')),Object.assign(make('progress'),{max:m.total,value:m.total-m.remaining})))),card('measurement',note('noMedical'),list(s.measurements,x=>line(x.label,x.date+' · '+x.value+' · '+x.note))));}
   if(tab==='loyalty')content.append(card('loyalty',metric('points',s.points),note('noPayment')));
   if(tab==='leads')content.append(card('leads',note('guidance'),form([['category','category','select','',['hair','nails','face','consultation']],['goal','goal','textarea']],'request',b=>action('lead-add',b)),anchor('book','/salon/prenota.html')));
@@ -200,7 +201,7 @@ function ui(root,lang,request,publicMode=false,initialTab=null){
   extraCustomer(content);demoCustomer(content);return content;
  }
  function draw(){
-  if(!root.isConnected)return;const top=append(make('div','growth-top'),title(publicMode?'portal':'title'));
+  if(!root.isConnected)return;const top=append(make('div','growth-top'+(publicMode?' portal-top':'')),title(publicMode?'portal':'title'));
   if(publicMode&&window.__BEAUTY_SHARED__){top.append(note('privateHint'),button('logout',async()=>{try{await request('experience-logout',{});showLogin()}catch{status.textContent=L('error')}}),anchor('back','/salon/'));}
   else if(publicMode){const choose=make('select');choose.setAttribute('aria-label',L('client'));for(const c of state.profiles){const o=make('option','',c.name);o.value=c.id;choose.append(o);}choose.value=String(cid);choose.onchange=()=>{cid=Number(choose.value);status.textContent='';load();};top.append(note('portalHint'),choose,anchor('back','/salon/'));}
   root.replaceChildren(append(make('div','growth-shell'),top,tabs(),status,publicMode?customer():staff()));
