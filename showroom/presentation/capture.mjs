@@ -49,6 +49,23 @@ export async function capturePresentation(browser,origin,root){
  await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/?lang=en');await page.waitForFunction(()=>document.documentElement.dataset.showroomReady==='en');await settle(page);
  await page.screenshot({path:folder+'/editorial-home-desktop-en.jpg',type:'jpeg',quality:90,animations:'disabled'});
  console.log('EDITORIAL VISUAL CAPTURES: mobile hero, product, feature; desktop hero');
- await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk','fr','de','es']}));
+ // Stage 1 screenshot evidence: real rendered public routes, at presentation and phone sizes.
+ const stageOneRoutes=[['home','/'],...['platform','individual','business','booking','operations','sales','automation','client','demos','custom','contact'].map(k=>[k,'/presentation/'+k+'.html']),['nail-site','/nails/'],['salon-site','/salon/'],['nail-book','/nails/prenota.html'],['salon-book','/salon/prenota.html']];
+ const stageOneShots=[];
+ for(const [device,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
+  await page.setViewportSize(viewport);
+  for(const [id,path] of stageOneRoutes){
+   const url=new URL(path,origin);url.searchParams.set('lang','it');await page.goto(url.href);
+   await page.waitForFunction(()=>document.documentElement.lang==='it');
+   if(id.endsWith('-site'))await page.locator('#atelier-catalog .atelier-service').first().waitFor();
+   else if(id.endsWith('-book'))await page.locator('#slot-picker .slot-button').first().waitFor();
+   else await page.waitForFunction(()=>document.documentElement.dataset.showroomReady==='it');
+   await settle(page);
+   const name='stage1-'+id+'-'+device+'.jpg';await page.screenshot({path:folder+'/'+name,type:'jpeg',quality:84,animations:'disabled'});
+   if((await stat(folder+'/'+name)).size<10000)throw Error('Stage 1 screenshot too small '+name);
+   stageOneShots.push(name);console.log('STAGE1 VISUAL CAPTURE '+name);
+  }
+ }
+ await writeFile(folder+'/manifest.json',JSON.stringify({source:'Chromium screenshots of isolated fictional-data showroom',language:'it',screens:shots.map(x=>x[0]).concat('mobile-site'),shareImages:['it','en','ru','uk','fr','de','es'],stageOneScreens:stageOneShots}));
  }finally{await context.close()}
 }

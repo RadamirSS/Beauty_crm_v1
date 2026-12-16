@@ -20,6 +20,7 @@ const browser=await chromium.launch(launch);
 const errors=[];let pages=0,flows=0;
 try{
  await capturePresentation(browser,origin,root);
+ const assets=JSON.parse(await readFile(root+'/studio/images/photo-manifest.json','utf8'));assert.equal(assets.length,9);assert.ok(assets.every(a=>a.origin!=='local-development-fallback'&&/^[a-f0-9]{64}$/.test(a.sha256)),'commercial browser QA must use the specified photos');
 
  // Cross-device regression: presentation header must leave the viewport,
  // dropdowns must not cover the page after scrolling, and workspace modes

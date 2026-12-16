@@ -1,0 +1,9 @@
+# Stage 1 design system
+## Identity
+Retain the editorial warm ivory/espresso/stone presentation (#F6F3ED, #25221F, #DED5C8), distinct individual bronze (#9A8064) and salon sage (#33574A) accents. Both CRM modes retain their existing shared palette; this phase does not redesign the workspace. Client sites preserve distinct Sofia Nail Atelier and Maison Aura identities. Use only one hero image on the overview; screenshots belong to dedicated product and workflow pages, never an extra duplicate catalogue on the overview.
+
+## Typography and components
+Use locally hosted Manrope for UI and EB Garamond for editorial headings. In presentation.css the editorial scale uses responsive clamp values, 16px body, 14px secondary controls, 10px button radii and minimum 56px CTA height. Keep clear focus indicators and paired CTAs aligned. Maintain one main H1, a purposeful H2 hierarchy and natural line wrapping. Product paths have distinct top accents and labels; optional modules use secondary visual treatment. Cards use border, consistent padding, legible actual screenshots with zoom, and clear action labels. Use an icon only when it aids navigation. Do not mix unrelated photos or add ornamental numbering.
+
+## Client sites and booking
+Use customer-facing editorial composition and readable service cards. Preserve CMS hooks and route semantics. Offer/complex links and team-specific booking routes must lead to the relevant business. For narrow screens show the chosen service, cost, duration and date in a compact non-sticky summary; retain the full summary. All selection states must be distinguishable, all form inputs accessible, and simulated actions must be described as such. Avoid overlays and obscuring menus; support keyboard navigation and reduced motion. Validate widths 320–1920px. True Safari and human visual approval remain explicit acceptance gates.

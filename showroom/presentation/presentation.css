@@ -433,3 +433,5 @@ h3,.feature h3,.demo-card h3,.product-body h3,.integration h3,.journey-panel h3{
 #sample-request{margin-top:8px;max-width:100%}
 #demo-reset{scroll-margin-top:100px}
 @media(min-width:1000px){[data-presentation-page="demos"] .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:720px){[data-presentation-page="home"] .feature.additional-feature .feature-copy h3,[data-presentation-page="home"] .feature.additional-feature .additional-label{grid-column:2}[data-presentation-page="home"] .feature.additional-feature .feature-copy .btn{grid-column:1/-1}}
