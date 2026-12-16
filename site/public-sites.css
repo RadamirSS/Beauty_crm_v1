@@ -424,3 +424,7 @@
  .atelier-booking .booking-aside{top:auto}
 }
 @media(max-width:350px){.atelier-header-inner{padding:9px 10px}.atelier-wordmark strong{font-size:12px}.atelier-wordmark small,.atelier-monogram{display:none}.atelier-btn.header-book{font-size:10px}.atelier-header-actions{gap:4px}.atelier-site h1{font-size:42px}}
+
+/* Commercial polish */
+.atelier-site :where(a,button,input,select,textarea,summary):focus-visible,.atelier-booking :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #33574a;outline-offset:3px}
+@media(max-width:600px){.atelier-site :is(input,select,textarea),.atelier-booking :is(input,select,textarea){font-size:16px}.atelier-booking .field-control{min-height:44px}.atelier-booking .slot-button{min-height:44px}}

@@ -7336,12 +7336,13 @@
     "es": "El bono no corresponde a una cita completada"
   },
   "Il tuo momento, quando vuoi.": {
-    "en": "Your moment, on your time.",
-    "ru": "Ваше время — тогда, когда удобно вам.",
-    "uk": "Ваш час — тоді, коли зручно вам.",
-    "fr": "Votre moment, quand vous le souhaitez.",
-    "de": "Ihr Moment, wann Sie möchten.",
-    "es": "Tu momento, cuando tú quieras."
+    "it": "Prenota il tuo prossimo trattamento.",
+    "en": "Book your next treatment.",
+    "ru": "Запишитесь на следующую процедуру.",
+    "uk": "Запишіться на наступну процедуру.",
+    "fr": "Réservez votre prochain soin.",
+    "de": "Buchen Sie Ihre nächste Behandlung.",
+    "es": "Reserva tu próximo tratamiento."
   },
   "Scegli il trattamento": {
     "en": "Choose a treatment",
@@ -8358,12 +8359,13 @@
     "es": "Elige un tratamiento para ver la agenda."
   },
   "Disponibilità aggiornata dal calendario dello studio · Europe/Rome": {
-    "en": "Availability from studio calendar · Europe/Rome",
-    "ru": "Доступность по календарю студии · Europe/Rome",
-    "uk": "Доступність за календарем студії · Europe/Rome",
-    "fr": "Disponibilités de l'agenda du studio · Europe/Rome",
-    "de": "Verfügbarkeit aus dem Studiokalender · Europe/Rome",
-    "es": "Disponibilidad de la agenda del estudio · Europe/Rome"
+    "it": "Disponibilità aggiornata dal calendario dello studio",
+    "en": "Availability from the studio calendar",
+    "ru": "Актуальное время из календаря студии",
+    "uk": "Актуальний час із календаря студії",
+    "fr": "Disponibilités issues de l'agenda de l'institut",
+    "de": "Aktuelle Verfügbarkeit aus dem Studiokalender",
+    "es": "Disponibilidad según la agenda del estudio"
   },
   "Gli orari liberi appariranno qui.": {
     "en": "Available times will appear here.",
@@ -8390,12 +8392,13 @@
     "es": "(opcional)"
   },
   "La disponibilità viene verificata nuovamente prima della conferma. Orari in Europe/Rome.": {
-    "en": "Availability is checked again before confirmation. Times in Europe/Rome.",
-    "ru": "Перед подтверждением доступность проверяется повторно. Время Europe/Rome.",
-    "uk": "Перед підтвердженням доступність перевіряється повторно. Час Europe/Rome.",
-    "fr": "La disponibilité est revérifiée avant confirmation. Horaires en Europe/Rome.",
-    "de": "Die Verfügbarkeit wird vor Bestätigung erneut geprüft. Zeitzone Europe/Rome.",
-    "es": "La disponibilidad se comprueba antes de confirmar. Horarios en Europe/Rome."
+    "it": "Verifichiamo la disponibilità prima di confermare. Gli orari sono locali.",
+    "en": "Availability is checked before confirmation. Times are local.",
+    "ru": "Перед подтверждением проверяется доступность. Указано местное время.",
+    "uk": "Перед підтвердженням перевіряється доступність. Вказано місцевий час.",
+    "fr": "Les disponibilités sont vérifiées avant confirmation. Les horaires sont locaux.",
+    "de": "Die Verfügbarkeit wird vor Bestätigung geprüft. Alle Zeiten sind Ortszeit.",
+    "es": "La disponibilidad se comprueba antes de confirmar. Las horas son locales."
   },
   "IL TUO APPUNTAMENTO": {
     "en": "YOUR APPOINTMENT",
@@ -9731,12 +9734,13 @@
     "es": "Tu ritual de cuidado."
   },
   "Scegli per categoria. Durate e prezzi arrivano dal listino aggiornato.": {
-    "en": "Choose a category. Durations and prices come from the current service menu.",
-    "ru": "Выберите категорию. Длительность и цены берутся из актуального прайса.",
-    "uk": "Оберіть категорію. Тривалість і ціни беруться з актуального прайсу.",
-    "fr": "Choisissez une catégorie. Durées et prix proviennent du tarif actuel.",
-    "de": "Wählen Sie eine Kategorie. Dauer und Preise stammen aus der aktuellen Preisliste.",
-    "es": "Elige una categoría. Las duraciones y precios proceden de la tarifa actual."
+    "it": "Scopri i trattamenti, i prezzi e la durata di ogni servizio.",
+    "en": "Explore treatments, prices and the duration of each service.",
+    "ru": "Ознакомьтесь с процедурами, их стоимостью и продолжительностью.",
+    "uk": "Ознайомтеся з процедурами, їх вартістю та тривалістю.",
+    "fr": "Découvrez les soins, les tarifs et la durée de chaque prestation.",
+    "de": "Entdecken Sie Behandlungen, Preise und die jeweilige Dauer.",
+    "es": "Consulta los tratamientos, sus precios y su duración."
   },
   "Cerca un servizio": {
     "en": "Search treatments",
@@ -11395,12 +11399,13 @@
     "es": "Espacio de prueba: datos ficticios guardados en este navegador. No hay pagos ni mensajes reales. No introduzcas datos personales."
   },
   "Complessi di servizi": {
-    "en": "Service combinations",
-    "ru": "Комплексы услуг",
-    "uk": "Комплекси послуг",
-    "fr": "Combinaisons de prestations",
-    "de": "Leistungskombinationen",
-    "es": "Combinaciones de servicios"
+    "it": "Pacchetti di trattamenti",
+    "en": "Treatment packages",
+    "ru": "Комплексы процедур",
+    "uk": "Комплекси процедур",
+    "fr": "Forfaits de soins",
+    "de": "Behandlungspakete",
+    "es": "Paquetes de tratamientos"
   },
   "Edit the service complex in Sales": {
     "en": "Edit the service complex in Sales",
@@ -11995,12 +12000,13 @@
     "es": "La actividad se vuelve medible"
   },
   "Registra lo stato della visita e gli incassi nel sistema.": {
-    "en": "Record visit status and receipts in the system.",
-    "ru": "Фиксируйте статус визита и поступления в системе.",
-    "uk": "Фіксуйте статус візиту та надходження в системі.",
-    "fr": "Enregistrez le statut de la visite et les encaissements dans le système.",
-    "de": "Erfassen Sie Besuchsstatus und Einnahmen im System.",
-    "es": "Registra el estado de la visita y los cobros en el sistema."
+    "it": "Segna la visita e registra il pagamento.",
+    "en": "Mark visits and record payments.",
+    "ru": "Отмечайте посещения и оплату услуг.",
+    "uk": "Відмічайте відвідування й оплату послуг.",
+    "fr": "Enregistrez la visite et le paiement.",
+    "de": "Erfassen Sie den Besuch und die Zahlung.",
+    "es": "Registra la visita y el pago."
   },
   "Una relazione oltre la singola visita": {
     "en": "Beyond one appointment",
@@ -12187,12 +12193,13 @@
     "es": "Eventos"
   },
   "Registrazioni, capienza e biglietti QR.": {
-    "en": "Registrations, capacity and QR tickets.",
-    "ru": "Регистрация, вместимость и QR-билеты.",
-    "uk": "Реєстрація, місткість і QR-квитки.",
-    "fr": "Inscriptions, capacité et billets QR.",
-    "de": "Anmeldungen, Kapazität und QR-Tickets.",
-    "es": "Inscripciones, aforo y entradas QR."
+    "it": "Iscrizioni, posti disponibili e biglietti digitali.",
+    "en": "Registrations, available places and digital tickets.",
+    "ru": "Регистрация, свободные места и электронные билеты.",
+    "uk": "Реєстрація, вільні місця й електронні квитки.",
+    "fr": "Inscriptions, places disponibles et billets numériques.",
+    "de": "Anmeldungen, freie Plätze und digitale Tickets.",
+    "es": "Inscripciones, plazas disponibles y entradas digitales."
   },
   "WhatsApp": {
     "en": "WhatsApp",
@@ -12283,12 +12290,13 @@
     "es": "Mensajes y solicitudes"
   },
   "Canale previsto per richieste e handoff; nessun invio esterno attivo.": {
-    "en": "Planned inquiry and handoff channel; no live external delivery.",
-    "ru": "Канал для заявок и передачи оператору; внешняя отправка не активна.",
-    "uk": "Канал для заявок і передачі оператору; зовнішнє надсилання не активне.",
-    "fr": "Canal prévu pour les demandes et le transfert à un opérateur ; aucun envoi externe actif.",
-    "de": "Geplanter Kanal für Anfragen und Übergabe an Mitarbeitende; kein aktiver externer Versand.",
-    "es": "Canal previsto para solicitudes y derivación a un operador; no hay envío externo activo."
+    "it": "Canale per le richieste dei clienti e il passaggio a un operatore. Invio reale non attivo.",
+    "en": "Client inquiries and transfer to a staff member. Live messaging is not active.",
+    "ru": "Обращения клиентов и передача сотруднику. Реальная отправка не подключена.",
+    "uk": "Звернення клієнтів і передача співробітнику. Реальне надсилання не підключено.",
+    "fr": "Demandes des clients et transfert à un membre de l'équipe. Envoi réel non actif.",
+    "de": "Kundenanfragen und Übergabe an Mitarbeitende. Kein echter Nachrichtenversand.",
+    "es": "Consultas de clientes y derivación a un empleado. Envío real no activo."
   },
   "Comunicazione": {
     "en": "Communication",
@@ -12315,12 +12323,13 @@
     "es": "Calendarios conectados"
   },
   "La sincronizzazione esterna richiede OAuth e verifica del backend.": {
-    "en": "External synchronization requires OAuth and backend verification.",
-    "ru": "Внешняя синхронизация требует OAuth и проверки бэкенда.",
-    "uk": "Зовнішня синхронізація потребує OAuth і перевірки бекенду.",
-    "fr": "La synchronisation externe nécessite OAuth et une validation du backend.",
-    "de": "Externe Synchronisierung erfordert OAuth und Backend-Prüfung.",
-    "es": "La sincronización externa requiere OAuth y validación del backend."
+    "it": "Collega il calendario dopo la configurazione iniziale. La sincronizzazione reale non è attiva nella demo.",
+    "en": "Connect your calendar after initial setup. Live sync is not active in this demo.",
+    "ru": "Подключение календаря требует настройки. Реальная синхронизация в демо отключена.",
+    "uk": "Підключення календаря потребує налаштування. Реальна синхронізація в демо вимкнена.",
+    "fr": "Connectez votre agenda après la configuration initiale. La synchronisation réelle est inactive dans la démo.",
+    "de": "Verbinden Sie Ihren Kalender nach der Einrichtung. Echte Synchronisierung ist in der Demo deaktiviert.",
+    "es": "Conecta tu calendario tras la configuración inicial. La sincronización real no está activa en la demo."
   },
   "Assistente operativo": {
     "en": "Operations assistant",
@@ -12515,12 +12524,13 @@
     "es": "Opcional"
   },
   "Esplora i prodotti": {
-    "en": "Explore products",
-    "ru": "Демонстрационный центр",
-    "uk": "Демонстраційний центр",
-    "fr": "Explorer les produits",
-    "de": "Produkte entdecken",
-    "es": "Explorar los productos"
+    "it": "Esplora i prodotti",
+    "en": "Explore the demos",
+    "ru": "Попробовать систему",
+    "uk": "Спробувати систему",
+    "fr": "Essayer les démos",
+    "de": "Demos ausprobieren",
+    "es": "Probar las demos"
   },
   "Apri un prodotto, prova le funzioni o espandi la descrizione per scoprire come si collega al resto.": {
     "en": "Open a product, try its features or expand the description to see how it connects to the rest.",
@@ -13432,5 +13442,158 @@
     "fr": "Suivez les rendez-vous du jour, organisez les horaires et enregistrez les visites et encaissements dans un seul espace.",
     "de": "Verfolgen Sie Tagestermine, planen Sie Schichten und erfassen Sie Besuche und Zahlungen in einem Arbeitsbereich.",
     "es": "Controla las citas del día, organiza los turnos y registra visitas y cobros desde un mismo espacio."
+  },
+  "Raccontaci come lavori: prepareremo una proposta adatta al tuo studio o salone.": {
+    "it": "Raccontaci come lavori: prepareremo una proposta adatta al tuo studio o salone.",
+    "en": "Tell us how you work: we'll prepare a proposal tailored to your studio or salon.",
+    "ru": "Расскажите, как работает ваш бизнес: подготовим предложение для вашей студии или салона.",
+    "uk": "Розкажіть, як працює ваш бізнес: підготуємо пропозицію для вашої студії чи салону.",
+    "fr": "Décrivez votre activité : nous préparerons une proposition adaptée à votre institut ou salon.",
+    "de": "Beschreiben Sie Ihren Arbeitsablauf: Wir erstellen ein Angebot passend zu Ihrem Studio oder Salon.",
+    "es": "Cuéntanos cómo trabajas: prepararemos una propuesta adaptada a tu estudio o salón."
+  },
+  "Scrivi le tue esigenze e scegli un canale di contatto, se disponibile. Puoi anche copiare il testo; nessun dato viene inviato da questa pagina.": {
+    "it": "Scrivi le tue esigenze e scegli un canale di contatto, se disponibile. Puoi anche copiare il testo; nessun dato viene inviato da questa pagina.",
+    "en": "Describe your needs and choose a contact channel if available. You can also copy the text; this page does not send any data.",
+    "ru": "Опишите ваши задачи и выберите канал связи, если он доступен. Текст также можно скопировать; страница не отправляет данные.",
+    "uk": "Опишіть ваші завдання й оберіть канал зв'язку, якщо він доступний. Текст також можна скопіювати; сторінка не надсилає дані.",
+    "fr": "Décrivez vos besoins et choisissez un canal disponible. Vous pouvez aussi copier le texte ; aucune donnée n'est envoyée par cette page.",
+    "de": "Beschreiben Sie Ihre Anforderungen und wählen Sie einen verfügbaren Kontaktweg. Sie können den Text auch kopieren; diese Seite sendet keine Daten.",
+    "es": "Describe tus necesidades y elige un canal de contacto si está disponible. También puedes copiar el texto; esta página no envía datos."
+  },
+  "Contatti diretti in attesa di configurazione. Invia la richiesta alla persona che ti ha condiviso il sito.": {
+    "it": "Contatti diretti in attesa di configurazione. Invia la richiesta alla persona che ti ha condiviso il sito.",
+    "en": "Direct contact details are awaiting configuration. Send your inquiry to the person who shared this site.",
+    "ru": "Прямые контакты пока не настроены. Отправьте запрос человеку, который поделился сайтом.",
+    "uk": "Прямі контакти ще не налаштовані. Надішліть запит людині, яка поділилася сайтом.",
+    "fr": "Les coordonnées directes restent à configurer. Envoyez votre demande à la personne qui vous a partagé ce site.",
+    "de": "Direkte Kontaktdaten sind noch nicht eingerichtet. Senden Sie Ihre Anfrage an die Person, die Ihnen diese Website geschickt hat.",
+    "es": "Los datos de contacto directo están pendientes de configuración. Envía tu solicitud a quien te compartió esta web."
+  },
+  "Scrivi via email": {
+    "it": "Scrivi via email",
+    "en": "Send an email",
+    "ru": "Написать по email",
+    "uk": "Написати електронною поштою",
+    "fr": "Envoyer un e-mail",
+    "de": "E-Mail schreiben",
+    "es": "Enviar un correo"
+  },
+  "Scrivi su WhatsApp": {
+    "it": "Scrivi su WhatsApp",
+    "en": "Message on WhatsApp",
+    "ru": "Написать в WhatsApp",
+    "uk": "Написати у WhatsApp",
+    "fr": "Écrire sur WhatsApp",
+    "de": "Auf WhatsApp schreiben",
+    "es": "Escribir por WhatsApp"
+  },
+  "Ripristina i dati demo": {
+    "it": "Ripristina i dati demo",
+    "en": "Reset demo data",
+    "ru": "Сбросить демоданные",
+    "uk": "Скинути демонстраційні дані",
+    "fr": "Réinitialiser les données de démo",
+    "de": "Demodaten zurücksetzen",
+    "es": "Restablecer datos de demo"
+  },
+  "Ripristinare i dati di prova di entrambi i business in questo browser? Chiudi prima le altre schede della demo.": {
+    "it": "Ripristinare i dati di prova di entrambi i business in questo browser? Chiudi prima le altre schede della demo.",
+    "en": "Reset both businesses' demo data in this browser? Close other demo tabs first.",
+    "ru": "Сбросить демоданные обоих бизнесов в этом браузере? Сначала закройте другие вкладки демо.",
+    "uk": "Скинути демонстраційні дані обох бізнесів у цьому браузері? Спочатку закрийте інші вкладки демо.",
+    "fr": "Réinitialiser les données de démonstration des deux activités dans ce navigateur ? Fermez d'abord les autres onglets de démo.",
+    "de": "Demodaten beider Betriebe in diesem Browser zurücksetzen? Schließen Sie zuerst andere Demo-Tabs.",
+    "es": "¿Restablecer los datos de prueba de ambos negocios en este navegador? Cierra primero las demás pestañas de la demo."
+  },
+  "Dati demo ripristinati. Riapri i prodotti per iniziare.": {
+    "it": "Dati demo ripristinati. Riapri i prodotti per iniziare.",
+    "en": "Demo data reset. Reopen the products to start again.",
+    "ru": "Демоданные сброшены. Откройте продукты заново.",
+    "uk": "Демонстраційні дані скинуто. Відкрийте продукти знову.",
+    "fr": "Données de démo réinitialisées. Rouvrez les produits pour recommencer.",
+    "de": "Demodaten zurückgesetzt. Öffnen Sie die Produkte erneut.",
+    "es": "Datos de demo restablecidos. Vuelve a abrir los productos."
+  },
+  "Le modifiche si sincronizzano tra schede dello stesso browser, non tra dispositivi diversi. Usa solo dati inventati.": {
+    "it": "Le modifiche si sincronizzano tra schede dello stesso browser, non tra dispositivi diversi. Usa solo dati inventati.",
+    "en": "Changes sync between tabs in the same browser, not across devices. Use fictional data only.",
+    "ru": "Изменения синхронизируются между вкладками одного браузера, но не между устройствами. Используйте только вымышленные данные.",
+    "uk": "Зміни синхронізуються між вкладками одного браузера, але не між пристроями. Використовуйте лише вигадані дані.",
+    "fr": "Les modifications se synchronisent entre les onglets du même navigateur, pas entre appareils. Utilisez uniquement des données fictives.",
+    "de": "Änderungen werden zwischen Tabs desselben Browsers synchronisiert, nicht zwischen Geräten. Verwenden Sie nur fiktive Daten.",
+    "es": "Los cambios se sincronizan entre pestañas del mismo navegador, no entre dispositivos. Utiliza solo datos ficticios."
+  },
+  "Quanto tempo dedichi alle prenotazioni?": {
+    "it": "Quanto tempo dedichi alle prenotazioni?",
+    "en": "How much time do bookings take?",
+    "ru": "Сколько времени занимает запись клиентов?",
+    "uk": "Скільки часу займає запис клієнтів?",
+    "fr": "Combien de temps consacrez-vous aux rendez-vous ?",
+    "de": "Wie viel Zeit kosten Terminbuchungen?",
+    "es": "¿Cuánto tiempo dedicas a las reservas?"
+  },
+  "Prenotazioni al giorno": {
+    "it": "Prenotazioni al giorno",
+    "en": "Bookings per day",
+    "ru": "Записей в день",
+    "uk": "Записів на день",
+    "fr": "Rendez-vous par jour",
+    "de": "Buchungen pro Tag",
+    "es": "Reservas al día"
+  },
+  "Minuti per prenotazione": {
+    "it": "Minuti per prenotazione",
+    "en": "Minutes per booking",
+    "ru": "Минут на запись",
+    "uk": "Хвилин на запис",
+    "fr": "Minutes par rendez-vous",
+    "de": "Minuten pro Buchung",
+    "es": "Minutos por reserva"
+  },
+  "Giorni lavorativi al mese": {
+    "it": "Giorni lavorativi al mese",
+    "en": "Working days per month",
+    "ru": "Рабочих дней в месяц",
+    "uk": "Робочих днів на місяць",
+    "fr": "Jours travaillés par mois",
+    "de": "Arbeitstage pro Monat",
+    "es": "Días laborables al mes"
+  },
+  "Percentuale ipotetica di automazione": {
+    "it": "Percentuale ipotetica di automazione",
+    "en": "Assumed automation share (%)",
+    "ru": "Предполагаемая доля автоматизации (%)",
+    "uk": "Припустима частка автоматизації (%)",
+    "fr": "Part d'automatisation estimée (%)",
+    "de": "Angenommener Automatisierungsanteil (%)",
+    "es": "Porcentaje estimado de automatización (%)"
+  },
+  "Ore potenzialmente risparmiate al mese": {
+    "it": "Ore potenzialmente risparmiate al mese",
+    "en": "Potential hours saved per month",
+    "ru": "Потенциальная экономия часов в месяц",
+    "uk": "Потенційна економія годин на місяць",
+    "fr": "Heures potentiellement économisées par mois",
+    "de": "Potenziell eingesparte Stunden pro Monat",
+    "es": "Horas potencialmente ahorradas al mes"
+  },
+  "Stima illustrativa basata sui valori inseriti, non una garanzia di risparmio.": {
+    "it": "Stima illustrativa basata sui valori inseriti, non una garanzia di risparmio.",
+    "en": "Illustrative estimate based on your inputs, not a savings guarantee.",
+    "ru": "Иллюстративный расчёт по введённым значениям, а не гарантия экономии.",
+    "uk": "Ілюстративний розрахунок за введеними значеннями, а не гарантія економії.",
+    "fr": "Estimation indicative à partir de vos valeurs, sans garantie d'économie.",
+    "de": "Beispielrechnung anhand Ihrer Eingaben, keine Einspargarantie.",
+    "es": "Estimación ilustrativa basada en tus datos, no una garantía de ahorro."
+  },
+  "Scopri i trattamenti, i prezzi e la durata di ogni servizio.": {
+    "it": "Scopri i trattamenti, i prezzi e la durata di ogni servizio.",
+    "en": "Explore treatments, prices and the duration of each service.",
+    "ru": "Ознакомьтесь с процедурами, их стоимостью и продолжительностью.",
+    "uk": "Ознайомтеся з процедурами, їх вартістю та тривалістю.",
+    "fr": "Découvrez les soins, les tarifs et la durée de chaque prestation.",
+    "de": "Entdecken Sie Behandlungen, Preise und die jeweilige Dauer.",
+    "es": "Consulta los tratamientos, sus precios y su duración."
   }
 }

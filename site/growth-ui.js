@@ -30,8 +30,8 @@ aftercare:["Cura dopo il trattamento","Aftercare","Уход после проц�
 language:["Lingua","Language","Язык","Мова"],
 ask:["Chiedi","Ask","Спросить","Запитати"],
 handoff:["Contatta la reception","Contact reception","Обратиться к администратору","Звернутися до адміністратора"],
-question:["Domanda","Question","Вопрос","Запитання"],
-answer:["Risposta","Answer","Ответ","Відповідь"],
+
+
 answered:["Risposta ricevuta","Answered","Получен ответ","Отримано відповідь"],
 media:["Studio contenuti","Content studio","Студия контента","Студія контенту"],
 script:["Copione (una scena per riga)","Script (one scene per line)","Сценарий (по сценам, построчно)","Сценарій (по сценах, построково)"],
