@@ -13956,5 +13956,203 @@
     "fr": "Sélectionnez et copiez le texte manuellement.",
     "de": "Text markieren und manuell kopieren.",
     "es": "Selecciona y copia el texto manualmente."
+  },
+  "Offerte e trattamenti combinati": {
+    "it": "Offerte e trattamenti combinati",
+    "en": "Offers and treatment packages",
+    "ru": "Предложения и комплексы процедур",
+    "uk": "Пропозиції та комплекси процедур",
+    "fr": "Offres et forfaits de soins",
+    "de": "Angebote und Behandlungspakete",
+    "es": "Ofertas y paquetes de tratamientos"
+  },
+  "Scopri le proposte disponibili e scegli i trattamenti che fanno per te.": {
+    "it": "Scopri le proposte disponibili e scegli i trattamenti che fanno per te.",
+    "en": "Discover available offers and choose the treatments that suit you.",
+    "ru": "Посмотрите актуальные предложения и выберите подходящие процедуры.",
+    "uk": "Перегляньте актуальні пропозиції та оберіть відповідні процедури.",
+    "fr": "Découvrez les offres disponibles et choisissez les soins qui vous conviennent.",
+    "de": "Entdecken Sie aktuelle Angebote und wählen Sie passende Behandlungen.",
+    "es": "Descubre las ofertas disponibles y elige los tratamientos que más te convengan."
+  },
+  "Vedi le offerte": {
+    "it": "Vedi le offerte",
+    "en": "View offers",
+    "ru": "Посмотреть предложения",
+    "uk": "Переглянути пропозиції",
+    "fr": "Voir les offres",
+    "de": "Angebote ansehen",
+    "es": "Ver ofertas"
+  },
+  "Scegliamo insieme forma, colore e finitura. Ogni appuntamento è dedicato alla cura delle tue mani e dei tuoi piedi.": {
+    "it": "Scegliamo insieme forma, colore e finitura. Ogni appuntamento è dedicato alla cura delle tue mani e dei tuoi piedi.",
+    "en": "We'll choose the shape, colour and finish together. Each appointment is devoted to caring for your hands and feet.",
+    "ru": "Вместе выберем форму, цвет и покрытие. Каждая встреча посвящена уходу за вашими руками и ногами.",
+    "uk": "Разом оберемо форму, колір і покриття. Кожна зустріч присвячена догляду за вашими руками й ногами.",
+    "fr": "Nous choisissons ensemble la forme, la couleur et la finition. Chaque rendez-vous est consacré au soin de vos mains et de vos pieds.",
+    "de": "Gemeinsam wählen wir Form, Farbe und Finish. Jeder Termin widmet sich der Pflege Ihrer Hände und Füße.",
+    "es": "Elegimos juntos forma, color y acabado. Cada cita está dedicada al cuidado de tus manos y pies."
+  },
+  "Trattamenti disponibili": {
+    "it": "Trattamenti disponibili",
+    "en": "Available treatments",
+    "ru": "Доступные процедуры",
+    "uk": "Доступні процедури",
+    "fr": "Soins disponibles",
+    "de": "Verfügbare Behandlungen",
+    "es": "Tratamientos disponibles"
+  },
+  "Scegli il trattamento del tuo specialista e consulta gli orari disponibili.": {
+    "it": "Scegli il trattamento del tuo specialista e consulta gli orari disponibili.",
+    "en": "Choose a treatment with your preferred specialist and see the available times.",
+    "ru": "Выберите процедуру у своего специалиста и посмотрите свободное время.",
+    "uk": "Оберіть процедуру у свого фахівця та перегляньте вільний час.",
+    "fr": "Choisissez un soin auprès de votre spécialiste et consultez les créneaux libres.",
+    "de": "Wählen Sie eine Behandlung bei Ihrer bevorzugten Fachkraft und sehen Sie freie Termine.",
+    "es": "Elige un tratamiento con tu especialista y consulta los horarios disponibles."
+  },
+  "Scegli il trattamento e un orario libero. Il calendario tiene conto della durata, delle pause e degli appuntamenti già presenti.": {
+    "it": "Scegli il trattamento e un orario libero. Il calendario tiene conto della durata, delle pause e degli appuntamenti già presenti.",
+    "en": "Choose a treatment and a free time. The calendar accounts for duration, breaks and existing bookings.",
+    "ru": "Выберите процедуру и свободное время. Календарь учитывает длительность, перерывы и существующие записи.",
+    "uk": "Оберіть процедуру й вільний час. Календар враховує тривалість, перерви та наявні записи.",
+    "fr": "Choisissez un soin et un créneau libre. L’agenda tient compte de la durée, des pauses et des rendez-vous existants.",
+    "de": "Wählen Sie eine Behandlung und einen freien Termin. Der Kalender berücksichtigt Dauer, Pausen und bestehende Buchungen.",
+    "es": "Elige un tratamiento y una hora libre. La agenda tiene en cuenta la duración, los descansos y las citas existentes."
+  },
+  "Scegli il trattamento, lo specialista se previsto e un orario libero. Vedrai solo le disponibilità compatibili.": {
+    "it": "Scegli il trattamento, lo specialista se previsto e un orario libero. Vedrai solo le disponibilità compatibili.",
+    "en": "Choose the treatment, a specialist when applicable, and a free time. Only compatible availability is shown.",
+    "ru": "Выберите процедуру, при необходимости специалиста, и свободное время. Показываются только подходящие варианты.",
+    "uk": "Оберіть процедуру, за потреби фахівця й вільний час. Показуються лише відповідні варіанти.",
+    "fr": "Choisissez le soin, le spécialiste si nécessaire et un créneau libre. Seuls les horaires compatibles sont proposés.",
+    "de": "Wählen Sie Behandlung, gegebenenfalls Fachkraft und einen freien Termin. Es werden nur passende Zeiten angezeigt.",
+    "es": "Elige el tratamiento, el especialista si corresponde y una hora libre. Solo se muestran horarios compatibles."
+  },
+  "Prenota il tuo prossimo trattamento.": {
+    "it": "Prenota il tuo prossimo trattamento.",
+    "en": "Book your next treatment.",
+    "ru": "Запишитесь на следующую процедуру.",
+    "uk": "Запишіться на наступну процедуру.",
+    "fr": "Réservez votre prochain soin.",
+    "de": "Buchen Sie Ihre nächste Behandlung.",
+    "es": "Reserva tu próximo tratamiento."
+  },
+  "Scegli il trattamento e un orario disponibile. Il prezzo e la durata sono visibili prima di confermare.": {
+    "it": "Scegli il trattamento e un orario disponibile. Il prezzo e la durata sono visibili prima di confermare.",
+    "en": "Choose a treatment and an available time. Price and duration are visible before you confirm.",
+    "ru": "Выберите процедуру и свободное время. Цена и продолжительность видны до подтверждения.",
+    "uk": "Оберіть процедуру й вільний час. Ціна й тривалість відображаються до підтвердження.",
+    "fr": "Choisissez un soin et un créneau disponible. Le prix et la durée sont visibles avant la confirmation.",
+    "de": "Wählen Sie eine Behandlung und einen freien Termin. Preis und Dauer sind vor der Bestätigung sichtbar.",
+    "es": "Elige un tratamiento y una hora disponible. Verás el precio y la duración antes de confirmar."
+  },
+  "Orari locali dello studio": {
+    "it": "Orari locali dello studio",
+    "en": "Local studio time",
+    "ru": "Местное время студии",
+    "uk": "Місцевий час студії",
+    "fr": "Heure locale de l’institut",
+    "de": "Ortszeit des Studios",
+    "es": "Hora local del centro"
+  },
+  "Usa solo dati inventati: nessun messaggio reale verrà inviato.": {
+    "it": "Usa solo dati inventati: nessun messaggio reale verrà inviato.",
+    "en": "Use fictional details only: no real message will be sent.",
+    "ru": "Используйте только вымышленные данные: реальные сообщения не отправляются.",
+    "uk": "Використовуйте лише вигадані дані: реальні повідомлення не надсилаються.",
+    "fr": "Utilisez uniquement des données fictives : aucun message réel ne sera envoyé.",
+    "de": "Verwenden Sie nur fiktive Daten: Es werden keine echten Nachrichten versendet.",
+    "es": "Usa solo datos ficticios: no se enviarán mensajes reales."
+  },
+  "La tua scelta": {
+    "it": "La tua scelta",
+    "en": "Your selection",
+    "ru": "Ваш выбор",
+    "uk": "Ваш вибір",
+    "fr": "Votre choix",
+    "de": "Ihre Auswahl",
+    "es": "Tu elección"
+  },
+  "Data e ora da scegliere": {
+    "it": "Data e ora da scegliere",
+    "en": "Choose a date and time",
+    "ru": "Выберите дату и время",
+    "uk": "Оберіть дату й час",
+    "fr": "Choisir une date et une heure",
+    "de": "Datum und Uhrzeit auswählen",
+    "es": "Elige fecha y hora"
+  },
+  "Trattamenti dello specialista": {
+    "it": "Trattamenti dello specialista",
+    "en": "Specialist's treatments",
+    "ru": "Процедуры специалиста",
+    "uk": "Процедури фахівця",
+    "fr": "Soins du spécialiste",
+    "de": "Behandlungen der Fachkraft",
+    "es": "Tratamientos del especialista"
+  },
+  "Altre esperienze del salone": {
+    "it": "Altre esperienze del salone",
+    "en": "More salon experiences",
+    "ru": "Дополнительные услуги салона",
+    "uk": "Додаткові послуги салону",
+    "fr": "Autres expériences du salon",
+    "de": "Weitere Angebote des Salons",
+    "es": "Más experiencias del salón"
+  },
+  "Accedi alla tua area personale per consultare percorsi, vantaggi e attività del salone.": {
+    "it": "Accedi alla tua area personale per consultare percorsi, vantaggi e attività del salone.",
+    "en": "Open your personal area to view memberships, benefits and salon activities.",
+    "ru": "В личном кабинете доступны абонементы, привилегии и мероприятия салона.",
+    "uk": "В особистому кабінеті доступні абонементи, переваги та заходи салону.",
+    "fr": "Accédez à votre espace personnel pour consulter vos forfaits, avantages et activités du salon.",
+    "de": "Öffnen Sie Ihren Kundenbereich für Abos, Vorteile und Aktivitäten des Salons.",
+    "es": "Accede a tu área personal para consultar abonos, ventajas y actividades del salón."
+  },
+  "Immagini illustrative: non rappresentano il personale o i lavori di un salone reale.": {
+    "it": "Immagini illustrative: non rappresentano il personale o i lavori di un salone reale.",
+    "en": "Illustrative images: they do not depict the staff or work of a real salon.",
+    "ru": "Иллюстративные фотографии: это не сотрудники и не работы реального салона.",
+    "uk": "Ілюстративні фотографії: це не працівники й не роботи реального салону.",
+    "fr": "Images illustratives : elles ne représentent pas le personnel ni les réalisations d’un salon réel.",
+    "de": "Beispielbilder: Sie zeigen weder Personal noch Arbeiten eines realen Salons.",
+    "es": "Imágenes ilustrativas: no representan al personal ni los trabajos de un salón real."
+  },
+  "La prenotazione di prova è salvata nel calendario di questo browser.": {
+    "it": "La prenotazione di prova è salvata nel calendario di questo browser.",
+    "en": "The test booking is saved in this browser's calendar.",
+    "ru": "Тестовая запись сохранена в календаре этого браузера.",
+    "uk": "Тестовий запис збережено в календарі цього браузера.",
+    "fr": "Le rendez-vous test est enregistré dans l’agenda de ce navigateur.",
+    "de": "Die Testbuchung wird im Kalender dieses Browsers gespeichert.",
+    "es": "La reserva de prueba se guarda en la agenda de este navegador."
+  },
+  "In questa scheda puoi spostare o annullare la prenotazione di prova.": {
+    "it": "In questa scheda puoi spostare o annullare la prenotazione di prova.",
+    "en": "In this tab you can reschedule or cancel the test appointment.",
+    "ru": "В этой вкладке можно перенести или отменить тестовую запись.",
+    "uk": "У цій вкладці можна перенести або скасувати тестовий запис.",
+    "fr": "Dans cet onglet, vous pouvez déplacer ou annuler le rendez-vous test.",
+    "de": "In diesem Tab können Sie die Testbuchung verschieben oder stornieren.",
+    "es": "En esta pestaña puedes cambiar o cancelar la cita de prueba."
+  },
+  "Vedi gli orari": {
+    "it": "Vedi gli orari",
+    "en": "View available times",
+    "ru": "Посмотреть свободное время",
+    "uk": "Переглянути вільний час",
+    "fr": "Voir les créneaux",
+    "de": "Freie Termine ansehen",
+    "es": "Ver horarios disponibles"
+  },
+  "Verifichiamo la disponibilità prima di confermare. Gli orari sono locali.": {
+    "it": "Verifichiamo la disponibilità prima di confermare. Gli orari sono locali.",
+    "en": "Availability is checked before confirmation. Times are local.",
+    "ru": "Перед подтверждением проверяется доступность. Указано местное время.",
+    "uk": "Перед підтвердженням перевіряється доступність. Вказано місцевий час.",
+    "fr": "Les disponibilités sont vérifiées avant confirmation. Les horaires sont locaux.",
+    "de": "Die Verfügbarkeit wird vor Bestätigung geprüft. Alle Zeiten sind Ortszeit.",
+    "es": "La disponibilidad se comprueba antes de confirmar. Las horas son locales."
   }
 }

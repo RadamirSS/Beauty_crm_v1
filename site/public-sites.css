@@ -428,3 +428,42 @@
 /* Commercial polish */
 .atelier-site :where(a,button,input,select,textarea,summary):focus-visible,.atelier-booking :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #33574a;outline-offset:3px}
 @media(max-width:600px){.atelier-site :is(input,select,textarea),.atelier-booking :is(input,select,textarea){font-size:16px}.atelier-booking .field-control{min-height:44px}.atelier-booking .slot-button{min-height:44px}}
+
+/* Stage 1: a distinct customer-facing experience for the two brands. */
+.atelier-specials{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(22px,4vw,48px);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.atelier-specials h2{margin:4px 0 10px}
+.atelier-specials p:not(.atelier-kicker){max-width:50ch;margin:0;color:var(--muted)}
+.atelier-specials .atelier-actions{justify-content:flex-end;align-items:stretch}
+.catalog-results{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px;margin-block:6px}
+.catalog-results p{margin:0}
+#catalog-count{font-variant-numeric:tabular-nums}
+.atelier-service{min-width:0;transition:border-color .15s,box-shadow .15s}
+.atelier-service:hover{border-color:var(--accent);box-shadow:0 6px 24px #25221f0b}
+.service-info h3{line-height:1.15;overflow-wrap:anywhere}
+.service-info p{line-height:1.55;overflow-wrap:anywhere}
+.service-meta{min-width:0}
+.service-bottom .atelier-btn{white-space:normal;overflow-wrap:anywhere}
+.atelier-team-card .team-services{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.team-services summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:650;font-size:13px}
+.team-services summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+.team-services[open] summary::after{transform:rotate(225deg)}
+.atelier-team-card .team-card-links{grid-column:auto}
+.team-book{grid-column:1/-1;min-width:0;white-space:normal;margin-top:auto}
+.atelier-booking .booking-service-card.selected{box-shadow:inset 3px 0 var(--accent)}
+.atelier-booking .booking-day.selected,.atelier-booking .slot-button.selected{box-shadow:inset 0 0 0 1px var(--accent)}
+.atelier-booking .slot-button{font-variant-numeric:tabular-nums;min-height:44px}
+.atelier-booking .calendar-local-time{font-size:12px;color:var(--muted);margin:4px 0 14px}
+.booking-demo-note{font-size:13px;color:var(--muted);line-height:1.5;border-left:2px solid var(--accent);padding-left:12px}
+.booking-mobile-summary{display:none}
+@media(max-width:720px){
+ .atelier-specials{grid-template-columns:1fr;gap:16px;margin-inline:16px}
+ .atelier-specials .atelier-actions{justify-content:stretch;display:grid;grid-template-columns:1fr}
+ .atelier-specials .atelier-btn{width:100%;min-height:46px}
+ .atelier-team-card .team-services{grid-column:1/-1}
+ .atelier-booking .booking-mobile-summary:not([hidden]){display:grid;gap:5px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--surface);font-size:13px;line-height:1.35}
+ .booking-mobile-summary strong{font-size:15px;overflow-wrap:anywhere}
+ .booking-mobile-summary>span:first-child{color:var(--muted);font-size:12px}
+ .atelier-booking .booking-day{min-height:66px}
+ .atelier-booking .booking-service-card{min-height:110px}
+}
+@media(prefers-reduced-motion:reduce){.atelier-service{transition:none}}

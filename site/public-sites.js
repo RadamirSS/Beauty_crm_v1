@@ -24,30 +24,30 @@ function selectCategory(value){selectedCategory.value=value;renderFilters();rend
 function renderCatalog(){
  const q=$('catalog-search').value.trim().toLocaleLowerCase(language);
  const rows=catalog.filter(s=>(selectedCategory.value==='all'||s.category===selectedCategory.value)&&(!q||[serviceName(s),serviceDescription(s),t(s.category)].join(' ').toLocaleLowerCase(language).includes(q)));
- $('atelier-catalog').replaceChildren(...rows.map(serviceCard));$('catalog-status').textContent=rows.length?'':t('Nessun servizio trovato.');
+ $('atelier-catalog').replaceChildren(...rows.map(serviceCard));$('catalog-status').textContent=rows.length?'':t('Nessun servizio trovato.');if($('catalog-count')){$('catalog-count').hidden=!rows.length;$('catalog-count-number').textContent=new Intl.NumberFormat(language).format(rows.length);}
 }
 function renderTeam(){
  const box=$('atelier-team');if(!box)return;
- box.replaceChildren(...(profile?.providers||[]).map(p=>{const card=node('article','atelier-team-card');card.dataset.noTranslate='';const services=catalog.filter(s=>s.providers.some(q=>String(q.id)===String(p.id))),cats=[...new Set(services.filter(s=>t(s.category)!==t('Offerte')).map(s=>t(s.category)))];card.append(node('span','team-monogram',p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')),node('h3','',p.name),node('p','team-specialties',cats.join(' · ')));const list=node('div','team-card-links');for(const s of services.filter(s=>t(s.category)!==t('Offerte'))){const a=node('a','',serviceName(s));a.href=bookingLink(s,p);a.append(arrow());list.append(a);}card.append(list);return card;}));
+ box.replaceChildren(...(profile?.providers||[]).map(p=>{const card=node('article','atelier-team-card');card.dataset.noTranslate='';const services=catalog.filter(s=>s.providers.some(q=>String(q.id)===String(p.id))),cats=[...new Set(services.filter(s=>t(s.category)!==t('Offerte')).map(s=>t(s.category)))];card.append(node('span','team-monogram',p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')),node('h3','',p.name),node('p','team-specialties',cats.join(' · ')));const list=node('div','team-card-links');for(const s of services.filter(s=>t(s.category)!==t('Offerte'))){const a=node('a','',serviceName(s));a.href=bookingLink(s,p);a.append(arrow());list.append(a);}if(list.childElementCount){const details=node('details','team-services');details.append(node('summary','',t("Trattamenti dello specialista")),list);details.open=true;card.append(details);const first=services.find(s=>t(s.category)!==t('Offerte'));if(first){const a=node('a','atelier-btn outline team-book',t("Vedi gli orari"));a.href=bookingLink(first,p);a.append(arrow());card.append(a);}}return card;}));
 }
 function renderHours(){
  const box=$('atelier-hours');box.replaceChildren();for(const p of profile?.providers||[]){const outer=node('div','hours-person');outer.dataset.noTranslate='';outer.append(node('strong','',p.name));const list=node('dl');for(const d of ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']){const w=p.workingPlan?.[d];list.append(node('dt','',t(d)),node('dd','',w?w.start+'–'+w.end+(w.breaks?.length?' · '+t('Pausa')+' '+w.breaks.map(x=>x.start+'–'+x.end).join(', '):''):t('Chiuso')));}outer.append(list);box.append(outer);}if(!box.childElementCount)box.textContent=t('Nessuna disponibilità configurata.');
 }
 let loadEpoch=0;
 async function load(){const seq=++loadEpoch;
- $('catalog-retry').hidden=true;$('catalog-status').textContent=t('Caricamento…');
+ $('catalog-retry').hidden=true;if($('catalog-count'))$('catalog-count').hidden=true;$('catalog-status').textContent=t('Caricamento…');
  try{const [nextCatalog,nextProfile]=await Promise.all([api('catalog'),api('profile')]);if(seq!==loadEpoch)return;catalog=nextCatalog;profile=nextProfile;renderFilters();renderCatalog();renderHours();renderTeam();const offers=$('atelier-offers');if(offers){offers.replaceChildren(...catalog.filter(s=>s.bundleId||t(s.category)===t('Offerte')).map(serviceCard));if(!$('cms-promotions'))$('offerte').hidden=!offers.childElementCount;}}
  catch(e){$('catalog-status').textContent=t('Catalogo non disponibile. Riprova.');$('catalog-retry').hidden=false;}
 }
 $('catalog-search').addEventListener('input',renderCatalog);$('catalog-retry').onclick=load;
-for(const a of document.querySelectorAll('[data-category-link]'))a.addEventListener('click',()=>{$('catalog-search').value='';selectCategory(t(a.dataset.categoryLink));});
+for(const a of document.querySelectorAll('[data-category-link]'))a.addEventListener('click',()=>{$('catalog-search').value='';selectCategory(catalog.find(s=>t(s.category)===t(a.dataset.categoryLink))?.category||'all');});
 const toggle=$('atelier-menu'),nav=$('atelier-nav');const closeMenu=()=>{toggle?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');};
 toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
 nav?.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 document.addEventListener('click',e=>{if(toggle?.getAttribute('aria-expanded')==='true'&&!e.target.closest('.atelier-header'))closeMenu()});
 let lastPageY=window.scrollY;window.addEventListener('scroll',()=>{if(Math.abs(window.scrollY-lastPageY)>8){closeMenu();lastPageY=window.scrollY;}},{passive:true});window.addEventListener('orientationchange',closeMenu);
 const gallery=$('gallery-dialog'),tiles=[...document.querySelectorAll('[data-gallery]')];let active=0;
-function showImage(i){active=(i+tiles.length)%tiles.length;const tile=tiles[active];$('gallery-image').src=tile.dataset.photo;$('gallery-image').alt=t(tile.dataset.caption);$('gallery-caption').textContent=t(tile.dataset.caption);if(!gallery.open)gallery.showModal();}
+function showImage(i){active=(i+tiles.length)%tiles.length;const tile=tiles[active];$('gallery-image').src=tile.dataset.photo;$('gallery-image').alt=t(tile.dataset.caption);$('gallery-caption').textContent=t(tile.dataset.caption);if(!gallery.open)gallery.showModal();$('gallery-caption').setAttribute('aria-live','polite');}
 tiles.forEach((b,i)=>b.onclick=()=>showImage(i));$('gallery-prev')?.addEventListener('click',()=>showImage(active-1));$('gallery-next')?.addEventListener('click',()=>showImage(active+1));gallery?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showImage(active-1);if(e.key==='ArrowRight')showImage(active+1);});
 for(const d of document.querySelectorAll('dialog')){d.querySelector('[data-close]')?.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});}
 const gift=$('gift-dialog'),form=$('gift-form');let sending=false;
