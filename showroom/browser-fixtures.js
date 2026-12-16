@@ -17,9 +17,9 @@ export function enrichBrowserFixtures(s,business,today){
  const amount=Math.round(svc.price*100),paid=status==='completed'?amount:0,a={id:id++,serviceId:svc.id,providerId:p.id,customerId:c.id,customer:c.firstName+' '+c.lastName,service:svc.name,start:day+' '+clock(start)+':00',end:day+' '+clock(end)+':00',duration:svc.duration,agreedCents:amount,paidCents:paid,status,source:'website',locationId:p.locationId||'1',checkedOut:status==='completed'};
  if(paid){a.receipt={base:amount,extras:[],discount:0,total:amount,paid:amount,tip:0,currentPaidCents:amount,currentBalanceCents:0};s.ledger.push({id:'fixture-payment-'+a.id,appointmentId:a.id,date:day,type:'payment',amount:paid,amountCents:paid,method:a.id%2?'card':'cash',status:'recorded'});}s.appointments.push(a);return true;
  }
- let placed=0;
- for(let offset=1;offset<=70&&placed<28;offset++)if(insert(add(today,-offset),s.services[placed%s.services.length],people[placed],600,placed%9===8?'cancelled':'completed'))placed++;
- for(let offset=2;offset<=6;offset++)insert(add(today,offset),s.services[offset%s.services.length],people[offset],900,'confirmed');
+ const services=s.services.filter(x=>!x.bundleId&&!x.archived);let placed=0;
+ if(services.length){for(let offset=1;offset<=70&&placed<28;offset++)if(insert(add(today,-offset),services[placed%services.length],people[placed],600,placed%9===8?'cancelled':'completed'))placed++;
+ for(let offset=2;offset<=6;offset++)insert(add(today,offset),services[offset%services.length],people[offset],900,'confirmed');}
  for(let i=0;i<2;i++){const c=people[i],svc=s.services[i%s.services.length];s.waitlist.push({id:Math.max(0,...s.waitlist.map(w=>Number(w.id)||0))+1,customer:c.firstName+' '+c.lastName,customerId:c.id,phone:'',serviceId:svc.id,providerId:svc.providers[0],date:add(today,3+i),priority:i?3:5,status:'pending',offered:false,createdAt:today+'T09:00:00Z'});}
  s.browserFixtureVersion=2;return s;
 }

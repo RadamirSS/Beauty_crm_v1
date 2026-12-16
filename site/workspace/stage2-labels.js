@@ -431,6 +431,15 @@ const rows={
     "Temps libre sur la journée entière",
     "Freie Zeit am gesamten Tag",
     "Tiempo libre de toda la jornada"
+  ],
+  "bundlePreview": [
+    "Schema indicativo delle durate; gli specialisti e gli orari reali vengono verificati alla prenotazione.",
+    "Illustrative duration layout; actual staff and times are checked when booking.",
+    "Схема длительности: конкретные специалисты и время проверяются при записи.",
+    "Схема тривалості: конкретні фахівці й час перевіряються під час запису.",
+    "Schéma indicatif des durées ; les spécialistes et horaires sont vérifiés à la réservation.",
+    "Schematische Dauer; konkrete Fachkräfte und Zeiten werden bei der Buchung geprüft.",
+    "Esquema orientativo de duración; profesionales y horarios se comprueban al reservar."
   ]
 };
 export const stage2Text=(key,lang)=>rows[key]?.[['it','en','ru','uk','fr','de','es'].indexOf(lang)]??rows[key]?.[1]??key;
