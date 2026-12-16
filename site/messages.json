@@ -10211,10 +10211,11 @@
     "es": "Estudio de prueba: datos de contacto reales no configurados."
   },
   "Apri il calendario": {
-    "en": "Open the calendar",
+    "it": "Apri il calendario",
+    "en": "Open calendar",
     "ru": "Открыть календарь",
     "uk": "Відкрити календар",
-    "fr": "Ouvrir l'agenda",
+    "fr": "Ouvrir l’agenda",
     "de": "Kalender öffnen",
     "es": "Abrir agenda"
   },
@@ -13595,5 +13596,275 @@
     "fr": "Découvrez les soins, les tarifs et la durée de chaque prestation.",
     "de": "Entdecken Sie Behandlungen, Preise und die jeweilige Dauer.",
     "es": "Consulta los tratamientos, sus precios y su duración."
+  },
+  "Per chi lavora in autonomia: meno messaggi, un calendario aggiornato e un sito personale.": {
+    "it": "Per chi lavora in autonomia: meno messaggi, un calendario aggiornato e un sito personale.",
+    "en": "For independent professionals: fewer messages, an up-to-date calendar and a personal website.",
+    "ru": "Для самостоятельных мастеров: меньше переписки, актуальный календарь и собственный сайт.",
+    "uk": "Для незалежних майстрів: менше листування, актуальний календар і власний сайт.",
+    "fr": "Pour les indépendants : moins de messages, un agenda à jour et un site personnel.",
+    "de": "Für Selbstständige: weniger Nachrichten, ein aktueller Kalender und eine eigene Website.",
+    "es": "Para profesionales independientes: menos mensajes, agenda al día y web propia."
+  },
+  "Per chi gestisce un team: coordina i turni, le prenotazioni e le vendite del salone.": {
+    "it": "Per chi gestisce un team: coordina i turni, le prenotazioni e le vendite del salone.",
+    "en": "For salon owners: coordinate staff schedules, appointments and sales.",
+    "ru": "Для владельцев салонов: управляйте сменами, записями и продажами.",
+    "uk": "Для власників салонів: керуйте змінами, записами та продажами.",
+    "fr": "Pour les responsables de salon : coordonnez les horaires, les rendez-vous et les ventes.",
+    "de": "Für Saloninhaber: koordinieren Sie Schichten, Termine und Verkäufe.",
+    "es": "Para responsables de salón: coordina turnos, citas y ventas."
+  },
+  "Due soluzioni, un unico sistema": {
+    "it": "Due soluzioni, un unico sistema",
+    "en": "Two solutions, one connected platform",
+    "ru": "Два решения, одна система",
+    "uk": "Два рішення, одна система",
+    "fr": "Deux solutions, une seule plateforme",
+    "de": "Zwei Lösungen, eine Plattform",
+    "es": "Dos soluciones, una plataforma"
+  },
+  "Gli strumenti per ogni giornata di lavoro": {
+    "it": "Gli strumenti per ogni giornata di lavoro",
+    "en": "Tools for your working day",
+    "ru": "Инструменты для ежедневной работы",
+    "uk": "Інструменти для щоденної роботи",
+    "fr": "Les outils du quotidien",
+    "de": "Werkzeuge für den Arbeitsalltag",
+    "es": "Herramientas para el día a día"
+  },
+  "Moduli aggiuntivi": {
+    "it": "Moduli aggiuntivi",
+    "en": "Additional modules",
+    "ru": "Дополнительные модули",
+    "uk": "Додаткові модулі",
+    "fr": "Modules complémentaires",
+    "de": "Zusatzmodule",
+    "es": "Módulos adicionales"
+  },
+  "Guarda il percorso di lavoro": {
+    "it": "Guarda il percorso di lavoro",
+    "en": "Explore the workflow",
+    "ru": "Посмотреть рабочий процесс",
+    "uk": "Переглянути робочий процес",
+    "fr": "Découvrir le parcours de travail",
+    "de": "Arbeitsablauf ansehen",
+    "es": "Ver el flujo de trabajo"
+  },
+  "Prova l'editor del sito": {
+    "it": "Prova l'editor del sito",
+    "en": "Try the website editor",
+    "ru": "Попробовать редактор сайта",
+    "uk": "Спробувати редактор сайту",
+    "fr": "Essayer l’éditeur du site",
+    "de": "Website-Editor testen",
+    "es": "Probar el editor web"
+  },
+  "Crea un'offerta": {
+    "it": "Crea un'offerta",
+    "en": "Create an offer",
+    "ru": "Создать предложение",
+    "uk": "Створити пропозицію",
+    "fr": "Créer une offre",
+    "de": "Angebot erstellen",
+    "es": "Crear una oferta"
+  },
+  "Consulta visite e incassi": {
+    "it": "Consulta visite e incassi",
+    "en": "View visits and payments",
+    "ru": "Посмотреть визиты и оплаты",
+    "uk": "Переглянути візити й оплати",
+    "fr": "Consulter les visites et encaissements",
+    "de": "Besuche und Zahlungen ansehen",
+    "es": "Consultar visitas y cobros"
+  },
+  "Gestisci gli abbonamenti": {
+    "it": "Gestisci gli abbonamenti",
+    "en": "Manage memberships",
+    "ru": "Управление абонементами",
+    "uk": "Керувати абонементами",
+    "fr": "Gérer les abonnements",
+    "de": "Abos verwalten",
+    "es": "Gestionar abonos"
+  },
+  "Apri la scheda clienti": {
+    "it": "Apri la scheda clienti",
+    "en": "Open client records",
+    "ru": "Открыть клиентскую базу",
+    "uk": "Відкрити клієнтську базу",
+    "fr": "Ouvrir le fichier client",
+    "de": "Kundenkartei öffnen",
+    "es": "Abrir ficha de clientes"
+  },
+  "Prova la prenotazione": {
+    "it": "Prova la prenotazione",
+    "en": "Try online booking",
+    "ru": "Попробовать онлайн-запись",
+    "uk": "Спробувати онлайн-запис",
+    "fr": "Essayer la prise de rendez-vous",
+    "de": "Onlinebuchung testen",
+    "es": "Probar la reserva online"
+  },
+  "Esplora i pacchetti": {
+    "it": "Esplora i pacchetti",
+    "en": "Explore treatment packages",
+    "ru": "Посмотреть комплексы",
+    "uk": "Переглянути комплекси",
+    "fr": "Découvrir les forfaits",
+    "de": "Behandlungspakete ansehen",
+    "es": "Ver paquetes de tratamientos"
+  },
+  "Apri l'area personale": {
+    "it": "Apri l'area personale",
+    "en": "Open client area",
+    "ru": "Открыть личный кабинет",
+    "uk": "Відкрити особистий кабінет",
+    "fr": "Ouvrir l’espace client",
+    "de": "Kundenbereich öffnen",
+    "es": "Abrir área personal"
+  },
+  "Prova la conversazione": {
+    "it": "Prova la conversazione",
+    "en": "Try the conversation",
+    "ru": "Попробовать переписку",
+    "uk": "Спробувати листування",
+    "fr": "Essayer la conversation",
+    "de": "Chat ausprobieren",
+    "es": "Probar la conversación"
+  },
+  "Esplora gli strumenti": {
+    "it": "Esplora gli strumenti",
+    "en": "Explore the tools",
+    "ru": "Посмотреть инструменты",
+    "uk": "Переглянути інструменти",
+    "fr": "Découvrir les outils",
+    "de": "Werkzeuge ansehen",
+    "es": "Ver herramientas"
+  },
+  "Apri gli orari del team": {
+    "it": "Apri gli orari del team",
+    "en": "Open team schedules",
+    "ru": "Открыть график команды",
+    "uk": "Відкрити графік команди",
+    "fr": "Ouvrir les horaires de l’équipe",
+    "de": "Teamzeiten öffnen",
+    "es": "Abrir horarios del equipo"
+  },
+  "Modifica il catalogo": {
+    "it": "Modifica il catalogo",
+    "en": "Edit the service catalogue",
+    "ru": "Изменить каталог услуг",
+    "uk": "Змінити каталог послуг",
+    "fr": "Modifier le catalogue",
+    "de": "Leistungskatalog bearbeiten",
+    "es": "Editar el catálogo"
+  },
+  "Imposta uno sconto": {
+    "it": "Imposta uno sconto",
+    "en": "Set up a discount",
+    "ru": "Настроить скидку",
+    "uk": "Налаштувати знижку",
+    "fr": "Configurer une remise",
+    "de": "Rabatt einrichten",
+    "es": "Configurar un descuento"
+  },
+  "Esplora i corsi": {
+    "it": "Esplora i corsi",
+    "en": "Explore courses",
+    "ru": "Посмотреть курсы",
+    "uk": "Переглянути курси",
+    "fr": "Découvrir les cours",
+    "de": "Kurse ansehen",
+    "es": "Ver cursos"
+  },
+  "Esplora gli eventi": {
+    "it": "Esplora gli eventi",
+    "en": "Explore events",
+    "ru": "Посмотреть мероприятия",
+    "uk": "Переглянути заходи",
+    "fr": "Découvrir les événements",
+    "de": "Veranstaltungen ansehen",
+    "es": "Ver eventos"
+  },
+  "Scopri i vantaggi": {
+    "it": "Scopri i vantaggi",
+    "en": "Explore benefits",
+    "ru": "Посмотреть преимущества",
+    "uk": "Переглянути переваги",
+    "fr": "Découvrir les avantages",
+    "de": "Vorteile ansehen",
+    "es": "Ver ventajas"
+  },
+  "Prova un acquisto": {
+    "it": "Prova un acquisto",
+    "en": "Try a simulated purchase",
+    "ru": "Попробовать тестовую покупку",
+    "uk": "Спробувати тестову покупку",
+    "fr": "Essayer un achat simulé",
+    "de": "Testkauf ausprobieren",
+    "es": "Probar una compra simulada"
+  },
+  "Scopri l'assistente": {
+    "it": "Scopri l'assistente",
+    "en": "Explore the assistant",
+    "ru": "Посмотреть помощника",
+    "uk": "Переглянути помічника",
+    "fr": "Découvrir l’assistant",
+    "de": "Assistent ansehen",
+    "es": "Ver el asistente"
+  },
+  "Esplora la fidelizzazione": {
+    "it": "Esplora la fidelizzazione",
+    "en": "Explore loyalty tools",
+    "ru": "Посмотреть инструменты лояльности",
+    "uk": "Переглянути інструменти лояльності",
+    "fr": "Découvrir la fidélisation",
+    "de": "Kundenbindung ansehen",
+    "es": "Ver herramientas de fidelización"
+  },
+  "Partiamo dai processi che vuoi semplificare e scegliamo solo le funzioni utili alla tua attività.": {
+    "it": "Partiamo dai processi che vuoi semplificare e scegliamo solo le funzioni utili alla tua attività.",
+    "en": "We start with the processes you want to simplify and choose only the features your business needs.",
+    "ru": "Начинаем с процессов, которые нужно упростить, и выбираем только полезные для вашего бизнеса функции.",
+    "uk": "Починаємо з процесів, які потрібно спростити, й обираємо лише корисні для вашого бізнесу функції.",
+    "fr": "Nous partons des processus à simplifier et retenons uniquement les fonctions utiles à votre activité.",
+    "de": "Wir beginnen mit Ihren Arbeitsabläufen und wählen nur die Funktionen, die Ihr Betrieb benötigt.",
+    "es": "Partimos de los procesos que quieres simplificar y elegimos solo las funciones útiles para tu negocio."
+  },
+  "Dalla prenotazione online ai portali clienti: progettiamo strumenti collegati alle esigenze del tuo business, anche fuori dal settore beauty.": {
+    "it": "Dalla prenotazione online ai portali clienti: progettiamo strumenti collegati alle esigenze del tuo business, anche fuori dal settore beauty.",
+    "en": "From online booking to client portals: we design connected tools around your business needs, including outside the beauty sector.",
+    "ru": "От онлайн-записи до клиентских порталов: проектируем связанные инструменты под задачи вашего бизнеса, в том числе за пределами beauty-сферы.",
+    "uk": "Від онлайн-запису до клієнтських порталів: проєктуємо пов’язані інструменти під завдання вашого бізнесу, зокрема поза beauty-сферою.",
+    "fr": "De la réservation en ligne aux espaces clients : nous concevons des outils connectés adaptés à vos besoins, y compris hors du secteur de la beauté.",
+    "de": "Von der Onlinebuchung bis zum Kundenportal: Wir entwickeln vernetzte Werkzeuge für Ihre Anforderungen, auch außerhalb der Beauty-Branche.",
+    "es": "Desde la reserva online hasta los portales de clientes: diseñamos herramientas conectadas a las necesidades de tu negocio, también fuera del sector de la belleza."
+  },
+  "Ogni specialista ha la propria agenda. Il titolare può coordinare il lavoro di tutto il salone da un solo spazio.": {
+    "it": "Ogni specialista ha la propria agenda. Il titolare può coordinare il lavoro di tutto il salone da un solo spazio.",
+    "en": "Each professional has their own calendar. The owner coordinates the whole salon from one workspace.",
+    "ru": "У каждого специалиста свой календарь. Владелец управляет работой всего салона из одного кабинета.",
+    "uk": "У кожного фахівця свій календар. Власник керує роботою всього салону з одного кабінету.",
+    "fr": "Chaque spécialiste dispose de son agenda. Le responsable coordonne tout le salon depuis un espace unique.",
+    "de": "Jede Fachkraft hat einen eigenen Kalender. Die Leitung koordiniert das gesamte Studio an einem Ort.",
+    "es": "Cada especialista tiene su agenda. El responsable coordina todo el salón desde un único espacio."
+  },
+  "Crea offerte stagionali, combina i tuoi trattamenti e pubblica i prezzi senza modificare il sito a mano.": {
+    "it": "Crea offerte stagionali, combina i tuoi trattamenti e pubblica i prezzi senza modificare il sito a mano.",
+    "en": "Create seasonal offers, combine your treatments and publish prices without editing the website manually.",
+    "ru": "Создавайте сезонные предложения, объединяйте процедуры и публикуйте цены без ручного редактирования сайта.",
+    "uk": "Створюйте сезонні пропозиції, об’єднуйте процедури та публікуйте ціни без ручного редагування сайту.",
+    "fr": "Créez des offres saisonnières, combinez vos soins et publiez vos tarifs sans modifier le site à la main.",
+    "de": "Erstellen Sie saisonale Angebote, kombinieren Sie Behandlungen und veröffentlichen Sie Preise ohne manuelle Website-Änderungen.",
+    "es": "Crea ofertas de temporada, combina tratamientos y publica precios sin editar la web a mano."
+  },
+  "Consulta visite, vantaggi e acquisti in un'area dedicata, senza cercare informazioni in vecchie conversazioni.": {
+    "it": "Consulta visite, vantaggi e acquisti in un'area dedicata, senza cercare informazioni in vecchie conversazioni.",
+    "en": "Find visits, benefits and purchases in one dedicated area instead of searching through old messages.",
+    "ru": "История визитов, привилегии и покупки в одном кабинете вместо поиска по старым перепискам.",
+    "uk": "Історія візитів, переваги й покупки в одному кабінеті замість пошуку в старому листуванні.",
+    "fr": "Retrouvez visites, avantages et achats dans un espace dédié, sans rechercher d’anciens messages.",
+    "de": "Besuche, Vorteile und Käufe in einem Bereich finden, statt alte Nachrichten zu durchsuchen.",
+    "es": "Consulta visitas, ventajas y compras en un área dedicada sin buscar en conversaciones antiguas."
   }
 }

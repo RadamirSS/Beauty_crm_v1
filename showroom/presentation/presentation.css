@@ -397,3 +397,23 @@ h3,.feature h3,.demo-card h3,.product-body h3,.integration h3,.journey-panel h3{
 .commercial-calc-result output{font-size:clamp(32px,5vw,50px);font-variant-numeric:tabular-nums;line-height:1.2;font-weight:650}
 :where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #33574a;outline-offset:3px}
 @media(max-width:540px){.commercial-calc-fields{grid-template-columns:1fr}}
+
+/* Stage 1 — shared editorial hierarchy; keep the two product paths and a single hero image. */
+[data-presentation-page="home"] .product-feature{position:relative}
+[data-presentation-page="home"] .product-feature.individual{border-top:4px solid #9a8064}
+[data-presentation-page="home"] .product-feature.business{border-top:4px solid #33574a}
+[data-presentation-page="home"] .product-tag{font-size:12px;line-height:1.35;font-weight:750;letter-spacing:.065em;text-transform:uppercase;color:#33574a;margin:0}
+[data-presentation-page="home"] .individual .product-tag{color:#765d45}
+[data-presentation-page="home"] .product-body{min-width:0}
+[data-presentation-page="home"] .product-body p:not(.product-tag){max-width:46ch}
+[data-presentation-page="home"] .product-body>.btn.secondary{border-color:transparent;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start;background:transparent}
+[data-presentation-page="home"] .product-body>.btn.secondary:hover{background:#eee8df}
+[data-presentation-page="home"] .feature.additional-feature{background:#eee8df;border-style:dashed}
+.additional-label{display:block;color:#61574b;font-size:12px;line-height:1.4;font-weight:650}
+.journey-scope{font-size:14px!important;max-width:70ch}
+.commercial-next{display:flex;justify-content:center;padding-block:20px 36px}
+.commercial-next .btn{width:min(100%,420px)}
+.detail-feature .zoom-image,.subhero-visual .zoom-image{cursor:zoom-in}
+.detail-feature .zoom-image img,.subhero-visual .zoom-image img{object-fit:contain;object-position:top center}
+.detail-feature>div,.subhero>div{min-width:0}
+@media(max-width:720px){[data-presentation-page="home"] .feature.additional-feature .additional-label{grid-column:2}[data-presentation-page="home"] .product-tag{font-size:11px}}
