@@ -13866,5 +13866,95 @@
     "fr": "Retrouvez visites, avantages et achats dans un espace dédié, sans rechercher d’anciens messages.",
     "de": "Besuche, Vorteile und Käufe in einem Bereich finden, statt alte Nachrichten zu durchsuchen.",
     "es": "Consulta visitas, ventajas y compras en un área dedicada sin buscar en conversaciones antiguas."
+  },
+  "Inizia dai quattro prodotti principali": {
+    "it": "Inizia dai quattro prodotti principali",
+    "en": "Start with the four main products",
+    "ru": "Начните с четырёх основных продуктов",
+    "uk": "Почніть із чотирьох основних продуктів",
+    "fr": "Commencez par les quatre produits principaux",
+    "de": "Beginnen Sie mit den vier Hauptprodukten",
+    "es": "Empieza por los cuatro productos principales"
+  },
+  "Apri il sito e il gestionale dello stesso business in schede separate. Crea una prenotazione di prova sul sito e ritrovala nel calendario.": {
+    "it": "Apri il sito e il gestionale dello stesso business in schede separate. Crea una prenotazione di prova sul sito e ritrovala nel calendario.",
+    "en": "Open the website and CRM for the same business in separate tabs. Create a test booking on the website and find it in the calendar.",
+    "ru": "Откройте сайт и CRM одного бизнеса в разных вкладках. Создайте тестовую запись на сайте и найдите её в календаре.",
+    "uk": "Відкрийте сайт і CRM одного бізнесу в різних вкладках. Створіть тестовий запис на сайті та знайдіть його в календарі.",
+    "fr": "Ouvrez le site et le logiciel de gestion du même établissement dans deux onglets. Créez un rendez-vous test sur le site et retrouvez-le dans l’agenda.",
+    "de": "Öffnen Sie Website und CRM desselben Betriebs in getrennten Tabs. Erstellen Sie eine Testbuchung auf der Website und finden Sie sie im Kalender.",
+    "es": "Abre la web y el CRM del mismo negocio en pestañas separadas. Crea una reserva de prueba en la web y búscala en la agenda."
+  },
+  "Esplora i moduli in dettaglio": {
+    "it": "Esplora i moduli in dettaglio",
+    "en": "Explore individual modules",
+    "ru": "Посмотреть отдельные модули",
+    "uk": "Переглянути окремі модулі",
+    "fr": "Découvrir les modules en détail",
+    "de": "Einzelne Module ansehen",
+    "es": "Explorar módulos en detalle"
+  },
+  "Approfondisci le funzioni quando hai già provato il sito e il gestionale.": {
+    "it": "Approfondisci le funzioni quando hai già provato il sito e il gestionale.",
+    "en": "Explore specific features after trying the website and workspace.",
+    "ru": "Изучите отдельные функции после знакомства с сайтом и рабочим кабинетом.",
+    "uk": "Вивчіть окремі функції після знайомства із сайтом і робочим кабінетом.",
+    "fr": "Approfondissez les fonctionnalités après avoir essayé le site et l’espace de gestion.",
+    "de": "Entdecken Sie einzelne Funktionen, nachdem Sie Website und CRM ausprobiert haben.",
+    "es": "Explora funciones concretas después de probar la web y el área de gestión."
+  },
+  "Homepage, menu, sezioni, foto, contatti e sette lingue.": {
+    "it": "Homepage, menu, sezioni, foto, contatti e sette lingue.",
+    "en": "Homepage, menus, sections, photos, contact details and seven languages.",
+    "ru": "Главная, меню, разделы, фотографии, контакты и семь языков.",
+    "uk": "Головна, меню, розділи, фотографії, контакти й сім мов.",
+    "fr": "Accueil, menus, sections, photos, coordonnées et sept langues.",
+    "de": "Startseite, Menüs, Abschnitte, Fotos, Kontakte und sieben Sprachen.",
+    "es": "Inicio, menús, secciones, fotos, contactos y siete idiomas."
+  },
+  "Aggiorna il sito direttamente dal gestionale.": {
+    "it": "Aggiorna il sito direttamente dal gestionale.",
+    "en": "Update the website directly from the workspace.",
+    "ru": "Обновляйте сайт прямо из рабочего кабинета.",
+    "uk": "Оновлюйте сайт прямо з робочого кабінету.",
+    "fr": "Mettez le site à jour depuis votre espace de gestion.",
+    "de": "Aktualisieren Sie die Website direkt im CRM.",
+    "es": "Actualiza la web directamente desde el área de gestión."
+  },
+  "Cosa puoi provare": {
+    "it": "Cosa puoi provare",
+    "en": "What you can try",
+    "ru": "Что можно попробовать",
+    "uk": "Що можна спробувати",
+    "fr": "Ce que vous pouvez essayer",
+    "de": "Was Sie ausprobieren können",
+    "es": "Qué puedes probar"
+  },
+  "Vorrei una presentazione di Beauty CRM per la mia attività. Mi interessa semplificare le prenotazioni e la gestione dei clienti.": {
+    "it": "Vorrei una presentazione di Beauty CRM per la mia attività. Mi interessa semplificare le prenotazioni e la gestione dei clienti.",
+    "en": "I'd like a Beauty CRM walkthrough for my business. I'm interested in simplifying bookings and client management.",
+    "ru": "Хочу познакомиться с Beauty CRM для моего бизнеса. Интересует упрощение записи и работы с клиентами.",
+    "uk": "Хочу познайомитися з Beauty CRM для мого бізнесу. Цікавить спрощення запису та роботи з клієнтами.",
+    "fr": "Je souhaite une présentation de Beauty CRM pour mon activité. Je voudrais simplifier les rendez-vous et la gestion des clients.",
+    "de": "Ich möchte Beauty CRM für meinen Betrieb kennenlernen. Besonders interessieren mich einfachere Terminbuchungen und Kundenverwaltung.",
+    "es": "Me gustaría ver una presentación de Beauty CRM para mi negocio. Me interesa simplificar las reservas y la gestión de clientes."
+  },
+  "Usa un testo di esempio": {
+    "it": "Usa un testo di esempio",
+    "en": "Use a sample message",
+    "ru": "Использовать пример сообщения",
+    "uk": "Використати приклад повідомлення",
+    "fr": "Utiliser un exemple de message",
+    "de": "Beispielnachricht verwenden",
+    "es": "Usar un mensaje de ejemplo"
+  },
+  "Seleziona e copia il testo manualmente.": {
+    "it": "Seleziona e copia il testo manualmente.",
+    "en": "Select and copy the text manually.",
+    "ru": "Выделите и скопируйте текст вручную.",
+    "uk": "Виділіть і скопіюйте текст вручну.",
+    "fr": "Sélectionnez et copiez le texte manuellement.",
+    "de": "Text markieren und manuell kopieren.",
+    "es": "Selecciona y copia el texto manualmente."
   }
 }

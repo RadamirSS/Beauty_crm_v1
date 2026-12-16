@@ -53,9 +53,9 @@ for(const name of ['index.html',...['platform','individual','business','booking'
   .replace(/(<button[^>]*data-journey-next[^>]*>[\s\S]*?)\s*→<\/button>/g,'$1'+arrow+'</button>')
   .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
-  .replace('<body data-presentation-page=','<body data-design-revision="editorial-v5" data-presentation-page=')
-  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=editorial-v5"')
-  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=editorial-v5"');
+  .replace('<body data-presentation-page=','<body data-design-revision="commercial-stage1-v1" data-presentation-page=')
+  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=commercial-stage1-v1"')
+  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=commercial-stage1-v1"');
  html=html.replace(/(<button[^>]*data-integration="(\d+)"[^>]*>)<span class="node-dot"><\/span>/g,(_,tag,i)=>tag+channelIcon(Number(i)));
  // Contact has its own compact control; FAQ stays in the closing section/footer.
  const contactUrl=name==='presentation/contact.html'?'#contacts':'/presentation/contact.html#contacts';
@@ -104,7 +104,7 @@ for(const [biz,keys] of [['nails',['index','prenota','explore','offers','bundles
 const workspacePath=output+'/studio/workspace/index.html';
 await writeFile(workspacePath,(await readFile(workspacePath,'utf8')).replace('href="workspace.css"','href="workspace.css?v=assistant-v4"').replace('src="workspace.bundle.js"','src="workspace.bundle.js?v=assistant-v4"'));
 await mkdir(output+'/presentation/media',{recursive:true});
-for(const id of ["nails","salon","solo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
+for(const id of ["nails","salon","solo","solo-calendar","solo-cms","solo-promo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
 await access(output+'/studio/workspace/workspace.bundle.js');
 // Verify no generated customer page links point to missing local static files.

@@ -417,3 +417,19 @@ h3,.feature h3,.demo-card h3,.product-body h3,.integration h3,.journey-panel h3{
 .detail-feature .zoom-image img,.subhero-visual .zoom-image img{object-fit:contain;object-position:top center}
 .detail-feature>div,.subhero>div{min-width:0}
 @media(max-width:720px){[data-presentation-page="home"] .feature.additional-feature .additional-label{grid-column:2}[data-presentation-page="home"] .product-tag{font-size:11px}}
+
+/* Catalogue distinguishes the primary products from deeper demonstrations. */
+.demo-instructions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--stone);border-radius:10px;padding:14px 18px;margin:12px 0 24px}
+.demo-instructions p{margin:0;flex:1 1 270px;color:var(--muted);font-size:14px;line-height:1.55}
+.demo-module-heading{grid-column:1/-1;border-top:1px solid var(--stone);padding-top:28px;margin-top:12px}
+.demo-module-heading h2{margin:0 0 8px}
+.demo-module-heading p{margin:0;color:var(--muted)}
+.demo-module-heading[hidden],.demo-card[hidden]{display:none!important}
+.demo-card[data-tier="core"]{border-top:3px solid #33574a}
+.demo-card[data-tier="core"].individual{border-top-color:#9a8064}
+.demo-card[data-tier="core"] .zoom-image{aspect-ratio:16/10;padding:10px}
+.demo-card[data-tier="core"] .zoom-image img{object-fit:contain;object-position:top center;width:100%;height:100%}
+.demo-card[data-tier="extra"] .card-content{gap:10px}
+#sample-request{margin-top:8px;max-width:100%}
+#demo-reset{scroll-margin-top:100px}
+@media(min-width:1000px){[data-presentation-page="demos"] .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
