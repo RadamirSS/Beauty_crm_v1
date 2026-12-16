@@ -1,17 +1,22 @@
 import {mkdir,cp,readFile,writeFile,rm,access} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {buildPublicSites} from './public-sites.mjs';
+import {localeBundle} from './locale-bundles.mjs';
+import {salesContact} from './presentation/commercial-utils.mjs';
+import {supportedLanguages} from '../site/i18n-core.js';
+import {gzipSync} from 'node:zlib';
 const output='showroom-dist';
 await rm(output,{recursive:true,force:true});
 await mkdir(output+'/studio/workspace',{recursive:true});
 const files=['index.html','prenota.html','chat.html','chat.js','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','extra-locales.js','messages.json','images','public-sites.css','public-sites.js','growth.css','growth-ui.js','growth-public.js','cms-ui.js','cms-public.js','verify-public.js'];
 for(const name of files)await cp('site/'+name,output+'/studio/'+name,{recursive:true});
+const dictionary=JSON.parse(await readFile('site/messages.json','utf8')),localeSizes={};await mkdir(output+'/studio/locales',{recursive:true});for(const lang of supportedLanguages){const body=JSON.stringify(localeBundle(dictionary,lang));localeSizes[lang]={bytes:Buffer.byteLength(body),gzip:gzipSync(body).length};await writeFile(output+'/studio/locales/'+lang+'.json',body);}console.log('STAGE3 LOCALE PAYLOAD '+JSON.stringify(localeSizes));
 for(const name of ['index.html','workspace.css','stage2-labels.js'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
 execFileSync('npm',['run','build','--prefix','workspace-ui'],{stdio:'inherit'});
 await cp('workspace-ui/dist/workspace.bundle.js',output+'/studio/workspace/workspace.bundle.js');
 execFileSync('workspace-ui/node_modules/.bin/esbuild',['site/qr.js','--bundle','--format=esm','--target=es2020','--outfile='+output+'/studio/qr.js'],{stdio:'inherit',env:{...process.env,NODE_PATH:process.cwd()+'/workspace-ui/node_modules'}});
-execFileSync('workspace-ui/node_modules/.bin/esbuild',['showroom/browser-entry.mjs','--bundle','--format=iife','--target=es2020','--define:BEAUTY_SHARED='+JSON.stringify(process.env.BEAUTY_SHARED_DEMO==='1'),'--outfile='+output+'/studio/demo-adapter.js'],{stdio:'inherit'});
+execFileSync('workspace-ui/node_modules/.bin/esbuild',['showroom/browser-entry.mjs','--bundle','--format=iife','--minify','--target=es2020','--define:BEAUTY_SHARED='+JSON.stringify(process.env.BEAUTY_SHARED_DEMO==='1'),'--outfile='+output+'/studio/demo-adapter.js'],{stdio:'inherit'});
 for(const name of ['index.html','prenota.html','chat.html','workspace/index.html']){
  const path=output+'/studio/'+name;
  let html=await readFile(path,'utf8');
@@ -29,7 +34,8 @@ await cp('showroom/verify-code.html',output+'/salon/verify.html');
 await writeFile(output+'/salon/manifest.webmanifest',JSON.stringify({name:'Maison Aura Client Area',short_name:'Maison Aura',id:'/salon/portal.html',start_url:'/salon/portal.html',scope:'/salon/',display:'standalone',background_color:'#f8f7f1',theme_color:'#33574a',icons:[{src:'/studio/images/salon-icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}));
 await cp('showroom/demo-center.html',output+'/index.html');
 await mkdir(output+'/presentation',{recursive:true});
-for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
+for(const f of ["platform.html","individual.html","business.html","booking.html","operations.html","sales.html","automation.html","client.html","demos.html","custom.html","contact.html","presentation.css","presentation.js","commercial-utils.mjs","brand.svg"])await cp('showroom/presentation/'+f,output+'/presentation/'+f);
+const publicContacts=salesContact({email:process.env.BEAUTY_PUBLIC_SALES_EMAIL,whatsapp:process.env.BEAUTY_PUBLIC_SALES_WHATSAPP});if((process.env.BEAUTY_PUBLIC_SALES_EMAIL&&!publicContacts.email)||(process.env.BEAUTY_PUBLIC_SALES_WHATSAPP&&!publicContacts.whatsapp))throw Error('Invalid public sales contact configuration');await writeFile(output+'/presentation/sales-contact.js','export default '+JSON.stringify(publicContacts)+';\n');
 // Render the same vector controls on every commercial page, without relying on
 // platform emoji fonts. Keep the source labels intact for the seven-language dictionary.
 const arrow='<svg class="ui-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>';
@@ -48,14 +54,15 @@ const channelIcon=i=>'<svg class="channel-icon" width="20" height="20" viewBox="
 for(const name of ['index.html',...['platform','individual','business','booking','operations','sales','automation','client','demos','custom','contact'].map(k=>'presentation/'+k+'.html')]){
  const path=output+'/'+name;
  let html=await readFile(path,'utf8');
+ html=html.replace('</head>','<link rel="preload" as="style" href="/presentation/fonts/manrope/index.css"><link rel="preload" as="style" href="/presentation/fonts/eb-garamond/index.css"></head>');
  html=html.replace(/<span aria-hidden="true">\s*↗\s*<\/span>/g,arrow)
   .replace(/<span aria-hidden="true">\s*⌄\s*<\/span>/g,chevron)
   .replace(/(<button[^>]*data-journey-next[^>]*>[\s\S]*?)\s*→<\/button>/g,'$1'+arrow+'</button>')
   .replace(/<a class="demo-open"([^>]*)>([^<]+)(<svg[\s\S]*?<\/svg>)<\/a>/g,'<a class="demo-open"$1><span class="cta-label">$2</span>$3</a>')
   .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"')
-  .replace('<body data-presentation-page=','<body data-design-revision="commercial-stage1-v1" data-presentation-page=')
-  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=commercial-stage1-v1"')
-  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=commercial-stage1-v1"');
+  .replace('<body data-presentation-page=','<body data-design-revision="commercial-stage3-v1" data-presentation-page=')
+  .replace('href="/presentation/presentation.css"','href="/presentation/presentation.css?v=commercial-stage3-v1"')
+  .replace('src="/presentation/presentation.js"','src="/presentation/presentation.js?v=commercial-stage3-v1"');
  html=html.replace(/(<button[^>]*data-integration="(\d+)"[^>]*>)<span class="node-dot"><\/span>/g,(_,tag,i)=>tag+channelIcon(Number(i)));
  // Contact has its own compact control; FAQ stays in the closing section/footer.
  const contactUrl=name==='presentation/contact.html'?'#contacts':'/presentation/contact.html#contacts';
@@ -95,14 +102,14 @@ for(const [biz,keys] of [['nails',['index','prenota','explore','offers','bundles
  for(const page of keys){
   const path=output+'/'+biz+'/'+page+'.html';let html=await readFile(path,'utf8');
   html=html.replace(/<(span|b) aria-hidden="true">\s*↗\s*<\/\1>/g,atelierArrow)
-   .replace('href="/studio/public-sites.css"','href="/studio/public-sites.css?v=editorial-v4"')
-   .replace('src="/studio/public-sites.js"','src="/studio/public-sites.js?v=editorial-v4"')
+   .replace('href="/studio/public-sites.css"','href="/studio/public-sites.css?v=commercial-stage3-v1"')
+   .replace('src="/studio/public-sites.js"','src="/studio/public-sites.js?v=commercial-stage3-v1"')
    .replace(/<meta name="theme-color" content="[^"]*"/,'<meta name="theme-color" content="#F6F3ED"');
   await writeFile(path,html);
  }
 }
 const workspacePath=output+'/studio/workspace/index.html';
-await writeFile(workspacePath,(await readFile(workspacePath,'utf8')).replace('href="workspace.css"','href="workspace.css?v=assistant-v4"').replace('src="workspace.bundle.js"','src="workspace.bundle.js?v=assistant-v4"'));
+await writeFile(workspacePath,(await readFile(workspacePath,'utf8')).replace('href="workspace.css"','href="workspace.css?v=commercial-stage3-v1"').replace('src="workspace.bundle.js"','src="workspace.bundle.js?v=commercial-stage3-v1"'));
 await mkdir(output+'/presentation/media',{recursive:true});
 for(const id of ["nails","salon","solo","solo-calendar","solo-cms","solo-promo","team","promo","cms","portal","growth","tools","checkout","chat","calendar","packages","finance","book","academy","events","clients","bundles","mobile-site","services","team-schedule","discounts","loyalty","og-it","og-en","og-ru","og-uk","og-fr","og-de","og-es"])await cp(output+'/studio/images/studio.jpg',output+'/presentation/media/'+id+'.jpg');
 
@@ -113,4 +120,4 @@ for(const name of [...["presentation/platform.html","presentation/individual.htm
  const value=m[1];if(/^(?:https?:|data:|mailto:|tel:|#)/.test(value))continue;const url=new URL(value,'https://showroom.invalid/'+name);let path=url.pathname;if(path.endsWith('/'))path+='index.html';await access(output+path);
  }
 }
-console.log('Beauty showroom built: isolated static output');
+const artifactSizes={};for(const path of ['studio/messages.json','studio/workspace/workspace.bundle.js','studio/demo-adapter.js','presentation/presentation.css','studio/public-sites.css']){const body=await readFile(output+'/'+path);artifactSizes[path]={bytes:body.length,gzip:gzipSync(body).length};}await mkdir(output+'/presentation/qa',{recursive:true});await writeFile(output+'/presentation/qa/assets.json',JSON.stringify({revision:'commercial-stage3-v1',localeSizes,artifactSizes,commit:process.env.VERCEL_GIT_COMMIT_SHA||null},null,2));console.log('STAGE3 ASSET SIZES '+JSON.stringify(artifactSizes));console.log('Beauty showroom built: isolated static output');

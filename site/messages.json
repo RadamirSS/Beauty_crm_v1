@@ -7707,12 +7707,13 @@
     "es": "La agenda tiene en cuenta la duración, las pausas y las citas confirmadas."
   },
   "Orari in Europe/Rome.": {
-    "en": "Times shown in Europe/Rome.",
-    "ru": "Время указано для Europe/Rome.",
-    "uk": "Час указано для Europe/Rome.",
-    "fr": "Horaires en Europe/Rome.",
-    "de": "Uhrzeiten in Europe/Rome.",
-    "es": "Horarios en Europe/Rome."
+    "en": "Times are shown in the studio's local time.",
+    "ru": "Указано местное время студии.",
+    "uk": "Вказано місцевий час студії.",
+    "fr": "Les horaires sont indiqués à l’heure locale de l’institut.",
+    "de": "Alle Zeiten entsprechen der Ortszeit des Studios.",
+    "es": "Los horarios se muestran en la hora local del centro.",
+    "it": "Orari locali dello studio."
   },
   "Non ci sono servizi configurati.": {
     "en": "No services have been configured yet.",
@@ -9156,10 +9157,10 @@
     "es": "STUDIO SOFIA · TURÍN"
   },
   "Solo dati dimostrativi": {
-    "it": "Area di lavoro",
-    "en": "Workspace",
-    "ru": "Рабочее пространство",
-    "uk": "Робочий простір",
+    "it": "Solo dati dimostrativi",
+    "en": "Fictional data only",
+    "ru": "Только вымышленные данные",
+    "uk": "Лише вигадані дані",
     "fr": "Données de démonstration uniquement",
     "de": "Nur Beispieldaten",
     "es": "Solo datos de demostración"
@@ -11140,12 +11141,13 @@
     "es": "CRM · Gestión del sitio web"
   },
   "Modifica il sito senza un nuovo deploy.": {
-    "en": "Edit the website without redeployment.",
-    "ru": "Меняйте содержимое сайта без повторного деплоя.",
-    "uk": "Змінюйте вміст сайту без повторного деплою.",
-    "fr": "Modifiez le site sans nouveau déploiement.",
-    "de": "Website ohne erneutes Deployment bearbeiten.",
-    "es": "Edita el sitio sin volver a desplegarlo."
+    "en": "Update the website directly from the workspace.",
+    "ru": "Обновляйте сайт прямо из рабочего кабинета.",
+    "uk": "Оновлюйте сайт прямо з робочого кабінету.",
+    "fr": "Mettez le site à jour depuis votre espace de gestion.",
+    "de": "Aktualisieren Sie die Website direkt im CRM.",
+    "es": "Actualiza la web directamente desde el área de gestión.",
+    "it": "Aggiorna il sito direttamente dal gestionale."
   },
   "Homepage, menu, sezioni, foto, contatti e quattro lingue.": {
     "en": "Homepage, menu, sections, photos, contacts and seven languages.",
@@ -13014,12 +13016,13 @@
     "es": "Desarrollamos y validamos los flujos acordados antes del lanzamiento."
   },
   "Beauty CRM · Digital business platform": {
-    "en": "Beauty CRM · Digital business platform",
-    "ru": "Beauty CRM · Digital business platform",
-    "uk": "Beauty CRM · Digital business platform",
-    "fr": "Beauty CRM · Plateforme de gestion numérique",
-    "de": "Beauty CRM · Digitale Geschäftsplattform",
-    "es": "Beauty CRM · Plataforma digital de gestión"
+    "en": "Beauty CRM · Business platform for beauty professionals",
+    "ru": "Beauty CRM · Платформа для мастеров и салонов красоты",
+    "uk": "Beauty CRM · Платформа для майстрів і салонів краси",
+    "fr": "Beauty CRM · Plateforme pour les professionnels de la beauté",
+    "de": "Beauty CRM · Plattform für Beauty-Profis und Salons",
+    "es": "Beauty CRM · Plataforma para profesionales y salones de belleza",
+    "it": "Beauty CRM · Piattaforma per professionisti e saloni di bellezza"
   },
   "Beauty CRM · Un sistema, non applicazioni separate": {
     "en": "Beauty CRM · Un sistema, non applicazioni separate",
