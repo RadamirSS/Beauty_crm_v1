@@ -6,7 +6,7 @@ await rm(output,{recursive:true,force:true});
 await mkdir(output+'/studio/workspace',{recursive:true});
 const files=['index.html','prenota.html','chat.html','chat.js','style.css','client.js','landing.js','booking.js','i18n.js','i18n-core.js','extra-locales.js','messages.json','images','public-sites.css','public-sites.js','growth.css','growth-ui.js','growth-public.js','cms-ui.js','cms-public.js','verify-public.js'];
 for(const name of files)await cp('site/'+name,output+'/studio/'+name,{recursive:true});
-for(const name of ['index.html','workspace.css'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
+for(const name of ['index.html','workspace.css','stage2-labels.js'])await cp('site/workspace/'+name,output+'/studio/workspace/'+name);
 execFileSync('npm',['ci','--prefix','workspace-ui'],{stdio:'inherit'});
 execFileSync('npm',['run','build','--prefix','workspace-ui'],{stdio:'inherit'});
 await cp('workspace-ui/dist/workspace.bundle.js',output+'/studio/workspace/workspace.bundle.js');
