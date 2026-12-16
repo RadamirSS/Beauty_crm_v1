@@ -10282,12 +10282,13 @@
     "es": "Sitio web del estudio de uñas"
   },
   "Sito del salone": {
+    "it": "Sito del salone",
     "en": "Salon website",
-    "ru": "Сайт салона красоты",
-    "uk": "Сайт салону краси",
+    "ru": "Сайт салона",
+    "uk": "Сайт салону",
     "fr": "Site du salon",
     "de": "Salon-Website",
-    "es": "Sitio web del salón"
+    "es": "Web del salón"
   },
   "Manicure, pedicure, listino e prenotazione personale.": {
     "en": "Manicure, pedicure, prices and personal booking.",
@@ -13296,5 +13297,140 @@
     "fr": "Connectez votre ChatGPT ou essayez les scénarios guidés.",
     "de": "Verbinden Sie Ihr ChatGPT oder testen Sie geführte Szenarien.",
     "es": "Conecta tu ChatGPT o prueba escenarios guiados."
+  },
+  "Meno messaggi da gestire. Più tempo per i tuoi clienti.": {
+    "it": "Meno messaggi da gestire. Più tempo per i tuoi clienti.",
+    "en": "Less admin. More time for your clients.",
+    "ru": "Меньше переписок. Больше времени для клиентов.",
+    "uk": "Менше листування. Більше часу для клієнтів.",
+    "fr": "Moins de messages à gérer. Plus de temps pour vos clients.",
+    "de": "Weniger Nachrichten. Mehr Zeit für Ihre Kunden.",
+    "es": "Menos mensajes que gestionar. Más tiempo para tus clientes."
+  },
+  "Sito web, prenotazioni online, agenda e clienti in un unico spazio, per professionisti e saloni di bellezza.": {
+    "it": "Sito web, prenotazioni online, agenda e clienti in un unico spazio, per professionisti e saloni di bellezza.",
+    "en": "Your website, online bookings, calendar and client records in one place, for independent beauty professionals and salons.",
+    "ru": "Ваш сайт, онлайн-запись, расписание и клиентская база в одной системе для мастеров и салонов красоты.",
+    "uk": "Ваш сайт, онлайн-запис, розклад і клієнтська база в одній системі для майстрів і салонів краси.",
+    "fr": "Site web, rendez-vous en ligne, agenda et fichier client réunis pour les indépendants et les salons de beauté.",
+    "de": "Website, Onlinebuchung, Kalender und Kundenverwaltung an einem Ort – für Selbstständige und Schönheitssalons.",
+    "es": "Web, reservas online, agenda y clientes en un solo lugar, para profesionales independientes y salones de belleza."
+  },
+  "Sito del professionista": {
+    "it": "Sito del professionista",
+    "en": "Professional website",
+    "ru": "Сайт мастера",
+    "uk": "Сайт майстра",
+    "fr": "Site du professionnel",
+    "de": "Website für Selbstständige",
+    "es": "Web del profesional"
+  },
+  "CRM del professionista": {
+    "it": "CRM del professionista",
+    "en": "Professional CRM",
+    "ru": "CRM мастера",
+    "uk": "CRM майстра",
+    "fr": "CRM du professionnel",
+    "de": "CRM für Selbstständige",
+    "es": "CRM del profesional"
+  },
+  "CRM del salone": {
+    "it": "CRM del salone",
+    "en": "Salon CRM",
+    "ru": "CRM салона",
+    "uk": "CRM салону",
+    "fr": "CRM du salon",
+    "de": "Salon-CRM",
+    "es": "CRM del salón"
+  },
+  "Richiedi una presentazione": {
+    "it": "Richiedi una presentazione",
+    "en": "Request a walkthrough",
+    "ru": "Запросить презентацию",
+    "uk": "Запросити презентацію",
+    "fr": "Demander une présentation",
+    "de": "Demo anfragen",
+    "es": "Solicitar una presentación"
+  },
+  "Prova a cambiare un prezzo, pubblicare un'offerta o aggiungere un appuntamento dal tuo gestionale.": {
+    "it": "Prova a cambiare un prezzo, pubblicare un'offerta o aggiungere un appuntamento dal tuo gestionale.",
+    "en": "Try changing a price, publishing an offer or adding an appointment from your workspace.",
+    "ru": "Попробуйте изменить цену, опубликовать предложение или добавить запись из рабочего кабинета.",
+    "uk": "Спробуйте змінити ціну, опублікувати пропозицію або додати запис із робочого кабінету.",
+    "fr": "Essayez de modifier un prix, de publier une offre ou d'ajouter un rendez-vous depuis votre espace de gestion.",
+    "de": "Ändern Sie einen Preis, veröffentlichen Sie ein Angebot oder legen Sie einen Termin im CRM an.",
+    "es": "Prueba a cambiar un precio, publicar una oferta o añadir una cita desde tu área de gestión."
+  },
+  "Prova a coordinare gli appuntamenti del team, creare un pacchetto di trattamenti e pubblicarlo sul sito.": {
+    "it": "Prova a coordinare gli appuntamenti del team, creare un pacchetto di trattamenti e pubblicarlo sul sito.",
+    "en": "Try coordinating team appointments, creating a treatment package and publishing it on the website.",
+    "ru": "Попробуйте распределить записи команды, создать комплекс процедур и опубликовать его на сайте.",
+    "uk": "Спробуйте розподілити записи команди, створити комплекс процедур та опублікувати його на сайті.",
+    "fr": "Essayez de coordonner les rendez-vous de l'équipe, de créer un forfait de soins et de le publier sur le site.",
+    "de": "Koordinieren Sie Teamtermine, erstellen Sie ein Behandlungspaket und veröffentlichen Sie es auf der Website.",
+    "es": "Prueba a coordinar las citas del equipo, crear un paquete de tratamientos y publicarlo en la web."
+  },
+  "I clienti vedono gli orari liberi: tu gestisci disponibilità, pause e appuntamenti da un'unica agenda.": {
+    "it": "I clienti vedono gli orari liberi: tu gestisci disponibilità, pause e appuntamenti da un'unica agenda.",
+    "en": "Clients see available times; you manage availability, breaks and appointments in one calendar.",
+    "ru": "Клиенты видят свободное время, а вы управляете расписанием, перерывами и записями в одном календаре.",
+    "uk": "Клієнти бачать вільний час, а ви керуєте графіком, перервами й записами в одному календарі.",
+    "fr": "Les clients voient les créneaux libres ; vous gérez disponibilités, pauses et rendez-vous dans un seul agenda.",
+    "de": "Kunden sehen freie Zeiten; Sie verwalten Verfügbarkeit, Pausen und Termine in einem Kalender.",
+    "es": "Los clientes ven las horas libres y tú gestionas disponibilidad, descansos y citas en una sola agenda."
+  },
+  "I clienti scelgono un orario compatibile con il trattamento, senza dover concordare ogni appuntamento in chat.": {
+    "it": "I clienti scelgono un orario compatibile con il trattamento, senza dover concordare ogni appuntamento in chat.",
+    "en": "Clients choose a time that fits their treatment without arranging every appointment by message.",
+    "ru": "Клиенты выбирают подходящее время процедуры без необходимости согласовывать каждую запись в переписке.",
+    "uk": "Клієнти обирають відповідний час процедури без узгодження кожного запису в листуванні.",
+    "fr": "Les clients choisissent un créneau adapté au soin sans devoir organiser chaque rendez-vous par message.",
+    "de": "Kunden wählen einen passenden Termin, ohne jeden Besuch per Nachricht abzustimmen.",
+    "es": "Los clientes eligen una hora compatible con el tratamiento sin tener que acordar cada cita por chat."
+  },
+  "Prezzo, durata e disponibilità sono visibili prima della conferma.": {
+    "it": "Prezzo, durata e disponibilità sono visibili prima della conferma.",
+    "en": "Price, duration and availability are visible before confirmation.",
+    "ru": "Цена, продолжительность и доступное время видны до подтверждения.",
+    "uk": "Ціна, тривалість і доступний час відображаються до підтвердження.",
+    "fr": "Le prix, la durée et les disponibilités sont visibles avant la confirmation.",
+    "de": "Preis, Dauer und Verfügbarkeit sind vor der Bestätigung sichtbar.",
+    "es": "El precio, la duración y la disponibilidad se muestran antes de confirmar."
+  },
+  "Crea offerte mirate, proponi pacchetti e gestisci gli abbonamenti per favorire le visite successive.": {
+    "it": "Crea offerte mirate, proponi pacchetti e gestisci gli abbonamenti per favorire le visite successive.",
+    "en": "Create targeted offers, sell packages and manage memberships to encourage repeat visits.",
+    "ru": "Создавайте предложения, комплексы и абонементы, чтобы помогать клиентам возвращаться.",
+    "uk": "Створюйте пропозиції, комплекси й абонементи, щоб заохочувати повторні візити.",
+    "fr": "Créez des offres ciblées, proposez des forfaits et gérez les abonnements pour encourager les prochaines visites.",
+    "de": "Erstellen Sie gezielte Angebote, Behandlungspakete und Abos, um Folgebesuche zu fördern.",
+    "es": "Crea ofertas, propone paquetes y gestiona abonos para fomentar las próximas visitas."
+  },
+  "I clienti ritrovano appuntamenti, vantaggi e servizi in un'area personale del salone.": {
+    "it": "I clienti ritrovano appuntamenti, vantaggi e servizi in un'area personale del salone.",
+    "en": "Clients can find their appointments, benefits and services in the salon's personal area.",
+    "ru": "Клиенты находят записи, привилегии и услуги в личном кабинете салона.",
+    "uk": "Клієнти знаходять записи, переваги й послуги в особистому кабінеті салону.",
+    "fr": "Les clients retrouvent leurs rendez-vous, avantages et services dans leur espace personnel.",
+    "de": "Kunden finden Termine, Vorteile und Leistungen im persönlichen Salonbereich.",
+    "es": "Los clientes encuentran sus citas, ventajas y servicios en el área personal del salón."
+  },
+  "Scopri come automatizzare richieste e prenotazioni: prova i flussi guidati senza collegare account reali.": {
+    "it": "Scopri come automatizzare richieste e prenotazioni: prova i flussi guidati senza collegare account reali.",
+    "en": "Explore how to automate inquiries and bookings: try guided flows without connecting real accounts.",
+    "ru": "Узнайте, как автоматизировать обращения и запись: попробуйте готовые сценарии без подключения реальных аккаунтов.",
+    "uk": "Дізнайтеся, як автоматизувати звернення й запис: спробуйте готові сценарії без підключення реальних акаунтів.",
+    "fr": "Découvrez comment automatiser les demandes et les rendez-vous grâce à des parcours guidés, sans connecter de vrais comptes.",
+    "de": "Entdecken Sie automatisierte Anfragen und Buchungen anhand geführter Abläufe, ohne echte Konten zu verbinden.",
+    "es": "Descubre cómo automatizar consultas y reservas con flujos guiados sin conectar cuentas reales."
+  },
+  "Controlla gli appuntamenti del giorno, organizza i turni e registra visite e incassi da un'unica postazione.": {
+    "it": "Controlla gli appuntamenti del giorno, organizza i turni e registra visite e incassi da un'unica postazione.",
+    "en": "Track today's appointments, organize shifts and record visits and payments from one workspace.",
+    "ru": "Контролируйте записи на день, организуйте смены и отмечайте визиты и оплаты в одном кабинете.",
+    "uk": "Контролюйте записи на день, організовуйте зміни й відмічайте візити та оплати в одному кабінеті.",
+    "fr": "Suivez les rendez-vous du jour, organisez les horaires et enregistrez les visites et encaissements dans un seul espace.",
+    "de": "Verfolgen Sie Tagestermine, planen Sie Schichten und erfassen Sie Besuche und Zahlungen in einem Arbeitsbereich.",
+    "es": "Controla las citas del día, organiza los turnos y registra visitas y cobros desde un mismo espacio."
   }
 }
