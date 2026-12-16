@@ -14262,5 +14262,50 @@
     "fr": "Ouvrir le CRM du salon",
     "de": "Salon-CRM öffnen",
     "es": "Abrir el CRM del salón"
+  },
+  "Prova una prenotazione guidata": {
+    "it": "Prova una prenotazione guidata",
+    "en": "Try a guided booking",
+    "ru": "Попробуйте запись в переписке",
+    "uk": "Спробуйте запис у листуванні",
+    "fr": "Essayez un rendez-vous guidé",
+    "de": "Geführte Buchung ausprobieren",
+    "es": "Prueba una reserva guiada"
+  },
+  "Usa solo un numero inventato. Nessun messaggio viene inviato.": {
+    "it": "Usa solo un numero inventato. Nessun messaggio viene inviato.",
+    "en": "Use a fictional number only. No messages are sent.",
+    "ru": "Используйте вымышленный номер. Сообщения не отправляются.",
+    "uk": "Використовуйте вигаданий номер. Повідомлення не надсилаються.",
+    "fr": "Utilisez uniquement un numéro fictif. Aucun message n'est envoyé.",
+    "de": "Verwenden Sie nur eine erfundene Nummer. Es werden keine Nachrichten gesendet.",
+    "es": "Usa solo un número ficticio. No se envían mensajes."
+  },
+  "Nuova conversazione": {
+    "it": "Nuova conversazione",
+    "en": "New conversation",
+    "ru": "Новая переписка",
+    "uk": "Нове листування",
+    "fr": "Nouvelle conversation",
+    "de": "Neues Gespräch",
+    "es": "Nueva conversación"
+  },
+  "Risposta in preparazione…": {
+    "it": "Risposta in preparazione…",
+    "en": "Preparing a reply…",
+    "ru": "Подготовка ответа…",
+    "uk": "Підготовка відповіді…",
+    "fr": "Préparation de la réponse…",
+    "de": "Antwort wird vorbereitet…",
+    "es": "Preparando respuesta…"
+  },
+  "Verifica la prenotazione nel CRM": {
+    "it": "Verifica la prenotazione nel CRM",
+    "en": "Check the booking in the CRM",
+    "ru": "Проверить запись в CRM",
+    "uk": "Перевірити запис у CRM",
+    "fr": "Vérifier le rendez-vous dans le CRM",
+    "de": "Buchung im CRM prüfen",
+    "es": "Comprobar la reserva en el CRM"
   }
 }

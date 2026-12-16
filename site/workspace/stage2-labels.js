@@ -404,6 +404,33 @@ const rows={
     "Vérifiez les champs avant d’enregistrer.",
     "Prüfen Sie die Felder vor dem Speichern.",
     "Comprueba los campos antes de guardar."
+  ],
+  "calendarLegend": [
+    "Stati appuntamenti",
+    "Appointment statuses",
+    "Статусы записей",
+    "Статуси записів",
+    "Statuts des rendez-vous",
+    "Terminstatus",
+    "Estados de citas"
+  ],
+  "sortBy": [
+    "Ordina per",
+    "Sort by",
+    "Сортировка",
+    "Сортування",
+    "Trier par",
+    "Sortieren nach",
+    "Ordenar por"
+  ],
+  "availableDay": [
+    "Tempo libero nell’intera giornata",
+    "Unreserved time for the full day",
+    "Свободное время за весь день",
+    "Вільний час за весь день",
+    "Temps libre sur la journée entière",
+    "Freie Zeit am gesamten Tag",
+    "Tiempo libre de toda la jornada"
   ]
 };
 export const stage2Text=(key,lang)=>rows[key]?.[['it','en','ru','uk','fr','de','es'].indexOf(lang)]??rows[key]?.[1]??key;
