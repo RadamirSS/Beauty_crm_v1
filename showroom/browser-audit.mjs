@@ -9,7 +9,7 @@ import {chromium} from '../scripts/qa/node_modules/playwright/index.mjs';
 import {capturePresentation} from './presentation/capture.mjs';
 import {localizedRow} from '../site/extra-locales.js';
 import {supportedLanguages} from '../site/i18n-core.js';
-const root=resolve('showroom-dist'),types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'};
+const root=resolve('showroom-dist'),types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(u.pathname);let file=resolve(root,'.'+pathname);if(!file.startsWith(root+sep)&&file!==root)throw Error('Forbidden');if((await stat(file)).isDirectory())file=resolve(file,'index.html');const body=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body)}catch{res.writeHead(404);res.end('Not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
@@ -128,7 +128,7 @@ try{
  }
 
  for(const lang of languages)for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
-  const context=await browser.newContext({viewport,locale:lang==='uk'?'uk-UA':lang,timeZoneId:'Europe/Rome',isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  const context=await browser.newContext({viewport,locale:lang==='uk'?'uk-UA':lang,timezoneId:'Europe/Rome',isMobile:viewport.width<500,hasTouch:viewport.width<500});
   try{
    const page=await context.newPage();page.setDefaultTimeout(9000);
    let label=lang+'/'+viewport.width;
